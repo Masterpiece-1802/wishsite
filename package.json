@@ -1,0 +1,14 @@
+{
+  "name": "wishsite",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "db:init": "wrangler d1 execute wishsite-db --file=./schema.sql",
+    "db:init:remote": "wrangler d1 execute wishsite-db --remote --file=./schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  }
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title data-i18n="meta.pricing.title">Pricing — WishSite</title>
+    <meta
+      name="description"
+      data-i18n-attr="content:meta.pricing.description"
+      content="One-time pricing from ₹49. Pay once, share forever."
+    />
+    <link rel="canonical" href="https://wishsite.pages.dev/pricing" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pricing — WishSite" />
+    <meta property="og:description" content="One-time pricing from ₹49." />
+    <meta property="og:url" content="https://wishsite.pages.dev/pricing" />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/shared.css" />
+  </head>
+  <body style="display: flex; flex-direction: column; min-height: 100vh">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" role="banner" id="site-header"></header>
+
+    <main id="main" class="static-page-main">
+      <div class="container">
+        <div class="page-header">
+          <h1 data-i18n="pricing.title">Simple, one-time pricing</h1>
+          <p data-i18n="pricing.subtitle">
+            Pay once, share forever. No subscriptions.
+          </p>
+        </div>
+
+        <div class="pricing-grid-static">
+          <!-- Basic -->
+          <div class="pricing-card-static">
+            <h2 data-i18n="pricing.basic.name">Basic</h2>
+            <div class="pricing-price" data-i18n="pricing.basic.price">₹49</div>
+            <ul class="pricing-features">
+              <li data-i18n="pricing.basic.feature1">1 template</li>
+              <li data-i18n="pricing.basic.feature2">Up to 5 photos</li>
+              <li data-i18n="pricing.basic.feature3">Permanent link</li>
+              <li data-i18n="pricing.basic.feature4">
+                WhatsApp, Instagram share
+              </li>
+            </ul>
+            <a
+              href="/create"
+              class="btn btn-primary btn-full"
+              data-i18n="home.pricing.basicCta"
+              >Choose Basic</a
+            >
+          </div>
+
+          <!-- Standard -->
+          <div class="pricing-card-static is-popular">
+            <span
+              class="price-badge-static"
+              data-i18n="home.pricing.mostPopular"
+              >Most popular</span
+            >
+            <h2 data-i18n="pricing.standard.name">Standard</h2>
+            <div class="pricing-price" data-i18n="pricing.standard.price">
+              ₹99
+            </div>
+            <ul class="pricing-features">
+              <li data-i18n="pricing.standard.feature1">1 template</li>
+              <li data-i18n="pricing.standard.feature2">Up to 10 photos</li>
+              <li data-i18n="pricing.standard.feature3">Permanent link</li>
+              <li data-i18n="pricing.standard.feature4">All sharing options</li>
+              <li data-i18n="pricing.standard.feature5">
+                QR code for printing
+              </li>
+            </ul>
+            <a
+              href="/create"
+              class="btn btn-primary btn-full"
+              data-i18n="home.pricing.standardCta"
+              >Choose Standard</a
+            >
+          </div>
+
+          <!-- Premium -->
+          <div class="pricing-card-static">
+            <h2 data-i18n="pricing.premium.name">Premium</h2>
+            <div class="pricing-price" data-i18n="pricing.premium.price">
+              ₹199
+            </div>
+            <ul class="pricing-features">
+              <li data-i18n="pricing.premium.feature1">Premium storyline</li>
+              <li data-i18n="pricing.premium.feature2">Up to 10 photos</li>
+              <li data-i18n="pricing.premium.feature3">Permanent link</li>
+              <li data-i18n="pricing.premium.feature4">Reveal-date feature</li>
+              <li data-i18n="pricing.premium.feature5">Priority support</li>
+            </ul>
+            <a
+              href="/create"
+              class="btn btn-primary btn-full"
+              data-i18n="home.pricing.premiumCta"
+              >Choose Premium</a
+            >
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo" id="site-footer"></footer>
+    <script type="module">
+      // Same header/footer injection as FAQ
+      import I18n from "/assets/js/core/i18n.js";
+      document.getElementById("site-header").innerHTML = `
+      <div class="container header-inner">
+        <a href="/" class="logo"><span class="logo-mark">✨</span><span class="logo-text">WishSite</span></a>
+        <nav class="header-nav">
+          <a href="/create" class="nav-link" data-i18n="nav.create">Create</a>
+          <a href="/pricing" class="nav-link" data-i18n="nav.pricing">Pricing</a>
+          <a href="/faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
+        </nav>
+        <div class="lang-switch">
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="hi">हिं</button>
+        </div>
+      </div>`;
+      document.getElementById("site-footer").innerHTML = `
+      <div class="container footer-inner">
+        <p class="footer-copy">© <span id="footer-year"></span> WishSite</p>
+        <nav class="footer-nav">
+          <a href="/pricing" data-i18n="nav.pricing">Pricing</a>
+          <a href="/faq" data-i18n="nav.faq">FAQ</a>
+          <a href="/create" data-i18n="nav.create">Create</a>
+        </nav>
+      </div>`;
+      I18n.init().then(() => {
+        document.getElementById("footer-year").textContent =
+          new Date().getFullYear();
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", btn.dataset.lang === I18n.getLang());
+          btn.addEventListener("click", async () => {
+            await I18n.setLang(btn.dataset.lang);
+            document
+              .querySelectorAll(".lang-btn")
+              .forEach((b) =>
+                b.setAttribute(
+                  "aria-pressed",
+                  b.dataset.lang === I18n.getLang(),
+                ),
+              );
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

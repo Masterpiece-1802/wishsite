@@ -1,0 +1,33 @@
+name = "wishsite"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "public"
+
+# ============ DEV / PREVIEW (local + previews) ============
+[[d1_databases]]
+binding       = "DB"
+database_name = "wishsite-db"
+database_id   = "2bcbf9eb-d29e-4c55-bf99-0e35fed94b36"
+
+[[r2_buckets]]
+binding     = "wishsite_photos"
+bucket_name = "wishsite-photos"
+
+[vars]
+ENVIRONMENT     = "development"
+PUBLIC_BASE_URL = "https://wishsite.pages.dev"
+
+# ============ PRODUCTION (real domain) ============
+[env.production]
+
+[[env.production.d1_databases]]
+binding       = "DB"
+database_name = "wishsite-db"
+database_id   = "2bcbf9eb-d29e-4c55-bf99-0e35fed94b36"
+
+[[env.production.r2_buckets]]
+binding     = "wishsite_photos"
+bucket_name = "wishsite-photos"
+
+[env.production.vars]
+ENVIRONMENT     = "production"
+PUBLIC_BASE_URL = "https://yourdomain.in"

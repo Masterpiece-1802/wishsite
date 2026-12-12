@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Builder — WishSite</title>
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/shared.css" />
+    <link rel="stylesheet" href="/assets/css/builder.css" />
+  </head>
+  <body class="builder-body">
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a
+          href="/create"
+          class="create-back-link"
+          style="margin: 0; padding-left: 0"
+        >
+          <span aria-hidden="true">←</span>
+          <span data-i18n="common.back">Back</span>
+        </a>
+        <div class="logo">
+          <span class="logo-mark" aria-hidden="true">✨</span>
+          <span class="logo-text">WishSite</span>
+        </div>
+        <div style="width: 44px"></div>
+        <!-- Spacer for balance -->
+      </div>
+    </header>
+
+    <main id="main" class="builder-main">
+      <div class="container">
+        <!-- Progress Bar -->
+        <div class="builder-progress">
+          <div class="builder-progress-bar" id="progress-bar"></div>
+        </div>
+
+        <form id="builder-form" novalidate>
+          <!-- Step 1: Details -->
+          <section class="builder-step is-active" id="step-1">
+            <h1 class="builder-title" data-i18n="create.builder.title">
+              Fill in your details
+            </h1>
+
+            <div class="form-group">
+              <label
+                class="form-label"
+                for="input-name"
+                data-i18n="create.builder.nameLabel"
+                >Their name</label
+              >
+              <input
+                type="text"
+                id="input-name"
+                class="form-input"
+                placeholder="e.g. Mummy, Rahul, Priya"
+                data-i18n-attr="placeholder:create.builder.namePlaceholder"
+                autocomplete="off"
+              />
+              <div class="suggestion-chips" id="name-suggestions">
+                <button type="button" class="chip" data-val="Rahul">
+                  Rahul
+                </button>
+                <button type="button" class="chip" data-val="Priya">
+                  Priya
+                </button>
+                <button type="button" class="chip" data-val="Mummy">
+                  Mummy
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label
+                class="form-label"
+                for="input-relationship"
+                data-i18n="create.builder.relationshipLabel"
+                >Who is this for?</label
+              >
+              <select id="input-relationship" class="form-select"></select>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-primary btn-full mt-4"
+              data-next="2"
+              data-i18n="common.next"
+            >
+              Next
+            </button>
+          </section>
+
+          <!-- Step 2: Message -->
+          <section class="builder-step" id="step-2">
+            <h1 class="builder-title" data-i18n="create.builder.messageLabel">
+              Your message
+            </h1>
+
+            <div class="form-group">
+              <textarea
+                id="input-message"
+                class="form-textarea"
+                rows="6"
+                placeholder="Write from the heart..."
+                data-i18n-attr="placeholder:create.builder.messagePlaceholder"
+              ></textarea>
+            </div>
+
+            <div class="suggestions-block">
+              <p
+                class="form-hint"
+                data-i18n="create.builder.messageSuggestionsLabel"
+              >
+                Need inspiration? Tap a suggestion.
+              </p>
+              <div class="suggestion-chips" id="message-suggestions">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+
+            <div class="builder-nav-buttons">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-prev="1"
+                data-i18n="common.back"
+              >
+                Back
+              </button>
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-next="3"
+                data-i18n="common.next"
+              >
+                Next
+              </button>
+            </div>
+          </section>
+
+          <!-- Step 3: Photos -->
+          <section class="builder-step" id="step-3">
+            <h1 class="builder-title" data-i18n="create.builder.photosLabel">
+              Add photos
+            </h1>
+            <p
+              class="form-hint"
+              style="margin-bottom: var(--sp-4)"
+              data-i18n="create.builder.photosHint"
+            >
+              Up to 10 photos. We compress each one automatically.
+            </p>
+
+            <div class="photo-grid" id="photo-grid">
+              <!-- Photo thumbnails will go here -->
+              <label class="photo-upload-btn" id="photo-upload-label">
+                <input
+                  type="file"
+                  id="photo-input"
+                  accept="image/*"
+                  multiple
+                  hidden
+                />
+                <span class="upload-icon">+</span>
+                <span data-i18n="create.builder.addPhoto">Add photo</span>
+              </label>
+            </div>
+            <p
+              class="form-hint"
+              id="photo-count"
+              style="margin-top: var(--sp-2)"
+            >
+              0 of 10 photos
+            </p>
+
+            <div class="builder-nav-buttons">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-prev="2"
+                data-i18n="common.back"
+              >
+                Back
+              </button>
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-next="4"
+                data-i18n="common.next"
+              >
+                Next
+              </button>
+            </div>
+          </section>
+
+          <!-- Step 4: Settings & Reveal -->
+          <section class="builder-step" id="step-4">
+            <h1 class="builder-title" data-i18n="common.done">Final touches</h1>
+
+            <div class="form-group">
+              <label
+                class="form-label"
+                for="input-reveal"
+                data-i18n="create.builder.revealDateLabel"
+                >Reveal on a specific date (Optional)</label
+              >
+              <input type="date" id="input-reveal" class="form-input" />
+              <p class="form-hint" data-i18n="create.builder.revealDateHint">
+                Hide the wish until a special moment.
+              </p>
+            </div>
+
+            <div class="builder-nav-buttons">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-prev="3"
+                data-i18n="common.back"
+              >
+                Back
+              </button>
+              <button
+                type="submit"
+                class="btn btn-accent"
+                id="btn-preview"
+                data-i18n="create.builder.previewButton"
+              >
+                Preview my wish site
+              </button>
+            </div>
+          </section>
+        </form>
+      </div>
+    </main>
+
+    <!-- Sticky Auto-save indicator -->
+    <div class="autosave-indicator" id="autosave-indicator">
+      <span class="dot"></span>
+      <span data-i18n="create.builder.autoSaved"
+        >Draft saved automatically</span
+      >
+    </div>
+
+    <script type="module" src="/assets/js/pages/builder.js"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+# Copy to .dev.vars and fill in your real values (never commit .dev.vars)
+RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxx
+RAZORPAY_KEY_SECRET=xxxxxxxxxxxxxxxx
+RAZORPAY_WEBHOOK_SECRET=xxxxxxxxxxxxxxxx
+ADMIN_PASSWORD=change-me

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Create — WishSite</title>
+    <meta
+      name="description"
+      content="Pick an occasion. Choose a template. Add your words and photos. Preview free, pay once, share forever."
+    />
+    <link rel="canonical" href="https://wishsite.pages.dev/create" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WishSite" />
+    <meta property="og:title" content="Create — WishSite" />
+    <meta
+      property="og:description"
+      content="Pick an occasion, choose a template, add your story. Preview free."
+    />
+    <meta property="og:url" content="https://wishsite.pages.dev/create" />
+    <meta
+      property="og:image"
+      content="https://wishsite.pages.dev/assets/img/og-create.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Create — WishSite" />
+    <meta
+      name="twitter:description"
+      content="Pick an occasion, choose a template, add your story. Preview free."
+    />
+    <meta
+      name="twitter:image"
+      content="https://wishsite.pages.dev/assets/img/og-create.jpg"
+    />
+
+    <!-- Manifest & Favicon -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/home.css" />
+    <link rel="stylesheet" href="/assets/css/shared.css" />
+    <link rel="stylesheet" href="/assets/css/create.css" />
+
+    <!-- JSON-LD: BreadcrumbList -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://wishsite.pages.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Create",
+            "item": "https://wishsite.pages.dev/create"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="nav.skipToContent"
+      >Skip to content</a
+    >
+
+    <!-- ═══ HEADER (same as homepage) ═══ -->
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a href="/" class="logo" aria-label="WishSite home">
+          <span class="logo-mark" aria-hidden="true">✨</span>
+          <span class="logo-text">WishSite</span>
+        </a>
+        <nav class="header-nav" aria-label="Primary">
+          <a href="/create" class="nav-link" data-i18n="nav.create">Create</a>
+          <a href="/pricing" class="nav-link" data-i18n="nav.pricing"
+            >Pricing</a
+          >
+          <a href="/faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button
+            type="button"
+            class="lang-btn"
+            data-lang="en"
+            aria-pressed="true"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            class="lang-btn"
+            data-lang="hi"
+            aria-pressed="false"
+          >
+            हिं
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══ MAIN ═══ -->
+    <main id="main" class="create-main">
+      <div class="container">
+        <!-- Step indicator -->
+        <div class="create-step-bar" aria-live="polite">
+          <span class="step-dots" aria-hidden="true">
+            <span class="dot is-active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </span>
+          <span
+            class="step-label"
+            data-i18n="create.stepOf"
+            data-i18n-vars='{"n":1,"total":3}'
+            >Step 1 of 3</span
+          >
+        </div>
+
+        <!-- Back link -->
+        <a href="/" class="create-back-link" aria-label="Back to home">
+          <span aria-hidden="true">←</span>
+          <span data-i18n="common.back">Back</span>
+        </a>
+
+        <!-- Hero heading -->
+        <div class="create-hero">
+          <h1 data-i18n="create.chooseOccasion.title">
+            What are you celebrating?
+          </h1>
+          <p class="create-subtitle" data-i18n="create.chooseOccasion.subtitle">
+            Pick the occasion. You can change it later.
+          </p>
+        </div>
+
+        <!-- Occasion grid (hydrated by JS) -->
+        <section
+          class="occasion-grid-create"
+          aria-label="Occasions"
+          id="occasion-grid"
+        ></section>
+      </div>
+    </main>
+
+    <!-- ═══ FOOTER (same as homepage) ═══ -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <p class="footer-copy">© <span id="footer-year"></span> WishSite</p>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="/pricing" data-i18n="nav.pricing">Pricing</a>
+          <a href="/faq" data-i18n="nav.faq">FAQ</a>
+          <a href="/create" data-i18n="nav.create">Create</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="/assets/js/pages/occasion.js"></script>
+  </body>
+</html>

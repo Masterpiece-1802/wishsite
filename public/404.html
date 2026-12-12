@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Not Found — WishSite</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/shared.css" />
+  </head>
+  <body style="display: flex; flex-direction: column; min-height: 100vh">
+    <header class="site-header" role="banner" id="site-header"></header>
+
+    <main
+      id="main"
+      class="static-page-main"
+      style="display: flex; align-items: center; justify-content: center"
+    >
+      <div class="container">
+        <div class="error-box">
+          <h1>404</h1>
+          <p
+            style="font-size: 1.25rem; font-weight: 700; color: var(--ink-900)"
+            data-i18n="errors.notFound"
+          >
+            We couldn't find that page.
+          </p>
+          <p
+            style="color: var(--ink-500); margin-bottom: var(--sp-6)"
+            data-i18n="errors.notFoundSubtitle"
+          >
+            It may have moved, or never existed.
+          </p>
+          <a href="/" class="btn btn-primary" data-i18n="errors.backHome"
+            >Back to home</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo" id="site-footer"></footer>
+    <script type="module">
+      import I18n from "/assets/js/core/i18n.js";
+      document.getElementById("site-header").innerHTML = `
+      <div class="container header-inner">
+        <a href="/" class="logo"><span class="logo-mark">✨</span><span class="logo-text">WishSite</span></a>
+      </div>`;
+      document.getElementById("site-footer").innerHTML = `
+      <div class="container footer-inner">
+        <p class="footer-copy">© <span id="footer-year"></span> WishSite</p>
+      </div>`;
+      I18n.init().then(() => {
+        document.getElementById("footer-year").textContent =
+          new Date().getFullYear();
+      });
+    </script>
+  </body>
+</html>

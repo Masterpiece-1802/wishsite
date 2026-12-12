@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Step 18 — public/e/index.html — Live wish-site shell (Blow-Candle theme) -->
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#160d2b" />
+    <meta name="color-scheme" content="dark" />
+
+    <title>A wish for you ✨ | WishSite</title>
+    <meta
+      name="description"
+      content="Someone made you a little celebration. Open it."
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WishSite" />
+    <meta property="og:title" content="A wish for you ✨" />
+    <meta
+      property="og:description"
+      content="Someone made you a little celebration. Open it."
+    />
+    <meta property="og:url" content="https://wishsite.pages.dev/e/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A wish for you ✨" />
+    <meta
+      name="twitter:description"
+      content="Someone made you a little celebration. Open it."
+    />
+
+    <link rel="canonical" href="https://wishsite.pages.dev/e/" />
+    <link rel="stylesheet" href="/assets/themes/blow-candle/theme.css" />
+
+    <noscript>
+      <style>
+        #screen-loading {
+          display: none !important;
+        }
+        .noscript-card {
+          margin: 20vh auto;
+          max-width: 34rem;
+          padding: 1.5rem;
+          font-family:
+            system-ui,
+            -apple-system,
+            "Segoe UI",
+            Roboto,
+            sans-serif;
+          color: #fff8ee;
+          background: rgba(255, 255, 255, 0.08);
+          border-radius: 18px;
+          text-align: center;
+          line-height: 1.5;
+        }
+      </style>
+    </noscript>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <noscript>
+      <p class="noscript-card">
+        This wish needs JavaScript to come alive. Please turn it on and reload.
+        🎂
+      </p>
+    </noscript>
+
+    <div id="app" data-state="loading">
+      <!-- ============ 1. LOADING ============ -->
+      <section class="screen is-enter" data-screen="loading" aria-live="polite">
+        <div class="loader">
+          <span class="loader__emoji" aria-hidden="true">🎂</span>
+          <p class="loader__text" id="loading-text">Warming up the candles…</p>
+        </div>
+      </section>
+
+      <!-- ============ 2. ERROR ============ -->
+      <section class="screen" data-screen="error" hidden>
+        <div class="card">
+          <p class="card__emoji" aria-hidden="true">🕯️</p>
+          <h1 class="card__title" id="err-title">This wish isn’t here</h1>
+          <p class="card__body" id="err-body">
+            The link may be wrong, or this wish hasn’t been published yet.
+          </p>
+          <div class="card__actions">
+            <button class="btn btn--primary" id="btn-retry" type="button">
+              Try again
+            </button>
+            <a class="btn btn--ghost" id="btn-demo" href="/e/demo"
+              >See a demo</a
+            >
+            <a class="btn btn--link" id="btn-home" href="/">Go to WishSite</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3. CAKE ============ -->
+      <section
+        class="screen"
+        data-screen="cake"
+        hidden
+        aria-labelledby="cake-title"
+      >
+        <header class="hero">
+          <p class="eyebrow" id="cake-eyebrow">A little something for</p>
+          <h1 class="hero__title" id="cake-title">Aarav</h1>
+        </header>
+
+        <div class="cake-stage" id="cake-stage">
+          <div
+            class="cake-stage__light"
+            id="cake-light"
+            aria-hidden="true"
+          ></div>
+
+          <div
+            class="cake"
+            id="cake"
+            role="group"
+            aria-label="Cake with candles"
+          >
+            <div class="cake__candles" id="candles"></div>
+            <div class="cake__body">
+              <div
+                class="cake__frosting cake__frosting--top"
+                aria-hidden="true"
+              ></div>
+              <div
+                class="cake__layer cake__layer--top"
+                aria-hidden="true"
+              ></div>
+              <div
+                class="cake__frosting cake__frosting--mid"
+                aria-hidden="true"
+              ></div>
+              <div
+                class="cake__layer cake__layer--bottom"
+                aria-hidden="true"
+              ></div>
+            </div>
+            <div class="cake__plate" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <p class="hint" id="cake-hint">
+          Blow into your mic to blow out the candles 🎤
+        </p>
+
+        <div class="actions">
+          <button class="btn btn--primary" id="btn-mic" type="button">
+            🎤 Enable microphone
+          </button>
+          <button class="btn btn--ghost" id="btn-tap" type="button">
+            🌬️ Blow them out
+          </button>
+        </div>
+
+        <div class="mic-meter" id="mic-meter" hidden aria-hidden="true">
+          <span class="mic-meter__bar" id="mic-meter-bar"></span>
+        </div>
+
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- ============ 4. REVEAL ============ -->
+      <section
+        class="screen"
+        data-screen="reveal"
+        hidden
+        aria-labelledby="reveal-title"
+      >
+        <p class="eyebrow" id="reveal-eyebrow">A little something for</p>
+        <h1
+          class="hero__title hero__title--reveal"
+          id="reveal-title"
+          tabindex="-1"
+        >
+          Aarav
+        </h1>
+
+        <article class="letter">
+          <p
+            class="letter__message"
+            id="message"
+            style="white-space: pre-line"
+          ></p>
+          <p class="letter__from" id="reveal-from"></p>
+        </article>
+
+        <h2 class="section-title" id="gallery-title">Photos</h2>
+        <div class="gallery" id="gallery" aria-labelledby="gallery-title"></div>
+
+        <footer class="site-footer">
+          <a class="viral" id="viral-link" href="/"
+            >✨ Made with WishSite — create yours from ₹49</a
+          >
+        </footer>
+      </section>
+    </div>
+
+    <!-- ============ LIGHTBOX ============ -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo viewer"
+      hidden
+    >
+      <button
+        class="lightbox__close"
+        id="lightbox-close"
+        type="button"
+        aria-label="Close"
+      >
+        ✕
+      </button>
+      <button
+        class="lightbox__nav lightbox__nav--prev"
+        id="lb-prev"
+        type="button"
+        aria-label="Previous photo"
+      >
+        ‹
+      </button>
+      <img class="lightbox__img" id="lightbox-img" alt="" />
+      <button
+        class="lightbox__nav lightbox__nav--next"
+        id="lb-next"
+        type="button"
+        aria-label="Next photo"
+      >
+        ›
+      </button>
+      <p class="lightbox__caption" id="lightbox-caption"></p>
+    </div>
+
+    <script type="module" src="/assets/js/pages/theme.js"></script>
+  </body>
+</html>

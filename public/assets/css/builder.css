@@ -1,0 +1,214 @@
+/* ============================================================
+   ✅ STEP 17 — builder.css
+   Styles for the Builder SPA
+   ============================================================ */
+
+.builder-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg, #f9fafb);
+}
+
+.builder-main {
+  flex: 1;
+  padding-block: var(--sp-6);
+  padding-bottom: 80px; /* Space for autosave indicator */
+}
+
+/* ── Progress Bar ───────────────────────────────────────── */
+.builder-progress {
+  height: 4px;
+  background: var(--ink-200);
+  border-radius: 2px;
+  margin-block-end: var(--sp-8);
+  overflow: hidden;
+}
+
+.builder-progress-bar {
+  height: 100%;
+  background: var(--brand-600, #e94f4f);
+  width: 25%;
+  transition: width 300ms ease;
+}
+
+/* ── Steps ──────────────────────────────────────────────── */
+.builder-step {
+  display: none;
+  animation: fade-in 300ms ease forwards;
+}
+
+.builder-step.is-active {
+  display: block;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.builder-title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  color: var(--ink-900);
+  margin-bottom: var(--sp-6);
+}
+
+/* ── Form Elements ──────────────────────────────────────── */
+.form-group {
+  margin-bottom: var(--sp-5);
+}
+
+.suggestions-block {
+  margin-bottom: var(--sp-6);
+}
+
+.suggestion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+.chip {
+  background: var(--surface, #fff);
+  border: 1px solid var(--ink-300);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--ink-600);
+  cursor: pointer;
+  transition: all 150ms ease;
+  min-height: 36px;
+}
+
+.chip:hover, .chip:active {
+  background: var(--brand-100, #fce8e8);
+  border-color: var(--brand-600, #e94f4f);
+  color: var(--brand-600, #e94f4f);
+}
+
+/* ── Navigation Buttons ─────────────────────────────────── */
+.builder-nav-buttons {
+  display: flex;
+  gap: var(--sp-4);
+  margin-top: var(--sp-8);
+}
+
+.builder-nav-buttons .btn {
+  flex: 1;
+}
+
+/* ── Photo Grid ─────────────────────────────────────────── */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-3);
+}
+
+@media (min-width: 480px) {
+  .photo-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.photo-upload-btn {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  background: var(--surface, #fff);
+  border: 2px dashed var(--ink-300);
+  border-radius: var(--r-md);
+  color: var(--ink-500);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.photo-upload-btn:hover {
+  border-color: var(--brand-600, #e94f4f);
+  color: var(--brand-600, #e94f4f);
+}
+
+.upload-icon {
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.photo-thumbnail {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--ink-100);
+}
+
+.photo-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ── Autosave Indicator ─────────────────────────────────── */
+.autosave-indicator {
+  position: fixed;
+  bottom: env(safe-area-inset-bottom, 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink-900);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.autosave-indicator.is-visible {
+  opacity: 1;
+}
+
+.autosave-indicator .dot {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+}
+
+/* ── Dark Mode Overrides ────────────────────────────────── */
+[data-theme="dark"] .builder-body {
+  background: var(--bg-dark, #121212);
+}
+[data-theme="dark"] .chip,
+[data-theme="dark"] .photo-upload-btn {
+  background: var(--surface-dark, #1e1e1e);
+  border-color: var(--ink-700);
+}
+[data-theme="dark"] .builder-title {
+  color: var(--ink-50);
+}

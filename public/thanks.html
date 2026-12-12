@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Live! — WishSite</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/shared.css" />
+  </head>
+  <body style="display: flex; flex-direction: column; min-height: 100vh">
+    <header class="site-header" role="banner" id="site-header"></header>
+
+    <main id="main" class="static-page-main">
+      <div class="container">
+        <div class="thanks-box">
+          <h1 data-i18n="thanks.title">Your wish site is live! 🎉</h1>
+          <p data-i18n="thanks.subtitle">
+            Share it with the person you made it for.
+          </p>
+
+          <div class="share-grid">
+            <a
+              href="#"
+              class="btn btn-primary"
+              id="btn-wa"
+              data-i18n="thanks.shareWhatsApp"
+              >Share on WhatsApp</a
+            >
+            <button
+              class="btn btn-secondary"
+              id="btn-copy"
+              data-i18n="thanks.copyLink"
+            >
+              Copy link
+            </button>
+          </div>
+
+          <div class="manage-box">
+            <p
+              style="font-weight: 600; margin-top: 0"
+              data-i18n="thanks.manageLink"
+            >
+              Save this link to manage your site
+            </p>
+            <p
+              style="font-size: 0.875rem; color: var(--ink-500)"
+              data-i18n="thanks.manageHint"
+            >
+              Bookmark this — it's the only way to edit or view stats later.
+            </p>
+            <code>https://wishsite.pages.dev/manage/demo-token-12345</code>
+          </div>
+
+          <a
+            href="/"
+            class="btn btn-ghost"
+            style="margin-top: var(--sp-6)"
+            data-i18n="thanks.backHome"
+            >Back to home</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo" id="site-footer"></footer>
+    <script type="module">
+      import I18n from "/assets/js/core/i18n.js";
+      import * as UI from "/assets/js/core/ui.js";
+
+      // Inject Header/Footer
+      document.getElementById("site-header").innerHTML = `
+      <div class="container header-inner">
+        <a href="/" class="logo"><span class="logo-mark">✨</span><span class="logo-text">WishSite</span></a>
+      </div>`;
+      document.getElementById("site-footer").innerHTML = `
+      <div class="container footer-inner">
+        <p class="footer-copy">© <span id="footer-year"></span> WishSite</p>
+      </div>`;
+
+      I18n.init().then(() => {
+        document.getElementById("footer-year").textContent =
+          new Date().getFullYear();
+
+        const dummyUrl = "https://wishsite.pages.dev/e/demo-birthday";
+
+        document.getElementById("btn-wa").href =
+          `https://wa.me/?text=Check out this wish site! ${encodeURIComponent(dummyUrl)}`;
+
+        document
+          .getElementById("btn-copy")
+          .addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(dummyUrl);
+              UI.toast(I18n.t("thanks.linkCopied"), "success");
+            } catch (e) {
+              UI.toast(I18n.t("errors.generic"), "error");
+            }
+          });
+      });
+    </script>
+  </body>
+</html>

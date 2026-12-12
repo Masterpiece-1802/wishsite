@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "siteName": "WishSite",
+    "tagline": "A new way to celebrate with your important ones.",
+    "home": {
+      "title": "WishSite — Send an interactive wish they'll never forget",
+      "description": "Create a personalised, multi-page wish site in minutes. Blow-the-candle, pop-balloon, letters and puzzles for birthdays, anniversaries and festivals. Share a permanent link from ₹49."
+    },
+    "create": {
+      "title": "Create your wish site — WishSite",
+      "description": "Pick an occasion, choose a template, add your words and photos. Preview free, pay once, share forever."
+    },
+    "pricing": {
+      "title": "Pricing — WishSite",
+      "description": "One-time pricing from ₹49. Pay once, share forever. No subscriptions, no hidden charges."
+    },
+    "faq": {
+      "title": "FAQ — WishSite",
+      "description": "Answers to common questions about wish sites, payments, privacy and permanent links."
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "create": "Create",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "language": "Language",
+    "menu": "Menu",
+    "close": "Close",
+    "english": "English",
+    "hindi": "हिंदी"
+  },
+  "common": {
+    "next": "Next",
+    "back": "Back",
+    "continue": "Continue",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "done": "Done",
+    "skip": "Skip",
+    "search": "Search",
+    "loading": "Loading…",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "optional": "Optional",
+    "required": "Required",
+    "yes": "Yes",
+    "no": "No",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "share": "Share",
+    "preview": "Preview",
+    "seeAll": "See all",
+    "learnMore": "Learn more",
+    "getStarted": "Get started",
+    "comingSoon": "Coming soon",
+    "new": "New",
+    "free": "Free"
+  },
+  "home": {
+    "hero": {
+      "badge": "✨ New · Multi-page interactive wish sites",
+      "title": "Send a wish they'll never forget.",
+      "titlePrefix": "Send a wish they'll",
+      "titleAccent": "never forget.",
+      "subtitle": "Create a personalised, interactive celebration site in minutes. Share a permanent link. From ₹49.",
+      "ctaPrimary": "Create your wish site",
+      "ctaSecondary": "See a live demo",
+      "microcopy": "Free to preview · Pay only when you share",
+      "socialProof": "Made for birthdays, anniversaries, festivals — every moment in between.",
+      "trust1": "Free preview",
+      "trust2": "No account needed",
+      "trust3": "One-time payment"
+    },
+    "occasions": {
+      "eyebrow": "Step 1",
+      "title": "Pick an occasion",
+      "subtitle": "Every wish site starts here.",
+      "seeAll": "See all occasions"
+    },
+    "howItWorks": {
+      "eyebrow": "Simple",
+      "title": "How it works",
+      "subtitle": "Four steps from idea to shared celebration.",
+      "step1Title": "Pick an occasion",
+      "step1Text": "Birthday, anniversary, festival — whatever you're celebrating.",
+      "step2Title": "Choose a template",
+      "step2Text": "Blow the candle, pop balloons, reveal letters — each a mini experience.",
+      "step3Title": "Add your words & photos",
+      "step3Text": "Type your message, drop in photos. We suggest wording if you're stuck.",
+      "step4Title": "Pay once & share",
+      "step4Text": "Preview free. Pay from ₹49. Share a permanent link on WhatsApp, Instagram, anywhere."
+    },
+    "showcase": {
+      "eyebrow": "Preview",
+      "title": "See it in action",
+      "subtitle": "Open any template as a live demo before you decide.",
+      "cta": "Open demo"
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Simple, one-time pricing",
+      "subtitle": "Pay once. Share forever. No subscriptions.",
+      "basicName": "Basic",
+      "basicPrice": "₹49",
+      "basicDesc": "One template, up to 5 photos, permanent link.",
+      "standardName": "Standard",
+      "standardPrice": "₹99",
+      "standardDesc": "One template, up to 10 photos, all sharing options.",
+      "premiumName": "Premium",
+      "premiumPrice": "₹199",
+      "premiumDesc": "Premium storyline, 10 photos, reveal date, priority support.",
+      "choosePlan": "Choose",
+      "mostPopular": "Most popular",
+      "seeAll": "Compare all plans",
+      "once": "One-time payment",
+      "basicCta": "Choose Basic",
+      "standardCta": "Choose Standard",
+      "premiumCta": "Choose Premium"
+    },
+    "trust": {
+      "title": "Built to last",
+      "point1Title": "Permanent link",
+      "point1Text": "Your wish site lives forever. Share it today, open it next year.",
+      "point2Title": "Fast on any phone",
+      "point2Text": "Compressed photos, mobile-first design. Loads in under 3 seconds on 4G.",
+      "point3Title": "Private by default",
+      "point3Text": "Only people with the link can see it. No public listings, ever."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions?",
+      "subtitle": "Quick answers to what buyers ask most.",
+      "seeAll": "Read all FAQs",
+      "q1": "How does it work?",
+      "q2": "Can I use my own photos?",
+      "q3": "Does the recipient need an app?",
+      "q4": "What if I want a different template?",
+      "a1": "Pick an occasion, choose a template, add your story, then preview it free. When you're happy, pay once — we publish it to a permanent link you can share anywhere.",
+      "a2": "Yes. Add up to 10 photos per site. We compress them in your browser before they upload, so your pages stay quick even on a phone.",
+      "a3": "No. Your wish site opens in any modern browser — WhatsApp, Instagram, or just tapping a link. Works on iPhone and Android.",
+      "a4": "Twelve templates are planned. Blow-the-Candle is live today; the rest roll out over the coming months."
+    },
+    "cta": {
+      "title": "Ready to make someone's day?",
+      "subtitle": "It takes about 5 minutes. Preview is free.",
+      "button": "Start creating"
+    }
+  },
+  "create": {
+    "stepOf": "Step {n} of {total}",
+    "chooseOccasion": {
+      "title": "What are you celebrating?",
+      "subtitle": "Pick the occasion. You can change it later.",
+      "searchPlaceholder": "Search occasions…"
+    },
+    "chooseTemplate": {
+      "title": "Pick a template",
+      "subtitle": "Each one is a mini experience. Try a demo before you decide.",
+      "tryDemo": "Try demo",
+      "selectTemplate": "Select this template",
+      "themeLight": "Light theme",
+      "themeDark": "Dark theme",
+      "noTemplates": "No templates for this occasion yet."
+    },
+    "builder": {
+      "title": "Fill in your details",
+      "nameLabel": "Their name",
+      "namePlaceholder": "e.g. Mummy, Rahul, Priya",
+      "relationshipLabel": "Who is this for?",
+      "messageLabel": "Your message",
+      "messagePlaceholder": "Write from the heart — or use one of our suggestions below.",
+      "messageSuggestionsLabel": "Need inspiration? Tap a suggestion.",
+      "photosLabel": "Add photos",
+      "photosHint": "Up to 10 photos. We compress each one automatically.",
+      "addPhoto": "Add photo",
+      "cropPhoto": "Crop photo",
+      "removePhoto": "Remove",
+      "photoCount": "{used} of {max} photos",
+      "photoSize": "{size} of {max} total",
+      "revealDateLabel": "Reveal on a specific date",
+      "revealDateHint": "Hide the wish until a special moment — birthday morning, midnight on New Year's Eve.",
+      "previewButton": "Preview my wish site",
+      "autoSaved": "Draft saved automatically"
+    },
+    "preview": {
+      "banner": "This is a preview. Pay to publish your permanent link.",
+      "publishButton": "Publish for {price}",
+      "editButton": "Keep editing"
+    }
+  },
+  "photo": {
+    "compressing": "Compressing photo…",
+    "cropHint": "Drag to reposition. Pinch to zoom.",
+    "resetCrop": "Reset",
+    "applyCrop": "Apply crop",
+    "tooLarge": "This photo is too large. Please pick another.",
+    "uploadFailed": "Photo upload failed. Try again.",
+    "limitReached": "You've reached the maximum number of photos."
+  },
+  "thanks": {
+    "title": "Your wish site is live! 🎉",
+    "subtitle": "Share it with the person you made it for.",
+    "shareWhatsApp": "Share on WhatsApp",
+    "shareInstagram": "Copy for Instagram",
+    "shareFacebook": "Share on Facebook",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied to clipboard!",
+    "qrTitle": "Or scan to open",
+    "qrHint": "Perfect for printing on a card.",
+    "manageLink": "Save this link to manage your site",
+    "manageHint": "Bookmark this — it's the only way to edit or view stats later.",
+    "backHome": "Back to home"
+  },
+  "manage": {
+    "title": "Manage your wish site",
+    "viewsLabel": "Total views",
+    "sharesLabel": "Shares",
+    "editButton": "Edit details",
+    "shareButton": "Share again",
+    "deleteButton": "Delete site",
+    "deleteConfirm": "Are you sure? This cannot be undone."
+  },
+  "pricing": {
+    "title": "Simple, one-time pricing",
+    "subtitle": "Pay once, share forever. No subscriptions, no hidden charges.",
+    "basic": {
+      "name": "Basic",
+      "price": "₹49",
+      "feature1": "1 template",
+      "feature2": "Up to 5 photos",
+      "feature3": "Permanent link",
+      "feature4": "WhatsApp, Instagram, Facebook share",
+      "features": ["1 template", "Up to 5 photos", "Permanent link", "WhatsApp, Instagram, Facebook share"]
+    },
+    "standard": {
+      "name": "Standard",
+      "price": "₹99",
+      "feature1": "1 template",
+      "feature2": "Up to 10 photos",
+      "feature3": "Permanent link",
+      "feature4": "All sharing options",
+      "feature5": "QR code for printing",
+      "features": ["1 template", "Up to 10 photos", "Permanent link", "All sharing options", "QR code for printing"]
+    },
+    "premium": {
+      "name": "Premium",
+      "price": "₹199",
+      "feature1": "Premium storyline (Puzzle, Cinematic, Mystery Box)",
+      "feature2": "Up to 10 photos",
+      "feature3": "Permanent link",
+      "feature4": "Reveal-date feature",
+      "feature5": "Priority support",
+      "features": ["Premium storyline (Puzzle, Cinematic, Mystery Box)", "Up to 10 photos", "Permanent link", "Reveal-date feature", "Priority support"]
+    },
+    "cta": "Choose {plan}"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "networkOffline": "You appear to be offline. Check your connection.",
+    "invalidInput": "Please check your input and try again.",
+    "notFound": "We couldn't find that page.",
+    "notFoundSubtitle": "It may have moved, or never existed.",
+    "backHome": "Back to home",
+    "paymentFailed": "Payment didn't go through. No money was deducted.",
+    "serverError": "Our server hiccupped. Please try again in a minute."
+  }
+}
