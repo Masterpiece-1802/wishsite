@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Step 18 — public/e/index.html — Live wish-site shell (Blow-Candle theme) -->
+    <!-- Step 19 Update — public/e/index.html — Domain + Logo + Favicon -->
     <meta charset="utf-8" />
     <meta
       name="viewport"
@@ -16,6 +16,7 @@
       content="Someone made you a little celebration. Open it."
     />
 
+    <!-- Domain updated to wishsite.in -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="WishSite" />
     <meta property="og:title" content="A wish for you ✨" />
@@ -23,7 +24,7 @@
       property="og:description"
       content="Someone made you a little celebration. Open it."
     />
-    <meta property="og:url" content="https://wishsite.pages.dev/e/" />
+    <meta property="og:url" content="https://wishsite.in/e/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="A wish for you ✨" />
     <meta
@@ -31,7 +32,14 @@
       content="Someone made you a little celebration. Open it."
     />
 
-    <link rel="canonical" href="https://wishsite.pages.dev/e/" />
+    <link rel="canonical" href="https://wishsite.in/e/" />
+
+    <!-- Favicons (Assumes you put the extracted files in /public/) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" href="/favicon.ico" />
+
     <link rel="stylesheet" href="/assets/themes/blow-candle/theme.css" />
 
     <noscript>
@@ -73,6 +81,18 @@
       <!-- ============ 1. LOADING ============ -->
       <section class="screen is-enter" data-screen="loading" aria-live="polite">
         <div class="loader">
+          <img
+            src="/logo.png"
+            alt="WishSite Logo"
+            style="
+              width: 64px;
+              height: 64px;
+              border-radius: 16px;
+              margin-bottom: 1rem;
+              animation: bob 1.6s ease-in-out infinite;
+            "
+            onerror="this.style.display = 'none'"
+          />
           <span class="loader__emoji" aria-hidden="true">🎂</span>
           <p class="loader__text" id="loading-text">Warming up the candles…</p>
         </div>

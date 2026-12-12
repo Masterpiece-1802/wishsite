@@ -1,11 +1,6 @@
 /**
- * Step 18 — public/assets/js/pages/theme.js
- * Controller for the live wish site (/e/:slug) — Blow-Candle theme.
- *
- * Flow: load site data → render cake → listen for a blow (mic) or taps →
- *       extinguish candles → reveal letter (typewriter) + photos + viral footer.
- *
- * Exposes window.WishSiteTheme for debugging.
+ * Step 19 Update — public/assets/js/pages/theme.js
+ * Updated domain to wishsite.in
  */
 
 const MAX_CANDLES = 12;
@@ -277,7 +272,6 @@ async function fetchSite(slug) {
 
   const ct = (res.headers.get('content-type') || '').toLowerCase();
   if (!ct.includes('application/json')) {
-    // Backend not built yet (Step 19) → SPA fallback HTML came back.
     const e = new Error('not-json');
     e.code = 'not-json';
     throw e;
@@ -364,7 +358,9 @@ function applyMeta(site) {
   const name = site.recipientName || 'you';
   const title = site.title || `A wish for ${name}`;
   const desc = (site.message || `A little celebration for ${name}.`).slice(0, 155);
-  const canonical = `${window.location.origin}/e/${encodeURIComponent(state.slug)}`;
+  
+  // Updated to use wishsite.in
+  const canonical = `https://wishsite.in/e/${encodeURIComponent(state.slug)}`;
   const image = site.photos[0] ? site.photos[0].url : '';
 
   document.title = `${title} ✨ | WishSite`;
@@ -395,7 +391,7 @@ function applyMeta(site) {
     description: desc,
     url: canonical,
     inLanguage: state.lang,
-    creator: { '@type': 'Organization', name: 'WishSite', url: 'https://wishsite.pages.dev' },
+    creator: { '@type': 'Organization', name: 'WishSite', url: 'https://wishsite.in' }, // Updated
     about: { '@type': 'Person', name },
   };
   if (image && image.startsWith('http')) jsonld.image = image;
@@ -815,5 +811,5 @@ window.WishSiteTheme = {
   openLightbox,
   closeLightbox,
   getLang: () => state.lang,
-  version: 'step-18',
+  version: 'step-19',
 };
