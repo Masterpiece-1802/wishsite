@@ -230,6 +230,7 @@ function wireInputs() {
   I18n.onChange(renderMsgSuggestions);
 
   // Handle Publishing
+  // Handle Publishing (Now redirects to Pay Gate)
   document.getElementById('builder-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!state.name || !state.message) {
@@ -237,7 +238,6 @@ function wireInputs() {
       return;
     }
     
-    // Ensure the draft is saved first
     UI.loading(true, 'Saving your wish...');
     await syncToDatabase(); // Force immediate save
 
@@ -247,31 +247,9 @@ function wireInputs() {
       return;
     }
 
-    // Publish to live site
-    UI.loading(true, 'Publishing...');
-    try {
-      const res = await fetch('/api/publish', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ draftId: state.draftId })
-      });
-      
-      const data = await res.json();
-      UI.loading(false);
-
-      if (data.success && data.slug) {
-        // Clear local draft since it's now live
-        Storage.saveDraft({});
-        // Redirect to the live site (or thanks page)
-        window.location.href = `/e/${data.slug}`; 
-      } else {
-        UI.toast('Failed to publish. Please try again.', 'error');
-      }
-    } catch (err) {
-      UI.loading(false);
-      console.error('Publish error:', err);
-      UI.toast('Network error. Please try again.', 'error');
-    }
+    UI.loading(false);
+    // Redirect to the Pay Gate!
+    window.location.href = `/preview/${state.draftId}`;
   });
 }
 
@@ -281,7 +259,8 @@ function wireInputs() {
 
 async function uploadPhotoToR2(file) {
   const formData = new FormData();
-  formData.append('file', file);
+  // 👇 ADDED 'photo.jpg' AS THE 3RD ARGUMENT
+  formData.append('file', file, 'photo.jpg'); 
 
   const res = await fetch('/api/photos', {
     method: 'POST',
@@ -290,7 +269,7 @@ async function uploadPhotoToR2(file) {
 
   if (!res.ok) throw new Error('Upload failed');
   const data = await res.json();
-  return data.url; // Returns /api/images/uploads/abc.jpg
+  return data.url; 
 }
 
 function wirePhotos() {

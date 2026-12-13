@@ -1,25 +1,18 @@
 /**
- * Step 19 — functions/api/images/[key].js
- * GET /api/images/:key
- * Serves an image from the R2 bucket.
+ * Step 21 Update — functions/api/images/[key].js
+ * Serves the image from R2.
  */
 
 export async function onRequestGet(context) {
   const { env, params } = context;
-  
-  // The key might be passed as an array if it contains slashes (e.g., uploads/abc.jpg)
-  const key = Array.isArray(params.key) ? params.key.join('/') : params.key;
+  const key = params.key;
 
-  if (!key) {
-    return new Response('Not Found', { status: 404 });
-  }
+  if (!key) return new Response('Not Found', { status: 404 });
 
   try {
     const object = await env.wishsite_photos.get(key);
 
-    if (!object) {
-      return new Response('Image Not Found', { status: 404 });
-    }
+    if (!object) return new Response('Image Not Found', { status: 404 });
 
     const headers = new Headers();
     object.writeHttpMetadata(headers);

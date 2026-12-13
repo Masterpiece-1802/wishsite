@@ -2,7 +2,7 @@ name = "wishsite"
 compatibility_date = "2025-01-01"
 pages_build_output_dir = "public"
 
-# ============ DEV / PREVIEW (local + previews) ============
+# ============ DEV / PREVIEW ============
 [[d1_databases]]
 binding       = "DB"
 database_name = "wishsite-db"
@@ -14,9 +14,9 @@ bucket_name = "wishsite-photos"
 
 [vars]
 ENVIRONMENT     = "development"
-PUBLIC_BASE_URL = "https://wishsite.pages.dev"
+PUBLIC_BASE_URL = "http://localhost:8788"
 
-# ============ PRODUCTION (real domain) ============
+# ============ PRODUCTION ============
 [env.production]
 
 [[env.production.d1_databases]]
@@ -30,4 +30,5 @@ bucket_name = "wishsite-photos"
 
 [env.production.vars]
 ENVIRONMENT     = "production"
-PUBLIC_BASE_URL = "https://yourdomain.in"
+PUBLIC_BASE_URL = "https://wishsite.in"
+# You will add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in Cloudflare Dashboard later

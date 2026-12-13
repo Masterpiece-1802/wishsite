@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Step 21 — public/preview/index.html -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unlock your wish ✨ | WishSite</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        background: #160d2b;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        margin: 0;
+        text-align: center;
+        padding: 20px;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.06);
+        padding: 2rem;
+        border-radius: 24px;
+        max-width: 400px;
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      h1 {
+        margin-bottom: 0.5rem;
+        font-size: 1.5rem;
+      }
+      p {
+        color: #ccc;
+        margin-bottom: 2rem;
+        line-height: 1.5;
+      }
+      .btn {
+        background: linear-gradient(180deg, #ffd97f, #ff9d2e);
+        color: #2a1508;
+        border: none;
+        padding: 1rem;
+        width: 100%;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .error {
+        color: #ff6f9c;
+        font-size: 0.875rem;
+        margin-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Your wish is ready! 🎉</h1>
+      <p>
+        Pay ₹49 to permanently publish this beautiful page and get your
+        shareable link.
+      </p>
+      <button id="pay-btn" class="btn">Pay ₹49 & Publish</button>
+      <p id="error-msg" class="error" hidden></p>
+    </div>
+
+    <script>
+      const draftId = window.location.pathname.split("/").pop();
+      const btn = document.getElementById("pay-btn");
+      const errMsg = document.getElementById("error-msg");
+
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        btn.textContent = "Processing...";
+
+        try {
+          // 1. Create Order
+          const orderRes = await fetch("/api/pay/order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ draftId }),
+          });
+          const orderData = await orderRes.json();
+          if (!orderRes.ok) throw new Error(orderData.error);
+
+          // 2. Open Razorpay Checkout
+          const options = {
+            key: orderData.keyId,
+            amount: orderData.amount,
+            currency: "INR",
+            name: "WishSite",
+            description: "Wish Site Publishing",
+            order_id: orderData.orderId,
+            handler: async function (response) {
+              btn.textContent = "Publishing...";
+              // 3. Verify Payment
+              const verifyRes = await fetch("/api/pay/verify", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature,
+                  draftId,
+                }),
+              });
+              const verifyData = await verifyRes.json();
+
+              if (verifyData.success) {
+                window.location.href = verifyData.url; // Go to the live site!
+              } else {
+                throw new Error(verifyData.error);
+              }
+            },
+            theme: { color: "#ffcf6b" },
+          };
+
+          const rzp = new window.Razorpay(options);
+          rzp.on("payment.failed", function (response) {
+            errMsg.textContent = response.error.description;
+            errMsg.hidden = false;
+            btn.disabled = false;
+            btn.textContent = "Pay ₹49 & Publish";
+          });
+          rzp.open();
+        } catch (err) {
+          errMsg.textContent = err.message || "Something went wrong.";
+          errMsg.hidden = false;
+          btn.disabled = false;
+          btn.textContent = "Pay ₹49 & Publish";
+        }
+      });
+    </script>
+  </body>
+</html>
