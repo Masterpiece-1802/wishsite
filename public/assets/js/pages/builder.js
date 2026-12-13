@@ -1,6 +1,6 @@
 // ============================================================
-// ✅ STEP 17 — builder.js
-// Logic for the Builder SPA
+// ✅ STEP 20 — builder.js
+// Logic for the Builder SPA. Connects to D1 and R2 Backend.
 // ============================================================
 
 import I18n from '/assets/js/core/i18n.js';
@@ -10,9 +10,17 @@ import { compressImage, validateFile } from '/assets/js/photo/compress.js';
 import { cropImage } from '/assets/js/photo/crop.js';
 
 let state = {
-  occasion: '', template: '', name: '', relationship: '', message: '', revealDate: '', photos: []
+  draftId: null, // Tracks the D1 database ID
+  occasion: '', 
+  template: '', 
+  name: '', 
+  relationship: '', 
+  message: '', 
+  revealDate: '', 
+  photos: []
 };
 
+let saveTimeout = null;
 const MAX_PHOTOS = 10;
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -55,13 +63,68 @@ async function populateRelationships() {
   });
 }
 
-function saveState() {
+/* ------------------------------------------------------------------ */
+/* Backend Sync                                                        */
+/* ------------------------------------------------------------------ */
+
+async function syncToDatabase() {
+  try {
+    const res = await fetch('/api/drafts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        draftId: state.draftId,
+        occasion: state.occasion,
+        template: state.template,
+        data: {
+          recipientName: state.name,
+          relationship: state.relationship,
+          message: state.message,
+          revealDate: state.revealDate,
+          photos: state.photos.map(p => ({ url: p.url, caption: '' })), // Strip local IDs
+          language: I18n.getLang()
+        }
+      })
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      if (data.draftId) {
+        state.draftId = data.draftId;
+        // Also save the draftId locally so it survives a refresh
+        Storage.saveDraft({ ...state, photos: [] });
+      }
+      
+      const indicator = document.getElementById('autosave-indicator');
+      if (indicator) {
+        indicator.textContent = 'Saved to cloud ☁️';
+        indicator.classList.add('is-visible');
+        setTimeout(() => indicator.classList.remove('is-visible'), 2000);
+      }
+    }
+  } catch (err) {
+    console.error('Failed to sync draft', err);
+  }
+}
+
+function saveState(immediate = false) {
+  // 1. Save locally instantly (offline fallback)
   const draftToSave = { ...state, photos: [] };
   Storage.saveDraft(draftToSave);
+
+  // 2. Debounce the backend save
+  if (saveTimeout) clearTimeout(saveTimeout);
+  
   const indicator = document.getElementById('autosave-indicator');
   if (indicator) {
+    indicator.textContent = 'Saving...';
     indicator.classList.add('is-visible');
-    setTimeout(() => indicator.classList.remove('is-visible'), 2000);
+  }
+
+  if (immediate) {
+    syncToDatabase();
+  } else {
+    saveTimeout = setTimeout(syncToDatabase, 1000);
   }
 }
 
@@ -69,12 +132,20 @@ function loadDraft() {
   const draft = Storage.loadDraft();
   if (draft && draft.occasion === state.occasion && draft.template === state.template) {
     state = { ...state, ...draft };
+    
+    // Ensure photos array is valid
+    if (!Array.isArray(state.photos)) state.photos = [];
+
     document.getElementById('input-name').value = state.name || '';
     document.getElementById('input-relationship').value = state.relationship || '';
     document.getElementById('input-message').value = state.message || '';
     document.getElementById('input-reveal').value = state.revealDate || '';
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Navigation & Inputs                                                 */
+/* ------------------------------------------------------------------ */
 
 function wireNavigation() {
   const steps = document.querySelectorAll('.builder-step');
@@ -101,7 +172,7 @@ function wireInputs() {
   const msgInp = document.getElementById('input-message');
   const revInp = document.getElementById('input-reveal');
 
-  const debouncedSave = () => {
+  const handleInput = () => {
     state.name = nameInp.value.trim();
     state.relationship = relInp.value;
     state.message = msgInp.value.trim();
@@ -109,15 +180,15 @@ function wireInputs() {
     saveState();
   };
 
-  nameInp.addEventListener('input', debouncedSave);
-  relInp.addEventListener('change', debouncedSave);
-  msgInp.addEventListener('input', debouncedSave);
-  revInp.addEventListener('change', debouncedSave);
+  nameInp.addEventListener('input', handleInput);
+  relInp.addEventListener('change', handleInput);
+  msgInp.addEventListener('input', handleInput);
+  revInp.addEventListener('change', handleInput);
 
   document.querySelectorAll('#name-suggestions .chip').forEach(chip => {
     chip.addEventListener('click', () => {
       nameInp.value = chip.dataset.val;
-      debouncedSave();
+      handleInput();
     });
   });
 
@@ -149,7 +220,7 @@ function wireInputs() {
       chip.textContent = text;
       chip.addEventListener('click', () => {
         msgInp.value = text;
-        debouncedSave();
+        handleInput();
       });
       msgSuggestionsContainer.appendChild(chip);
     });
@@ -158,30 +229,68 @@ function wireInputs() {
   renderMsgSuggestions();
   I18n.onChange(renderMsgSuggestions);
 
-  document.getElementById('builder-form').addEventListener('submit', (e) => {
+  // Handle Publishing
+  document.getElementById('builder-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!state.name || !state.message) {
       UI.toast(I18n.t('errors.invalidInput'), 'error');
       return;
     }
     
-    UI.modal(`
-      <div style="text-align: center; padding: var(--sp-4);">
-        <h2 style="margin-bottom: var(--sp-2);">Preview Ready! 🎉</h2>
-        <p style="color: var(--ink-500); margin-bottom: var(--sp-6);">
-          Your wish site for <strong>${state.name}</strong> is looking great.
-        </p>
-        <p style="font-size: 0.875rem; background: var(--ink-50); padding: var(--sp-3); border-radius: var(--r-md);">
-          (The actual payment and publishing flow will be wired up in Step 19)
-        </p>
-      </div>
-    `, {
-      title: 'Preview',
-      actions: [{ label: 'Edit more', value: 'edit', style: 'secondary' }, { label: 'Looks good!', value: 'ok', style: 'primary' }]
-    }).then(result => {
-      if (result === 'ok') window.location.href = '/thanks';
-    });
+    // Ensure the draft is saved first
+    UI.loading(true, 'Saving your wish...');
+    await syncToDatabase(); // Force immediate save
+
+    if (!state.draftId) {
+      UI.loading(false);
+      UI.toast('Could not save to database. Try again.', 'error');
+      return;
+    }
+
+    // Publish to live site
+    UI.loading(true, 'Publishing...');
+    try {
+      const res = await fetch('/api/publish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ draftId: state.draftId })
+      });
+      
+      const data = await res.json();
+      UI.loading(false);
+
+      if (data.success && data.slug) {
+        // Clear local draft since it's now live
+        Storage.saveDraft({});
+        // Redirect to the live site (or thanks page)
+        window.location.href = `/e/${data.slug}`; 
+      } else {
+        UI.toast('Failed to publish. Please try again.', 'error');
+      }
+    } catch (err) {
+      UI.loading(false);
+      console.error('Publish error:', err);
+      UI.toast('Network error. Please try again.', 'error');
+    }
   });
+}
+
+/* ------------------------------------------------------------------ */
+/* Photos                                                              */
+/* ------------------------------------------------------------------ */
+
+async function uploadPhotoToR2(file) {
+  const formData = new FormData();
+  formData.append('file', file);
+
+  const res = await fetch('/api/photos', {
+    method: 'POST',
+    body: formData
+  });
+
+  if (!res.ok) throw new Error('Upload failed');
+  const data = await res.json();
+  return data.url; // Returns /api/images/uploads/abc.jpg
 }
 
 function wirePhotos() {
@@ -200,33 +309,32 @@ function wirePhotos() {
       try {
         validateFile(file);
         
-        // 1. Show loading for compression only
         UI.loading(true, I18n.t('photo.compressing'));
         const compressedResult = await compressImage(file);
         
-        // 2. 🚨 CRITICAL FIX: Hide loading BEFORE opening Cropper modal
         UI.loading(false);
         
-        // 3. Open Cropper
         const cropResult = await cropImage(compressedResult.blob, { aspectRatio: 1 });
         
         if (!cropResult.cancelled) {
-          const finalBlob = cropResult.blob;
-          const url = URL.createObjectURL(finalBlob);
+          UI.loading(true, 'Uploading to cloud...');
+          
+          // 🚨 Upload to R2 and get the real URL
+          const realUrl = await uploadPhotoToR2(cropResult.blob);
           
           state.photos.push({
             id: Date.now().toString() + Math.random().toString(36).substr(2, 5),
-            blob: finalBlob,
-            url: url
+            url: realUrl // Now a permanent URL instead of blob:
           });
           
-          saveState();
+          UI.loading(false);
+          saveState(true); // Force immediate sync so photos are saved
           updatePhotoUI();
         }
       } catch (err) {
-        UI.loading(false); // Failsafe
+        UI.loading(false);
         console.error('Photo error:', err);
-        UI.toast(err.message || I18n.t('photo.uploadFailed'), 'error');
+        UI.toast(err.message || 'Photo upload failed', 'error');
       }
     }
 
@@ -258,9 +366,10 @@ function updatePhotoUI() {
     `;
     
     div.querySelector('.photo-remove').addEventListener('click', () => {
+      // Optional: You could also call a DELETE /api/photos endpoint here, 
+      // but for now, we just remove it from the draft.
       state.photos = state.photos.filter(p => p.id !== photo.id);
-      URL.revokeObjectURL(photo.url);
-      saveState();
+      saveState(true);
       updatePhotoUI();
     });
 
