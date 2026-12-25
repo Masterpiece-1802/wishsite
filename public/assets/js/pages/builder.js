@@ -4,13 +4,13 @@
  * Color Palettes, Background Music selector, Passcode lock, per-photo captions & all 31 templates.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=8.0';
-import * as UI from '/assets/js/core/ui.js?v=8.0';
-import * as Storage from '/assets/js/core/storage.js?v=8.0';
-import { generateWish } from '/assets/js/core/wish-ai.js?v=8.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=8.0';
-import { compressImage, validateFile } from '/assets/js/photo/compress.js?v=8.0';
-import { cropImage } from '/assets/js/photo/crop.js?v=8.0';
+import I18n from '/assets/js/core/i18n.js?v=9.0';
+import * as UI from '/assets/js/core/ui.js?v=9.0';
+import * as Storage from '/assets/js/core/storage.js?v=9.0';
+import { generateWish } from '/assets/js/core/wish-ai.js?v=9.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=9.0';
+import { compressImage, validateFile } from '/assets/js/photo/compress.js?v=9.0';
+import { cropImage } from '/assets/js/photo/crop.js?v=9.0';
 import {
   TEMPLATES,
   RELATIONSHIPS,
@@ -22,15 +22,15 @@ import {
   getPriceByChapterCount,
   getRecommendedMusicForOccasion,
   formatPrice,
-} from '/assets/js/lib/registry.js?v=8.0';
-import { getExperienceById } from '/assets/js/lib/experiences.js?v=8.0';
+} from '/assets/js/lib/registry.js?v=9.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=9.0';
 import {
   MAX_STORY_CHAPTERS,
   getDefaultStoryline,
   getRandomCuratedStory,
   sanitizeStoryChapters,
-} from '/assets/js/lib/storylines.js?v=8.0';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=8.0';
+} from '/assets/js/lib/storylines.js?v=9.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=9.0';
 
 const LOCAL_KEY_PREFIX = 'builder:v2:';
 

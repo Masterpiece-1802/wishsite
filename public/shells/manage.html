@@ -7,15 +7,19 @@
     <title>Manage Your Wish — WishSite</title>
     <meta name="robots" content="noindex, nofollow" />
 
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" href="/favicon.ico" />
 
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=8.0" />
-    <link rel="stylesheet" href="/assets/css/base.css?v=8.0" />
-    <link rel="stylesheet" href="/assets/css/shared.css?v=8.0" />
-    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=8.0" />
+    <meta name="theme-color" content="#0a0612" />
+    <link rel="manifest" href="/manifest.webmanifest?v=9.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=9.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=9.0" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=9.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=9.0" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=9.0" />
+    <link rel="icon" href="/favicon.ico?v=9.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=9.0" />
+    <link rel="stylesheet" href="/assets/css/base.css?v=9.0" />
+    <link rel="stylesheet" href="/assets/css/shared.css?v=9.0" />
+    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=9.0" />
     <style>
       .mg-body {
         min-height: 100vh;
@@ -156,18 +160,7 @@
     <meta name="twitter:image" content="https://wishsite.in/og-image.png" />
   </head>
   <body class="mg-body">
-    <header class="site-header" role="banner">
-      <div class="container header-inner">
-        <a href="/" class="logo" aria-label="WishSite home">
-          <img src="/logo.png" alt="" width="28" height="28" style="border-radius:8px" />
-          <span class="logo-text">WishSite</span>
-        </a>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
-        </div>
-      </div>
-    </header>
+    <header class="ws-nav" role="banner"></header>
 
     <main id="main" class="mg-wrap">
       <div id="mg-loading" class="mg-state">
@@ -280,18 +273,9 @@
       </div>
     </main>
 
-    <footer class="site-footer" role="contentinfo">
-      <div class="container footer-inner">
-        <p class="footer-copy">© <span id="footer-year"></span> WishSite · Developed by <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></p>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="/about">About</a>
-          <a href="/contact">Contact</a>
-          <a href="/privacy">Privacy</a>
-        </nav>
-      </div>
-    </footer>
+    <footer class="ws-footer"></footer>
 
-    <script type="module" src="/assets/js/core/nav.js?v=8.0"></script>
-    <script type="module" src="/assets/js/pages/manage.js?v=8.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=9.0"></script>
+    <script type="module" src="/assets/js/pages/manage.js?v=9.0"></script>
   </body>
 </html>

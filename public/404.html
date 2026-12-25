@@ -1,70 +1,110 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
+    <!-- WishSite v9 — public/404.html — Luxury dark-velvet 404 page with unified nav & footer -->
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Not Found — WishSite</title>
     <meta name="description" content="This WishSite page could not be found. Return home to craft a multi-chapter interactive wish." />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="canonical" href="https://wishsite.in/404" />
     <meta property="og:title" content="Not Found — WishSite" />
+    <meta property="og:description" content="Return home to craft a multi-chapter interactive celebration website on WishSite." />
     <meta property="og:image" content="https://wishsite.in/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/assets/css/base.css" />
-    <link rel="stylesheet" href="/assets/css/shared.css" />
+    <meta name="twitter:title" content="Not Found — WishSite" />
+    <meta name="twitter:image" content="https://wishsite.in/og-image.png" />
+    <meta name="theme-color" content="#0a0612" />
+    <link rel="manifest" href="/manifest.webmanifest?v=9.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=9.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=9.0" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=9.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=9.0" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=9.0" />
+    <link rel="icon" href="/favicon.ico?v=9.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=9.0" />
+    <style>
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background:
+          radial-gradient(ellipse 68% 55% at 22% 10%, rgba(214, 22, 99, 0.24), transparent 62%),
+          radial-gradient(ellipse 56% 50% at 85% 90%, rgba(242, 193, 102, 0.16), transparent 62%),
+          var(--obsidian);
+        color: #fff8ee;
+      }
+      .err-main {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        padding: calc(env(safe-area-inset-top, 0px) + 120px) 18px 80px;
+      }
+      .err-card {
+        width: min(100%, 540px);
+        text-align: center;
+        padding: clamp(34px, 7vw, 56px) clamp(24px, 6vw, 44px);
+        border-radius: 30px;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.06), rgba(242, 193, 102, 0.04));
+        border: 1px solid rgba(242, 193, 102, 0.3);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(14px);
+      }
+      .err-mark {
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 18px;
+        border-radius: 18px;
+        box-shadow: 0 12px 32px rgba(242, 193, 102, 0.28);
+      }
+      .err-code {
+        font-family: var(--font-serif);
+        font-size: clamp(4.2rem, 15vw, 6.4rem);
+        font-weight: 700;
+        line-height: 0.95;
+        margin: 4px 0 12px;
+        background: var(--grad-gold);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .err-title {
+        font-family: var(--font-serif);
+        font-size: clamp(1.35rem, 4vw, 1.85rem);
+        margin: 0 0 10px;
+        color: #fff8ee;
+      }
+      .err-sub {
+        color: rgba(255, 240, 220, 0.72);
+        margin: 0 auto 28px;
+        max-width: 360px;
+        line-height: 1.6;
+      }
+      .err-btns {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+    </style>
   </head>
-  <body style="display: flex; flex-direction: column; min-height: 100vh">
-    <header class="site-header" role="banner" id="site-header"></header>
+  <body>
+    <header class="ws-nav" role="banner"></header>
 
-    <main
-      id="main"
-      class="static-page-main"
-      style="display: flex; align-items: center; justify-content: center"
-    >
-      <div class="container">
-        <div class="error-box">
-          <h1>404</h1>
-          <p
-            style="font-size: 1.25rem; font-weight: 700; color: var(--ink-900)"
-            data-i18n="errors.notFound"
-          >
-            We couldn't find that page.
-          </p>
-          <p
-            style="color: var(--ink-500); margin-bottom: var(--sp-6)"
-            data-i18n="errors.notFoundSubtitle"
-          >
-            It may have moved, or never existed.
-          </p>
-          <a href="/" class="btn btn-primary" data-i18n="errors.backHome"
-            >Back to home</a
-          >
+    <main id="main" class="err-main">
+      <div class="err-card">
+        <img src="/assets/images/wishsite-mark.svg?v=9.0" alt="WishSite" class="err-mark" width="68" height="68" />
+        <div class="err-code">404</div>
+        <h1 class="err-title" data-i18n="errors.notFound">We couldn't find that page.</h1>
+        <p class="err-sub" data-i18n="errors.notFoundSubtitle">It may have moved, expired from an old link, or never existed. Let's get you back to the celebration.</p>
+        <div class="err-btns">
+          <a href="/" class="ws-btn ws-btn--gold" data-i18n="errors.backHome">Back to home</a>
+          <a href="/create" class="ws-btn ws-btn--glass">Explore 20 Occasions →</a>
         </div>
       </div>
     </main>
 
-    <footer class="site-footer" role="contentinfo" id="site-footer"></footer>
-    <script type="module">
-      import I18n from "/assets/js/core/i18n.js";
-      document.getElementById("site-header").innerHTML = `
-      <div class="container header-inner">
-        <a href="/" class="logo"><img src="/logo.png" alt="" width="28" height="28" style="border-radius:8px" /><span class="logo-text">WishSite</span></a>
-      </div>`;
-      document.getElementById("site-footer").innerHTML = `
-      <div class="container footer-inner">
-        <p class="footer-copy">© <span id="footer-year"></span> WishSite</p>
-      </div>`;
-      I18n.init().then(() => {
-        document.getElementById("footer-year").textContent =
-          new Date().getFullYear();
-      });
-    </script>
+    <footer class="ws-footer"></footer>
+    <script type="module" src="/assets/js/core/nav.js?v=9.0"></script>
   </body>
 </html>

@@ -1,7 +1,7 @@
 /**
- * WishSite v4 — public/assets/js/lib/theme-brand.js
+ * WishSite v9 — public/assets/js/lib/theme-brand.js
  * Generates bespoke SVG favicons, mobile theme-colors & brand crest metadata dynamically
- * so every live WishSite tab/icon matches the chosen template & color palette!
+ * so every live WishSite tab/icon matches ALL 31 templates & color palettes.
  */
 
 const PALETTE_SWATCHES = {
@@ -14,18 +14,37 @@ const PALETTE_SWATCHES = {
 };
 
 const TEMPLATE_ACCENTS = {
-  loveflix:          { c1: '#dc2626', c2: '#09090b', ring: '#f87171', bg: '#09090b' },
-  'celestial-moon':  { c1: '#312e81', c2: '#020617', ring: '#fde68a', bg: '#020617' },
-  'rain-apology':    { c1: '#334155', c2: '#0f172a', ring: '#93c5fd', bg: '#0f172a' },
-  'neon-arcade':     { c1: '#0891b2', c2: '#4a044e', ring: '#f0abfc', bg: '#09031f' },
-  'museum-of-us':    { c1: '#78350f', c2: '#18181b', ring: '#fcd34d', bg: '#18181b' },
-  'mystery-box':     { c1: '#9d5014', c2: '#1a0f2e', ring: '#facc15', bg: '#1a0f2e' },
-  'balloon-release': { c1: '#273264', c2: '#0b1636', ring: '#f59e0b', bg: '#0b1636' },
-  'countdown-reveal':{ c1: '#7c1c5a', c2: '#090b1d', ring: '#fde047', bg: '#090b1d' },
-  letter:            { c1: '#b45309', c2: '#7c2d12', ring: '#fde68a', bg: '#fbf4ea' },
-  'digital-bouquet': { c1: '#db2777', c2: '#166534', ring: '#fbcfe8', bg: '#fdf2f8' },
-  'runaway-proposal':{ c1: '#e11d6b', c2: '#9f1239', ring: '#fef08a', bg: '#ffe4ec' },
-  'blow-candle':     { c1: '#9b1c5a', c2: '#2a1050', ring: '#ffb74d', bg: '#160d2b' },
+  'blow-candle':         { c1: '#9b1c5a', c2: '#2a1050', ring: '#ffb74d', bg: '#160d2b' },
+  'runaway-proposal':    { c1: '#e11d6b', c2: '#9f1239', ring: '#fef08a', bg: '#2a0918' },
+  'digital-bouquet':     { c1: '#db2777', c2: '#166534', ring: '#fbcfe8', bg: '#1e0e1e' },
+  'reasons-why':         { c1: '#be123c', c2: '#4c0519', ring: '#fda4af', bg: '#1d0710' },
+  'pop-balloons':        { c1: '#ec4899', c2: '#5b21b6', ring: '#fde047', bg: '#1a0a2e' },
+  'fortune-card':        { c1: '#6d28d9', c2: '#1e1b4b', ring: '#facc15', bg: '#120a2a' },
+  letter:                { c1: '#b45309', c2: '#7c2d12', ring: '#fde68a', bg: '#241409' },
+  'rain-apology':        { c1: '#334155', c2: '#0f172a', ring: '#93c5fd', bg: '#0f172a' },
+  'photo-jigsaw':        { c1: '#0284c7', c2: '#312e81', ring: '#bae6fd', bg: '#0f1530' },
+  'friendship-contract': { c1: '#0f766e', c2: '#134e4a', ring: '#fcd34d', bg: '#071f1d' },
+  roast:                 { c1: '#ea580c', c2: '#7f1d1d', ring: '#fde047', bg: '#230b09' },
+  'memory-lane':         { c1: '#92400e', c2: '#3b1d12', ring: '#f2c166', bg: '#1e110c' },
+  'jar-of-firsts':       { c1: '#ca8a04', c2: '#78350f', ring: '#fef08a', bg: '#211508' },
+  'balloon-release':     { c1: '#273264', c2: '#0b1636', ring: '#f59e0b', bg: '#0b1636' },
+  loveflix:              { c1: '#dc2626', c2: '#09090b', ring: '#f87171', bg: '#09090b' },
+  'celestial-moon':      { c1: '#312e81', c2: '#020617', ring: '#fde68a', bg: '#020617' },
+  'our-wrapped':         { c1: '#15803d', c2: '#1e1b4b', ring: '#a3e635', bg: '#091420' },
+  'neon-arcade':         { c1: '#0891b2', c2: '#4a044e', ring: '#f0abfc', bg: '#09031f' },
+  'museum-of-us':        { c1: '#78350f', c2: '#18181b', ring: '#fcd34d', bg: '#18181b' },
+  'mystery-box':         { c1: '#9d5014', c2: '#1a0f2e', ring: '#facc15', bg: '#1a0f2e' },
+  'cinematic-trailer':   { c1: '#7f1d1d', c2: '#09090b', ring: '#f2c166', bg: '#0a070c' },
+  'countdown-reveal':    { c1: '#7c1c5a', c2: '#090b1d', ring: '#fde047', bg: '#090b1d' },
+  guestbook:             { c1: '#a21caf', c2: '#3b0764', ring: '#f5d0fe', bg: '#1c072d' },
+  'puzzle-path':         { c1: '#4338ca', c2: '#1e1b4b', ring: '#a5b4fc', bg: '#0f0e2c' },
+  'diwali-diyas':        { c1: '#c2410c', c2: '#36130b', ring: '#fde047', bg: '#210c1c' },
+  'karwa-chauth-moon':   { c1: '#9f1239', c2: '#1c0a2a', ring: '#fde68a', bg: '#0d0a1f' },
+  'rakhi-bond':          { c1: '#be123c', c2: '#7c2d12', ring: '#fcd34d', bg: '#260b16' },
+  'shaadi-invite':       { c1: '#881337', c2: '#3f0c1d', ring: '#f2c166', bg: '#230812' },
+  'holi-splash':         { c1: '#ec4899', c2: '#06b6d4', ring: '#fef08a', bg: '#160928' },
+  'our-edition':         { c1: '#4c1d95', c2: '#160c1f', ring: '#f2c166', bg: '#160c1f' },
+  'open-when':           { c1: '#b45309', c2: '#3f1d38', ring: '#fde68a', bg: '#1d0e22' },
 };
 
 export function getThemeColors(templateId, paletteId = 'default') {

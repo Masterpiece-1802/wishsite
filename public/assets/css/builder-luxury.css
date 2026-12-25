@@ -11,22 +11,58 @@ body.builder-body, .mg-body, .thanks-body {
               #fdf8f2 !important;
   color: #1b0e24 !important;
 }
+.static-page-main .page-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 30px;
+}
+.static-page-main .page-header::before {
+  content: '✦  WISHSITE  ·  RUPRAJ';
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(27, 14, 36, 0.06);
+  border: 1px solid rgba(27, 14, 36, 0.12);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #7a144e;
+}
 .static-page-main .page-header h1, .mg-wrap h1, .thanks-hero h1 {
   font-family: 'Fraunces', Georgia, serif !important;
   font-weight: 700 !important;
   letter-spacing: -0.025em;
   color: #1b0e24;
+  margin-bottom: 10px;
 }
+.static-page-main .page-header p { color: #5f4b6d; font-size: 1.02rem; }
 .static-page-main .card, .mg-card, .thanks-card {
+  position: relative;
   border-radius: 26px !important;
-  border: 1px solid rgba(27, 14, 36, 0.08) !important;
-  box-shadow: 0 20px 54px rgba(27, 14, 36, 0.08) !important;
+  border: 1px solid rgba(27, 14, 36, 0.09) !important;
+  border-top: 3px solid #f2c166 !important;
+  box-shadow: 0 22px 60px rgba(27, 14, 36, 0.09) !important;
   background: #ffffff !important;
 }
-.static-page-main a { color: #b81054; font-weight: 600; }
-
+.static-page-main .card h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  color: #241033;
+}
+.static-page-main a { color: #b81054; font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.static-page-main a:hover { color: #7a0c4a; }
+.static-page-main code {
+  background: rgba(27, 14, 36, 0.06);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.88em;
+}
 .builder-main { padding-top: calc(env(safe-area-inset-top, 0px) + 92px) !important; }
-.static-page-main { padding-top: calc(env(safe-area-inset-top, 0px) + 104px) !important; flex: 1; }
+.static-page-main {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 112px) !important;
+  padding-bottom: 76px !important;
+  flex: 1;
+}
 .site-header { display: none !important; }
 .mg-wrap { padding-top: calc(env(safe-area-inset-top, 0px) + 96px) !important; }
 .thanks-wrap { padding-top: calc(env(safe-area-inset-top, 0px) + 96px) !important; }

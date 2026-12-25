@@ -1,13 +1,14 @@
 {
-  "name": "WishSite",
+  "name": "WishSite — Interactive Celebration Stories",
   "short_name": "WishSite",
-  "description": "A new way to celebrate with your important ones.",
+  "description": "A new way to celebrate with your important ones. Multi-chapter interactive wish websites crafted in India.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fffaf7",
-  "theme_color": "#d61663",
+  "background_color": "#0a0612",
+  "theme_color": "#160d2b",
   "icons": [
-    { "src": "/assets/images/logos/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/assets/images/logos/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/assets/images/logos/icon-192.png?v=9.0", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/images/logos/icon-512.png?v=9.0", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/images/logos/icon-maskable-512.png?v=9.0", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

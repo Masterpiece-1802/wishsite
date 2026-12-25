@@ -104,7 +104,7 @@ async function fetchDict(lang) {
     }
   } catch (_) {}
 
-  const res = await fetch(`${LOCALES_BASE}/${lang}.json?v=8.0`, {
+  const res = await fetch(`${LOCALES_BASE}/${lang}.json?v=9.0`, {
     headers: { Accept: 'application/json' },
   });
 

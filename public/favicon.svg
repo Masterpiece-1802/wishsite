@@ -1,4 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#ff6b6b"/>
-  <text x="32" y="44" font-size="36" text-anchor="middle" fill="#fff">✨</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a0f3d"/>
+      <stop offset="52%" stop-color="#140921"/>
+      <stop offset="100%" stop-color="#4e0c35"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0b8"/>
+      <stop offset="48%" stop-color="#f2c166"/>
+      <stop offset="100%" stop-color="#c9851e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#ff4b8b" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff4b8b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg)" stroke="url(#gold)" stroke-width="5"/>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#glow)"/>
+  <!-- Sculptural luxury W monogram with star apex -->
+  <path d="M27 42 L43 86 L64 52 L85 86 L101 42" fill="none" stroke="url(#gold)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 4-point wish sparkle crown -->
+  <path d="M64 20 L67.6 31.2 L79 34.5 L67.6 37.8 L64 49 L60.4 37.8 L49 34.5 L60.4 31.2 Z" fill="url(#gold)"/>
+  <circle cx="96" cy="27" r="3.2" fill="#ffe7a8"/>
+  <circle cx="32" cy="96" r="2.6" fill="#ff7eb3"/>
 </svg>

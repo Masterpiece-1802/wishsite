@@ -1,10 +1,10 @@
 /**
- * WishSite v5 — public/assets/js/core/nav.js
- * Single universal navigation bar + mobile slide-down drawer across EVERY WishSite page.
- * Fixes disappearing mobile navigation and keeps EN/HI toggle & active links consistent.
+ * WishSite v9 — public/assets/js/core/nav.js
+ * Single universal dark-velvet navigation bar, mobile drawer & rich bilingual 4-column
+ * luxury footer across EVERY WishSite page (except live /e/ and /preview/ wishes).
  */
 
-import I18n from '/assets/js/core/i18n.js?v=8.0';
+import I18n from '/assets/js/core/i18n.js?v=9.0';
 
 const LINKS = [
   { href: '/', label: { en: 'Home', hi: 'होम' }, exact: true },
@@ -15,6 +15,16 @@ const LINKS = [
   { href: '/faq', label: { en: 'FAQ', hi: 'सवाल' } },
 ];
 
+function isLiveWishRoute() {
+  const p = window.location.pathname;
+  return p.startsWith('/e/') || p.startsWith('/preview/');
+}
+
+function isBuilderRoute() {
+  const parts = window.location.pathname.split('/').filter(Boolean);
+  return parts[0] === 'create' && parts.length >= 3;
+}
+
 function isActive(href, exact = false) {
   const path = window.location.pathname;
   if (href.startsWith('/#')) return false;
@@ -24,13 +34,16 @@ function isActive(href, exact = false) {
   return false;
 }
 
+function activeLang() {
+  const cur = I18n && typeof I18n.getLang === 'function' ? I18n.getLang() : localStorage.getItem('wishsite-lang');
+  return cur === 'hi' ? 'hi' : 'en';
+}
+
 function renderNav() {
   const host = document.querySelector('header.ws-nav, header.site-header');
-  if (!host) return;
-  // Never replace the live wish celebration shell
-  if (window.location.pathname.startsWith('/e/') || window.location.pathname.startsWith('/preview/')) return;
+  if (!host || isLiveWishRoute()) return;
 
-  const lang = (I18n && typeof I18n.getLang === 'function' ? I18n.getLang() : localStorage.getItem('wishsite-lang')) === 'hi' ? 'hi' : 'en';
+  const lang = activeLang();
   const createLabel = lang === 'hi' ? 'बनाएँ →' : 'Create →';
   const mobileCta = lang === 'hi' ? 'अपनी कहानी बनाएँ ✨' : 'Create a Story ✨';
 
@@ -39,7 +52,7 @@ function renderNav() {
   host.innerHTML = `
     <div class="ws-nav__inner">
       <a href="/" class="ws-brand" aria-label="WishSite home">
-        <img src="/assets/images/wishsite-mark.svg?v=8.0" alt="WishSite" width="34" height="34" />
+        <img src="/assets/images/wishsite-mark.svg?v=9.0" alt="WishSite" width="34" height="34" />
         <span class="ws-brand-text">WishSite</span>
       </a>
       <nav class="ws-nav__links" aria-label="Primary navigation">
@@ -96,18 +109,143 @@ function renderNav() {
   });
 }
 
-async function bootNav() {
+function renderFooter() {
+  if (isLiveWishRoute()) return;
+
+  const year = new Date().getFullYear();
+  const lang = activeLang();
+  const hi = lang === 'hi';
+  let footer = document.querySelector('footer.ws-footer, footer.site-footer');
+
+  if (!footer) {
+    footer = document.createElement('footer');
+    document.body.appendChild(footer);
+  }
+
+  footer.setAttribute('role', 'contentinfo');
+
+  // Compact luxury footer inside the interactive Builder workspace
+  if (isBuilderRoute()) {
+    footer.className = 'ws-footer ws-footer--compact';
+    footer.innerHTML = `
+      <div class="ws-container ws-footer__bottom">
+        <span>© ${year} WishSite · ${hi ? 'निर्माता' : 'Developed by'} <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></span>
+        <span class="ws-footer__meta">
+          <a href="/pricing">${hi ? 'कीमत' : 'Pricing'}</a>
+          <a href="/faq">${hi ? 'सवाल' : 'FAQ'}</a>
+          <a href="/contact">${hi ? 'सहायता' : 'Support'}</a>
+          <a href="/privacy">${hi ? 'गोपनीयता' : 'Privacy'}</a>
+        </span>
+      </div>
+    `;
+    return;
+  }
+
+  footer.className = 'ws-footer';
+  const showCtaBand = window.location.pathname !== '/create' && window.location.pathname !== '/thanks';
+  footer.innerHTML = `
+    <div class="ws-container">
+      ${showCtaBand ? `
+      <div class="ws-footer__cta">
+        <div>
+          <strong>${hi ? 'अगले ख़ास पल के लिए तैयार?' : 'Ready to craft their unforgettable link?'}</strong>
+          <span>${hi ? '26 मल्टी-चैप्टर कहानियाँ · मुफ़्त प्रीव्यू · ₹49 से स्थायी लिंक' : '26 multi-chapter stories · Free preview · Permanent link from ₹49'}</span>
+        </div>
+        <a href="/create" class="ws-btn ws-btn--gold ws-btn--sm">${hi ? 'कहानी बनाएँ ✨' : 'Create a WishSite →'}</a>
+      </div>` : ''}
+      <div class="ws-footer__grid">
+        <div class="ws-footer__brand">
+          <a href="/" class="ws-brand" aria-label="WishSite home">
+            <img src="/assets/images/wishsite-mark.svg?v=9.0" alt="WishSite" width="36" height="36" />
+            <span class="ws-brand-text">WishSite</span>
+          </a>
+          <p>${hi
+            ? 'अपने ख़ास लोगों के साथ जश्न मनाने का नया तरीका। 4–10 अध्यायों की इंटरैक्टिव वेबसाइट — निर्माता '
+            : 'A new way to celebrate with your important ones. Multi-chapter interactive celebration websites developed by '}<a href="https://rupraj.co.in" target="_blank" rel="noopener" class="rupraj-link">Rupraj (rupraj.co.in)</a>.</p>
+          <div class="ws-footer__trust">
+            <span class="ws-footer__chip">🔒 ${hi ? 'सुरक्षित Razorpay' : 'Razorpay Secured'}</span>
+            <span class="ws-footer__chip">♾️ ${hi ? 'स्थायी लिंक' : 'Permanent Links'}</span>
+            <span class="ws-footer__chip">🇮🇳 ${hi ? 'भारत में निर्मित' : 'Made in India'}</span>
+          </div>
+        </div>
+
+        <div class="ws-footer__col">
+          <h4>${hi ? 'एक्सप्लोर करें' : 'Explore'}</h4>
+          <ul>
+            <li><a href="/create">${hi ? 'नया विश बनाएँ' : 'Create a wish'}</a></li>
+            <li><a href="/create/new-year" class="is-ny">${hi ? '🎆 नया साल 2027' : '🎆 New Year 2027'}</a></li>
+            <li><a href="/#experiences">${hi ? '31 अध्याय · 26 कहानियाँ' : '31 Chapters · 26 Stories'}</a></li>
+            <li><a href="/pricing">${hi ? 'कीमतें' : 'Pricing'}</a></li>
+            <li><a href="/faq">${hi ? 'सवाल-जवाब' : 'FAQ'}</a></li>
+          </ul>
+        </div>
+
+        <div class="ws-footer__col">
+          <h4>${hi ? 'लोकप्रिय अवसर' : 'Occasions'}</h4>
+          <ul>
+            <li><a href="/create/birthday">${hi ? '🎂 जन्मदिन' : '🎂 Birthday'}</a></li>
+            <li><a href="/create/anniversary">${hi ? '💑 सालगिरह' : '💑 Anniversary'}</a></li>
+            <li><a href="/create/wedding">${hi ? '💒 शादी' : '💒 Wedding'}</a></li>
+            <li><a href="/create/festivals">${hi ? '🪔 त्योहार (दिवाली/राखी)' : '🪔 Festivals &amp; Diwali'}</a></li>
+            <li><a href="/create/sorry">${hi ? '🌧️ माफ़ी' : '🌧️ Apology'}</a></li>
+          </ul>
+        </div>
+
+        <div class="ws-footer__col">
+          <h4>${hi ? 'कंपनी व सहायता' : 'Company'}</h4>
+          <ul>
+            <li><a href="/about">${hi ? 'हमारे बारे में' : 'About WishSite'}</a></li>
+            <li><a href="/contact">${hi ? 'संपर्क व सहायता' : 'Contact support'}</a></li>
+            <li><a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></li>
+            <li><a href="mailto:ruprajtech@gmail.com">ruprajtech@gmail.com</a></li>
+          </ul>
+        </div>
+
+        <div class="ws-footer__col">
+          <h4>${hi ? 'नीतियाँ व क़ानूनी' : 'Policies & Legal'}</h4>
+          <ul>
+            <li><a href="/privacy">${hi ? 'गोपनीयता नीति' : 'Privacy Policy'}</a></li>
+            <li><a href="/terms">${hi ? 'नियम व शर्तें' : 'Terms & Conditions'}</a></li>
+            <li><a href="/refund">${hi ? 'रिफ़ंड व रद्दीकरण' : 'Refund & Cancellation'}</a></li>
+            <li><a href="/shipping">${hi ? 'शिपिंग व डिलीवरी' : 'Shipping & Delivery'}</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ws-footer__bottom">
+        <span>© ${year} WishSite · ${hi ? 'निर्माता' : 'Developed by'} <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></span>
+        <span class="ws-footer__meta">
+          <span>${hi ? 'प्यार से भारत में निर्मित 🇮🇳' : 'Made with care in India 🇮🇳'}</span>
+          <button type="button" class="ws-footer__top" id="ws-back-to-top" aria-label="${hi ? 'ऊपर जाएँ' : 'Back to top'}">↑ ${hi ? 'ऊपर' : 'Top'}</button>
+        </span>
+      </div>
+    </div>
+  `;
+
+  const topBtn = footer.querySelector('#ws-back-to-top');
+  if (topBtn) {
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+}
+
+async function bootChrome() {
   try {
     if (I18n && typeof I18n.init === 'function') await I18n.init();
   } catch (_) {}
   renderNav();
+  renderFooter();
   if (I18n && typeof I18n.onChange === 'function') {
-    I18n.onChange(() => renderNav());
+    I18n.onChange(() => {
+      renderNav();
+      renderFooter();
+    });
   }
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', bootNav, { once: true });
+  document.addEventListener('DOMContentLoaded', bootChrome, { once: true });
 } else {
-  bootNav();
+  bootChrome();
 }

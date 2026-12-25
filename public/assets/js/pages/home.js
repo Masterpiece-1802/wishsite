@@ -5,11 +5,11 @@
  * Experiences gallery, casino-grade SVG Spin & Win wheel, and EN/HI bilingual toggle.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=8.0';
-import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=8.0';
-import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=8.0';
-import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=8.0';
-import { EXPERIENCES, getFeaturedNewYearExperiences } from '/assets/js/lib/experiences.js?v=8.0';
+import I18n from '/assets/js/core/i18n.js?v=9.0';
+import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=9.0';
+import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=9.0';
+import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=9.0';
+import { EXPERIENCES, getFeaturedNewYearExperiences } from '/assets/js/lib/experiences.js?v=9.0';
 
 let activeTier = 'all';
 let searchQuery = '';

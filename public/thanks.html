@@ -7,15 +7,19 @@
     <title>Your wish is live! — WishSite</title>
     <meta name="robots" content="noindex, nofollow" />
 
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=8.0" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" href="/favicon.ico" />
 
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=8.0" />
-    <link rel="stylesheet" href="/assets/css/base.css?v=8.0" />
-    <link rel="stylesheet" href="/assets/css/shared.css?v=8.0" />
-    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=8.0" />
+    <meta name="theme-color" content="#0a0612" />
+    <link rel="manifest" href="/manifest.webmanifest?v=9.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=9.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=9.0" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=9.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=9.0" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=9.0" />
+    <link rel="icon" href="/favicon.ico?v=9.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=9.0" />
+    <link rel="stylesheet" href="/assets/css/base.css?v=9.0" />
+    <link rel="stylesheet" href="/assets/css/shared.css?v=9.0" />
+    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=9.0" />
     <style>
       .rc-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px dashed rgba(27,14,36,0.16); padding-bottom:12px; margin-bottom:12px; }
       .rc-brand { display:flex; align-items:center; gap:10px; }
@@ -108,18 +112,7 @@
     <meta name="twitter:image" content="https://wishsite.in/og-image.png" />
   </head>
   <body class="thanks-body">
-    <header class="site-header" role="banner">
-      <div class="container header-inner">
-        <a href="/" class="logo">
-          <img src="/logo.png" alt="" width="28" height="28" style="border-radius:8px" />
-          <span class="logo-text">WishSite</span>
-        </a>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
-        </div>
-      </div>
-    </header>
+    <header class="ws-nav" role="banner"></header>
 
     <main id="main" style="flex:1">
       <div class="thanks-wrap" id="thanks-content" hidden>
@@ -166,7 +159,7 @@
         <section class="thanks-card" id="receipt-card" hidden>
           <div class="rc-head">
             <div class="rc-brand">
-              <img src="/assets/images/wishsite-mark.svg?v=8.0" alt="WishSite" width="36" height="36" />
+              <img src="/assets/images/wishsite-mark.svg?v=9.0" alt="WishSite" width="36" height="36" />
               <div>
                 <strong style="font-family:'Fraunces',Georgia,serif;font-size:1.1rem;display:block">WishSite · Payment Receipt</strong>
                 <small style="color:#6b5778">Operated by Rupraj (rupraj.co.in)</small>
@@ -219,24 +212,20 @@
         </div>
       </div>
 
-      <div id="thanks-error" style="text-align:center;padding:60px 20px" hidden>
-        <h1 style="font-size:1.5rem">Hmm, something’s missing.</h1>
+      <div id="thanks-error" style="text-align:center;padding:calc(env(safe-area-inset-top, 0px) + 132px) 20px 84px;max-width:540px;margin:0 auto" hidden>
+        <h1 style="font-family:'Fraunces',Georgia,serif;font-size:1.85rem;margin-bottom:10px">Hmm, something’s missing.</h1>
         <p style="margin:8px 0 20px">We couldn’t find the site link. If you just paid, please check your receipt email or contact <a href="mailto:ruprajtech@gmail.com">ruprajtech@gmail.com</a>.</p>
         <a href="/" class="btn btn-primary">Go to WishSite</a>
       </div>
     </main>
 
-    <footer class="site-footer" role="contentinfo">
-      <div class="container footer-inner">
-        <p class="footer-copy">© <span id="footer-year"></span> WishSite · Developed by <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></p>
-      </div>
-    </footer>
+    <footer class="ws-footer"></footer>
 
     <script type="module">
-      import I18n from '/assets/js/core/i18n.js';
-      import * as UI from '/assets/js/core/ui.js';
-      import * as FX from '/assets/js/core/fx.js';
-      import { renderQRSvg, downloadQRPng } from '/assets/js/core/qr.js';
+      import I18n from '/assets/js/core/i18n.js?v=9.0';
+      import * as UI from '/assets/js/core/ui.js?v=9.0';
+      import * as FX from '/assets/js/core/fx.js?v=9.0';
+      import { renderQRSvg, downloadQRPng } from '/assets/js/core/qr.js?v=9.0';
 
       async function copyText(text) {
         try {
@@ -259,7 +248,8 @@
 
       document.addEventListener('DOMContentLoaded', async () => {
         await I18n.init();
-        document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+        const yrEl = document.getElementById('footer-year');
+        if (yrEl) yrEl.textContent = String(new Date().getFullYear());
 
         const btns = document.querySelectorAll('.lang-btn');
         const syncLang = () => btns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === I18n.getLang() ? 'true' : 'false'));
@@ -347,6 +337,6 @@
         FX.burstConfetti({ count: 70 });
       });
     </script>
-    <script type="module" src="/assets/js/core/nav.js?v=8.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=9.0"></script>
   </body>
 </html>
