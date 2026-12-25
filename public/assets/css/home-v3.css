@@ -906,12 +906,22 @@
 }
 @media (max-width: 639px) {
   .hv-spin-fab {
-    right: 12px;
+    right: 10px;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
-    padding: 4px 6px 4px 11px;
-    font-size: 0.73rem;
+    padding: 4px 5px 4px 10px;
+    font-size: 0.7rem;
+    box-shadow: 0 8px 20px rgba(214, 22, 99, 0.42);
+    transition: opacity 0.25s ease, transform 0.25s ease;
   }
-  .hv-hero { padding-bottom: 72px; }
+  .hv-spin-fab:not(.is-scroll-ready) {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(72px);
+    animation: none;
+  }
+  .hv-spin-open { padding: 3px 2px; }
+  .hv-spin-dismiss { width: 20px; height: 20px; font-size: 0.62rem; }
+  .hv-hero { padding-bottom: 84px; }
 }
 @keyframes hv-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 

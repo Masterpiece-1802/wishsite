@@ -20,6 +20,7 @@ export function render(stage, site, api) {
     <p class="sh-eyebrow">${hi ? 'सादर आमंत्रण • शुभ विवाह' : 'Cordially Invited • Royal Celebration'}</p>
     <h1 class="sh-title"></h1>
     <p class="sh-date" id="sh-date"></p>
+    <p class="sh-timer" id="sh-timer" style="color:#fde68a;font-weight:800;font-size:0.9rem;margin:-1rem 0 1.4rem"></p>
     <div class="sh-events" id="sh-events"></div>
     <article class="sh-note">
       <p id="sh-msg"></p>
@@ -27,7 +28,8 @@ export function render(stage, site, api) {
     </article>
     <div class="sh-rsvp">
       <button type="button" class="sh-btn sh-btn--gold" id="sh-yes">${hi ? '✓ हम ज़रूर आएँगे!' : '✓ Joyfully Attending!'}</button>
-      <a class="sh-btn sh-btn--ghost" id="sh-wa" target="_blank" rel="noopener">${hi ? '💬 WhatsApp RSVP भेजें' : '💬 Send WhatsApp RSVP'}</a>
+      <a class="sh-btn sh-btn--ghost" id="sh-wa" target="_blank" rel="noopener">${hi ? '💬 WhatsApp RSVP' : '💬 WhatsApp RSVP'}</a>
+      <a class="sh-btn sh-btn--ghost" id="sh-map" target="_blank" rel="noopener">${hi ? '📍 वेन्यू मैप' : '📍 Venue Map'}</a>
     </div>
     <div id="sh-gallery"></div>
   `;
@@ -39,6 +41,18 @@ export function render(stage, site, api) {
   root.querySelector('#sh-msg').textContent = site.message;
   root.querySelector('#sh-from').textContent = site.senderName ? `With blessings, ${site.senderName}` : '';
   root.querySelector('#sh-wa').href = `https://wa.me/?text=${encodeURIComponent(`RSVP: We would love to celebrate ${headline}! 🎉`)}`;
+  root.querySelector('#sh-map').href = (site.custom && site.custom.venueMapUrl) || `https://maps.google.com/?q=${encodeURIComponent(headline)}`;
+  const targetTs = new Date(((site.custom && site.custom.specialDate) || '').replace(/·.*/, '').trim() || '2027-02-14').getTime();
+  const timerEl = root.querySelector('#sh-timer');
+  const tickTimer = () => {
+    if (!Number.isFinite(targetTs) || targetTs <= Date.now()) { timerEl.textContent = ''; return; }
+    const d = Math.floor((targetTs - Date.now()) / 86400000);
+    const h = Math.floor(((targetTs - Date.now()) % 86400000) / 3600000);
+    timerEl.textContent = hi ? `शुभ दिन में ${d} दिन ${h} घंटे बाकी ✨` : `${d} days, ${h} hours until the celebration ✨`;
+  };
+  tickTimer();
+  const tid = setInterval(tickTimer, 60000);
+  return () => clearInterval(tid);
 
   const evBox = root.querySelector('#sh-events');
   events.forEach((ev, i) => {

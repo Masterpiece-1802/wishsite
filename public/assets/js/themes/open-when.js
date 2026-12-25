@@ -34,6 +34,7 @@ export function render(stage, site, api) {
       <div class="ow-paper">
         <button type="button" class="ow-close" id="ow-close" aria-label="Close">✕</button>
         <small id="ow-m-tag"></small>
+        <img id="ow-m-photo" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-bottom:12px" hidden />
         <p id="ow-m-note"></p>
         <span class="ow-sign">${site.senderName ? `— ${site.senderName}` : ''}</span>
       </div>
@@ -59,6 +60,9 @@ export function render(stage, site, api) {
       fx.playChime('sparkle');
       root.querySelector('#ow-m-tag').textContent = c.title;
       root.querySelector('#ow-m-note').textContent = c.note;
+      const pImg = root.querySelector('#ow-m-photo');
+      if (site.photos[i] && site.photos[i].url) { pImg.src = site.photos[i].url; pImg.hidden = false; }
+      else { pImg.hidden = true; }
       modal.hidden = false;
     });
     grid.appendChild(env);

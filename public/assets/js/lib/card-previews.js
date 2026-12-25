@@ -1,6 +1,6 @@
 /**
  * WishSite v3 — public/assets/js/lib/card-previews.js
- * Shared cover photography map and bespoke miniature CSS preview scenes for all 24 templates.
+ * Shared cover photography map and bespoke miniature CSS preview scenes for all 31 templates.
  */
 
 const esc = (v) =>
@@ -25,6 +25,13 @@ export const COVER_IMAGES = {
   'celestial-moon':   '/assets/images/templates/celestial-moon.webp',
   'pop-balloons':     '/assets/images/templates/pop-balloons.webp',
   'runaway-proposal': '/assets/images/templates/runaway-proposal.webp',
+  'diwali-diyas':     '/assets/images/templates/diwali-diyas.webp',
+  'karwa-chauth-moon':'/assets/images/templates/karwa-chauth.webp',
+  'rakhi-bond':       '/assets/images/templates/rakhi-bond.webp',
+  'shaadi-invite':    '/assets/images/templates/shaadi-invite.webp',
+  'holi-splash':      '/assets/images/templates/holi-splash.webp',
+  'our-edition':      '/assets/images/templates/our-edition.webp',
+  'open-when':        '/assets/images/templates/open-when.webp',
 };
 
 export function buildMiniScene(tpl, escapedName) {

@@ -5,13 +5,14 @@
  * passcode locks, reveal-date countdowns, uninterrupted ambient music, voice notes & replies.
  */
 
-import * as UI from '/assets/js/core/ui.js?v=7.0';
-import * as FX from '/assets/js/core/fx.js?v=7.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=7.0';
-import { renderQRSvg } from '/assets/js/core/qr.js?v=7.0';
-import { getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=7.0';
-import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=7.0';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=7.0';
+import * as UI from '/assets/js/core/ui.js?v=8.0';
+import * as FX from '/assets/js/core/fx.js?v=8.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=8.0';
+import { renderQRSvg } from '/assets/js/core/qr.js?v=8.0';
+import { getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=8.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=8.0';
+import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=8.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=8.0';
 
 const SHELL_I18N = {
   en: {
@@ -40,7 +41,7 @@ const SHELL_I18N = {
     musicPlay: 'Music',
     musicOn: 'Playing',
     previewBanner: 'Free Preview • Multi-Chapter Story • Keep permanently',
-    promoPh: 'Promo code (try WISH20 or RUPRAJ)',
+    promoPh: 'Promo code (try NY2027)',
     payBtn: (price) => `Publish Story for ${price}`,
     paying: 'Opening checkout…',
     verifying: 'Confirming & publishing…',
@@ -87,7 +88,7 @@ const SHELL_I18N = {
     musicPlay: 'संगीत',
     musicOn: 'चल रहा है',
     previewBanner: 'मुफ़्त प्रीव्यू • मल्टी-चैप्टर स्टोरी • हमेशा के लिए लिंक',
-    promoPh: 'प्रोमो कोड (जैसे WISH20 / RUPRAJ)',
+    promoPh: 'प्रोमो कोड (जैसे NY2027)',
     payBtn: (price) => `${price} में स्टोरी पब्लिश करें`,
     paying: 'पेमेंट खुल रहा है…',
     verifying: 'पब्लिश हो रहा है…',
@@ -354,7 +355,7 @@ function normalizeSite(raw, fallbackId) {
 
 function loadThemeCss(cssPath) {
   return new Promise((resolve) => {
-    const versioned = `${cssPath}?v=4.0`;
+    const versioned = `${cssPath}?v=8.0`;
     const link = document.getElementById('ws-theme-css');
     if (link && link.getAttribute('href') === versioned) return resolve();
     const next = document.createElement('link');
@@ -601,7 +602,7 @@ async function mountChapter(site, templateId, isFinale) {
     if (state.isDemo && state.chapterIndex > 0) {
       chapterSite.title = `${tpl.name[state.lang] || tpl.name.en}`;
     }
-    const mod = await import(`${tpl.module}?v=7.0`);
+    const mod = await import(`${tpl.module}?v=8.0`);
     const api = {
       lang: state.lang,
       isPreview: state.isPreview,
@@ -900,16 +901,27 @@ function showOpeningRitual(site, onOpen) {
   const RITUAL_COPY = {
     'wax-seal':       { icon: sInit ? `${sInit}+${rInit}` : rInit, hint: 'Press & hold the wax seal (or tap) to open', cls: '' },
     'ribbon-box':     { icon: '🎁', hint: 'Tap to untie the golden ribbon & lift the lid!', cls: 'is-ribbon' },
-    'keypad-lock':    { icon: '🔐', hint: 'Enter the secret code to unlock this story', cls: 'is-keypad' },
+    'keypad-lock':    { icon: '🔐', hint: (site.custom && site.custom.passcodeHint) || 'Enter the secret code shared with you', cls: 'is-keypad' },
     'mailbox':        { icon: '📬', hint: 'Tap the mailbox to slide out your letter', cls: 'is-mailbox' },
     'knock-door':     { icon: '🚪', hint: 'Knock 3 times on the door! (0 / 3)', cls: 'is-door' },
     'cinema-curtain': { icon: '🎭', hint: 'Tap to raise the red velvet curtains!', cls: 'is-curtain' },
   };
   const cfg = RITUAL_COPY[ritualType] || RITUAL_COPY['wax-seal'];
-  els.sealMono.textContent = cfg.icon;
+  // Use occasion crest instead of romantic P+A initials on Diwali/Wedding/Festivals!
+  const nonCoupleOcc = new Set(['festivals', 'new-year', 'graduation', 'farewell', 'teachers-day', 'thank-you']);
+  const firstTpl = getTemplateById(state.chapters[0]);
+  els.sealMono.textContent = (ritualType === 'wax-seal' && nonCoupleOcc.has(site.occasion) && firstTpl)
+    ? firstTpl.emoji
+    : cfg.icon;
   els.ritualHint.textContent = cfg.hint;
   els.sealBtn.className = `ws-seal-btn ${cfg.cls}`;
   els.sealBtn.hidden = ritualType === 'keypad-lock';
+
+  // PRELOAD Chapter 1 CSS + JS immediately while user views the Opening Ritual -> ZERO blank flash!
+  if (firstTpl) {
+    loadThemeCss(firstTpl.css);
+    import(`${firstTpl.module}?v=8.0`).catch(() => {});
+  }
 
   let opened = false;
   let raf = 0;
@@ -942,12 +954,16 @@ function showOpeningRitual(site, onOpen) {
   };
 
   if (ritualType === 'keypad-lock' && extraSlot) {
-    extraSlot.innerHTML = `<form id="rt-kp-form" style="display:grid;gap:10px;width:100%;max-width:240px;margin:8px auto 0"><input id="rt-kp-inp" class="pin-input" maxlength="6" placeholder="••••" autocomplete="off" /><small style="opacity:0.75">Hint: ${ritualCode} (tap Unlock)</small><button type="submit" class="shell-btn shell-btn--primary">Unlock Story 🔓</button></form>`;
+    const safeHint = state.isDemo
+      ? `Demo code: ${ritualCode}`
+      : ((site.custom && site.custom.passcodeHint) || 'Ask the sender for the secret code.');
+    extraSlot.innerHTML = `<form id="rt-kp-form" style="display:grid;gap:10px;width:100%;max-width:240px;margin:8px auto 0"><input id="rt-kp-inp" class="pin-input" maxlength="6" placeholder="••••" autocomplete="off" /><small id="rt-kp-hint" style="opacity:0.78"></small><button type="submit" class="shell-btn shell-btn--primary">Unlock Story 🔓</button></form>`;
+    extraSlot.querySelector('#rt-kp-hint').textContent = safeHint;
     extraSlot.querySelector('#rt-kp-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const v = extraSlot.querySelector('#rt-kp-inp').value.trim().toLowerCase();
       if (v === ritualCode) finish();
-      else UI.toast(`Try code: ${ritualCode}`, 'warning');
+      else UI.toast(state.isDemo ? `Incorrect code — demo code is ${ritualCode}` : 'Incorrect secret code — try again!', 'warning');
     });
   } else if (ritualType === 'knock-door') {
     els.sealBtn.onpointerdown = null;
@@ -1024,9 +1040,19 @@ async function load() {
 
     let site;
     if (route.isDemo) {
-      const mod = await import('/assets/js/pages/demo.js?v=7.0');
+      const mod = await import('/assets/js/pages/demo.js?v=8.0');
       const savedLang = localStorage.getItem('wishsite-lang') === 'hi' ? 'hi' : 'en';
-      site = normalizeSite(mod.getDemoSite(route.demoTemplate, savedLang), route.id);
+      const expId = new URLSearchParams(window.location.search).get('exp');
+      const exp = expId ? getExperienceById(expId) : null;
+      const rawDemo = mod.getDemoSite(exp ? exp.primaryTemplate : route.demoTemplate, savedLang);
+      if (exp) {
+        rawDemo.occasion = exp.occasions[0] || rawDemo.occasion;
+        rawDemo.musicMood = exp.musicMood || rawDemo.musicMood;
+        rawDemo.palette = exp.palette || rawDemo.palette;
+        rawDemo.title = exp.title[savedLang] || exp.title.en;
+        rawDemo.custom = { ...(rawDemo.custom || {}), storyChapters: exp.chapters.slice() };
+      }
+      site = normalizeSite(rawDemo, route.id);
     } else if (route.isPreview) {
       const res = await fetch(`/api/drafts/${encodeURIComponent(state.draftId)}`);
       if (!res.ok) throw new Error('Draft not found');

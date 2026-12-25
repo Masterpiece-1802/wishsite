@@ -1,10 +1,10 @@
 /**
  * WishSite v4 — public/assets/js/lib/storylines.js
  * Curated multi-chapter interactive Storylines so every WishSite link unfolds like
- * a 3-to-4 chapter experience ("Next →") instead of a single one-off page.
+ * a 4-to-10 chapter experience ("Next →") instead of a single one-off page.
  */
 
-import { TEMPLATES, getTemplateById } from '/assets/js/lib/registry.js?v=7.0';
+import { TEMPLATES, getTemplateById } from '/assets/js/lib/registry.js?v=8.0';
 
 // Best-paced default arcs: Opening Hook → Interactive Moment → Memory/Reveal → Keepsake Finale
 export const OCCASION_ARCS = {
@@ -48,6 +48,13 @@ export const TEMPLATE_ARCS = {
   'countdown-reveal':    ['countdown-reveal', 'balloon-release', 'fortune-card', 'letter'],
   'guestbook':           ['guestbook', 'memory-lane', 'blow-candle', 'letter'],
   'puzzle-path':         ['puzzle-path', 'photo-jigsaw', 'mystery-box', 'letter'],
+  'diwali-diyas':        ['diwali-diyas', 'balloon-release', 'fortune-card', 'mystery-box', 'guestbook', 'letter'],
+  'karwa-chauth-moon':   ['karwa-chauth-moon', 'open-when', 'digital-bouquet', 'museum-of-us', 'loveflix', 'letter'],
+  'rakhi-bond':          ['rakhi-bond', 'roast', 'friendship-contract', 'memory-lane', 'letter'],
+  'shaadi-invite':       ['shaadi-invite', 'our-edition', 'celestial-moon', 'museum-of-us', 'diwali-diyas', 'guestbook', 'letter'],
+  'holi-splash':         ['holi-splash', 'pop-balloons', 'memory-lane', 'letter'],
+  'our-edition':         ['our-edition', 'museum-of-us', 'open-when', 'loveflix', 'digital-bouquet', 'celestial-moon', 'letter'],
+  'open-when':           ['open-when', 'digital-bouquet', 'reasons-why', 'jar-of-firsts', 'letter'],
 };
 
 const VALID_IDS = new Set(TEMPLATES.map((t) => t.id));

@@ -42,7 +42,8 @@ export function render(stage, site, api) {
 
   const btn = root.querySelector('#rk-tie');
   const reveal = root.querySelector('#rk-reveal');
-  btn.addEventListener('click', () => {
+  let dragStart = 0;
+  const tie = () => {
     if (btn.classList.contains('is-tied')) return;
     btn.classList.add('is-tied');
     root.querySelector('#rk-sub').textContent = hi ? 'बंधन पक्का! आपका शगुन कूपन खुल गया 🎉' : 'Tied forever! Your Shagun voucher is unlocked 🎉';
@@ -50,5 +51,9 @@ export function render(stage, site, api) {
     fx.burstConfetti({ count: 80, colors: ['#f59e0b', '#e11d48', '#fef08a'] });
     reveal.hidden = false;
     setTimeout(() => reveal.scrollIntoView({ behavior: fx.prefersReduced() ? 'auto' : 'smooth' }), 300);
-  });
+  };
+  btn.addEventListener('pointerdown', (e) => { dragStart = e.clientX; });
+  btn.addEventListener('pointermove', (e) => { if (dragStart && Math.abs(e.clientX - dragStart) > 28) tie(); });
+  btn.addEventListener('pointerup', () => { dragStart = 0; });
+  btn.addEventListener('click', tie);
 }

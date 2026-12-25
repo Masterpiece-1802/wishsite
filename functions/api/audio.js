@@ -3,7 +3,7 @@
  * POST /api/audio — Uploads short voice notes OR custom MP3/M4A songs (<= 5 MB) to R2 as flat aud_<uuid>.<ext>.
  */
 
-import { jsonResponse } from '../../lib/server.js';
+import { jsonResponse, checkRateLimit } from '../../lib/server.js';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const MIME_TO_EXT = {
@@ -19,6 +19,9 @@ const MIME_TO_EXT = {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  if (!(await checkRateLimit(request, 'audio', 12, 60))) {
+    return jsonResponse({ error: 'Too many audio uploads. Please wait a minute.' }, 429);
+  }
 
   try {
     const formData = await request.formData();

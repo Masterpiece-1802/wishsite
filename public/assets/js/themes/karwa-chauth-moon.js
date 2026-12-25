@@ -50,10 +50,13 @@ export function render(stage, site, api) {
   const sub = root.querySelector('#kc-sub');
   let sighted = false;
   let litCount = 0;
+  let dragging = false;
+  let startX = 0, startY = 0;
 
-  chalni.addEventListener('click', () => {
+  const sightMoon = () => {
     if (sighted) return;
     sighted = true;
+    chalni.style.transform = '';
     chalni.classList.add('is-lifted');
     fx.playChime('sparkle');
     fx.burstConfetti({ count: 55, colors: ['#fde68a', '#fb7185', '#ffffff'] });
@@ -81,5 +84,16 @@ export function render(stage, site, api) {
       });
       pGrid.appendChild(card);
     });
+  };
+
+  chalni.addEventListener('pointerdown', (e) => { if (sighted) return; dragging = true; startX = e.clientX; startY = e.clientY; chalni.setPointerCapture?.(e.pointerId); });
+  chalni.addEventListener('pointermove', (e) => {
+    if (!dragging || sighted) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    chalni.style.transform = `translate(${34 + dx}px, ${34 + dy}px)`;
+    if (dx < -22 || dy < -22) { dragging = false; sightMoon(); }
   });
+  chalni.addEventListener('pointerup', () => { dragging = false; });
+  chalni.addEventListener('click', sightMoon);
 }

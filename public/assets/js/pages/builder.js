@@ -1,16 +1,16 @@
 /**
  * Step 24 — public/assets/js/pages/builder.js
  * WishSite v2 generic Builder SPA: Smart Wish Generator, R2 Voice Note recorder,
- * Color Palettes, Background Music selector, Passcode lock, per-photo captions & all 24 templates.
+ * Color Palettes, Background Music selector, Passcode lock, per-photo captions & all 31 templates.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=7.0';
-import * as UI from '/assets/js/core/ui.js?v=7.0';
-import * as Storage from '/assets/js/core/storage.js?v=7.0';
-import { generateWish } from '/assets/js/core/wish-ai.js?v=7.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=7.0';
-import { compressImage, validateFile } from '/assets/js/photo/compress.js?v=7.0';
-import { cropImage } from '/assets/js/photo/crop.js?v=7.0';
+import I18n from '/assets/js/core/i18n.js?v=8.0';
+import * as UI from '/assets/js/core/ui.js?v=8.0';
+import * as Storage from '/assets/js/core/storage.js?v=8.0';
+import { generateWish } from '/assets/js/core/wish-ai.js?v=8.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=8.0';
+import { compressImage, validateFile } from '/assets/js/photo/compress.js?v=8.0';
+import { cropImage } from '/assets/js/photo/crop.js?v=8.0';
 import {
   TEMPLATES,
   RELATIONSHIPS,
@@ -22,15 +22,15 @@ import {
   getPriceByChapterCount,
   getRecommendedMusicForOccasion,
   formatPrice,
-} from '/assets/js/lib/registry.js?v=7.0';
-import { getExperienceById } from '/assets/js/lib/experiences.js?v=7.0';
+} from '/assets/js/lib/registry.js?v=8.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=8.0';
 import {
   MAX_STORY_CHAPTERS,
   getDefaultStoryline,
   getRandomCuratedStory,
   sanitizeStoryChapters,
-} from '/assets/js/lib/storylines.js?v=7.0';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=7.0';
+} from '/assets/js/lib/storylines.js?v=8.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=8.0';
 
 const LOCAL_KEY_PREFIX = 'builder:v2:';
 
@@ -77,7 +77,7 @@ const copy = () => {
     captionPh: hi ? 'फ़ोटो कैप्शन…' : 'Short caption…',
     yearPh: hi ? 'साल' : 'Year',
     summaryTitle: hi ? 'प्रीव्यू के लिए तैयार' : 'Ready to preview',
-    summaryFree: hi ? 'प्रीव्यू बिल्कुल मुफ़्त है • प्रोमो कोड WISH20 / RUPRAJ' : 'Preview is 100% free • Promo codes WISH20 / RUPRAJ work at checkout!',
+    summaryFree: hi ? 'प्रीव्यू बिल्कुल मुफ़्त है • प्रोमो कोड NY2027 चेकआउट पर काम करता है' : 'Preview is 100% free • Use NY2027 or spin the wheel for discounts!',
     uploading: hi ? 'फ़ोटो अपलोड हो रही है…' : 'Uploading photo…',
     maxReached: (m) => hi ? `अधिकतम ${m} फ़ोटो जुड़ती हैं।` : `This template supports up to ${m} photos.`,
     stepLabels: hi ? ['1. विवरण', '2. संदेश', '3. फ़ोटो', '4. जादू'] : ['1. Details', '2. Message', '3. Photos', '4. Magic'],

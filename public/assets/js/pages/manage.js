@@ -4,10 +4,10 @@
  * view stats, share/QR download, edit message/photos, moderate guestbook, or delete site.
  */
 
-import I18n from '/assets/js/core/i18n.js';
-import * as UI from '/assets/js/core/ui.js';
-import { renderQRSvg, downloadQRPng } from '/assets/js/core/qr.js';
-import { getTemplateById } from '/assets/js/lib/registry.js';
+import I18n from '/assets/js/core/i18n.js?v=8.0';
+import * as UI from '/assets/js/core/ui.js?v=8.0';
+import { renderQRSvg, downloadQRPng } from '/assets/js/core/qr.js?v=8.0';
+import { getTemplateById } from '/assets/js/lib/registry.js?v=8.0';
 
 const COPY = {
   en: {

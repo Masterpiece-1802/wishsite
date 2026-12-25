@@ -3,12 +3,15 @@
  * POST /api/site/:slug/reply — Saves recipient reaction + sweet reply visible in sender Manage dashboard.
  */
 
-import { jsonResponse, cleanText, parseSitePayload, sendResendAlert, escapeHtml } from '../../../../lib/server.js';
+import { jsonResponse, cleanText, parseSitePayload, sendResendAlert, escapeHtml, checkRateLimit } from '../../../../lib/server.js';
 
 const ALLOWED_REACTIONS = new Set(['❤️', '🥹', '😭', '😂', '🥰', '🎉', '🔥', '🤗']);
 
 export async function onRequestPost(context) {
   const { request, env, params } = context;
+  if (!(await checkRateLimit(request, 'reply', 10, 60))) {
+    return jsonResponse({ error: 'Too many replies. Please wait a moment.' }, 429);
+  }
   const slug = String(params.slug || '').trim();
   if (!slug || !/^[a-zA-Z0-9_-]{1,64}$/.test(slug)) {
     return jsonResponse({ error: 'Invalid slug' }, 400);

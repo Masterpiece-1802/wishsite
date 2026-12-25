@@ -3,7 +3,7 @@
  * POST /api/photos — Validates image upload and stores flat img_<uuid>.<ext> key in R2.
  */
 
-import { jsonResponse } from '../../lib/server.js';
+import { jsonResponse, checkRateLimit } from '../../lib/server.js';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const MIME_TO_EXT = {
@@ -15,6 +15,9 @@ const MIME_TO_EXT = {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  if (!(await checkRateLimit(request, 'photos', 25, 60))) {
+    return jsonResponse({ error: 'Too many uploads. Please wait a minute.' }, 429);
+  }
 
   try {
     const formData = await request.formData();

@@ -4,8 +4,8 @@
  * celebratory confetti burst & auto-saving promo codes for checkout!
  */
 
-import UI from '/assets/js/core/ui.js?v=5.0';
-import * as FX from '/assets/js/core/fx.js?v=5.0';
+import UI from '/assets/js/core/ui.js?v=8.0';
+import * as FX from '/assets/js/core/fx.js?v=8.0';
 
 const SLICES = [
   { label: '25% OFF', code: 'RUPRAJ', msg: '🎉 JACKPOT! 25% OFF any story!', color: '#be123c' },

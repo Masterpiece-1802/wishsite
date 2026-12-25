@@ -10,10 +10,14 @@ import {
   sanitizePayload,
   parseSitePayload,
   stripPrivatePayloadFields,
+  checkRateLimit,
 } from '../../lib/server.js';
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  if (!(await checkRateLimit(request, 'drafts', 20, 60))) {
+    return jsonResponse({ error: 'Too many save requests. Please wait a minute.' }, 429);
+  }
 
   try {
     const body = await request.json();

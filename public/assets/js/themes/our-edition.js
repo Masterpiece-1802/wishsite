@@ -7,7 +7,7 @@
 export function render(stage, site, api) {
   const { fx } = api;
   const hi = api.lang === 'hi';
-  const coverPhoto = site.photos[0] ? site.photos[0].url : '/assets/images/templates/memory-lane.webp';
+  const coverPhoto = site.photos[0] ? site.photos[0].url : '/assets/images/templates/our-edition.webp';
   const extraPhotos = site.photos.slice(1);
   const year = new Date().getFullYear();
 
@@ -120,6 +120,10 @@ export function render(stage, site, api) {
     idx = idx < pages.length - 1 ? idx + 1 : 0;
     fx.playChime('pop');
     paint();
+  });
+  fx.bindSwipe(pageEl, {
+    onLeft: () => { if (idx < pages.length - 1) { idx += 1; fx.playChime('pop'); paint(); } },
+    onRight: () => { if (idx > 0) { idx -= 1; fx.playChime('whoosh'); paint(); } },
   });
   paint();
 }

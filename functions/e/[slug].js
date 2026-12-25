@@ -74,7 +74,7 @@ export async function onRequest(context) {
       const tpl = getTemplateById(tplId);
       if (tpl) {
         const colors = getThemeColors(tpl.id, 'default');
-        meta.title = `${tpl.name.en} — 4-Chapter Story Demo | WishSite`;
+        meta.title = `${tpl.name.en} — Multi-Chapter Story Demo | WishSite`;
         meta.ogTitle = `${tpl.emoji} ${tpl.name.en} — Interactive Story Demo`;
         meta.description = tpl.description.en;
         meta.themeColor = colors.bg;

@@ -1,20 +1,20 @@
 .kc-root {
-  min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 3.5rem) 1rem 4rem; text-align: center;
+  min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 2.2rem) 1rem 3rem; text-align: center;
   color: #fff6e9; background: radial-gradient(circle at 50% 20%, #3b1035 0%, #0d0a1f 58%, #04040e 100%);
 }
-.kc-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #fcd34d; font-weight: 800; margin: 0 0 0.5rem; }
-.kc-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(2rem, 7.8vw, 3rem); margin: 0 0 0.5rem; color: #fef3c7; }
-.kc-sub { margin: 0 auto 1.4rem; opacity: 0.86; }
+.kc-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #fcd34d; font-weight: 800; margin: 0 0 0.4rem; }
+.kc-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.9rem, 7.2vw, 2.8rem); margin: 0 0 0.4rem; color: #fef3c7; }
+.kc-sub { margin: 0 auto 1rem; opacity: 0.86; }
 .kc-sky {
-  position: relative; width: 240px; height: 240px; margin: 0 auto 2rem; display: grid; place-items: center;
+  position: relative; width: 210px; height: 210px; margin: 0 auto 1.25rem; display: grid; place-items: center;
 }
 .kc-moon {
-  width: 146px; height: 146px; border-radius: 50%;
+  width: 132px; height: 132px; border-radius: 50%;
   background: radial-gradient(circle at 38% 36%, #fffdf0 0%, #fde68a 58%, #d97706 100%);
   box-shadow: 0 0 65px rgba(253, 230, 138, 0.72), 0 0 120px rgba(251, 191, 36, 0.3);
 }
 .kc-chalni {
-  position: absolute; width: 176px; height: 176px; border-radius: 50%; cursor: pointer;
+  position: absolute; width: 158px; height: 158px; border-radius: 50%; cursor: pointer;
   border: 9px solid #d4a34f; background: rgba(15, 10, 26, 0.62);
   transform: translate(34px, 34px); transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), background 0.6s;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65); overflow: hidden;

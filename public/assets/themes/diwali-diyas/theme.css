@@ -1,23 +1,23 @@
 .dd-root {
   --dd-glow: 0;
-  min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 3.5rem) 1rem 4rem; text-align: center;
+  min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 2.2rem) 1rem 3rem; text-align: center;
   color: #fff6dc;
   background: radial-gradient(circle at 50% 42%, rgba(251, 146, 60, calc(0.12 + var(--dd-glow) * 0.34)), transparent 58%),
               linear-gradient(180deg, #0b0716 0%, #210c1c 58%, #36130b 100%);
 }
-.dd-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #fcd34d; font-weight: 800; margin: 0 0 0.5rem; }
-.dd-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(2rem, 8vw, 3.2rem); margin: 0 0 0.6rem; color: #fef3c7; }
-.dd-sub { margin: 0 auto 1.4rem; opacity: 0.88; font-weight: 600; max-width: 26rem; }
+.dd-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #fcd34d; font-weight: 800; margin: 0 0 0.4rem; }
+.dd-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.9rem, 7.5vw, 2.9rem); margin: 0 0 0.45rem; color: #fef3c7; }
+.dd-sub { margin: 0 auto 1rem; opacity: 0.88; font-weight: 600; max-width: 26rem; }
 .dd-rangoli {
-  width: 200px; height: 200px; margin: 0 auto -130px; border-radius: 50%; opacity: 0.16; pointer-events: none;
+  width: 170px; height: 170px; margin: 0 auto -115px; border-radius: 50%; opacity: 0.16; pointer-events: none;
   background: repeating-conic-gradient(#f59e0b 0deg 18deg, #be123c 18deg 36deg, #fde68a 36deg 54deg);
   mask-image: radial-gradient(circle, transparent 14%, #000 18% 58%, transparent 66%);
   -webkit-mask-image: radial-gradient(circle, transparent 14%, #000 18% 58%, transparent 66%);
   transition: opacity 0.6s ease;
 }
 .dd-courtyard {
-  position: relative; z-index: 2; max-width: 26rem; margin: 0 auto 1.8rem;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 22px; padding: 1.5rem 0.5rem;
+  position: relative; z-index: 2; max-width: 26rem; margin: 0 auto 1.2rem;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 20px; padding: 1rem 0.5rem;
 }
 .dd-diya {
   position: relative; width: 70px; height: 74px; border: 0; background: transparent; cursor: pointer;

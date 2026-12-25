@@ -4,7 +4,7 @@
  * Replaces raw single-template names with emotionally packaged journeys!
  */
 
-import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=7.0';
+import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=8.0';
 
 const RAW_EXPERIENCES = [
   // === 🎆 FEATURED: NEW YEAR 2027 ===
@@ -329,9 +329,9 @@ const RAW_EXPERIENCES = [
   {
     id: 'diwali-royal-courtyard',
     badge: '🪔 DIWALI SPECIAL',
-    occasions: ['festivals', 'new-year', 'thank-you'],
+    occasions: ['festivals', 'thank-you'],
     primaryTemplate: 'diwali-diyas',
-    cover: '/assets/images/templates/balloon-release.webp',
+    cover: '/assets/images/templates/diwali-diyas.webp',
     musicMood: 'festive-dhol',
     palette: 'midnight-gold',
     title: { en: 'Diwali Courtyard, Diyas & Lanterns', hi: 'दीपावली आँगन, दीये और लालटेन' },
@@ -347,7 +347,7 @@ const RAW_EXPERIENCES = [
     badge: '🌙 KARWA CHAUTH',
     occasions: ['festivals', 'anniversary', 'valentines'],
     primaryTemplate: 'karwa-chauth-moon',
-    cover: '/assets/images/templates/celestial-moon.webp',
+    cover: '/assets/images/templates/karwa-chauth.webp',
     musicMood: 'sitar-ambient',
     palette: 'royal-rose',
     title: { en: 'Karwa Chauth: Moon, Chalni & Promises', hi: 'करवा चौथ: चाँद, छलनी और वचन' },
@@ -356,14 +356,14 @@ const RAW_EXPERIENCES = [
       hi: 'सुनहरी छलनी से चाँद देखें, 3 वचनों के दीये जलाएँ और दिल के लिफ़ाफ़े खोलें।',
     },
     bestFor: { en: 'Best for Husband, Wife & Partners', hi: 'पति-पत्नी और जीवनसाथी के लिए' },
-    chapters: ['karwa-chauth-moon', 'celestial-moon', 'open-when', 'digital-bouquet', 'museum-of-us', 'letter'],
+    chapters: ['karwa-chauth-moon', 'open-when', 'digital-bouquet', 'museum-of-us', 'loveflix', 'letter'],
   },
   {
     id: 'rakhi-shagun-pack',
     badge: '🎀 RAKHI SPECIAL',
     occasions: ['siblings', 'festivals'],
     primaryTemplate: 'rakhi-bond',
-    cover: '/assets/images/templates/mystery-box.webp',
+    cover: '/assets/images/templates/rakhi-bond.webp',
     musicMood: 'celebratory-pop',
     palette: 'sunset-peach',
     title: { en: 'Rakhi Knot, Roast & Shagun Pack', hi: 'राखी, मस्ती और शगुन कूपन' },
@@ -379,7 +379,7 @@ const RAW_EXPERIENCES = [
     badge: '💒 ROYAL SHAADI',
     occasions: ['wedding', 'anniversary'],
     primaryTemplate: 'shaadi-invite',
-    cover: '/assets/images/templates/letter.webp',
+    cover: '/assets/images/templates/shaadi-invite.webp',
     musicMood: 'shehnai-wedding',
     palette: 'midnight-gold',
     title: { en: 'Royal Wedding, Haldi & Sangeet Invite', hi: 'शाही शादी, हल्दी और संगीत आमंत्रण' },
@@ -395,7 +395,7 @@ const RAW_EXPERIENCES = [
     badge: '🎨 HOLI SPECIAL',
     occasions: ['festivals', 'friendship'],
     primaryTemplate: 'holi-splash',
-    cover: '/assets/images/templates/pop-balloons.webp',
+    cover: '/assets/images/templates/holi-splash.webp',
     musicMood: 'festive-dhol',
     palette: 'sunset-peach',
     title: { en: 'Holi Gulal Splash & Memories', hi: 'होली गुलाल रंग और यादें' },
@@ -411,7 +411,7 @@ const RAW_EXPERIENCES = [
     badge: '📰 MAGAZINE',
     occasions: ['anniversary', 'valentines', 'birthday', 'farewell'],
     primaryTemplate: 'our-edition',
-    cover: '/assets/images/templates/museum-of-us.webp',
+    cover: '/assets/images/templates/our-edition.webp',
     musicMood: 'dreamy-orchestral',
     palette: 'royal-rose',
     title: { en: 'Our Edition: Collector’s Magazine & Vault', hi: 'हमारा कलेक्टर मैगज़ीन और वॉल्ट' },
@@ -427,7 +427,7 @@ const RAW_EXPERIENCES = [
     badge: '✉️ OPEN WHEN',
     occasions: ['miss-you', 'valentines', 'mothers-day', 'fathers-day', 'get-well', 'just-because'],
     primaryTemplate: 'open-when',
-    cover: '/assets/images/templates/rain-apology.webp',
+    cover: '/assets/images/templates/open-when.webp',
     musicMood: 'bansuri-flute',
     palette: 'lavender-sky',
     title: { en: 'Open When… Letters Care Box', hi: 'जब याद आए… दिल के लिफ़ाफ़े' },
@@ -458,9 +458,13 @@ export function getExperienceById(id) {
 
 export function getExperiencesForOccasion(occasionId) {
   const list = EXPERIENCES.filter((e) => e.occasions.includes(occasionId));
-  return list.length ? list : EXPERIENCES.slice(0, 6);
+  if (!list.length) return EXPERIENCES.slice(0, 6);
+  // Priority: 0 = primary occasion, 1 = non-New-Year secondary (keeps Rakhi with Diwali/Karwa/Holi), 2 = New Year cross-list
+  const rank = (e) => (e.occasions[0] === occasionId ? 0 : e.occasions[0] === 'new-year' ? 2 : 1);
+  return list.slice().sort((a, b) => rank(a) - rank(b));
 }
 
 export function getFeaturedNewYearExperiences() {
-  return EXPERIENCES.filter((e) => e.occasions.includes('new-year'));
+  // Strictly pure New Year 2027 stories — zero Diwali bleed!
+  return EXPERIENCES.filter((e) => e.occasions[0] === 'new-year');
 }

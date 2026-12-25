@@ -3,10 +3,10 @@
  * Renders all 20 searchable occasions with live chapter counts & prices.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=7.0';
-import * as UI from '/assets/js/core/ui.js?v=7.0';
-import { OCCASIONS } from '/assets/js/lib/registry.js?v=7.0';
-import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=7.0';
+import I18n from '/assets/js/core/i18n.js?v=8.0';
+import * as UI from '/assets/js/core/ui.js?v=8.0';
+import { OCCASIONS } from '/assets/js/lib/registry.js?v=8.0';
+import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=8.0';
 
 let searchTerm = '';
 
@@ -32,7 +32,31 @@ async function init() {
   }
 }
 
+function applyPageLang() {
+  const hi = I18n.getLang() === 'hi';
+  document.documentElement.lang = hi ? 'hi' : 'en';
+  const h1 = document.querySelector('.cr-head h1');
+  const p = document.querySelector('.cr-head p');
+  const step = document.querySelector('.cr-steps');
+  const srch = document.getElementById('occ-search');
+  if (h1) h1.innerHTML = hi ? 'हम किस चीज़ का <em>जश्न मनाएँ?</em>' : 'What are we <em>celebrating?</em>';
+  if (p) p.textContent = hi ? 'हर अवसर के लिए 4 से 10 अध्यायों की ख़ास कहानियाँ और अपना संगीत।' : 'Every occasion unlocks custom 4-to-10-chapter stories with its own personalized music soundtrack.';
+  if (step) step.textContent = hi ? '● चरण 1 / 3 · 20 अवसर' : '● Step 1 of 3 · 20 Occasions';
+  if (srch) srch.placeholder = hi ? '20 अवसर खोजें…' : 'Search 20 occasions…';
+  const nyStrong = document.querySelector('.cr-ny-banner strong');
+  const nySpan = document.querySelector('.cr-ny-banner div span');
+  const nyBtn = document.querySelector('.cr-ny-banner .ws-btn');
+  if (nyStrong) nyStrong.textContent = hi ? '🎆 नया साल 2027 फ़ीचर्ड कलेक्शन' : '🎆 New Year 2027 Featured Collection';
+  if (nySpan) {
+    nySpan.innerHTML = hi
+      ? 'मिडनाइट फ़ायरवर्क्स ग्रैंड (10 अध्याय), 2026 रैप्ड (7 अध्याय) और आकाश लालटेन (5 अध्याय) — <b>NY2027</b> कोड से 20% छूट!'
+      : 'Midnight Fireworks Grand (10 Chapters), 2026 Wrapped (7 Ch) &amp; Sky Lanterns (5 Ch) — use code <b>NY2027</b> for 20% OFF!';
+  }
+  if (nyBtn) nyBtn.textContent = hi ? '2027 देखें →' : 'Explore 2027 →';
+}
+
 function renderOccasions() {
+  applyPageLang();
   const grid = document.getElementById('occasion-grid');
   if (!grid) return;
   const lang = I18n.getLang();

@@ -7,7 +7,7 @@ const COPY = {
   en: {
     eyebrow: 'Make a secret wish',
     hint: 'Write one wish you want to come true — then send it soaring into the sky.',
-    placeholder: 'e.g. Health, joy & a trip to Japan…',
+    placeholder: 'e.g. Endless laughter, peace & bright days…',
     release: '🏮 Release lantern',
     sent: 'Your wish is drifting among the stars ✨',
     again: 'Release another',

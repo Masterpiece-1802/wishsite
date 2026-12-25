@@ -1,6 +1,6 @@
 // =========================================================
 // Step 24 — public/assets/js/lib/registry.js
-// Single source of truth: 20 occasions, 18 relationships, 10 soundtracks & 24 LIVE chapter templates.
+// Single source of truth: 20 occasions, 18 relationships, 16 studio soundtracks & 31 LIVE chapter templates.
 // Developed by Rupraj (rupraj.co.in) — surpassing all 9 competitors combined.
 // =========================================================
 
@@ -78,7 +78,7 @@ export const MUSIC_MOODS = [
 ];
 
 // ---------------------------------------------------------
-// ALL 24 LIVE INTERACTIVE TEMPLATES
+// ALL 31 LIVE INTERACTIVE TEMPLATES
 // ---------------------------------------------------------
 export const TEMPLATES = [
   // === TIER 1: BASIC (₹49, 5 photos) ===

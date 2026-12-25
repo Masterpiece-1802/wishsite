@@ -5,16 +5,17 @@
  * Experiences gallery, casino-grade SVG Spin & Win wheel, and EN/HI bilingual toggle.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=7.0';
-import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=7.0';
-import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=7.0';
-import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=7.0';
-import { EXPERIENCES, getFeaturedNewYearExperiences } from '/assets/js/lib/experiences.js?v=7.0';
+import I18n from '/assets/js/core/i18n.js?v=8.0';
+import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=8.0';
+import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=8.0';
+import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=8.0';
+import { EXPERIENCES, getFeaturedNewYearExperiences } from '/assets/js/lib/experiences.js?v=8.0';
 
 let activeTier = 'all';
 let searchQuery = '';
 let heroName = 'Ananya';
 let activePreview = 'ny2027';
+let showAllMobile = false;
 
 const esc = (v) =>
   String(v == null ? '' : v)
@@ -150,7 +151,7 @@ function expCardHtml(exp, lang) {
         <div class="hv-story-trail">📖 ${emojis}${more}</div>
         <div class="hv-card__btns">
           <a href="${buildHref}" class="ws-btn ws-btn--gold">${lang === 'hi' ? 'कहानी बनाएँ →' : 'Build Story →'}</a>
-          <a href="/e/demo-${encodeURIComponent(exp.primaryTemplate)}" class="ws-btn ws-btn--glass">${lang === 'hi' ? 'डेमो' : 'Demo'}</a>
+          <a href="/e/demo-${encodeURIComponent(exp.primaryTemplate)}?exp=${encodeURIComponent(exp.id)}" class="ws-btn ws-btn--glass">${lang === 'hi' ? 'डेमो' : 'Demo'}</a>
         </div>
       </div>
     </article>
@@ -198,8 +199,78 @@ function renderExperiences() {
     return;
   }
 
-  grid.innerHTML = filtered.map((e) => expCardHtml(e, lang)).join('');
+  const isMobile = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+  const shouldCap = isMobile && !showAllMobile && !q && activeTier === 'all' && filtered.length > 6;
+  const visible = shouldCap ? filtered.slice(0, 6) : filtered;
+
+  grid.innerHTML = visible.map((e) => expCardHtml(e, lang)).join('');
+  if (shouldCap) {
+    const more = document.createElement('div');
+    more.style.cssText = 'grid-column:1/-1;text-align:center;margin-top:8px';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ws-btn ws-btn--glass';
+    btn.textContent = lang === 'hi' ? `सभी ${filtered.length} कहानियाँ देखें ↓` : `Show all ${filtered.length} stories ↓`;
+    btn.addEventListener('click', () => { showAllMobile = true; renderExperiences(); });
+    more.appendChild(btn);
+    grid.appendChild(more);
+  }
   initCardTilt('.hv-card.ws-tilt');
+}
+
+/* ---------- 5b. FULL BILINGUAL STATIC COPY SYNC (Fixes हिं toggle!) ---------- */
+function applyHomeLang() {
+  const hi = I18n.getLang() === 'hi';
+  document.documentElement.lang = hi ? 'hi' : 'en';
+  const setHtml = (sel, val) => { const el = document.querySelector(sel); if (el) el.innerHTML = val; };
+  const setText = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
+
+  setHtml('.hv-hero h1', hi
+    ? 'सिर्फ़ मैसेज नहीं।<br />एक <em>यादगार पल</em> भेजें जो हमेशा रहे।'
+    : 'Don’t send a text.<br />Send a <em>moment</em> they’ll replay forever.');
+  setHtml('.hv-hero__sub', hi
+    ? '<strong>अवसर और रिश्ते</strong> के हिसाब से सजी 4 से 10 इंटरैक्टिव अध्यायों की कहानियाँ — ख़ास संगीत, वॉइस नोट और वैक्स-सील ओपनिंग के साथ। मुफ़्त प्रीव्यू। स्थायी लिंक ₹49–₹199।'
+    : 'Handcrafted multi-chapter stories tailored by <strong>occasion &amp; relationship</strong> — 4 to 10 interactive chapters per link with occasion-matched music, voice notes &amp; wax-seal opening. Free preview. Permanent link ₹49–₹199.');
+  setHtml('.hv-ny-head h2', hi
+    ? '<em>2027</em> का स्वागत ऐसी कहानी से करें जो हमेशा याद रहे'
+    : 'Welcome <em>2027</em> with a story they’ll keep forever');
+  setHtml('#occasions .hv-head h2', hi
+    ? '20 अवसर — हर एक की अपनी <em>कहानी और धुन</em>'
+    : '20 moments — each with its own <em>story &amp; soundtrack</em>');
+  setHtml('#experiences .hv-head h2', hi
+    ? 'सिर्फ़ कार्ड नहीं, हर <em>अवसर के लिए पूरी कहानी</em>'
+    : 'Crafted for the <em>occasion</em>, not one-off tricks');
+  setHtml('#pricing .hv-head h2', hi
+    ? 'ज़्यादा अध्याय। <em>बड़ी और ख़ास कहानी।</em>'
+    : 'More chapters. <em>Bigger story.</em>');
+  setHtml('#faq .hv-head h2', hi
+    ? 'आपके हर सवाल का <em>जवाब</em>'
+    : 'Everything you <em>want to know</em>');
+  setHtml('#features .hv-head h2', hi
+    ? 'वे फ़ीचर जिनके लिए बाक़ी <em>एक्स्ट्रा चार्ज</em> करते हैं'
+    : 'Features competitors <em>charge extra</em> for');
+  setHtml('.hv-wa-grid h2', hi
+    ? '<em>WhatsApp</em> के अंदर भी दिखता है बेहद ख़ास'
+    : 'Looks unforgettable inside <em>WhatsApp</em>');
+  setHtml('#compare .hv-head h2', hi
+    ? 'क्यों <em>WishSite</em> सबसे आगे है'
+    : 'Why <em>WishSite</em> leads the category');
+  setHtml('.hv-cta h2', hi
+    ? 'उनका दिल <em>एक पल को थम</em> जाएगा।'
+    : 'Make their heart <em>stop scrolling.</em>');
+  setText('.hv-cta p', hi
+    ? '26 मल्टी-चैप्टर कहानियाँ (31 लाइव इंटरैक्टिव अध्याय)। 2 मिनट में मुफ़्त प्रीव्यू। एक बार भुगतान ₹49–₹199 — लिंक हमेशा के लिए।'
+    : '26 multi-chapter stories (31 live interactive chapters). Free preview in 2 minutes. One-time payment ₹49–₹199 — kept forever.');
+  setText('.hv-cta a', hi ? 'अभी WishSite बनाएँ →' : 'Create a WishSite now →');
+
+  const heroInp = document.getElementById('hero-name-inp');
+  if (heroInp) heroInp.placeholder = hi ? 'उनका नाम लिखें (अनन्या, माँ)…' : 'Type their name (Ananya, Maa)…';
+  const tplInp = document.getElementById('tplSearch');
+  if (tplInp) tplInp.placeholder = hi ? 'खोजें… (दिवाली, नया साल, जन्मदिन, माफ़ी, शादी)' : 'Search… (diwali, new year, birthday, sorry, wedding)';
+  const acts = document.querySelectorAll('.hv-actions a');
+  if (acts[0]) acts[0].textContent = hi ? '🎆 नया साल 2027 कहानियाँ' : '🎆 New Year 2027 Stories';
+  if (acts[1]) acts[1].textContent = hi ? 'सभी कहानियाँ देखें' : 'Browse Experiences';
+  setText('#spin-fab', hi ? '🎁 25% तक छूट' : '🎁 Win up to 25% OFF');
 }
 
 /* ---------- 6. BOOT ---------- */
@@ -226,7 +297,17 @@ function wireControls() {
   if (searchInp) {
     searchInp.addEventListener('input', () => { searchQuery = searchInp.value; renderExperiences(); });
   }
+  const spinWrap = document.getElementById('spin-fab-wrap');
+  if (spinWrap) {
+    const syncFab = () => {
+      spinWrap.classList.toggle('is-scroll-ready', window.scrollY > 140);
+    };
+    syncFab();
+    window.addEventListener('scroll', syncFab, { passive: true });
+  }
   I18n.onChange(() => {
+    applyHomeLang();
+    renderHeroPhone();
     renderNewYearSpotlight();
     renderOccasions();
     renderExperiences();
@@ -235,6 +316,7 @@ function wireControls() {
 
 async function init() {
   await I18n.init();
+  applyHomeLang();
   initStardustCanvas('hero-stardust');
   startNewYearCountdown();
   renderHeroPhone();

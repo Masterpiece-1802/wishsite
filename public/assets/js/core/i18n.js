@@ -88,10 +88,23 @@ function detectLang() {
  * @param {string} lang
  * @returns {Promise<object>}
  */
+const LOCALE_CACHE_PREFIX = 'wishsite-locale-v8:';
+
 async function fetchDict(lang) {
   if (dictCache.has(lang)) return dictCache.get(lang);
 
-  const res = await fetch(`${LOCALES_BASE}/${lang}.json`, {
+  try {
+    const cached = window.sessionStorage.getItem(`${LOCALE_CACHE_PREFIX}${lang}`);
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (parsed && typeof parsed === 'object') {
+        dictCache.set(lang, parsed);
+        return parsed;
+      }
+    }
+  } catch (_) {}
+
+  const res = await fetch(`${LOCALES_BASE}/${lang}.json?v=8.0`, {
     headers: { Accept: 'application/json' },
   });
 
@@ -105,6 +118,9 @@ async function fetchDict(lang) {
   }
 
   dictCache.set(lang, json);
+  try {
+    window.sessionStorage.setItem(`${LOCALE_CACHE_PREFIX}${lang}`, JSON.stringify(json));
+  } catch (_) {}
   return json;
 }
 

@@ -1,12 +1,12 @@
 /**
- * WishSite v5 — public/assets/js/pages/template.js
+ * WishSite v8 — public/assets/js/pages/template.js
  * Renders occasion-wise curated Story Experiences (4–10 chapters, ₹49–₹199) at the top
- * of /create/:occasion, with an expandable 24-scene custom-build section below.
+ * of /create/:occasion, with an expandable 31-scene custom-build section below.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=7.0';
-import * as UI from '/assets/js/core/ui.js?v=7.0';
-import { initCardTilt } from '/assets/js/core/motion.js?v=7.0';
+import I18n from '/assets/js/core/i18n.js?v=8.0';
+import * as UI from '/assets/js/core/ui.js?v=8.0';
+import { initCardTilt } from '/assets/js/core/motion.js?v=8.0';
 import {
   TEMPLATES,
   MUSIC_MOODS,
@@ -14,9 +14,9 @@ import {
   getTemplateById,
   getRecommendedMusicForOccasion,
   formatPrice,
-} from '/assets/js/lib/registry.js?v=7.0';
-import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=7.0';
-import { renderCardMedia } from '/assets/js/lib/card-previews.js?v=7.0';
+} from '/assets/js/lib/registry.js?v=8.0';
+import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=8.0';
+import { renderCardMedia } from '/assets/js/lib/card-previews.js?v=8.0';
 
 const esc = (v) =>
   String(v == null ? '' : v)
@@ -70,7 +70,7 @@ function experienceCardHtml(exp, occasionId, lang) {
         <div class="hv-story-trail">📖 ${emojis}${more}</div>
         <div class="hv-card__btns">
           <a href="${buildHref}" class="ws-btn ws-btn--gold">${lang === 'hi' ? 'कहानी बनाएँ →' : 'Build Story →'}</a>
-          <a href="/e/demo-${encodeURIComponent(exp.primaryTemplate)}" target="_blank" rel="noopener" class="ws-btn ws-btn--glass">${lang === 'hi' ? 'डेमो' : 'Demo'}</a>
+          <a href="/e/demo-${encodeURIComponent(exp.primaryTemplate)}?exp=${encodeURIComponent(exp.id)}" target="_blank" rel="noopener" class="ws-btn ws-btn--glass">${lang === 'hi' ? 'डेमो' : 'Demo'}</a>
         </div>
       </div>
     </article>
@@ -106,6 +106,26 @@ function sceneCardHtml(tpl, occasionId, lang) {
   `;
 }
 
+function applyChooserLang(lang) {
+  const isHi = lang === 'hi';
+  const back = document.querySelector('.ch-back');
+  if (back) back.textContent = isHi ? '← सभी 20 अवसर' : '← All 20 occasions';
+  const step = document.getElementById('step-label');
+  if (step) step.textContent = isHi ? 'चरण 2 / 3 · चुनी हुई स्टोरी कहानियाँ' : 'Step 2 of 3 · Curated Story Experiences';
+  const sub = document.getElementById('page-sub');
+  if (sub) {
+    sub.textContent = isHi
+      ? 'अपनी कहानी की लंबाई चुनें (4 से 10 अध्याय · ₹49 से ₹199)। अगले चरण में आप हर अध्याय बदल सकते हैं!'
+      : 'Choose your story length (4 to 10 chapters · ₹49 to ₹199). You can customize every chapter in the next step!';
+  }
+  const other = document.getElementById('other-heading');
+  if (other) {
+    other.textContent = isHi
+      ? `या किसी एक दृश्य से शुरू कर अपनी कहानी बनाएँ (${TEMPLATES.length} दृश्य) ▾`
+      : `Or start from a single scene & build your own sequence (${TEMPLATES.length} scenes) ▾`;
+  }
+}
+
 function loadAndRender() {
   const occasionId = getOccasionId();
   const occasion = getOccasionById(occasionId);
@@ -116,6 +136,8 @@ function loadAndRender() {
   const titleEl = document.getElementById('page-title');
   const musicBadge = document.getElementById('music-badge');
   const lang = I18n.getLang();
+
+  applyChooserLang(lang);
 
   if (!occasion) {
     titleEl.textContent = I18n.t('errors.notFound');
@@ -132,7 +154,7 @@ function loadAndRender() {
   const recMusicId = getRecommendedMusicForOccasion(occasionId);
   const recMusic = MUSIC_MOODS.find((m) => m.id === recMusicId);
   if (musicBadge && recMusic) {
-    musicBadge.textContent = `Auto-matched soundtrack: ${recMusic.label[lang] || recMusic.label.en}`;
+    musicBadge.textContent = `${lang === 'hi' ? 'अवसर के अनुसार संगीत' : 'Auto-matched soundtrack'}: ${recMusic.label[lang] || recMusic.label.en}`;
     musicBadge.hidden = false;
   }
 

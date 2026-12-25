@@ -3,7 +3,7 @@
  * Bilingual offline demo datasets for ALL 24 WishSite interactive templates.
  */
 
-import { getTemplateById } from '/assets/js/lib/registry.js';
+import { getTemplateById } from '/assets/js/lib/registry.js?v=8.0';
 
 export function svgPhoto({ emoji, from, to, label, year = '' }) {
   const safeLabel = String(label || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -120,11 +120,6 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
       specialDate: '2022-02-14',
       subtitle: hi ? 'जब हमारी कहानी शुरू हुई' : 'Since the day our stars aligned',
     };
-  } else if (tpl.id === 'museum-of-us') {
-    base.title = hi ? 'हमारा 3D म्यूज़ियम' : 'The Museum of Us';
-    base.custom = {
-      subtitle: hi ? 'प्यार और यादों की विशेष प्रदर्शनी' : 'Private Exhibition • Curated with Love',
-    };
   } else if (tpl.id === 'photo-jigsaw') {
     base.title = hi ? 'हमारी याद सुलझाओ' : 'Unlock Our Memory';
   } else if (tpl.id === 'friendship-contract') {
@@ -218,21 +213,82 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
   } else if (tpl.id === 'balloon-release') {
     base.title = hi ? 'एक विश आकाश में छोड़ें' : 'Release a Wish Into the Sky';
   } else if (tpl.id === 'diwali-diyas') {
+    base.occasion = 'festivals';
+    base.musicMood = 'festive-dhol';
     base.title = hi ? 'शुभ दीपावली, आरव!' : 'Happy Diwali, Aarav!';
+    base.senderName = hi ? 'परिवार' : 'Family';
+    base.message = hi
+      ? 'दीयों की रौशनी, रंगोली के रंग और अपनों का प्यार — यह दीपावली आपके घर ख़ुशियाँ, सेहत और समृद्धि लेकर आए। शुभ दीपावली! 🪔'
+      : 'May every diya glow brighter than yesterday, filling your home with warmth, peace, prosperity, and endless laughter. Happy Diwali to you and your loved ones! 🪔✨';
+    base.photos = [
+      { url: '/assets/images/templates/diwali-diyas.webp', caption: hi ? 'रोशन आँगन' : 'The Courtyard of Lights', year: '2026' },
+      { url: '/assets/images/templates/balloon-release.webp', caption: hi ? 'आकाश लालटेन' : 'Sky Lantern Wishes', year: '2026' },
+      { url: '/assets/images/templates/countdown-reveal.webp', caption: hi ? 'जश्न की रात' : 'Festive Fireworks', year: '2026' },
+    ];
   } else if (tpl.id === 'karwa-chauth-moon') {
+    base.occasion = 'festivals';
+    base.musicMood = 'sitar-ambient';
     base.title = hi ? 'चाँद की रोशनी में, आरव' : 'Under the Moon, Aarav';
+    base.photos = [
+      { url: '/assets/images/templates/karwa-chauth.webp', caption: hi ? 'चाँद और छलनी' : 'Sighting the Moon Together', year: '2026' },
+      { url: '/assets/images/templates/digital-bouquet.webp', caption: hi ? 'प्यार के फूल' : 'Blooms & Sacred Vows', year: '2026' },
+      { url: '/assets/images/templates/celestial-moon.webp', caption: hi ? 'हमारा चाँद' : 'Always Under One Sky', year: '2026' },
+    ];
   } else if (tpl.id === 'rakhi-bond') {
+    base.occasion = 'siblings';
+    base.musicMood = 'celebratory-pop';
     base.title = hi ? 'हैप्पी राखी, आरव!' : 'Happy Rakhi, Aarav!';
     base.custom = { subtitle: hi ? '₹501 शगुन + एक डिनर ट्रीट!' : 'Redeem for ₹501 Shagun + Dinner Treat!' };
+    base.photos = [
+      { url: '/assets/images/templates/rakhi-bond.webp', caption: hi ? 'पवित्र बंधन' : 'Forever Partners in Crime', year: '2026' },
+      { url: '/assets/images/templates/memory-lane.webp', caption: hi ? 'बचपन की यादें' : 'Childhood Memories', year: '2025' },
+    ];
   } else if (tpl.id === 'shaadi-invite') {
+    base.occasion = 'wedding';
+    base.musicMood = 'shehnai-wedding';
     base.title = hi ? 'आरव और प्रिया का शुभ विवाह' : 'Celebrating Aarav & Priya';
-    base.custom = { specialDate: 'February 14, 2027 · Udaipur' };
+    base.custom = { specialDate: 'February 14, 2027 · Udaipur', venueMapUrl: 'https://maps.google.com/?q=Udaipur+Rajasthan' };
+    base.photos = [
+      { url: '/assets/images/templates/shaadi-invite.webp', caption: hi ? 'शुभ आमंत्रण' : 'The Royal Celebration', year: '2027' },
+      { url: '/assets/images/templates/digital-bouquet.webp', caption: hi ? 'वरमाला' : 'Floral Blessings', year: '2027' },
+      { url: '/assets/images/templates/letter.webp', caption: hi ? 'स्नेह निमंत्रण' : 'With Family Blessings', year: '2027' },
+    ];
   } else if (tpl.id === 'holi-splash') {
+    base.occasion = 'festivals';
+    base.musicMood = 'festive-dhol';
     base.title = hi ? 'होली है! मुबारक आरव' : 'Happy Holi, Aarav!';
+    base.photos = [
+      { url: '/assets/images/templates/holi-splash.webp', caption: hi ? 'रंगों की बौछार' : 'Splash of Joy', year: '2026' },
+    ];
   } else if (tpl.id === 'our-edition') {
+    base.occasion = 'anniversary';
+    base.musicMood = 'dreamy-orchestral';
     base.title = hi ? 'आरव: द स्पेशल इश्यू' : 'THE AARAV ISSUE';
+    base.photos = [
+      { url: '/assets/images/templates/our-edition.webp', caption: hi ? 'कवर स्टोरी' : 'Cover Story', year: '2026' },
+      { url: '/assets/images/templates/digital-bouquet.webp', caption: hi ? 'प्यार भरा गुलदस्ता' : 'A Quiet Bloom', year: '2025' },
+      { url: '/assets/images/templates/loveflix.webp', caption: hi ? 'सिनेमा की शाम' : 'Premiere Night', year: '2024' },
+      { url: '/assets/images/templates/celestial-moon.webp', caption: hi ? 'तारों के नीचे' : 'Under the Stars', year: '2023' },
+      { url: '/assets/images/templates/letter.webp', caption: hi ? 'अंतिम पन्ना' : 'Closing Note', year: '2026' },
+    ];
   } else if (tpl.id === 'open-when') {
+    base.occasion = 'miss-you';
+    base.musicMood = 'bansuri-flute';
     base.title = hi ? 'जब भी याद आए, खोलना' : 'Open When… For Aarav';
+    base.photos = [
+      { url: '/assets/images/templates/open-when.webp', caption: hi ? 'सीलबंद लिफ़ाफ़े' : 'Sealed With Love', year: '2026' },
+      { url: '/assets/images/templates/digital-bouquet.webp', caption: hi ? 'जब याद आए' : 'When You Miss Me', year: '2026' },
+      { url: '/assets/images/templates/rain-apology.webp', caption: hi ? 'जब दिन कठिन हो' : 'After a Hard Day', year: '2026' },
+      { url: '/assets/images/templates/celestial-moon.webp', caption: hi ? 'जब हौसला चाहिए' : 'When You Need Belief', year: '2026' },
+    ];
+  } else if (tpl.id === 'museum-of-us') {
+    base.title = hi ? 'हमारा 3D म्यूज़ियम' : 'The Museum of Us';
+    base.photos = [
+      { url: '/assets/images/templates/museum-of-us.webp', caption: hi ? 'प्रदर्शनी कक्ष ०१' : 'The Night We First Met', year: '2022' },
+      { url: '/assets/images/templates/celestial-moon.webp', caption: hi ? 'उस रात का चाँद' : 'Under the Same Moon', year: '2023' },
+      { url: '/assets/images/templates/digital-bouquet.webp', caption: hi ? 'बिना वजह के फूल' : 'Just-Because Flowers', year: '2024' },
+      { url: '/assets/images/templates/memory-lane.webp', caption: hi ? 'हमारी यादों की गली' : 'Golden Hour Keepsakes', year: '2025' },
+    ];
   }
 
   return base;

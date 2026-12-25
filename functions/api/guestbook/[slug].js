@@ -3,7 +3,7 @@
  * GET/POST/DELETE /api/guestbook/:slug — Live wish wall API for Guestbook template.
  */
 
-import { jsonResponse, cleanText } from '../../../lib/server.js';
+import { jsonResponse, cleanText, checkRateLimit } from '../../../lib/server.js';
 
 const SLUG_RE = /^[a-zA-Z0-9_-]{1,64}$/;
 const ALLOWED_EMOJIS = new Set(['💝', '🎉', '🎂', '✨', '❤️', '🥳', '🌟', '🙏', '💐', '🎈', '🫶', '🔥']);
@@ -37,6 +37,9 @@ export async function onRequestGet(context) {
 
 export async function onRequestPost(context) {
   const { request, env, params } = context;
+  if (!(await checkRateLimit(request, 'guestbook', 12, 60))) {
+    return jsonResponse({ error: 'Too many wishes posted. Please wait a minute.' }, 429);
+  }
   const slug = String(params.slug || '').trim();
 
   if (!SLUG_RE.test(slug)) {
