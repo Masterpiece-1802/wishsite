@@ -28,6 +28,7 @@
 
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#0a0612" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=6.0" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -35,17 +36,53 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=5.0" />
-    <link rel="stylesheet" href="/assets/css/home-v3.css?v=5.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=6.0" />
+    <link rel="stylesheet" href="/assets/css/home-v3.css?v=6.0" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "WishSite",
-        "url": "https://wishsite.in/",
-        "logo": "https://wishsite.in/logo.png",
-        "parentOrganization": { "@type": "Organization", "name": "Rupraj", "url": "https://rupraj.co.in" }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "WishSite",
+            "url": "https://wishsite.in/",
+            "logo": "https://wishsite.in/logo.png",
+            "email": "ruprajtech@gmail.com",
+            "parentOrganization": { "@type": "Organization", "name": "Rupraj", "url": "https://rupraj.co.in" },
+            "contactPoint": { "@type": "ContactPoint", "email": "ruprajtech@gmail.com", "contactType": "customer support", "areaServed": "IN", "availableLanguage": ["English", "Hindi"] }
+          },
+          {
+            "@type": "WebSite",
+            "name": "WishSite",
+            "url": "https://wishsite.in/",
+            "description": "Multi-chapter interactive digital celebration websites across 20 occasions with personalized music, voice notes & permanent links.",
+            "inLanguage": ["en-IN", "hi-IN"]
+          },
+          {
+            "@type": "Product",
+            "name": "WishSite Multi-Chapter Interactive Story",
+            "brand": { "@type": "Brand", "name": "WishSite by Rupraj" },
+            "description": "Handcrafted 4-to-10-chapter interactive wish websites for New Year 2027, Birthdays, Anniversaries, Proposals, Apologies & more.",
+            "image": "https://wishsite.in/og-image.png",
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "INR",
+              "lowPrice": "49",
+              "highPrice": "199",
+              "offerCount": "4",
+              "availability": "https://schema.org/InStock"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              { "@type": "Question", "name": "How fast can I build a WishSite?", "acceptedAnswer": { "@type": "Answer", "text": "About 2 minutes. Pick an occasion & story length (4 to 10 chapters), personalize text & photos, preview free, and publish instantly." } },
+              { "@type": "Question", "name": "Does my link really stay active forever?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. WishSite links stay active permanently with no subscriptions or expiry fees." } },
+              { "@type": "Question", "name": "Is there any physical shipping?", "acceptedAnswer": { "@type": "Answer", "text": "No. WishSite is 100% digital with instant delivery after payment and zero shipping charges." } }
+            ]
+          }
+        ]
       }
     </script>
   </head>
@@ -56,12 +93,13 @@
     <header class="ws-nav" role="banner">
       <div class="ws-nav__inner">
         <a href="/" class="ws-brand" aria-label="WishSite home">
-          <img src="/logo.png" alt="WishSite" width="32" height="32" />
+          <img src="/assets/images/wishsite-mark.svg?v=6.0" alt="WishSite" width="34" height="34" />
           <span class="ws-brand-text">WishSite</span>
         </a>
         <nav class="ws-nav__links" aria-label="Primary">
+          <a href="/" class="is-current">Home</a>
           <a href="/create">Occasions</a>
-          <a href="/create/new-year" class="ws-nav-ny">🎆 New Year 2027</a>
+          <a href="/create/new-year" class="ws-nav-ny">🎆 NY 2027</a>
           <a href="#experiences">Experiences</a>
           <a href="/pricing">Pricing</a>
           <a href="/faq">FAQ</a>
@@ -443,7 +481,7 @@
         <div class="ws-footer__grid">
           <div class="ws-footer__brand">
             <a href="/" class="ws-brand" style="color:#fff8ee">
-              <img src="/logo.png" alt="WishSite" width="32" height="32" />
+              <img src="/assets/images/wishsite-mark.svg?v=6.0" alt="WishSite" width="34" height="34" />
               <span class="ws-brand-text">WishSite</span>
             </a>
             <p>A new way to celebrate with your important ones. Developed with craft in India by <a class="rupraj-link" href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj (rupraj.co.in)</a>.</p>
@@ -463,15 +501,16 @@
               <li><a href="/about">About WishSite</a></li>
               <li><a href="/contact">Contact support</a></li>
               <li><a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></li>
-              <li><a href="mailto:support@wishsite.in">support@wishsite.in</a></li>
+              <li><a href="mailto:ruprajtech@gmail.com">ruprajtech@gmail.com</a></li>
             </ul>
           </div>
           <div class="ws-footer__col">
-            <h4>Legal</h4>
+            <h4>Policies &amp; Legal</h4>
             <ul>
               <li><a href="/privacy">Privacy Policy</a></li>
               <li><a href="/terms">Terms &amp; Conditions</a></li>
-              <li><a href="/refund">Refund Policy</a></li>
+              <li><a href="/refund">Refund &amp; Cancellation</a></li>
+              <li><a href="/shipping">Shipping &amp; Delivery</a></li>
             </ul>
           </div>
         </div>
@@ -507,7 +546,7 @@
       </div>
     </div>
 
-    <script type="module" src="/assets/js/core/nav.js?v=5.0"></script>
-    <script type="module" src="/assets/js/pages/home.js?v=5.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=6.0"></script>
+    <script type="module" src="/assets/js/pages/home.js?v=6.0"></script>
   </body>
 </html>

@@ -7,16 +7,18 @@
 import I18n from '/assets/js/core/i18n.js?v=5.0';
 
 const LINKS = [
+  { href: '/', label: { en: 'Home', hi: 'होम' }, exact: true },
   { href: '/create', label: { en: 'Occasions', hi: 'अवसर' } },
-  { href: '/create/new-year', label: { en: '🎆 New Year 2027', hi: '🎆 नया साल 2027' }, accent: true },
+  { href: '/create/new-year', label: { en: '🎆 NY 2027', hi: '🎆 नया साल 2027' }, accent: true },
   { href: '/#experiences', label: { en: 'Experiences', hi: 'कहानियाँ' } },
   { href: '/pricing', label: { en: 'Pricing', hi: 'कीमत' } },
   { href: '/faq', label: { en: 'FAQ', hi: 'सवाल' } },
 ];
 
-function isActive(href) {
+function isActive(href, exact = false) {
   const path = window.location.pathname;
   if (href.startsWith('/#')) return false;
+  if (exact) return path === href;
   if (href === '/create' && path === '/create') return true;
   if (href !== '/create' && path.startsWith(href)) return true;
   return false;
@@ -37,11 +39,11 @@ function renderNav() {
   host.innerHTML = `
     <div class="ws-nav__inner">
       <a href="/" class="ws-brand" aria-label="WishSite home">
-        <img src="/logo.png" alt="WishSite" width="32" height="32" />
+        <img src="/assets/images/wishsite-mark.svg?v=6.0" alt="WishSite" width="34" height="34" />
         <span class="ws-brand-text">WishSite</span>
       </a>
       <nav class="ws-nav__links" aria-label="Primary navigation">
-        ${LINKS.map((l) => `<a href="${l.href}" class="${l.accent ? 'ws-nav-ny' : ''}${isActive(l.href) ? ' is-current' : ''}">${l.label[lang]}</a>`).join('')}
+        ${LINKS.map((l) => `<a href="${l.href}" class="${l.accent ? 'ws-nav-ny' : ''}${isActive(l.href, l.exact) ? ' is-current' : ''}">${l.label[lang]}</a>`).join('')}
       </nav>
       <div class="ws-nav__right">
         <div class="ws-lang-pill" role="group" aria-label="Language">
@@ -56,11 +58,11 @@ function renderNav() {
     </div>
     <div class="ws-drawer" id="ws-mobile-drawer" hidden>
       <nav class="ws-drawer__panel" aria-label="Mobile navigation">
-        <a href="/" class="ws-drawer__link">${lang === 'hi' ? '🏠 होम' : '🏠 Home'}</a>
-        ${LINKS.map((l) => `<a href="${l.href}" class="ws-drawer__link${l.accent ? ' is-ny' : ''}${isActive(l.href) ? ' is-current' : ''}">${l.label[lang]}</a>`).join('')}
+        ${LINKS.map((l) => `<a href="${l.href}" class="ws-drawer__link${l.accent ? ' is-ny' : ''}${isActive(l.href, l.exact) ? ' is-current' : ''}">${l.href === '/' ? (lang === 'hi' ? '🏠 होम' : '🏠 Home') : l.label[lang]}</a>`).join('')}
         <div class="ws-drawer__sep"></div>
         <a href="/about" class="ws-drawer__sub">${lang === 'hi' ? 'हमारे बारे में' : 'About'}</a>
         <a href="/contact" class="ws-drawer__sub">${lang === 'hi' ? 'संपर्क करें' : 'Contact Support'}</a>
+        <a href="/shipping" class="ws-drawer__sub">${lang === 'hi' ? 'डिलीवरी नीति' : 'Shipping & Delivery'}</a>
         <a href="/create" class="ws-btn ws-btn--rose ws-btn--full" style="margin-top:10px">${mobileCta}</a>
       </nav>
     </div>

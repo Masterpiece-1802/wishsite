@@ -1,52 +1,58 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
-    <!-- Step 23 — public/refund.html — Cancellation & Refund Policy (Razorpay ready) -->
+    <!-- WishSite v6 — public/refund.html — Razorpay-compliant Cancellation & Refund Policy -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Refund & Cancellation Policy — WishSite</title>
-    <meta name="description" content="WishSite cancellation and refund policy for digital wish websites developed by Rupraj." />
+    <title>Refund &amp; Cancellation Policy — WishSite</title>
+    <meta name="description" content="WishSite cancellation and refund policy for digital celebration websites operated by Rupraj." />
     <link rel="canonical" href="https://wishsite.in/refund" />
     <meta property="og:title" content="Refund & Cancellation Policy — WishSite" />
     <meta property="og:url" content="https://wishsite.in/refund" />
     <meta property="og:image" content="https://wishsite.in/og-image.png" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=6.0" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=5.0" />
-    <link rel="stylesheet" href="/assets/css/base.css?v=5.0" />
-    <link rel="stylesheet" href="/assets/css/shared.css?v=5.0" />
-    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=5.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=6.0" />
+    <link rel="stylesheet" href="/assets/css/base.css?v=6.0" />
+    <link rel="stylesheet" href="/assets/css/shared.css?v=6.0" />
+    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=6.0" />
   </head>
   <body style="display:flex;flex-direction:column;min-height:100vh">
-    <header class="site-header" role="banner">
-      <div class="container header-inner">
-        <a href="/" class="logo"><img src="/logo.png" alt="" width="28" height="28" style="border-radius:8px" /><span>WishSite</span></a>
-        <a href="/create" class="btn btn-primary btn-sm">Create</a>
-      </div>
-    </header>
+    <header class="ws-nav" role="banner"></header>
     <main class="static-page-main">
       <div class="container container-narrow">
         <div class="page-header">
-          <h1>Cancellation & Refund Policy</h1>
+          <h1>Cancellation &amp; Refund Policy</h1>
           <p>Last updated: December 2026</p>
         </div>
-        <article class="card stack" style="padding:clamp(22px,4vw,36px)">
-          <p>Every WishSite order is a personalised digital product delivered instantaneously after payment. You can preview your exact interactive wish free of charge before completing checkout.</p>
-          <h2 style="font-size:1.2rem">1. Published Orders</h2>
-          <p>Because published links are generated and hosted instantly upon payment confirmation, orders cannot be cancelled or refunded once successfully published. You can still edit text, captions, and photos via your private Manage link at no extra cost.</p>
-          <h2 style="font-size:1.2rem">2. Duplicate or Failed Payments</h2>
-          <p>If money was deducted from your account for a failed or duplicate payment, or if your live link failed to generate, please email <a href="mailto:support@wishsite.in">support@wishsite.in</a> with your Razorpay Payment ID. Approved refunds are processed back to the original payment method within <strong>5–7 business days</strong>.</p>
+        <article class="card stack" style="padding:clamp(22px,4vw,36px);line-height:1.7">
+          <p>WishSite (operated by <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a>) provides custom digital websites that are fully previewable for free before purchase and published instantaneously upon payment.</p>
+
+          <h3>Order Cancellation</h3>
+          <p>Because orders are provisioned and delivered digitally within seconds of payment confirmation, published orders cannot be cancelled once live. However, you may preview your full interactive story for <strong>free</strong> prior to checkout and edit wording/photos anytime afterward via your private Manage link.</p>
+
+          <h3>Eligible Refunds</h3>
+          <p>We gladly issue full refunds in the following situations:</p>
+          <ul style="padding-left:20px;list-style:disc;display:grid;gap:6px">
+            <li>Duplicate or accidental double payment for the same wish draft.</li>
+            <li>Payment was debited from your bank/UPI/card, but the live WishSite link failed to generate and our support team cannot resolve it.</li>
+            <li>Technical failure attributable to WishSite that prevents the published link from functioning.</li>
+          </ul>
+
+          <h3>Refund Timeline &amp; Process</h3>
+          <p>To request a refund, please email <a href="mailto:ruprajtech@gmail.com">ruprajtech@gmail.com</a> within <strong>7 days of purchase</strong> with your Razorpay Payment ID and Order ID. Approved refunds are processed back to your original payment method (UPI, card, or net banking) within <strong>5–7 business days</strong>.</p>
+
+          <p style="margin-top:8px"><a href="/shipping">Shipping &amp; Delivery</a> · <a href="/terms">Terms &amp; Conditions</a> · <a href="/privacy">Privacy Policy</a> · <a href="/contact">Contact Us</a></p>
         </article>
       </div>
     </main>
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p class="footer-copy">© <span id="yr">2026</span> WishSite · Developed by <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></p>
-        <nav class="footer-nav"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></nav>
+    <footer class="ws-footer">
+      <div class="ws-container ws-footer__bottom" style="border-top:0;padding-top:0">
+        <span>© 2026 WishSite · Developed by <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></span>
+        <span><a href="mailto:ruprajtech@gmail.com">ruprajtech@gmail.com</a></span>
       </div>
     </footer>
-    <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
-    <script type="module" src="/assets/js/core/nav.js?v=5.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=6.0"></script>
   </body>
 </html>

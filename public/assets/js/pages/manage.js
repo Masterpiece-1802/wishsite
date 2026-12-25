@@ -40,7 +40,7 @@ const COPY = {
     delMsg: 'This link will immediately stop working. Are you sure?',
     deleted: 'Wish site deleted.',
     errTitle: 'Manage link not found',
-    errBody: 'Please check your saved bookmark link or contact support@wishsite.in.',
+    errBody: 'Please check your saved bookmark link or contact ruprajtech@gmail.com.',
   },
   hi: {
     heading: 'अपनी विश-साइट प्रबंधित करें',
@@ -72,7 +72,7 @@ const COPY = {
     delMsg: 'यह लिंक तुरंत बंद हो जाएगा। क्या आप पक्का चाहते हैं?',
     deleted: 'साइट हटा दी गई।',
     errTitle: 'मैनेज लिंक नहीं मिला',
-    errBody: 'कृपया अपना बुकमार्क किया लिंक जाँचें या support@wishsite.in पर संपर्क करें।',
+    errBody: 'कृपया अपना बुकमार्क किया लिंक जाँचें या ruprajtech@gmail.com पर संपर्क करें।',
   },
 };
 

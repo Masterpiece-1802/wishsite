@@ -1,6 +1,6 @@
 // =========================================================
 // Step 24 — public/assets/js/lib/registry.js
-// Single source of truth: 12 occasions, 14 relationships, and 24 LIVE interactive templates.
+// Single source of truth: 20 occasions, 18 relationships, 10 soundtracks & 24 LIVE chapter templates.
 // Developed by Rupraj (rupraj.co.in) — surpassing all 9 competitors combined.
 // =========================================================
 

@@ -200,15 +200,18 @@ ul, ol { list-style: none; }
   box-shadow: 0 12px 32px rgba(27, 14, 36, 0.08);
 }
 
-.ws-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.08rem; letter-spacing: -0.02em; }
+.ws-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.08rem; letter-spacing: -0.02em; flex-shrink: 0; }
 .ws-brand img {
-  width: 32px; height: 32px; border-radius: 10px;
-  border: 1.5px solid rgba(242, 193, 102, 0.58);
-  box-shadow: 0 4px 16px rgba(214, 22, 99, 0.35), 0 0 12px rgba(242, 193, 102, 0.2);
+  width: 34px; height: 34px; border-radius: 10px;
+  border: 0;
+  box-shadow: 0 4px 16px rgba(242, 193, 102, 0.28), 0 0 14px rgba(214, 22, 99, 0.24);
 }
-.ws-brand-text { font-family: var(--font-serif); font-weight: 700; font-size: 1.24rem; }
-
-.ws-nav__links { display: none; align-items: center; gap: 26px; }
+.ws-brand-text {
+  font-family: var(--font-serif); font-weight: 700; font-size: 1.24rem;
+  background: linear-gradient(135deg, #fff8ee 0%, #ffe7a8 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ws-nav__links { display: none; align-items: center; gap: 20px; }
 .ws-nav__links a { font-size: 0.88rem; font-weight: 600; opacity: 0.82; transition: opacity 0.2s, color 0.2s; }
 .ws-nav__links a:hover { opacity: 1; color: var(--gold); }
 .ws-nav--light .ws-nav__links a:hover { color: var(--rose); }

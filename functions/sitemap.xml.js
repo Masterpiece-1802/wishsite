@@ -17,9 +17,10 @@ export async function onRequestGet() {
     { loc: `${base}/faq`, priority: '0.7', changefreq: 'monthly' },
     { loc: `${base}/about`, priority: '0.6', changefreq: 'monthly' },
     { loc: `${base}/contact`, priority: '0.6', changefreq: 'monthly' },
-    { loc: `${base}/privacy`, priority: '0.3', changefreq: 'yearly' },
-    { loc: `${base}/terms`, priority: '0.3', changefreq: 'yearly' },
-    { loc: `${base}/refund`, priority: '0.3', changefreq: 'yearly' },
+    { loc: `${base}/privacy`, priority: '0.4', changefreq: 'yearly' },
+    { loc: `${base}/terms`, priority: '0.4', changefreq: 'yearly' },
+    { loc: `${base}/refund`, priority: '0.4', changefreq: 'yearly' },
+    { loc: `${base}/shipping`, priority: '0.4', changefreq: 'yearly' },
   ];
 
   for (const occ of OCCASIONS) {

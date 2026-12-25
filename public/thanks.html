@@ -8,14 +8,30 @@
     <meta name="robots" content="noindex, nofollow" />
 
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=6.0" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" href="/favicon.ico" />
 
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=5.0" />
-    <link rel="stylesheet" href="/assets/css/base.css?v=5.0" />
-    <link rel="stylesheet" href="/assets/css/shared.css?v=5.0" />
-    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=5.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=6.0" />
+    <link rel="stylesheet" href="/assets/css/base.css?v=6.0" />
+    <link rel="stylesheet" href="/assets/css/shared.css?v=6.0" />
+    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=6.0" />
+    <style>
+      .rc-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px dashed rgba(27,14,36,0.16); padding-bottom:12px; margin-bottom:12px; }
+      .rc-brand { display:flex; align-items:center; gap:10px; }
+      .rc-brand img { width:36px; height:36px; border-radius:10px; }
+      .rc-badge { padding:4px 10px; border-radius:999px; background:#dcfce7; color:#166534; font-size:0.7rem; font-weight:800; letter-spacing:0.08em; }
+      .rc-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; font-size:0.84rem; margin-bottom:12px; }
+      .rc-grid dt { color:#6b5778; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; }
+      .rc-grid dd { margin:2px 0 0; font-weight:700; word-break:break-all; }
+      .rc-total { display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1.5px solid #1b0e24; font-size:1.12rem; font-weight:800; }
+      .rc-note { font-size:0.74rem; color:#6b5778; line-height:1.5; margin:10px 0 14px; }
+      @media print {
+        header, footer, .no-print, #thanks-content > section:not(#receipt-card), #thanks-content > .thanks-hero, #thanks-content > div:last-child { display: none !important; }
+        body, .thanks-body, .thanks-wrap { background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+        #receipt-card { display: block !important; box-shadow: none !important; border: 1px solid #d4d4d8 !important; padding: 28px !important; }
+      }
+    </style>
     <style>
       .thanks-body {
         min-height: 100vh;
@@ -141,6 +157,38 @@
           </div>
         </section>
 
+        <!-- Official Printable Payment Receipt -->
+        <section class="thanks-card" id="receipt-card" hidden>
+          <div class="rc-head">
+            <div class="rc-brand">
+              <img src="/assets/images/wishsite-mark.svg?v=6.0" alt="WishSite" width="36" height="36" />
+              <div>
+                <strong style="font-family:'Fraunces',Georgia,serif;font-size:1.1rem;display:block">WishSite · Payment Receipt</strong>
+                <small style="color:#6b5778">Operated by Rupraj (rupraj.co.in)</small>
+              </div>
+            </div>
+            <span class="rc-badge" id="rc-status">PAID</span>
+          </div>
+          <dl class="rc-grid">
+            <div><dt>Receipt No.</dt><dd id="rc-no">—</dd></div>
+            <div><dt>Date</dt><dd id="rc-date">—</dd></div>
+            <div><dt>Razorpay Order ID</dt><dd id="rc-order">—</dd></div>
+            <div><dt>Payment ID</dt><dd id="rc-pay">—</dd></div>
+            <div><dt>Story Purchased</dt><dd id="rc-item">—</dd></div>
+            <div><dt>Recipient</dt><dd id="rc-recipient">—</dd></div>
+            <div><dt>Delivery</dt><dd>Instant Digital (₹0 Shipping)</dd></div>
+            <div><dt>Merchant Email</dt><dd>ruprajtech@gmail.com</dd></div>
+          </dl>
+          <div class="rc-total">
+            <span>Total Paid (INR)</span>
+            <span id="rc-amount">₹49.00</span>
+          </div>
+          <p class="rc-note" id="rc-note">Computer-generated digital receipt for WishSite services by Rupraj. Questions? Email ruprajtech@gmail.com.</p>
+          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-print-receipt" style="flex:1">🖨️ Print / Save Receipt PDF</button>
+          </div>
+        </section>
+
         <!-- Local Offline QR -->
         <section class="thanks-card" style="text-align:center">
           <p class="thanks-label" style="text-align:left" data-i18n="thanks.qrTitle">Scan or download QR</p>
@@ -156,7 +204,7 @@
 
       <div id="thanks-error" style="text-align:center;padding:60px 20px" hidden>
         <h1 style="font-size:1.5rem">Hmm, something’s missing.</h1>
-        <p style="margin:8px 0 20px">We couldn’t find the site link. If you just paid, please check your receipt email or contact support@wishsite.in.</p>
+        <p style="margin:8px 0 20px">We couldn’t find the site link. If you just paid, please check your receipt email or contact <a href="mailto:ruprajtech@gmail.com">ruprajtech@gmail.com</a>.</p>
         <a href="/" class="btn btn-primary">Go to WishSite</a>
       </div>
     </main>
@@ -243,10 +291,33 @@
           downloadQRPng(liveUrl, `wishsite-${slug}-qr.png`);
         });
 
+        // Load official payment receipt
+        try {
+          const rQs = token ? `?token=${encodeURIComponent(token)}` : '';
+          const rRes = await fetch(`/api/receipt/${encodeURIComponent(slug)}${rQs}`);
+          if (rRes.ok) {
+            const rJson = await rRes.json();
+            if (rJson.success && rJson.receipt) {
+              const rc = rJson.receipt;
+              document.getElementById('rc-no').textContent = rc.receiptNo;
+              document.getElementById('rc-date').textContent = new Date(rc.issuedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+              document.getElementById('rc-order').textContent = rc.orderId;
+              document.getElementById('rc-pay').textContent = rc.paymentId;
+              document.getElementById('rc-item').textContent = rc.itemName;
+              document.getElementById('rc-recipient').textContent = rc.recipientName;
+              document.getElementById('rc-amount').textContent = rc.amountFormatted;
+              document.getElementById('rc-status').textContent = rc.status;
+              document.getElementById('rc-note').textContent = rc.note;
+              document.getElementById('receipt-card').hidden = false;
+              document.getElementById('btn-print-receipt').addEventListener('click', () => window.print());
+            }
+          }
+        } catch (_) {}
+
         document.getElementById('thanks-content').hidden = false;
         FX.burstConfetti({ count: 70 });
       });
     </script>
-    <script type="module" src="/assets/js/core/nav.js?v=5.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=6.0"></script>
   </body>
 </html>

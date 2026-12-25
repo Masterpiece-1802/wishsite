@@ -1,54 +1,48 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
-    <!-- Step 23 — public/contact.html — Support & merchant contact details for Razorpay compliance -->
+    <!-- WishSite v6 — public/contact.html — Razorpay-compliant Merchant Contact Details -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Contact Us — WishSite</title>
-    <meta name="description" content="Contact WishSite (developed by Rupraj, rupraj.co.in) for order support, refund questions, or custom wishes." />
+    <meta name="description" content="Contact WishSite (developed and operated by Rupraj) for order support, receipts, refunds, or custom requests." />
     <link rel="canonical" href="https://wishsite.in/contact" />
     <meta property="og:title" content="Contact Us — WishSite" />
     <meta property="og:url" content="https://wishsite.in/contact" />
     <meta property="og:image" content="https://wishsite.in/og-image.png" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=6.0" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=5.0" />
-    <link rel="stylesheet" href="/assets/css/base.css?v=5.0" />
-    <link rel="stylesheet" href="/assets/css/shared.css?v=5.0" />
-    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=5.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=6.0" />
+    <link rel="stylesheet" href="/assets/css/base.css?v=6.0" />
+    <link rel="stylesheet" href="/assets/css/shared.css?v=6.0" />
+    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=6.0" />
   </head>
   <body style="display:flex;flex-direction:column;min-height:100vh">
-    <header class="site-header" role="banner">
-      <div class="container header-inner">
-        <a href="/" class="logo"><img src="/logo.png" alt="" width="28" height="28" style="border-radius:8px" /><span>WishSite</span></a>
-        <nav class="header-nav"><a href="/create" class="nav-link">Create</a><a href="/pricing" class="nav-link">Pricing</a><a href="/faq" class="nav-link">FAQ</a><a href="/about" class="nav-link">About</a></nav>
-        <a href="/create" class="btn btn-primary btn-sm">Create</a>
-      </div>
-    </header>
+    <header class="ws-nav" role="banner"></header>
     <main class="static-page-main">
       <div class="container container-narrow">
         <div class="page-header">
           <h1>Contact Us</h1>
-          <p>We’re happy to help with payments, wish edits, or any questions.</p>
+          <p>Fast support for payments, receipts, live wish edits, and refund questions.</p>
         </div>
-        <article class="card stack" style="padding:clamp(22px,4vw,36px)">
-          <p><strong>Developed &amp; Operated By:</strong> <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a> (rupraj.co.in)</p>
-          <p><strong>Brand / Platform:</strong> WishSite (wishsite.in)</p>
-          <p><strong>Email Support:</strong> <a href="mailto:support@wishsite.in">support@wishsite.in</a></p>
-          <p><strong>Support Hours:</strong> Monday – Saturday, 10:00 AM – 7:00 PM IST</p>
-          <p><strong>Response Time:</strong> Usually within 24 hours (faster for payment issues — please include your Razorpay Payment ID).</p>
-          <p class="text-sm text-muted">If your wish failed to publish after a successful payment, email your Payment ID and we will publish or refund it immediately.</p>
+        <article class="card stack" style="padding:clamp(22px,4vw,36px);line-height:1.7">
+          <p><strong>Business / Operating Entity:</strong> <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a> (Registered Indian MSME)</p>
+          <p><strong>Platform:</strong> WishSite (<code>https://wishsite.in</code>)</p>
+          <p><strong>Official Support Email:</strong> <a href="mailto:ruprajtech@gmail.com">ruprajtech@gmail.com</a></p>
+          <p><strong>Support Hours:</strong> Monday – Saturday, 10:00 AM – 7:00 PM IST (Response within 24–48 business hours)</p>
+          <p><strong>Country of Operation:</strong> India</p>
+          <p>When writing about a payment, refund, or edit issue, please include your <strong>WishSite link</strong> or <strong>Razorpay Payment ID</strong> so we can resolve it promptly.</p>
+          <p style="margin-top:8px"><a href="/shipping">Shipping &amp; Delivery</a> · <a href="/refund">Refund Policy</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms &amp; Conditions</a></p>
         </article>
       </div>
     </main>
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p class="footer-copy">© <span id="yr">2026</span> WishSite · Developed by <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></p>
-        <nav class="footer-nav"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refund</a><a href="/about">About</a></nav>
+    <footer class="ws-footer">
+      <div class="ws-container ws-footer__bottom" style="border-top:0;padding-top:0">
+        <span>© 2026 WishSite · Developed by <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></span>
+        <span><a href="mailto:ruprajtech@gmail.com">ruprajtech@gmail.com</a></span>
       </div>
     </footer>
-    <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
-    <script type="module" src="/assets/js/core/nav.js?v=5.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=6.0"></script>
   </body>
 </html>
