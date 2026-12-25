@@ -5,35 +5,47 @@
 // =========================================================
 
 export const OCCASIONS = [
-  { id: 'birthday',    emoji: '🎂', order: 1,  label: { en: 'Birthday',         hi: 'जन्मदिन' } },
-  { id: 'anniversary', emoji: '💍', order: 2,  label: { en: 'Anniversary',      hi: 'सालगिरह' } },
-  { id: 'proposal',    emoji: '💘', order: 3,  label: { en: 'Proposal / Ask',   hi: 'प्रपोज़ल' } },
-  { id: 'valentines',  emoji: '❤️', order: 4,  label: { en: "Valentine's Day",  hi: 'वैलेंटाइन डे' } },
-  { id: 'sorry',       emoji: '🥺', order: 5,  label: { en: 'Sorry / Apology',  hi: 'माफ़ी' } },
-  { id: 'friendship',  emoji: '🤝', order: 6,  label: { en: 'Best Friend',      hi: 'बेस्ट फ्रेंड' } },
-  { id: 'new-year',    emoji: '🎉', order: 7,  label: { en: 'New Year',         hi: 'नया साल' } },
-  { id: 'mothers-day', emoji: '🌷', order: 8,  label: { en: "Mother's Day",     hi: 'मातृ दिवस' } },
-  { id: 'fathers-day', emoji: '👔', order: 9,  label: { en: "Father's Day",     hi: 'पितृ दिवस' } },
-  { id: 'festivals',   emoji: '🪔', order: 10, label: { en: 'Festivals',        hi: 'त्योहार' } },
-  { id: 'miss-you',    emoji: '✈️', order: 11, label: { en: 'Long Distance',    hi: 'लॉन्ग डिस्टेंस' } },
-  { id: 'milestones',  emoji: '🧸', order: 12, label: { en: 'Baby & Kids',      hi: 'बच्चों के पल' } },
+  { id: 'new-year',    emoji: '🎆', order: 1,  featured: true, label: { en: 'New Year 2027',       hi: 'नया साल 2027' },     music: 'newyear-countdown' },
+  { id: 'birthday',    emoji: '🎂', order: 2,  label: { en: 'Birthday',              hi: 'जन्मदिन' },          music: 'birthday-sparkle' },
+  { id: 'anniversary', emoji: '💍', order: 3,  label: { en: 'Anniversary',           hi: 'सालगिरह' },           music: 'romantic-piano' },
+  { id: 'proposal',    emoji: '💘', order: 4,  label: { en: 'Proposal / Ask',        hi: 'प्रपोज़ल' },          music: 'romantic-piano' },
+  { id: 'valentines',  emoji: '❤️', order: 5,  label: { en: "Valentine's Day",       hi: 'वैलेंटाइन डे' },      music: 'romantic-piano' },
+  { id: 'sorry',       emoji: '🥺', order: 6,  label: { en: 'Sorry / Apology',       hi: 'माफ़ी' },             music: 'apology-rain' },
+  { id: 'friendship',  emoji: '🤝', order: 7,  label: { en: 'Best Friend',           hi: 'बेस्ट फ्रेंड' },      music: 'friendship-upbeat' },
+  { id: 'wedding',     emoji: '💒', order: 8,  label: { en: 'Wedding & Engagement',  hi: 'शादी व सगाई' },      music: 'festive-glow' },
+  { id: 'miss-you',    emoji: '✈️', order: 9,  label: { en: 'Long Distance',         hi: 'लॉन्ग डिस्टेंस' },    music: 'farewell-warm' },
+  { id: 'mothers-day', emoji: '🌷', order: 10, label: { en: "Mother's Day",          hi: 'मातृ दिवस' },         music: 'nostalgic-musicbox' },
+  { id: 'fathers-day', emoji: '👔', order: 11, label: { en: "Father's Day",          hi: 'पितृ दिवस' },         music: 'nostalgic-musicbox' },
+  { id: 'siblings',    emoji: '🎀', order: 12, label: { en: 'Siblings / Rakhi',      hi: 'भाई-बहन / राखी' },   music: 'friendship-upbeat' },
+  { id: 'graduation',  emoji: '🎓', order: 13, label: { en: 'Graduation & Success',  hi: 'सफलता व ग्रेजुएशन' }, music: 'birthday-sparkle' },
+  { id: 'farewell',    emoji: '👋', order: 14, label: { en: 'Farewell / Goodbye',    hi: 'विदाई' },             music: 'farewell-warm' },
+  { id: 'thank-you',   emoji: '🙏', order: 15, label: { en: 'Thank You',             hi: 'शुक्रिया' },           music: 'nostalgic-musicbox' },
+  { id: 'get-well',    emoji: '🌻', order: 16, label: { en: 'Get Well Soon',         hi: 'जल्द ठीक हों' },      music: 'apology-rain' },
+  { id: 'festivals',   emoji: '🪔', order: 17, label: { en: 'Festivals / Diwali',    hi: 'त्योहार / दिवाली' },  music: 'festive-glow' },
+  { id: 'milestones',  emoji: '🧸', order: 18, label: { en: 'Baby & Kids',           hi: 'बच्चों के पल' },      music: 'nostalgic-musicbox' },
+  { id: 'teachers-day',emoji: '📚', order: 19, label: { en: "Teacher's Day",         hi: 'शिक्षक दिवस' },       music: 'nostalgic-musicbox' },
+  { id: 'just-because',emoji: '✨', order: 20, label: { en: 'Just Because',          hi: 'बस यूँ ही प्यार से' }, music: 'lofi-chill' },
 ];
 
 export const RELATIONSHIPS = [
-  { id: 'girlfriend',  emoji: '💕', label: { en: 'Girlfriend',      hi: 'गर्लफ्रेंड' } },
-  { id: 'boyfriend',   emoji: '💙', label: { en: 'Boyfriend',       hi: 'बॉयफ्रेंड' } },
-  { id: 'wife',        emoji: '💐', label: { en: 'Wife',            hi: 'पत्नी' } },
-  { id: 'husband',     emoji: '💐', label: { en: 'Husband',         hi: 'पति' } },
-  { id: 'crush',       emoji: '🦋', label: { en: 'Crush',           hi: 'क्रश' } },
-  { id: 'mum',         emoji: '🌷', label: { en: 'Mum',             hi: 'माँ' } },
-  { id: 'dad',         emoji: '👔', label: { en: 'Dad',             hi: 'पापा' } },
-  { id: 'best-friend', emoji: '🤝', label: { en: 'Best Friend',     hi: 'बेस्ट फ्रेंड' } },
-  { id: 'sister',      emoji: '👭', label: { en: 'Sister',          hi: 'बहन' } },
-  { id: 'brother',     emoji: '👬', label: { en: 'Brother',         hi: 'भाई' } },
-  { id: 'kid',         emoji: '🧸', label: { en: 'Son / Daughter',  hi: 'बेटा / बेटी' } },
-  { id: 'grandparent', emoji: '👵', label: { en: 'Grandparents',    hi: 'दादा-दादी / नाना-नानी' } },
-  { id: 'someone-far', emoji: '✈️', label: { en: 'Someone Far Away', hi: 'दूर कोई अपना' } },
-  { id: 'colleague',   emoji: '🌟', label: { en: 'Friend / Team',   hi: 'दोस्त / टीम' } },
+  { id: 'girlfriend',  emoji: '💕', label: { en: 'Girlfriend',        hi: 'गर्लफ्रेंड' } },
+  { id: 'boyfriend',   emoji: '💙', label: { en: 'Boyfriend',         hi: 'बॉयफ्रेंड' } },
+  { id: 'wife',        emoji: '💐', label: { en: 'Wife',              hi: 'पत्नी' } },
+  { id: 'husband',     emoji: '💐', label: { en: 'Husband',           hi: 'पति' } },
+  { id: 'fiance',      emoji: '💍', label: { en: 'Fiancé / Fiancée',  hi: 'मंगेतर' } },
+  { id: 'crush',       emoji: '🦋', label: { en: 'Crush',             hi: 'क्रश' } },
+  { id: 'mum',         emoji: '🌷', label: { en: 'Mum',               hi: 'माँ' } },
+  { id: 'dad',         emoji: '👔', label: { en: 'Dad',               hi: 'पापा' } },
+  { id: 'best-friend', emoji: '🤝', label: { en: 'Best Friend',       hi: 'बेस्ट फ्रेंड' } },
+  { id: 'sister',      emoji: '👭', label: { en: 'Sister',            hi: 'बहन' } },
+  { id: 'brother',     emoji: '👬', label: { en: 'Brother',           hi: 'भाई' } },
+  { id: 'kid',         emoji: '🧸', label: { en: 'Son / Daughter',    hi: 'बेटा / बेटी' } },
+  { id: 'grandparent', emoji: '👵', label: { en: 'Grandparents',      hi: 'दादा-दादी / नाना-नानी' } },
+  { id: 'new-parents', emoji: '👶', label: { en: 'New Parents',       hi: 'नए माता-पिता' } },
+  { id: 'teacher',     emoji: '📚', label: { en: 'Teacher / Mentor',  hi: 'गुरु / मेंटर' } },
+  { id: 'someone-far', emoji: '✈️', label: { en: 'Someone Far Away',  hi: 'दूर कोई अपना' } },
+  { id: 'boss',        emoji: '💼', label: { en: 'Boss / Senior',     hi: 'बॉस / सीनियर' } },
+  { id: 'colleague',   emoji: '🌟', label: { en: 'Friend / Team',     hi: 'दोस्त / टीम' } },
 ];
 
 export const PALETTES = [
@@ -46,11 +58,16 @@ export const PALETTES = [
 ];
 
 export const MUSIC_MOODS = [
-  { id: 'romantic',  label: { en: '🎹 Romantic Piano', hi: '🎹 रोमांटिक पियानो' } },
-  { id: 'music-box', label: { en: '🎵 Soft Music Box', hi: '🎵 मीठा म्यूज़िक बॉक्स' } },
-  { id: 'lofi',      label: { en: '🌙 Dreamy Lo-Fi',   hi: '🌙 सुकून लो-फ़ाई' } },
-  { id: 'festive',   label: { en: '🎉 Festive Chime',  hi: '🎉 जश्न धुन' } },
-  { id: 'none',      label: { en: '🔇 Silent / FX only', hi: '🔇 सिर्फ़ साउंड FX' } },
+  { id: 'newyear-countdown',  label: { en: '🎆 New Year Midnight Shimmer', hi: '🎆 नया साल मिडनाइट धुन' } },
+  { id: 'birthday-sparkle',   label: { en: '🎂 Birthday Celesta Sparkle',  hi: '🎂 जन्मदिन सेलेस्टा धुन' } },
+  { id: 'romantic-piano',     label: { en: '🎹 Romantic Candlelight Piano',hi: '🎹 रोमांटिक कैंडल पियानो' } },
+  { id: 'apology-rain',       label: { en: '🌧️ Gentle Rain & Soft Piano',  hi: '🌧️ धीमी बारिश और पियानो' } },
+  { id: 'friendship-upbeat',  label: { en: '🎧 Warm Best-Friend Rhodes',   hi: '🎧 दोस्ती वाइब लो-फ़ाई' } },
+  { id: 'nostalgic-musicbox', label: { en: '🎵 Nostalgic Music Box',       hi: '🎵 यादों का म्यूज़िक बॉक्स' } },
+  { id: 'festive-glow',       label: { en: '🪔 Golden Festive Sitar Glow', hi: '🪔 त्योहारी सुनहरी धुन' } },
+  { id: 'farewell-warm',      label: { en: '✈️ Warm Farewell Strings',     hi: '✈️ विदाई व दूरियों की धुन' } },
+  { id: 'lofi-chill',         label: { en: '🌙 Dreamy Late-Night Lo-Fi',   hi: '🌙 सुकून भरी लो-फ़ाई' } },
+  { id: 'none',               label: { en: '🔇 Silent / FX only',          hi: '🔇 सिर्फ़ साउंड FX' } },
 ];
 
 // ---------------------------------------------------------
@@ -576,6 +593,19 @@ export function getTemplateMaxPhotos(idOrObj) {
   const tpl = typeof idOrObj === 'string' ? getTemplateById(idOrObj) : idOrObj;
   if (!tpl) return 10;
   return Number.isInteger(tpl.maxPhotos) ? tpl.maxPhotos : tpl.tier === 'basic' ? 5 : 12;
+}
+
+export function getPriceByChapterCount(chapterCount = 4) {
+  const n = Math.max(1, Number.parseInt(chapterCount, 10) || 4);
+  if (n <= 4) return { amount: 4900, tier: 'mini', label: 'Mini (1–4 Ch)' };
+  if (n <= 6) return { amount: 9900, tier: 'signature', label: 'Signature (5–6 Ch)' };
+  if (n <= 8) return { amount: 14900, tier: 'deluxe', label: 'Deluxe (7–8 Ch)' };
+  return { amount: 19900, tier: 'grand', label: 'Grand Edition (9–10 Ch)' };
+}
+
+export function getRecommendedMusicForOccasion(occasionId) {
+  const occ = getOccasionById(occasionId);
+  return (occ && occ.music) || 'romantic-piano';
 }
 
 export function formatPrice(paise, locale = 'en-IN') {

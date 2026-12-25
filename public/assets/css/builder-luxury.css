@@ -4,19 +4,32 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap');
 
-body.builder-body {
+body.builder-body, .mg-body, .thanks-body {
   font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
   background: radial-gradient(ellipse at 15% 0%, rgba(214,22,99,0.09), transparent 50%),
               radial-gradient(ellipse at 90% 100%, rgba(242,193,102,0.12), transparent 50%),
-              #fdf8f2;
+              #fdf8f2 !important;
+  color: #1b0e24 !important;
+}
+.static-page-main .page-header h1, .mg-wrap h1, .thanks-hero h1 {
+  font-family: 'Fraunces', Georgia, serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em;
   color: #1b0e24;
 }
-
-.site-header {
-  background: rgba(255, 252, 248, 0.86) !important;
-  backdrop-filter: blur(18px) !important;
-  border-bottom: 1px solid rgba(27, 14, 36, 0.08) !important;
+.static-page-main .card, .mg-card, .thanks-card {
+  border-radius: 26px !important;
+  border: 1px solid rgba(27, 14, 36, 0.08) !important;
+  box-shadow: 0 20px 54px rgba(27, 14, 36, 0.08) !important;
+  background: #ffffff !important;
 }
+.static-page-main a { color: #b81054; font-weight: 600; }
+
+.builder-main { padding-top: calc(env(safe-area-inset-top, 0px) + 92px) !important; }
+.static-page-main { padding-top: calc(env(safe-area-inset-top, 0px) + 104px) !important; flex: 1; }
+.site-header { display: none !important; }
+.mg-wrap { padding-top: calc(env(safe-area-inset-top, 0px) + 96px) !important; }
+.thanks-wrap { padding-top: calc(env(safe-area-inset-top, 0px) + 96px) !important; }
 
 .logo-text { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.2rem; }
 

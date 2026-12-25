@@ -7,6 +7,7 @@
 import {
   jsonResponse,
   getTemplatePricing,
+  parseSitePayload,
   isRazorpayConfigured,
 } from '../../../lib/server.js';
 
@@ -31,14 +32,18 @@ export async function onRequestPost(context) {
       );
     }
 
-    const draft = await env.DB.prepare('SELECT id, occasion, template FROM drafts WHERE id = ?1')
+    const draft = await env.DB.prepare('SELECT id, occasion, template, payload FROM drafts WHERE id = ?1')
       .bind(draftId)
       .first();
     if (!draft) {
       return jsonResponse({ error: 'Draft not found' }, 404);
     }
 
-    const pricing = getTemplatePricing(draft.template, promoCode);
+    const payloadData = parseSitePayload(draft.payload);
+    const chCount = payloadData.custom && Array.isArray(payloadData.custom.storyChapters)
+      ? payloadData.custom.storyChapters.length
+      : 0;
+    const pricing = getTemplatePricing(draft.template, promoCode, chCount);
     const keyId = String(env.RAZORPAY_KEY_ID).trim();
     const keySecret = String(env.RAZORPAY_KEY_SECRET).trim();
     const authString = btoa(`${keyId}:${keySecret}`);

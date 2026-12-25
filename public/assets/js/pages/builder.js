@@ -4,12 +4,13 @@
  * Color Palettes, Background Music selector, Passcode lock, per-photo captions & all 24 templates.
  */
 
-import I18n from '/assets/js/core/i18n.js';
-import * as UI from '/assets/js/core/ui.js';
-import * as Storage from '/assets/js/core/storage.js';
-import { generateWish } from '/assets/js/core/wish-ai.js';
-import { compressImage, validateFile } from '/assets/js/photo/compress.js';
-import { cropImage } from '/assets/js/photo/crop.js';
+import I18n from '/assets/js/core/i18n.js?v=5.0';
+import * as UI from '/assets/js/core/ui.js?v=5.0';
+import * as Storage from '/assets/js/core/storage.js?v=5.0';
+import { generateWish } from '/assets/js/core/wish-ai.js?v=5.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=5.0';
+import { compressImage, validateFile } from '/assets/js/photo/compress.js?v=5.0';
+import { cropImage } from '/assets/js/photo/crop.js?v=5.0';
 import {
   TEMPLATES,
   RELATIONSHIPS,
@@ -18,20 +19,24 @@ import {
   getTemplateById,
   getOccasionById,
   getTemplateMaxPhotos,
+  getPriceByChapterCount,
+  getRecommendedMusicForOccasion,
   formatPrice,
-} from '/assets/js/lib/registry.js';
+} from '/assets/js/lib/registry.js?v=5.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=5.0';
 import {
   MAX_STORY_CHAPTERS,
   getDefaultStoryline,
   getRandomCuratedStory,
   sanitizeStoryChapters,
-} from '/assets/js/lib/storylines.js';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js';
+} from '/assets/js/lib/storylines.js?v=5.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=5.0';
 
 const LOCAL_KEY_PREFIX = 'builder:v2:';
 
 let currentTpl = null;
 let currentOcc = null;
+let currentExp = null;
 let maxPhotos = 10;
 let saveTimeout = null;
 let isSubmitting = false;
@@ -112,19 +117,31 @@ function parseUrlParams() {
   currentOcc = getOccasionById(state.occasion) || getOccasionById(currentTpl.occasion[0] || 'birthday');
   state.template = currentTpl.id;
   state.occasion = currentOcc ? currentOcc.id : 'birthday';
-  maxPhotos = getTemplateMaxPhotos(currentTpl);
+  const expId = new URLSearchParams(window.location.search).get('exp');
+  currentExp = expId ? getExperienceById(expId) : null;
+  if (currentExp) {
+    state.custom.storyChapters = currentExp.chapters.slice();
+    state.custom.experienceId = currentExp.id;
+    state.palette = currentExp.palette || state.palette;
+    state.musicMood = currentExp.musicMood || getRecommendedMusicForOccasion(state.occasion);
+  } else {
+    state.musicMood = getRecommendedMusicForOccasion(state.occasion);
+  }
+  maxPhotos = currentExp && currentExp.chapterCount >= 7 ? 12 : getTemplateMaxPhotos(currentTpl);
 }
 
 function renderTemplateHeader() {
   const lang = I18n.getLang();
-  document.getElementById('tpl-emoji').textContent = currentTpl.emoji || '✨';
-  document.getElementById('tpl-name').textContent = currentTpl.name[lang] || currentTpl.name.en;
+  const pricing = getPriceByChapterCount((state.custom.storyChapters && state.custom.storyChapters.length) || 4);
+  document.getElementById('tpl-emoji').textContent = (currentExp && currentOcc && currentOcc.emoji) || currentTpl.emoji || '✨';
+  document.getElementById('tpl-name').textContent = currentExp
+    ? (currentExp.title[lang] || currentExp.title.en)
+    : (currentTpl.name[lang] || currentTpl.name.en);
   document.getElementById('tpl-meta').textContent =
-    `${currentOcc ? currentOcc.label[lang] || currentOcc.label.en : ''} • ${formatPrice(currentTpl.price, lang)} • ${maxPhotos} photos max`;
+    `${currentOcc ? currentOcc.label[lang] || currentOcc.label.en : ''} • ${pricing.label} • ${formatPrice(pricing.amount, lang)}`;
   const changeEl = document.getElementById('tpl-change');
   changeEl.href = `/create/${encodeURIComponent(state.occasion)}`;
   changeEl.textContent = copy().change;
-  document.getElementById('builder-back').href = `/create/${encodeURIComponent(state.occasion)}`;
   applyDynamicBrand({
     emoji: currentTpl.emoji || '✨',
     templateId: currentTpl.id,
@@ -521,6 +538,22 @@ function wireInputs() {
   [nameInp, senderInp, titleInp, msgInp, pinInp, pinHintInp].forEach((el) => el.addEventListener('input', sync));
   [relInp, revInp, musicInp].forEach((el) => el.addEventListener('change', sync));
 
+  const previewMusicBtn = document.getElementById('btn-music-preview');
+  if (previewMusicBtn) {
+    previewMusicBtn.addEventListener('click', () => {
+      const m = musicInp.value || state.musicMood;
+      if (m === 'none') { UI.toast('Silent mode selected — pick a soundtrack to preview!', 'info'); return; }
+      if (Ambient.isAmbientPlaying()) {
+        Ambient.stopAmbient();
+        previewMusicBtn.textContent = '▶ Preview';
+      } else {
+        Ambient.previewAmbient(m, 5500);
+        previewMusicBtn.textContent = '■ Playing…';
+        setTimeout(() => { previewMusicBtn.textContent = '▶ Preview'; }, 5600);
+      }
+    });
+  }
+
   document.querySelectorAll('#name-suggestions .chip').forEach((c) => {
     c.addEventListener('click', () => { nameInp.value = c.dataset.val; sync(); });
   });
@@ -660,6 +693,13 @@ function renderStorylineComposer() {
   if (addRow) addRow.hidden = isSingle || chapters.length >= MAX_STORY_CHAPTERS || avail.length === 0;
   const shuffleBtn = document.getElementById('btn-story-shuffle');
   if (shuffleBtn) shuffleBtn.hidden = isSingle;
+  const pricing = getPriceByChapterCount(chapters.length);
+  document.querySelectorAll('#price-meter .pm-tier').forEach((el) => {
+    el.classList.toggle('is-active', el.dataset.pm === pricing.tier);
+  });
+  maxPhotos = chapters.length >= 7 ? 12 : chapters.length >= 5 ? 10 : getTemplateMaxPhotos(currentTpl);
+  renderTemplateHeader();
+  updateSummary();
 }
 
 function wireStorylineComposer() {
@@ -682,10 +722,11 @@ function wireStorylineComposer() {
   if (shuffleBtn) {
     shuffleBtn.addEventListener('click', () => {
       state.custom.singleMode = false;
-      state.custom.storyChapters = getRandomCuratedStory(state.template, state.occasion);
+      const curLen = Math.max(4, Math.min(10, (state.custom.storyChapters && state.custom.storyChapters.length) || 6));
+      state.custom.storyChapters = getRandomCuratedStory(state.template, state.occasion, curLen);
       saveState();
       renderStorylineComposer();
-      UI.toast('Fresh 4-chapter story shuffled for your occasion! 🎲', 'success');
+      UI.toast(`Fresh ${curLen}-chapter story shuffled for your occasion! 🎲`, 'success');
     });
   }
 
@@ -709,10 +750,12 @@ function updateSummary() {
   if (!box) return;
   const c = copy();
   const lang = I18n.getLang();
-  const chCount = (state.custom && Array.isArray(state.custom.storyChapters) && state.custom.storyChapters.length) || 1;
+  const chCount = (state.custom && Array.isArray(state.custom.storyChapters) && state.custom.storyChapters.length) || 4;
+  const pricing = getPriceByChapterCount(chCount);
+  const title = currentExp ? (currentExp.title[lang] || currentExp.title.en) : (currentTpl.name[lang] || currentTpl.name.en);
   box.innerHTML = '';
   const st = document.createElement('strong');
-  st.textContent = `${currentTpl.emoji} ${c.summaryTitle}: ${currentTpl.name[lang] || currentTpl.name.en} (${chCount}-Chapter Story • ${formatPrice(currentTpl.price, lang)})`;
+  st.textContent = `${currentOcc ? currentOcc.emoji : currentTpl.emoji} ${c.summaryTitle}: ${title} (${chCount}-Chapter ${pricing.tier.toUpperCase()} • ${formatPrice(pricing.amount, lang)})`;
   const p = document.createElement('p');
   p.textContent = `${c.summaryFree} • ${state.photos.length}/${maxPhotos} photos`;
   box.appendChild(st); box.appendChild(p);

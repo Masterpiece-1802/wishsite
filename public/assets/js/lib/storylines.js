@@ -4,7 +4,7 @@
  * a 3-to-4 chapter experience ("Next →") instead of a single one-off page.
  */
 
-import { TEMPLATES, getTemplateById } from '/assets/js/lib/registry.js';
+import { TEMPLATES, getTemplateById } from '/assets/js/lib/registry.js?v=5.0';
 
 // Best-paced default arcs: Opening Hook → Interactive Moment → Memory/Reveal → Keepsake Finale
 export const OCCASION_ARCS = {
@@ -51,7 +51,7 @@ export const TEMPLATE_ARCS = {
 };
 
 const VALID_IDS = new Set(TEMPLATES.map((t) => t.id));
-export const MAX_STORY_CHAPTERS = 5;
+export const MAX_STORY_CHAPTERS = 10;
 
 export function sanitizeStoryChapters(rawList, primaryTemplateId) {
   if (!Array.isArray(rawList)) return [];
@@ -104,12 +104,16 @@ export function getStorylinePreviewChips(templateId, occasionId = 'birthday', la
   }).filter(Boolean);
 }
 
-export function getRandomCuratedStory(primaryTemplateId, occasionId = 'birthday') {
+export function getRandomCuratedStory(primaryTemplateId, occasionId = 'birthday', targetLen = 6) {
+  const desired = Math.max(4, Math.min(MAX_STORY_CHAPTERS, Number(targetLen) || 6));
   const pool = TEMPLATES
     .filter((t) => t.id !== primaryTemplateId && t.id !== 'letter')
-    .filter((t) => (t.occasion || []).includes(occasionId) || t.tier !== 'basic');
-  const shuffled = pool.slice().sort(() => Math.random() - 0.5);
-  const picks = shuffled.slice(0, 2).map((t) => t.id);
+    .sort((a, b) => {
+      const am = (a.occasion || []).includes(occasionId) ? 0 : 1;
+      const bm = (b.occasion || []).includes(occasionId) ? 0 : 1;
+      return am - bm || Math.random() - 0.5;
+    });
+  const picks = pool.slice(0, Math.max(2, desired - 2)).map((t) => t.id);
   const finale = primaryTemplateId === 'letter' ? 'digital-bouquet' : 'letter';
-  return sanitizeStoryChapters([primaryTemplateId, ...picks, finale], primaryTemplateId).slice(0, 4);
+  return sanitizeStoryChapters([primaryTemplateId, ...picks, finale], primaryTemplateId).slice(0, desired);
 }

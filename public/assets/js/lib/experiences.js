@@ -1,0 +1,353 @@
+/**
+ * WishSite v5 — public/assets/js/lib/experiences.js
+ * Occasion-wise & purpose-wise Story Experiences (4 to 10 chapters, ₹49–₹199).
+ * Replaces raw single-template names with emotionally packaged journeys!
+ */
+
+import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=5.0';
+
+const RAW_EXPERIENCES = [
+  // === 🎆 FEATURED: NEW YEAR 2027 ===
+  {
+    id: 'ny-midnight-grand',
+    featured: true,
+    badge: '🎆 NY 2027 GRAND',
+    occasions: ['new-year'],
+    primaryTemplate: 'countdown-reveal',
+    cover: '/assets/images/templates/countdown-reveal.webp',
+    musicMood: 'newyear-countdown',
+    palette: 'midnight-gold',
+    title: { en: 'New Year 2027: Midnight Grand Edition', hi: 'नया साल 2027: ग्रैंड मिडनाइट जश्न' },
+    tagline: {
+      en: 'Countdown fireworks, 2026 Wrapped, sky lanterns, fortune cards, memory lane, guestbook & wax-seal finale.',
+      hi: 'काउंटडाउन आतिशबाज़ी, 2026 रैप्ड, आकाश लालटेन, भाग्य कार्ड, यादें, गेस्टबुक और शाही खत।',
+    },
+    bestFor: { en: 'Best for Partner, Family & Best Friends', hi: 'पार्टनर, परिवार और दोस्तों के लिए' },
+    chapters: ['countdown-reveal', 'balloon-release', 'fortune-card', 'our-wrapped', 'memory-lane', 'pop-balloons', 'mystery-box', 'guestbook', 'reasons-why', 'letter'],
+  },
+  {
+    id: 'ny-2026-wrapped',
+    featured: true,
+    badge: 'TRENDING 2027',
+    occasions: ['new-year', 'friendship', 'anniversary'],
+    primaryTemplate: 'our-wrapped',
+    cover: '/assets/images/templates/loveflix.webp',
+    musicMood: 'friendship-upbeat',
+    palette: 'lavender-sky',
+    title: { en: 'Our 2026 Wrapped — Year in Review', hi: 'हमारा 2026 रैप्ड — यादों का सफ़र' },
+    tagline: {
+      en: 'Turn your year together into a Spotify-style Wrapped deck, midnight fireworks, contract & 2027 wishes.',
+      hi: 'अपने पूरे साल को स्पॉटिफ़ाई-स्टाइल रैप्ड, आतिशबाज़ी, वादों और 2027 शुभकामनाओं में बदलें।',
+    },
+    bestFor: { en: 'Best for Best Friends & Couples', hi: 'बेस्ट फ्रेंड और कपल्स के लिए' },
+    chapters: ['our-wrapped', 'memory-lane', 'loveflix', 'fortune-card', 'balloon-release', 'countdown-reveal', 'letter'],
+  },
+  {
+    id: 'ny-lantern-blessings',
+    featured: true,
+    badge: 'COZY 2027',
+    occasions: ['new-year', 'festivals', 'thank-you'],
+    primaryTemplate: 'balloon-release',
+    cover: '/assets/images/templates/balloon-release.webp',
+    musicMood: 'festive-glow',
+    palette: 'midnight-gold',
+    title: { en: 'Sky Lanterns & 2027 Blessings', hi: 'आकाश लालटेन और 2027 दुआएँ' },
+    tagline: {
+      en: 'Release a glowing wish lantern into 2027, reveal 3 tarot fortunes, fireworks & a heartfelt letter.',
+      hi: '2027 के लिए आकाश में लालटेन छोड़ें, 3 भाग्य कार्ड, आतिशबाज़ी और दिल से लिखा संदेश पढ़ें।',
+    },
+    bestFor: { en: 'Best for Family, Mentors & Loved Ones', hi: 'परिवार, गुरु और अपनों के लिए' },
+    chapters: ['balloon-release', 'fortune-card', 'countdown-reveal', 'jar-of-firsts', 'letter'],
+  },
+
+  // === 🎂 BIRTHDAY ===
+  {
+    id: 'bday-midnight-vault',
+    badge: 'MOST LOVED',
+    occasions: ['birthday'],
+    primaryTemplate: 'blow-candle',
+    cover: '/assets/images/templates/blow-candle.webp',
+    musicMood: 'birthday-sparkle',
+    palette: 'default',
+    title: { en: 'The Complete Midnight Birthday Journey', hi: 'जन्मदिन का पूरा मिडनाइट जश्न' },
+    tagline: {
+      en: 'Mic-blown candles, balloon bursts, gold scratch box, photo puzzle, timeline museum, wish wall & voice letter.',
+      hi: 'माइक से मोमबत्तियाँ बुझाएँ, गुब्बारे, स्क्रैच बॉक्स, पहेली, यादों का म्यूज़ियम और वॉइस लेटर।',
+    },
+    bestFor: { en: 'The flagship birthday gift for someone unforgettable', hi: 'सबसे ख़ास इंसान के लिए ग्रैंड जन्मदिन उपहार' },
+    chapters: ['blow-candle', 'pop-balloons', 'mystery-box', 'photo-jigsaw', 'memory-lane', 'our-wrapped', 'reasons-why', 'guestbook', 'letter'],
+  },
+  {
+    id: 'bday-quick-spark',
+    badge: '₹49 STARTER',
+    occasions: ['birthday', 'milestones'],
+    primaryTemplate: 'blow-candle',
+    cover: '/assets/images/templates/pop-balloons.webp',
+    musicMood: 'birthday-sparkle',
+    palette: 'sunset-peach',
+    title: { en: 'Sweet Birthday Ritual (Mini)', hi: 'प्यारा जन्मदिन सरप्राइज़ (मिनी)' },
+    tagline: {
+      en: 'Blow out the candles, pop memory balloons, browse polaroids & open a sealed birthday note.',
+      hi: 'मोमबत्तियाँ बुझाएँ, यादों वाले गुब्बारे फोड़ें, पोलारॉइड देखें और जन्मदिन खत खोलें।',
+    },
+    bestFor: { en: 'Quick, heartfelt & budget-friendly', hi: 'झटपट, प्यारा और किफ़ायती' },
+    chapters: ['blow-candle', 'pop-balloons', 'memory-lane', 'letter'],
+  },
+  {
+    id: 'bday-roast-edition',
+    badge: 'HILARIOUS',
+    occasions: ['birthday', 'friendship', 'siblings'],
+    primaryTemplate: 'roast',
+    cover: '/assets/images/templates/mystery-box.webp',
+    musicMood: 'friendship-upbeat',
+    palette: 'sunset-peach',
+    title: { en: 'The Roast, Contract & Cake Edition', hi: 'रोस्ट, कॉन्ट्रैक्ट और केक जश्न' },
+    tagline: {
+      en: 'Annual human performance review, funny contract signature, arcade score, balloons & cake!',
+      hi: 'मज़ाकिया परफॉर्मेंस रिव्यू, फ़नी कॉन्ट्रैक्ट साइन, आर्केड स्कोर, गुब्बारे और केक!',
+    },
+    bestFor: { en: 'Best for Siblings & Chaos-Loving Friends', hi: 'भाई-बहन और मस्तीख़ोर दोस्तों के लिए' },
+    chapters: ['roast', 'friendship-contract', 'neon-arcade', 'pop-balloons', 'blow-candle', 'guestbook'],
+  },
+
+  // === 💍 ANNIVERSARY / ROMANCE / PROPOSAL ===
+  {
+    id: 'anniv-grand-museum',
+    badge: '10-CH FLAGSHIP',
+    occasions: ['anniversary', 'wedding', 'valentines'],
+    primaryTemplate: 'museum-of-us',
+    cover: '/assets/images/templates/museum-of-us.webp',
+    musicMood: 'romantic-piano',
+    palette: 'midnight-gold',
+    title: { en: 'Our Love Story: Complete 10-Chapter Museum', hi: 'हमारी प्रेम कहानी: 10-अध्याय म्यूज़ियम' },
+    tagline: {
+      en: 'Astronomical moon phase, 3D exhibition, LoveFlix series, cinematic trailer, puzzle vault, bouquet & wax letter.',
+      hi: 'उस रात का चाँद, 3D म्यूज़ियम, लवफ़्लिक्स, ट्रेलर, पहेली, गुलदस्ता और शाही खत।',
+    },
+    bestFor: { en: 'Best for Anniversaries, Weddings & Forever Promises', hi: 'सालगिरह, शादी और ख़ास वादों के लिए' },
+    chapters: ['celestial-moon', 'museum-of-us', 'loveflix', 'cinematic-trailer', 'puzzle-path', 'memory-lane', 'our-wrapped', 'digital-bouquet', 'reasons-why', 'letter'],
+  },
+  {
+    id: 'anniv-loveflix-night',
+    badge: 'PREMIERE',
+    occasions: ['anniversary', 'valentines', 'just-because'],
+    primaryTemplate: 'loveflix',
+    cover: '/assets/images/templates/loveflix.webp',
+    musicMood: 'romantic-piano',
+    palette: 'royal-rose',
+    title: { en: 'LoveFlix Premiere Night: Our Series', hi: 'लवफ़्लिक्स प्रीमियर नाइट: हमारी सीरीज़' },
+    tagline: {
+      en: 'Streaming show starring you two, exact night-sky moon phase, movie trailer, wrapped stats & letter.',
+      hi: 'आप दोनों की अपनी सीरीज़, उस रात का चाँद, ट्रेलर, रैप्ड स्टैट्स और खत।',
+    },
+    bestFor: { en: 'Best for Girlfriend, Boyfriend, Wife & Husband', hi: 'गर्लफ्रेंड, बॉयफ्रेंड और जीवनसाथी के लिए' },
+    chapters: ['loveflix', 'celestial-moon', 'cinematic-trailer', 'our-wrapped', 'reasons-why', 'digital-bouquet', 'letter'],
+  },
+  {
+    id: 'proposal-forever',
+    badge: 'VIRAL ASK',
+    occasions: ['proposal', 'valentines', 'wedding'],
+    primaryTemplate: 'runaway-proposal',
+    cover: '/assets/images/templates/runaway-proposal.webp',
+    musicMood: 'romantic-piano',
+    palette: 'royal-rose',
+    title: { en: 'Will You Be Mine? The Proposal Story', hi: 'क्या तुम मेरे बनोगे? प्रपोज़ल स्टोरी' },
+    tagline: {
+      en: 'Playful runaway "No" button, secret riddle vault, moon phase, reasons I love you, bouquet & vow letter.',
+      hi: 'भागता हुआ "नहीं" बटन, पहेली, चाँद, प्यार की वजहें, गुलदस्ता और दिल का वादा।',
+    },
+    bestFor: { en: 'Best for Proposals, Crushes & Valentine’s Ask', hi: 'प्रपोज़ल, क्रश और वैलेंटाइन के लिए' },
+    chapters: ['runaway-proposal', 'puzzle-path', 'celestial-moon', 'reasons-why', 'digital-bouquet', 'letter'],
+  },
+  {
+    id: 'val-sweet-blooms',
+    badge: '₹49 CLASSIC',
+    occasions: ['valentines', 'just-because', 'thank-you'],
+    primaryTemplate: 'digital-bouquet',
+    cover: '/assets/images/templates/digital-bouquet.webp',
+    musicMood: 'romantic-piano',
+    palette: 'royal-rose',
+    title: { en: 'Blooms & Hidden Love Notes', hi: 'गुलदस्ता और छिपे प्यार भरे नोट्स' },
+    tagline: {
+      en: 'Pluck petals for secret compliments, glowing reasons hearts, polaroid memory lane & sealed letter.',
+      hi: 'फूलों के बीच छिपे प्यारे नोट्स, दिल की वजहें, पोलारॉइड यादें और मोम-मुहर खत।',
+    },
+    bestFor: { en: 'Sweet romantic gesture anytime', hi: 'किसी भी दिन प्यार जताने के लिए' },
+    chapters: ['digital-bouquet', 'reasons-why', 'memory-lane', 'letter'],
+  },
+
+  // === 🥺 SORRY / GET WELL ===
+  {
+    id: 'sorry-rain-heart',
+    badge: 'EMOTIONAL',
+    occasions: ['sorry', 'get-well'],
+    primaryTemplate: 'rain-apology',
+    cover: '/assets/images/templates/rain-apology.webp',
+    musicMood: 'apology-rain',
+    palette: 'lavender-sky',
+    title: { en: 'Forgive Me — Wipe the Rain Journey', hi: 'मुझे माफ़ कर दो — बारिश पोंछकर' },
+    tagline: {
+      en: 'Wipe misty raindrops to read your apology, pluck forgiving flowers, reasons you matter & vow letter.',
+      hi: 'काँच से बारिश पोंछकर माफ़ी पढ़ें, फूलों का गुलदस्ता, वजहें और दिल की चिट्ठी।',
+    },
+    bestFor: { en: 'Heartfelt apologies & healing fights', hi: 'रूठे हुए अपने को मनाने के लिए' },
+    chapters: ['rain-apology', 'digital-bouquet', 'reasons-why', 'memory-lane', 'friendship-contract', 'letter'],
+  },
+  {
+    id: 'sorry-peace-offering',
+    badge: 'GRAND APOLOGY',
+    occasions: ['sorry'],
+    primaryTemplate: 'rain-apology',
+    cover: '/assets/images/templates/rain-apology.webp',
+    musicMood: 'apology-rain',
+    palette: 'royal-rose',
+    title: { en: 'The Ultimate Peace Offering (9 Chapters)', hi: 'मनाने का सबसे प्यारा तरीक़ा (9 अध्याय)' },
+    tagline: {
+      en: 'Wipe the rain, runaway "Forgive me?", scratch reward coupon, jar of memories, bouquet & voice note.',
+      hi: 'बारिश पोंछें, "माफ़ किया?", स्क्रैच ट्रीट कूपन, यादों का जार, गुलदस्ता और वॉइस नोट।',
+    },
+    bestFor: { en: 'When a simple "sorry" text just won’t cut it', hi: 'जब सिर्फ़ "सॉरी" काफ़ी न हो' },
+    chapters: ['rain-apology', 'runaway-proposal', 'mystery-box', 'digital-bouquet', 'jar-of-firsts', 'memory-lane', 'reasons-why', 'balloon-release', 'letter'],
+  },
+
+  // === 🤝 FRIENDSHIP / FAREWELL / GRADUATION ===
+  {
+    id: 'bff-chaos-vault',
+    badge: 'BEST FRIEND',
+    occasions: ['friendship', 'siblings'],
+    primaryTemplate: 'friendship-contract',
+    cover: '/assets/images/templates/memory-lane.webp',
+    musicMood: 'friendship-upbeat',
+    palette: 'emerald-dream',
+    title: { en: 'Best Friend Chaos, Roast & Contract', hi: 'पक्की दोस्ती: रोस्ट और कॉन्ट्रैक्ट' },
+    tagline: {
+      en: 'Signable bestie agreement, funny roast report card, photo jigsaw, wrapped stats & live wish wall.',
+      hi: 'साइन करने वाला कॉन्ट्रैक्ट, मज़ेदार रोस्ट, फोटो पज़ल, रैप्ड स्टैट्स और विश वॉल।',
+    },
+    bestFor: { en: 'Best Friends, College Squads & Siblings', hi: 'बेस्ट फ्रेंड्स, कॉलेज गैंग और भाई-बहन' },
+    chapters: ['friendship-contract', 'roast', 'photo-jigsaw', 'our-wrapped', 'memory-lane', 'guestbook'],
+  },
+  {
+    id: 'farewell-chapters',
+    badge: 'FAREWELL',
+    occasions: ['farewell', 'graduation', 'teachers-day'],
+    primaryTemplate: 'memory-lane',
+    cover: '/assets/images/templates/memory-lane.webp',
+    musicMood: 'farewell-warm',
+    palette: 'sunset-peach',
+    title: { en: 'Farewell & Thank You — Team Keepsake', hi: 'विदाई व शुक्रिया — यादों की किताब' },
+    tagline: {
+      en: '3D memory gallery, polaroid timeline, group guestbook wall, sky lanterns, wrapped highlights & letter.',
+      hi: '3D गैलरी, पोलारॉइड यादें, ग्रुप विश वॉल, आकाश लालटेन, रैप्ड और दिल से लिखा खत।',
+    },
+    bestFor: { en: 'Colleagues, Seniors, Teachers & Graduates', hi: 'साथियों, टीचर्स और ग्रेजुएट्स के लिए' },
+    chapters: ['museum-of-us', 'memory-lane', 'our-wrapped', 'jar-of-firsts', 'balloon-release', 'reasons-why', 'guestbook', 'letter'],
+  },
+  {
+    id: 'grad-proud-edition',
+    badge: 'CELEBRATE',
+    occasions: ['graduation', 'thank-you', 'teachers-day'],
+    primaryTemplate: 'our-wrapped',
+    cover: '/assets/images/templates/balloon-release.webp',
+    musicMood: 'birthday-sparkle',
+    palette: 'midnight-gold',
+    title: { en: 'So Proud of You — Milestone Story', hi: 'आप पर गर्व है — कामयाबी की कहानी' },
+    tagline: {
+      en: 'Highlight reel, fortune blessings for the next chapter, sky lantern wish, polaroids & proud letter.',
+      hi: 'कामयाबी की झलकियाँ, नए सफ़र के लिए भाग्य कार्ड, आकाश लालटेन और दिल की बधाई।',
+    },
+    bestFor: { en: 'New jobs, Degrees, Exams & Promotions', hi: 'नई नौकरी, डिग्री, परीक्षा और सफलता के लिए' },
+    chapters: ['our-wrapped', 'fortune-card', 'balloon-release', 'memory-lane', 'letter'],
+  },
+
+  // === 🌷 PARENTS / LONG DISTANCE / FESTIVALS / BABY ===
+  {
+    id: 'parents-keepsake',
+    badge: 'FAMILY LOVE',
+    occasions: ['mothers-day', 'fathers-day', 'milestones', 'thank-you'],
+    primaryTemplate: 'letter',
+    cover: '/assets/images/templates/letter.webp',
+    musicMood: 'nostalgic-musicbox',
+    palette: 'sunset-peach',
+    title: { en: 'For Maa & Papa — Keepsake Museum', hi: 'माँ-पापा के नाम — यादों का तोहफ़ा' },
+    tagline: {
+      en: 'Bouquet, jar of gratitude moments, 3D family museum, timeline, reasons, guestbook & wax-seal letter.',
+      hi: 'गुलदस्ता, आभार का जार, 3D पारिवारिक म्यूज़ियम, टाइमलाइन, विश वॉल और खत।',
+    },
+    bestFor: { en: 'Mother’s Day, Father’s Day & Grandparents', hi: 'माँ, पापा और दादा-दादी के लिए' },
+    chapters: ['digital-bouquet', 'jar-of-firsts', 'museum-of-us', 'memory-lane', 'reasons-why', 'photo-jigsaw', 'guestbook', 'letter'],
+  },
+  {
+    id: 'ldr-across-miles',
+    badge: 'LONG DISTANCE',
+    occasions: ['miss-you', 'just-because'],
+    primaryTemplate: 'celestial-moon',
+    cover: '/assets/images/templates/celestial-moon.webp',
+    musicMood: 'farewell-warm',
+    palette: 'lavender-sky',
+    title: { en: 'Under the Same Moon — Long Distance', hi: 'एक ही चाँद के नीचे — लॉन्ग डिस्टेंस' },
+    tagline: {
+      en: 'Exact moon phase from your date, live ticking clock, rain note, sky lantern, jar, bouquet & voice letter.',
+      hi: 'आपकी तारीख़ का चाँद, लाइव घड़ी, बारिश संदेश, लालटेन, यादों का जार और वॉइस लेटर।',
+    },
+    bestFor: { en: 'Partners & Family Living Cities Apart', hi: 'दूर रहने वाले अपने के लिए' },
+    chapters: ['celestial-moon', 'rain-apology', 'balloon-release', 'jar-of-firsts', 'memory-lane', 'digital-bouquet', 'letter'],
+  },
+  {
+    id: 'festive-diwali-edition',
+    badge: 'FESTIVE',
+    occasions: ['festivals', 'wedding'],
+    primaryTemplate: 'balloon-release',
+    cover: '/assets/images/templates/countdown-reveal.webp',
+    musicMood: 'festive-glow',
+    palette: 'midnight-gold',
+    title: { en: 'Festival of Lights & Blessings', hi: 'रोशनी और खुशियों का त्योहार' },
+    tagline: {
+      en: 'Sky lanterns, gold scratch gift box, tarot blessings, fireworks, family wish wall & festive note.',
+      hi: 'आकाश लालटेन, गोल्ड स्क्रैच बॉक्स, आशीर्वाद कार्ड, आतिशबाज़ी और फ़ैमिली विश वॉल।',
+    },
+    bestFor: { en: 'Diwali, Eid, Christmas, Holi & Weddings', hi: 'दिवाली, ईद, क्रिसमस, होली व शादी के लिए' },
+    chapters: ['balloon-release', 'mystery-box', 'fortune-card', 'countdown-reveal', 'guestbook', 'letter'],
+  },
+  {
+    id: 'just-because-sweet',
+    badge: '₹49 QUICK',
+    occasions: ['just-because', 'get-well', 'miss-you', 'milestones'],
+    primaryTemplate: 'jar-of-firsts',
+    cover: '/assets/images/templates/digital-bouquet.webp',
+    musicMood: 'lofi-chill',
+    palette: 'emerald-dream',
+    title: { en: 'Little Reminder I Love You', hi: 'प्यार भरा छोटा-सा सरप्राइज़' },
+    tagline: {
+      en: 'Jar of sweet notes, doodle fridge pad, blooming bouquet, polaroids & warm message.',
+      hi: 'मीठे नोट्स का जार, डूडल बोर्ड, गुलदस्ता, पोलारॉइड और प्यारा संदेश।',
+    },
+    bestFor: { en: 'Random Tuesday smiles & quick pick-me-ups', hi: 'चेहरे पर तुरंत मुस्कान लाने के लिए' },
+    chapters: ['jar-of-firsts', 'digital-bouquet', 'memory-lane', 'letter'],
+  },
+];
+
+export const EXPERIENCES = RAW_EXPERIENCES.map((exp) => {
+  const chapterCount = exp.chapters.length;
+  const pricing = getPriceByChapterCount(chapterCount);
+  return {
+    ...exp,
+    chapterCount,
+    price: pricing.amount,
+    tier: pricing.tier,
+    tierLabel: pricing.label,
+  };
+});
+
+export function getExperienceById(id) {
+  return EXPERIENCES.find((e) => e.id === id) || null;
+}
+
+export function getExperiencesForOccasion(occasionId) {
+  const list = EXPERIENCES.filter((e) => e.occasions.includes(occasionId));
+  return list.length ? list : EXPERIENCES.slice(0, 6);
+}
+
+export function getFeaturedNewYearExperiences() {
+  return EXPERIENCES.filter((e) => e.occasions.includes('new-year'));
+}

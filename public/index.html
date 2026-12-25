@@ -35,8 +35,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=4.0" />
-    <link rel="stylesheet" href="/assets/css/home-v3.css?v=4.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=5.0" />
+    <link rel="stylesheet" href="/assets/css/home-v3.css?v=5.0" />
 
     <script type="application/ld+json">
       {
@@ -52,7 +52,7 @@
   <body>
     <a class="ws-skip" href="#main">Skip to content</a>
 
-    <!-- FLOATING LUXURY NAV -->
+    <!-- FLOATING LUXURY UNIVERSAL NAV (hydrated by nav.js with mobile drawer) -->
     <header class="ws-nav" role="banner">
       <div class="ws-nav__inner">
         <a href="/" class="ws-brand" aria-label="WishSite home">
@@ -60,16 +60,16 @@
           <span class="ws-brand-text">WishSite</span>
         </a>
         <nav class="ws-nav__links" aria-label="Primary">
-          <a href="#occasions">Occasions</a>
-          <a href="#templates">24 Templates</a>
-          <a href="#features">Features</a>
-          <a href="#pricing">Pricing</a>
+          <a href="/create">Occasions</a>
+          <a href="/create/new-year" class="ws-nav-ny">🎆 New Year 2027</a>
+          <a href="#experiences">Experiences</a>
+          <a href="/pricing">Pricing</a>
           <a href="/faq">FAQ</a>
         </nav>
         <div class="ws-nav__right">
           <div class="ws-lang-pill" role="group" aria-label="Language">
-            <button type="button" data-lang="en" aria-pressed="true" class="active">EN</button>
-            <button type="button" data-lang="hi" aria-pressed="false">हिं</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
           </div>
           <a href="/create" class="ws-btn ws-btn--gold ws-btn--sm ws-nav-cta">Create →</a>
         </div>
@@ -84,12 +84,12 @@
           <div>
             <div class="hv-badges">
               <span class="hv-pulse-pill"><span class="hv-pulse-dot" aria-hidden="true"></span> <span id="live-counter">1,482 surprises created this week</span></span>
-              <span class="ws-eyebrow ws-eyebrow--dark">✦ 24 Worlds · 4-Chapter Stories • EN + HI</span>
+              <span class="ws-eyebrow ws-eyebrow--dark">✦ 20 Occasions · 4 to 10-Chapter Stories • EN + HI</span>
             </div>
 
             <h1>Don’t send a text.<br />Send a <em>moment</em> they’ll replay forever.</h1>
             <p class="hv-hero__sub">
-              Not a single-page card — a curated <strong>4-chapter interactive story</strong> (e.g. Cake → Balloons → Memories → Wax Letter) with LoveFlix, 3D Museums, Moon Phases, voice notes, music &amp; dynamic theme icons. Free preview. Permanent link from ₹49.
+              Handcrafted multi-chapter stories tailored by <strong>occasion &amp; relationship</strong> — 4 to 10 interactive chapters per link with occasion-matched music, voice notes &amp; wax-seal opening. Free preview. Permanent link ₹49–₹199.
             </p>
 
             <!-- LIVE NAME PERSONALIZER -->
@@ -112,8 +112,8 @@
             </div>
 
             <div class="hv-actions">
-              <a href="/create" class="ws-btn ws-btn--rose ws-btn--lg">Create a WishSite ✨</a>
-              <a href="#templates" class="ws-btn ws-btn--glass ws-btn--lg">Browse 24 live demos</a>
+              <a href="/create/new-year" class="ws-btn ws-btn--gold ws-btn--lg">🎆 New Year 2027 Stories</a>
+              <a href="#experiences" class="ws-btn ws-btn--glass ws-btn--lg">Browse Experiences</a>
             </div>
           </div>
 
@@ -133,9 +133,9 @@
               </div>
             </div>
             <div class="hv-phone-tabs" role="tablist" aria-label="Try interactive preview">
-              <button type="button" class="hv-ptab is-active" data-preview="candle">🎂 Cake</button>
-              <button type="button" class="hv-ptab" data-preview="proposal">💍 Runaway No</button>
-              <button type="button" class="hv-ptab" data-preview="letter">💌 Wax Letter</button>
+              <button type="button" class="hv-ptab is-active" data-preview="ny2027">🎆 NY 2027</button>
+              <button type="button" class="hv-ptab" data-preview="candle">🎂 Birthday</button>
+              <button type="button" class="hv-ptab" data-preview="proposal">💍 Proposal</button>
               <button type="button" class="hv-ptab" data-preview="loveflix">📺 LoveFlix</button>
             </div>
           </div>
@@ -172,31 +172,48 @@
       <section class="hv-strip" aria-label="Craft guarantees">
         <div class="ws-container hv-strip__grid">
           <div class="hv-strip-item"><div class="hv-strip-ico">♾️</div><div><strong>Permanent forever</strong><span>Never expires after 30 or 90 days</span></div></div>
-          <div class="hv-strip-item"><div class="hv-strip-ico">🎙️</div><div><strong>Voice &amp; music scored</strong><span>30s voice notes + 4 melodies</span></div></div>
+          <div class="hv-strip-item"><div class="hv-strip-ico">🎙️</div><div><strong>Voice &amp; music scored</strong><span>30s voice notes + 10 occasion tracks</span></div></div>
           <div class="hv-strip-item"><div class="hv-strip-ico">🔒</div><div><strong>Passcode &amp; countdown</strong><span>PIN lock + midnight reveal timer</span></div></div>
           <div class="hv-strip-item"><div class="hv-strip-ico">💬</div><div><strong>Opens inside WhatsApp</strong><span>Rich preview card, zero app needed</span></div></div>
         </div>
       </section>
 
-      <!-- ==================== 4. OCCASION CLOTHESLINE ==================== -->
-      <section class="hv-sec hv-sec--cream" id="occasions">
+      <!-- ==================== 3b. NEW YEAR 2027 FEATURED SPOTLIGHT ==================== -->
+      <section class="hv-ny-sec" id="new-year-2027" aria-label="New Year 2027 Featured Collection">
         <div class="ws-container">
-          <header class="hv-head ws-reveal">
-            <span class="ws-eyebrow ws-eyebrow--light">Step 01 · Pick Your Moment</span>
-            <h2>Every feeling gets its own <em>crafted world</em></h2>
-            <p>12 curated occasions — pinned like keepsakes, ready in under 2 minutes.</p>
+          <header class="hv-ny-head ws-reveal">
+            <span class="ws-eyebrow ws-eyebrow--dark">🎆 Limited Season Spotlight · Code NY2027 for 20% OFF</span>
+            <h2>Welcome <em>2027</em> with a story they’ll keep forever</h2>
+            <div class="hv-ny-timer" aria-live="polite" id="ny-countdown">
+              <div class="hv-ny-unit"><strong id="ny-d">06</strong><small>Days</small></div>
+              <div class="hv-ny-unit"><strong id="ny-h">00</strong><small>Hours</small></div>
+              <div class="hv-ny-unit"><strong id="ny-m">00</strong><small>Mins</small></div>
+              <div class="hv-ny-unit"><strong id="ny-s">00</strong><small>Secs</small></div>
+            </div>
           </header>
-          <div class="hv-occ-row ws-reveal ws-delay-1" id="occasionsGrid"></div>
+          <div class="hv-gallery" id="nyGrid"></div>
         </div>
       </section>
 
-      <!-- ==================== 5. 24-TEMPLATE VELVET GALLERY ==================== -->
-      <section class="hv-sec hv-sec--dark" id="templates">
+      <!-- ==================== 4. 20 OCCASIONS GRID ==================== -->
+      <section class="hv-sec hv-sec--cream" id="occasions">
         <div class="ws-container">
           <header class="hv-head ws-reveal">
-            <span class="ws-eyebrow ws-eyebrow--dark">✦ 24 Live Interactive Editions</span>
-            <h2>Our private <em>collection</em></h2>
-            <p>Every template features real interactive physics, original art direction, Hindi + English support, and a free instant demo.</p>
+            <span class="ws-eyebrow ws-eyebrow--light">Step 01 · Pick Your Occasion</span>
+            <h2>20 moments — each with its own <em>story &amp; soundtrack</em></h2>
+            <p>Choose who you’re celebrating and unlock curated 4-to-10-chapter journeys crafted for that exact bond.</p>
+          </header>
+          <div class="hv-occ-all ws-reveal ws-delay-1" id="occasionsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. PURPOSE-BUILT EXPERIENCES GALLERY ==================== -->
+      <section class="hv-sec hv-sec--dark" id="experiences">
+        <div class="ws-container">
+          <header class="hv-head ws-reveal">
+            <span class="ws-eyebrow ws-eyebrow--dark">✦ Purpose-Built Multi-Chapter Journeys</span>
+            <h2>Crafted for the <em>occasion</em>, not one-off tricks</h2>
+            <p>Every experience sequences 4 to 10 interactive chapters with personalized music. More chapters = richer gift (₹49 to ₹199 max).</p>
           </header>
 
           <div class="hv-toolbar ws-reveal">
@@ -204,14 +221,16 @@
               type="search"
               id="tplSearch"
               class="hv-search"
-              placeholder="Search… (moon, netflix, proposal, bouquet, cake, sorry, puzzle)"
-              aria-label="Search templates"
+              placeholder="Search by occasion or mood… (new year, birthday, sorry, proposal, parents, farewell)"
+              aria-label="Search experiences"
             />
-            <div class="hv-filters" role="group" aria-label="Filter by tier">
-              <button type="button" class="hv-pill is-active" data-tier="all">All (24)</button>
-              <button type="button" class="hv-pill" data-tier="basic">Basic · ₹49</button>
-              <button type="button" class="hv-pill" data-tier="standard">Standard · ₹99</button>
-              <button type="button" class="hv-pill" data-tier="premium">Premium · ₹149–₹199</button>
+            <div class="hv-filters" role="group" aria-label="Filter by chapter tier">
+              <button type="button" class="hv-pill is-active" data-tier="all">All Stories</button>
+              <button type="button" class="hv-pill" data-tier="new-year">🎆 NY 2027</button>
+              <button type="button" class="hv-pill" data-tier="mini">4 Ch · ₹49</button>
+              <button type="button" class="hv-pill" data-tier="signature">5–6 Ch · ₹99</button>
+              <button type="button" class="hv-pill" data-tier="deluxe">7–8 Ch · ₹149</button>
+              <button type="button" class="hv-pill" data-tier="grand">9–10 Ch · ₹199</button>
             </div>
           </div>
 
@@ -245,8 +264,8 @@
             </article>
             <article class="hv-bcard ws-reveal ws-delay-1">
               <span class="hv-bcard__ico">🎵</span>
-              <h3>4 Procedural Melodies</h3>
-              <p>Romantic piano, music box, dreamy lo-fi, or festive chimes synthesized instantly with zero loading delay.</p>
+              <h3>10 Occasion Soundtracks</h3>
+              <p>New Year shimmer, birthday sparkle, romantic piano, apology rain, best-friend lo-fi &amp; festive glow — auto-matched per occasion.</p>
             </article>
             <article class="hv-bcard ws-reveal ws-delay-2">
               <span class="hv-bcard__ico">🔒</span>
@@ -329,49 +348,62 @@
       <section class="hv-sec hv-sec--paper" id="pricing">
         <div class="ws-container">
           <header class="hv-head ws-reveal">
-            <span class="ws-eyebrow ws-eyebrow--light">Simple One-Time Pricing</span>
-            <h2>Pay once. <em>Keep forever.</em></h2>
-            <p>No subscriptions. Spin the gift wheel for up to <strong>25% OFF</strong>!</p>
+            <span class="ws-eyebrow ws-eyebrow--light">Chapter-Based One-Time Pricing</span>
+            <h2>More chapters. <em>Bigger story.</em></h2>
+            <p>Pay only for the journey length you choose — permanent link forever, promo codes <strong>NY2027</strong> / <strong>RUPRAJ</strong> save up to 25%!</p>
           </header>
-          <div class="hv-pricing">
+          <div class="hv-pricing--4">
             <article class="hv-price-card ws-reveal">
-              <span class="ws-eyebrow ws-eyebrow--light" style="align-self:flex-start">Basic</span>
+              <span class="ws-eyebrow ws-eyebrow--light" style="align-self:flex-start">Mini · 4 Chapters</span>
               <div class="hv-price-amt">₹49</div>
               <small style="color:var(--ink-muted)">One-time · Permanent link</small>
               <ul class="hv-price-list">
-                <li>6 viral templates (Candle, Runaway “No”, Bouquet, Reasons, Balloons, Fortune)</li>
+                <li>Up to 4 interactive chapters</li>
                 <li>Up to 5 HD photos + captions</li>
-                <li>Voice note, music, palette &amp; PIN lock</li>
-                <li>Offline PNG QR + Manage link</li>
+                <li>Personalized music &amp; voice note</li>
+                <li>Wax-seal opening + QR card</li>
               </ul>
-              <a href="/create" class="ws-btn ws-btn--outline ws-btn--full">Start Basic (₹49)</a>
+              <a href="/create" class="ws-btn ws-btn--outline ws-btn--full">Start Mini (₹49)</a>
             </article>
 
-            <article class="hv-price-card hv-price-card--pop ws-reveal ws-delay-1">
-              <span class="hv-pop-pill">✦ Most Loved</span>
-              <span class="ws-eyebrow ws-eyebrow--dark" style="align-self:flex-start">Standard</span>
-              <div class="hv-price-amt ws-gold-text">₹99</div>
-              <small style="color:rgba(255,240,220,0.68)">One-time · Permanent link</small>
+            <article class="hv-price-card ws-reveal ws-delay-1">
+              <span class="ws-eyebrow ws-eyebrow--light" style="align-self:flex-start">Signature · 5–6 Ch</span>
+              <div class="hv-price-amt">₹99</div>
+              <small style="color:var(--ink-muted)">One-time · Permanent link</small>
               <ul class="hv-price-list">
-                <li>8 rich worlds (Wax Letter, Rain Sorry, Photo Jigsaw, Contract, Roast, Memory Lane, Jar, Lantern)</li>
-                <li>Up to 10 HD photos + timeline years</li>
-                <li>Open tracking + recipient replies</li>
-                <li>Smart Wish Generator + QR + Edit anytime</li>
+                <li>5–6 sequenced chapters (Proposal, Sorry, Bestie…)</li>
+                <li>Up to 10 HD photos + years</li>
+                <li>Open tracking + replies</li>
+                <li>9:16 Keepsake Story Card</li>
               </ul>
-              <a href="/create" class="ws-btn ws-btn--gold ws-btn--full">Start Standard (₹99)</a>
+              <a href="/create" class="ws-btn ws-btn--outline ws-btn--full">Start Signature (₹99)</a>
             </article>
 
             <article class="hv-price-card ws-reveal ws-delay-2">
-              <span class="ws-eyebrow ws-eyebrow--light" style="align-self:flex-start">Premium</span>
-              <div class="hv-price-amt">₹149<span style="font-size:1.3rem;opacity:0.65">–₹199</span></div>
+              <span class="ws-eyebrow ws-eyebrow--light" style="align-self:flex-start">Deluxe · 7–8 Ch</span>
+              <div class="hv-price-amt">₹149</div>
               <small style="color:var(--ink-muted)">One-time · Permanent link</small>
               <ul class="hv-price-list">
-                <li>10 flagship worlds (LoveFlix, Moon Phase, Wrapped, Neon, 3D Museum, Scratch Box, Trailer, Fireworks, Guestbook, Vault)</li>
-                <li>Up to 12 HD photos + full customization</li>
-                <li>Guestbook moderation &amp; live replies</li>
-                <li>Permanent Cloudflare edge hosting</li>
+                <li>7–8 rich chapters (2026 Wrapped, LoveFlix, Farewell…)</li>
+                <li>Up to 12 HD photos + timeline</li>
+                <li>PIN lock + midnight reveal timer</li>
+                <li>Edit anytime via Manage link</li>
               </ul>
-              <a href="/create" class="ws-btn ws-btn--rose ws-btn--full">Explore Premium</a>
+              <a href="/create" class="ws-btn ws-btn--rose ws-btn--full">Start Deluxe (₹149)</a>
+            </article>
+
+            <article class="hv-price-card hv-price-card--pop ws-reveal ws-delay-3">
+              <span class="hv-pop-pill">✦ Best Value</span>
+              <span class="ws-eyebrow ws-eyebrow--dark" style="align-self:flex-start">Grand · 9–10 Ch</span>
+              <div class="hv-price-amt ws-gold-text">₹199</div>
+              <small style="color:rgba(255,240,220,0.68)">One-time · Permanent link</small>
+              <ul class="hv-price-list">
+                <li>Full 9–10 chapter epic (NY 2027 Grand, Museum, Birthday Vault)</li>
+                <li>Up to 12 HD photos + guestbook</li>
+                <li>Full 10-track music studio</li>
+                <li>Priority permanent edge hosting</li>
+              </ul>
+              <a href="/create/new-year" class="ws-btn ws-btn--gold ws-btn--full">Build Grand (₹199)</a>
             </article>
           </div>
         </div>
@@ -475,6 +507,7 @@
       </div>
     </div>
 
-    <script type="module" src="/assets/js/pages/home.js?v=4.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=5.0"></script>
+    <script type="module" src="/assets/js/pages/home.js?v=5.0"></script>
   </body>
 </html>

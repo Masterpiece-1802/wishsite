@@ -949,18 +949,19 @@
 }
 .hv-wheel-wrap {
   position: relative;
-  width: 220px;
-  height: 220px;
-  margin: 16px auto;
+  width: 276px;
+  height: 276px;
+  margin: 14px auto;
 }
 .hv-wheel-ptr {
   position: absolute;
-  top: -10px;
+  top: -12px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 3;
-  font-size: 1.5rem;
+  z-index: 4;
+  font-size: 1.75rem;
   color: #ffe39f;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.65));
 }
 .hv-wheel {
   width: 100%;
@@ -1002,6 +1003,47 @@
   letter-spacing: 0.12em;
   color: #ffe39f;
 }
+
+/* ---------- NEW YEAR 2027 FEATURED SPOTLIGHT ---------- */
+.hv-ny-sec {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(54px, 7vw, 84px) 0;
+  background:
+    radial-gradient(ellipse at 18% 10%, rgba(245, 158, 11, 0.25), transparent 52%),
+    radial-gradient(ellipse at 85% 90%, rgba(214, 22, 99, 0.28), transparent 52%),
+    linear-gradient(180deg, #090616 0%, #150b29 100%);
+  color: #fff8ee;
+  border-bottom: 1px solid rgba(242, 193, 102, 0.22);
+}
+.hv-ny-head {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; margin-bottom: 34px;
+}
+.hv-ny-head h2 { font-family: var(--font-serif); font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.06; }
+.hv-ny-head h2 em { font-style: italic; background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hv-ny-timer {
+  display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+  padding: 10px 18px; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(242, 193, 102, 0.35);
+}
+.hv-ny-unit { min-width: 58px; text-align: center; }
+.hv-ny-unit strong { display: block; font-family: var(--font-serif); font-size: 1.7rem; line-height: 1; color: #ffe39f; }
+.hv-ny-unit small { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.72; }
+.hv-exp-best { font-size: 0.76rem; color: #f9a8d4; font-weight: 700; margin: 0 0 10px; }
+.hv-occ-all {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+}
+@media (min-width: 640px) { .hv-occ-all { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+@media (min-width: 1024px) { .hv-occ-all { grid-template-columns: repeat(5, 1fr); } }
+.hv-occ.is-ny {
+  background: linear-gradient(145deg, #1b0e2e, #441638); color: #ffe39f;
+  border-color: rgba(242, 193, 102, 0.55); box-shadow: 0 14px 32px rgba(214, 22, 99, 0.28);
+}
+.hv-pricing--4 {
+  display: grid; grid-template-columns: 1fr; gap: 18px;
+}
+@media (min-width: 640px) { .hv-pricing--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1080px) { .hv-pricing--4 { grid-template-columns: repeat(4, 1fr); } }
 
 @media (prefers-reduced-motion: reduce) {
   .hv-spin-fab, .hv-pulse-dot { animation: none; }

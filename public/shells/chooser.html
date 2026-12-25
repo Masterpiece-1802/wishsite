@@ -1,62 +1,58 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- WishSite v3 — public/shells/chooser.html — Luxury Art Template Gallery (/create/:occasion) -->
+    <!-- WishSite v5 — public/shells/chooser.html — Occasion Experience Chooser (/create/:occasion) -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Choose a Template — WishSite</title>
-    <meta name="description" content="Pick an interactive wish template. Try any live demo free before you create." />
+    <title>Choose a Story Experience — WishSite</title>
+    <meta name="description" content="Pick a curated 4-to-10-chapter interactive story experience crafted for your occasion." />
     <link rel="canonical" href="https://wishsite.in/create" />
-    <meta property="og:title" content="Templates — WishSite" />
-    <meta property="og:description" content="Pick an interactive wish template." />
-    <meta property="og:url" content="https://wishsite.in/create" />
+    <meta property="og:title" content="Story Experiences — WishSite" />
     <meta property="og:image" content="https://wishsite.in/og-image.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=4.0" />
-    <link rel="stylesheet" href="/assets/css/home-v3.css?v=4.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=5.0" />
+    <link rel="stylesheet" href="/assets/css/home-v3.css?v=5.0" />
     <style>
       body { background: var(--velvet); color: #fff8ee; min-height: 100vh; display: flex; flex-direction: column; }
-      .ch-main { flex: 1; padding: calc(env(safe-area-inset-top, 0px) + 108px) 0 88px; background: radial-gradient(ellipse at 20% 0%, rgba(214,22,99,0.2), transparent 55%), var(--velvet); }
+      .ch-main { flex: 1; padding: calc(env(safe-area-inset-top, 0px) + 104px) 0 88px; background: radial-gradient(ellipse at 20% 0%, rgba(214,22,99,0.2), transparent 55%), var(--velvet); }
       .ch-back { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; font-weight: 700; color: var(--gold); margin-bottom: 18px; }
-      .ch-head { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+      .ch-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
       .ch-head h1 { font-family: var(--font-serif); font-size: clamp(2.1rem, 5.2vw, 3.4rem); margin: 12px 0 8px; }
       .ch-head p { color: rgba(255,240,220,0.74); }
-      .ch-divider { margin: 56px 0 26px; padding-top: 32px; border-top: 1px solid rgba(255,224,178,0.14); font-family: var(--font-serif); font-size: 1.55rem; color: #ffe39f; text-align: center; }
+      .ch-music-pill { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 6px 14px; border-radius: 999px; background: rgba(242,193,102,0.12); border: 1px solid rgba(242,193,102,0.3); font-size: 0.78rem; color: #ffe39f; font-weight: 700; }
+      .ch-more { margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(255,224,178,0.14); }
+      .ch-more summary {
+        cursor: pointer; list-style: none; text-align: center;
+        font-family: var(--font-serif); font-size: 1.35rem; color: #ffe39f;
+        padding: 12px; border-radius: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,224,178,0.16);
+      }
+      .ch-more summary::-webkit-details-marker { display: none; }
+      .ch-more[open] summary { margin-bottom: 24px; }
     </style>
     <script type="application/ld+json" id="breadcrumb-jsonld">{}</script>
   </head>
   <body>
-    <header class="ws-nav" role="banner">
-      <div class="ws-nav__inner">
-        <a href="/" class="ws-brand"><img src="/logo.png" alt="" width="32" height="32" /><span class="ws-brand-text">WishSite</span></a>
-        <nav class="ws-nav__links"><a href="/create">Occasions</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a></nav>
-        <div class="ws-nav__right">
-          <div class="ws-lang-pill" role="group" aria-label="Language">
-            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-            <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
-          </div>
-        </div>
-      </div>
-    </header>
+    <header class="ws-nav" role="banner"></header>
 
     <main id="main" class="ch-main">
       <div class="ws-container">
-        <a href="/create" class="ch-back">← All occasions</a>
+        <a href="/create" class="ch-back">← All 20 occasions</a>
         <div class="ch-head">
-          <span class="ws-eyebrow ws-eyebrow--dark" id="step-label">Step 2 of 3 · Pick Your World</span>
-          <h1 id="page-title">Templates</h1>
-          <p data-i18n="create.chooseTemplate.subtitle">Every experience comes with voice notes, music, PIN lock &amp; a permanent link.</p>
+          <span class="ws-eyebrow ws-eyebrow--dark" id="step-label">Step 2 of 3 · Curated Story Experiences</span>
+          <h1 id="page-title">Experiences</h1>
+          <p id="page-sub">Choose your story length (4 to 10 chapters · ₹49 to ₹199). You can customize every chapter in the next step!</p>
+          <span class="ch-music-pill" id="music-badge" hidden></span>
         </div>
 
-        <section id="live-templates" class="hv-gallery" aria-label="Recommended templates"></section>
+        <section id="live-templates" class="hv-gallery" aria-label="Recommended story experiences"></section>
 
-        <section id="other-templates-section" hidden>
-          <h2 class="ch-divider" id="other-heading">More worlds you can customize for this occasion</h2>
+        <details class="ch-more" id="other-templates-section" hidden>
+          <summary id="other-heading">Or start from a single scene &amp; build your own sequence (24 scenes) ▾</summary>
           <div id="other-templates" class="hv-gallery"></div>
-        </section>
+        </details>
 
         <div id="invalid-state" style="text-align:center;padding:60px 20px" hidden>
           <p style="margin-bottom:18px">We couldn't find that occasion.</p>
@@ -72,6 +68,7 @@
       </div>
     </footer>
 
-    <script type="module" src="/assets/js/pages/template.js?v=4.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=5.0"></script>
+    <script type="module" src="/assets/js/pages/template.js?v=5.0"></script>
   </body>
 </html>

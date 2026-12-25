@@ -12,10 +12,11 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" href="/favicon.ico" />
 
-    <link rel="stylesheet" href="/assets/css/base.css?v=4.0" />
-    <link rel="stylesheet" href="/assets/css/shared.css?v=4.0" />
-    <link rel="stylesheet" href="/assets/css/builder.css?v=4.0" />
-    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=4.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=5.0" />
+    <link rel="stylesheet" href="/assets/css/base.css?v=5.0" />
+    <link rel="stylesheet" href="/assets/css/shared.css?v=5.0" />
+    <link rel="stylesheet" href="/assets/css/builder.css?v=5.0" />
+    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=5.0" />
     <style>
       .ai-composer {
         background: linear-gradient(135deg, #fff5fa, #fff8eb);
@@ -74,27 +75,25 @@
       .story-add-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
       .story-add-row select { flex: 1; min-width: 170px; min-height: 40px; }
       .story-toggle { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 700; color: var(--ink-500); margin-top: 10px; cursor: pointer; }
+      .price-meter {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 6px;
+      }
+      .pm-tier {
+        padding: 7px 6px; border-radius: 10px; text-align: center; font-size: 0.68rem; font-weight: 800;
+        background: rgba(27, 14, 36, 0.05); color: #64516e; border: 1px solid rgba(27, 14, 36, 0.08);
+      }
+      .pm-tier.is-active {
+        background: linear-gradient(135deg, #1b0e2e, #441046); color: #ffe39f; border-color: #f2c166;
+        box-shadow: 0 6px 16px rgba(27, 14, 46, 0.25);
+      }
+      .music-row { display: flex; gap: 8px; align-items: center; }
+      .music-row select { flex: 1; }
     </style>
   </head>
   <body class="builder-body">
     <a class="skip-link" href="#main">Skip to builder</a>
 
-    <header class="site-header" role="banner">
-      <div class="container header-inner">
-        <a href="/create" class="create-back-link" id="builder-back" style="margin:0;padding-left:0">
-          <span aria-hidden="true">←</span>
-          <span data-i18n="common.back">Back</span>
-        </a>
-        <a href="/" class="logo" aria-label="WishSite home">
-          <img src="/logo.png" alt="" width="28" height="28" class="logo-img" />
-          <span class="logo-text">WishSite</span>
-        </a>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
-        </div>
-      </div>
-    </header>
+    <header class="ws-nav" role="banner"></header>
 
     <main id="main" class="builder-main">
       <div class="container builder-container">
@@ -231,8 +230,14 @@
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-story-shuffle">🎲 Shuffle for Occasion</button>
               </div>
               <p class="form-hint" id="story-hint" style="margin:0 0 8px">
-                Instead of one single page, your recipient taps “Next Chapter →” through this curated sequence. Reorder or customize up to 5 chapters!
+                Sequence <strong>4 to 10 interactive chapters</strong>. More chapters = richer journey &amp; tier (4 Ch ₹49 · 5–6 Ch ₹99 · 7–8 Ch ₹149 · 9–10 Ch ₹199).
               </p>
+              <div class="price-meter" id="price-meter" aria-label="Chapter pricing tiers">
+                <div class="pm-tier" data-pm="mini">1–4 Ch<br/>₹49</div>
+                <div class="pm-tier" data-pm="signature">5–6 Ch<br/>₹99</div>
+                <div class="pm-tier" data-pm="deluxe">7–8 Ch<br/>₹149</div>
+                <div class="pm-tier" data-pm="grand">9–10 Ch<br/>₹199</div>
+              </div>
               <div class="story-list" id="story-list"></div>
               <div class="story-add-row" id="story-add-row">
                 <select id="story-add-select" class="form-select"></select>
@@ -254,8 +259,12 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="input-music" id="music-lbl">🎵 Background melody</label>
-              <select id="input-music" class="form-select"></select>
+              <label class="form-label" for="input-music" id="music-lbl">🎵 Personalized Background Soundtrack</label>
+              <div class="music-row">
+                <select id="input-music" class="form-select"></select>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-music-preview">▶ Preview</button>
+              </div>
+              <p class="form-hint">Auto-matched to your occasion — change or preview anytime!</p>
             </div>
 
             <div class="form-group">
@@ -286,6 +295,7 @@
       <span id="autosave-text">Draft saved</span>
     </div>
 
-    <script type="module" src="/assets/js/pages/builder.js?v=4.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=5.0"></script>
+    <script type="module" src="/assets/js/pages/builder.js?v=5.0"></script>
   </body>
 </html>

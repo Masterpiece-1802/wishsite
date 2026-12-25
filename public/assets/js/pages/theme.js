@@ -5,12 +5,12 @@
  * passcode locks, reveal-date countdowns, uninterrupted ambient music, voice notes & replies.
  */
 
-import * as UI from '/assets/js/core/ui.js';
-import * as FX from '/assets/js/core/fx.js';
-import * as Ambient from '/assets/js/core/ambient.js';
-import { getTemplateById, formatPrice } from '/assets/js/lib/registry.js';
-import { resolveActiveStoryline } from '/assets/js/lib/storylines.js';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js';
+import * as UI from '/assets/js/core/ui.js?v=5.0';
+import * as FX from '/assets/js/core/fx.js?v=5.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=5.0';
+import { getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=5.0';
+import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=5.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=5.0';
 
 const SHELL_I18N = {
   en: {
@@ -687,6 +687,13 @@ function injectPreviewBanner(site, tpl) {
   document.body.appendChild(banner);
   els.app.style.paddingBottom = payCfg.devBypassEnabled ? '205px' : '160px';
 
+  // Auto-fill promo code won on the Spin & Win wheel!
+  try {
+    const savedPromo = localStorage.getItem('wishsite:promo');
+    const promoInp = banner.querySelector('#ws-promo-inp');
+    if (savedPromo && promoInp && !promoInp.value) promoInp.value = savedPromo;
+  } catch (_) {}
+
   const btnPay = banner.querySelector('#ws-pay-btn');
   btnPay.addEventListener('click', async () => {
     btnPay.disabled = true;
@@ -963,7 +970,7 @@ async function load() {
 
     let site;
     if (route.isDemo) {
-      const mod = await import('/assets/js/pages/demo.js?v=4.0');
+      const mod = await import('/assets/js/pages/demo.js?v=5.0');
       const savedLang = localStorage.getItem('wishsite-lang') === 'hi' ? 'hi' : 'en';
       site = normalizeSite(mod.getDemoSite(route.demoTemplate, savedLang), route.id);
     } else if (route.isPreview) {

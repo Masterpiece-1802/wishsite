@@ -29,7 +29,10 @@ export async function onRequestGet(context) {
     }
 
     const payloadData = parseSitePayload(draft.payload);
-    const pricing = getTemplatePricing(draft.template);
+    const chCount = payloadData.custom && Array.isArray(payloadData.custom.storyChapters)
+      ? payloadData.custom.storyChapters.length
+      : 0;
+    const pricing = getTemplatePricing(draft.template, '', chCount);
 
     return jsonResponse({
       draft: {

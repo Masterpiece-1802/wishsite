@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- WishSite v3 — public/create/index.html — Luxury Occasion Picker -->
+    <!-- WishSite v5 — public/create/index.html — 20 Occasions Picker + New Year 2027 Spotlight -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Choose an Occasion — WishSite</title>
-    <meta name="description" content="Pick from 12 celebrations to craft a cinema-grade interactive wish website in 2 minutes." />
+    <title>What are we celebrating? — WishSite</title>
+    <meta name="description" content="Pick from 20 occasions — each unlocks curated 4-to-10-chapter interactive stories with personalized music." />
     <link rel="canonical" href="https://wishsite.in/create" />
     <meta property="og:title" content="Choose an Occasion — WishSite" />
     <meta property="og:image" content="https://wishsite.in/og-image.png" />
@@ -13,51 +13,71 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=4.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=5.0" />
     <style>
       body { background: var(--velvet); color: #fff8ee; min-height: 100vh; display: flex; flex-direction: column; }
-      .cr-main { flex: 1; padding: calc(env(safe-area-inset-top, 0px) + 108px) 0 84px; background: radial-gradient(ellipse at 20% 0%, rgba(214,22,99,0.22), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(242,193,102,0.16), transparent 50%), var(--velvet); }
-      .cr-head { text-align: center; max-width: 640px; margin: 0 auto 42px; }
-      .cr-head h1 { font-family: var(--font-serif); font-size: clamp(2.2rem, 5.5vw, 3.6rem); margin: 14px 0 10px; line-height: 1.06; }
+      .cr-main { flex: 1; padding: calc(env(safe-area-inset-top, 0px) + 104px) 0 84px; background: radial-gradient(ellipse at 20% 0%, rgba(214,22,99,0.22), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(242,193,102,0.16), transparent 50%), var(--velvet); }
+      .cr-head { text-align: center; max-width: 680px; margin: 0 auto 28px; }
+      .cr-head h1 { font-family: var(--font-serif); font-size: clamp(2.1rem, 5.4vw, 3.5rem); margin: 10px 0 10px; line-height: 1.06; }
       .cr-head h1 em { font-style: italic; background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
-      .cr-head p { color: rgba(255,240,220,0.76); font-size: 1.02rem; }
-      .cr-steps { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
-      .cr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-      @media (min-width: 640px) { .cr-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+      .cr-head p { color: rgba(255,240,220,0.76); font-size: 1rem; }
+      .cr-steps { display: inline-flex; align-items: center; gap: 10px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+      .cr-ny-banner {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+        padding: 18px 22px; margin: 0 auto 26px; max-width: 960px; border-radius: 22px;
+        background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(214,22,99,0.24));
+        border: 1px solid rgba(242,193,102,0.5); box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+      }
+      .cr-ny-banner strong { display: block; font-family: var(--font-serif); font-size: 1.25rem; color: #ffe39f; }
+      .cr-ny-banner span { font-size: 0.86rem; color: rgba(255,245,232,0.82); }
+      .cr-search-wrap { max-width: 480px; margin: 0 auto 28px; }
+      .cr-search {
+        width: 100%; min-height: 48px; padding: 0 18px; border-radius: 999px;
+        border: 1px solid rgba(255,224,178,0.26); background: rgba(255,255,255,0.08);
+        color: #fff8ee; font-size: 0.95rem;
+      }
+      .cr-search::placeholder { color: rgba(255,240,220,0.55); }
+      .cr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      @media (min-width: 640px) { .cr-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
       @media (min-width: 960px) { .cr-grid { grid-template-columns: repeat(4, 1fr); } }
+      @media (min-width: 1180px) { .cr-grid { grid-template-columns: repeat(5, 1fr); } }
       .occasion-card-create {
         position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-        gap: 12px; min-height: 164px; padding: 26px 14px;
-        border-radius: 26px; background: rgba(255,255,255,0.06);
-        border: 1px solid rgba(255,224,178,0.16); color: #fff8ee;
-        backdrop-filter: blur(14px); transition: transform 0.25s var(--ease-spring), border-color 0.25s, background 0.25s;
+        gap: 8px; min-height: 158px; padding: 22px 12px;
+        border-radius: 24px; background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,224,178,0.16); color: #fff8ee; text-align: center;
+        backdrop-filter: blur(14px); transition: transform 0.24s var(--ease-spring), border-color 0.24s, background 0.24s;
       }
-      .occasion-card-create:hover { transform: translateY(-6px); border-color: var(--gold); background: rgba(255,255,255,0.11); box-shadow: 0 22px 48px rgba(0,0,0,0.45); }
-      .occasion-emoji { font-size: 3rem; line-height: 1; }
-      .occasion-label { font-family: var(--font-serif); font-size: 1.18rem; font-weight: 700; text-align: center; }
+      .occasion-card-create.is-ny { background: linear-gradient(145deg, rgba(245,158,11,0.2), rgba(159,18,57,0.32)); border-color: rgba(242,193,102,0.58); }
+      .occasion-card-create:hover { transform: translateY(-5px); border-color: var(--gold); background: rgba(255,255,255,0.12); box-shadow: 0 20px 44px rgba(0,0,0,0.42); }
+      .occasion-emoji { font-size: 2.6rem; line-height: 1; }
+      .occasion-label { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 700; line-height: 1.2; }
+      .occasion-meta { font-size: 0.7rem; font-weight: 700; color: #ffe39f; opacity: 0.85; }
     </style>
   </head>
   <body>
-    <header class="ws-nav" role="banner">
-      <div class="ws-nav__inner">
-        <a href="/" class="ws-brand"><img src="/logo.png" alt="" width="32" height="32" /><span class="ws-brand-text">WishSite</span></a>
-        <nav class="ws-nav__links"><a href="/#templates">24 Templates</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a></nav>
-        <div class="ws-nav__right">
-          <div class="ws-lang-pill" role="group" aria-label="Language">
-            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-            <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
-          </div>
-        </div>
-      </div>
-    </header>
+    <header class="ws-nav" role="banner"></header>
 
     <main id="main" class="cr-main">
       <div class="ws-container">
         <div class="cr-head">
-          <div class="cr-steps">● Step 1 of 3 · Choose Occasion</div>
+          <div class="cr-steps">● Step 1 of 3 · 20 Occasions</div>
           <h1>What are we <em>celebrating?</em></h1>
-          <p>Pick a moment — every occasion unlocks handcrafted interactive worlds.</p>
+          <p>Every occasion unlocks custom 4-to-10-chapter stories with its own personalized music soundtrack.</p>
         </div>
+
+        <a href="/create/new-year" class="cr-ny-banner">
+          <div>
+            <strong>🎆 New Year 2027 Featured Collection</strong>
+            <span>Midnight Fireworks Grand (10 Chapters), 2026 Wrapped (7 Ch) &amp; Sky Lanterns (5 Ch) — use code <b>NY2027</b> for 20% OFF!</span>
+          </div>
+          <span class="ws-btn ws-btn--gold ws-btn--sm">Explore 2027 →</span>
+        </a>
+
+        <div class="cr-search-wrap">
+          <input type="search" id="occ-search" class="cr-search" placeholder="Search 20 occasions… (birthday, sorry, wedding, farewell, rakhi)" aria-label="Search occasions" />
+        </div>
+
         <section class="cr-grid" id="occasion-grid" aria-label="Occasions"></section>
       </div>
     </main>
@@ -69,6 +89,7 @@
       </div>
     </footer>
 
-    <script type="module" src="/assets/js/pages/occasion.js?v=4.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=5.0"></script>
+    <script type="module" src="/assets/js/pages/occasion.js?v=5.0"></script>
   </body>
 </html>

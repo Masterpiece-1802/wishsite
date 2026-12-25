@@ -1,20 +1,22 @@
 /**
- * WishSite v3 — public/assets/js/pages/template.js
- * Renders the luxury velvet art gallery for /create/:occasion with cover art,
- * mini-UI previews, tier badges, live demo buttons, and direct builder links.
+ * WishSite v5 — public/assets/js/pages/template.js
+ * Renders occasion-wise curated Story Experiences (4–10 chapters, ₹49–₹199) at the top
+ * of /create/:occasion, with an expandable 24-scene custom-build section below.
  */
 
-import I18n from '/assets/js/core/i18n.js';
-import * as UI from '/assets/js/core/ui.js';
-import { initCardTilt } from '/assets/js/core/motion.js';
+import I18n from '/assets/js/core/i18n.js?v=5.0';
+import * as UI from '/assets/js/core/ui.js?v=5.0';
+import { initCardTilt } from '/assets/js/core/motion.js?v=5.0';
 import {
   TEMPLATES,
+  MUSIC_MOODS,
   getOccasionById,
-  getTemplatesForOccasion,
+  getTemplateById,
+  getRecommendedMusicForOccasion,
   formatPrice,
-} from '/assets/js/lib/registry.js';
-import { renderCardMedia } from '/assets/js/lib/card-previews.js';
-import { getStorylinePreviewChips } from '/assets/js/lib/storylines.js';
+} from '/assets/js/lib/registry.js?v=5.0';
+import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=5.0';
+import { renderCardMedia } from '/assets/js/lib/card-previews.js?v=5.0';
 
 const esc = (v) =>
   String(v == null ? '' : v)
@@ -24,9 +26,9 @@ const esc = (v) =>
 document.addEventListener('DOMContentLoaded', async () => {
   try {
     await I18n.init();
-    wireLanguageSwitch();
     const yr = document.getElementById('footer-year');
     if (yr) yr.textContent = String(new Date().getFullYear());
+    I18n.onChange(() => loadAndRender());
     loadAndRender();
   } catch (err) {
     console.error('[template] init failed', err);
@@ -34,49 +36,69 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 });
 
-function wireLanguageSwitch() {
-  const buttons = document.querySelectorAll('.lang-btn');
-  const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === I18n.getLang() ? 'true' : 'false'));
-  sync();
-  buttons.forEach((btn) => btn.addEventListener('click', () => I18n.setLang(btn.dataset.lang)));
-  I18n.onChange(() => { sync(); loadAndRender(); });
-}
-
 function getOccasionId() {
   const parts = window.location.pathname.split('/').filter(Boolean);
   return parts[0] === 'create' && parts[1] ? decodeURIComponent(parts[1]) : '';
 }
 
-function cardHtml(tpl, occasionId, lang) {
+function experienceCardHtml(exp, occasionId, lang) {
+  const title = esc(exp.title[lang] || exp.title.en);
+  const tagline = esc(exp.tagline[lang] || exp.tagline.en);
+  const bestFor = esc(exp.bestFor[lang] || exp.bestFor.en);
+  const price = esc(formatPrice(exp.price, lang));
+  const preName = new URLSearchParams(window.location.search).get('name');
+  const buildHref = `/create/${encodeURIComponent(occasionId)}/${encodeURIComponent(exp.primaryTemplate)}?exp=${encodeURIComponent(exp.id)}${preName ? `&name=${encodeURIComponent(preName)}` : ''}`;
+  const emojis = exp.chapters.slice(0, 6).map((id) => (getTemplateById(id) || {}).emoji || '✨').join(' → ');
+  const more = exp.chapters.length > 6 ? ` +${exp.chapters.length - 6}` : '';
+
+  return `
+    <article class="hv-card ws-tilt">
+      <div class="hv-card__media">
+        <img src="${esc(exp.cover)}" alt="${title}" loading="lazy" decoding="async" />
+        <div class="hv-card__badges">
+          <span class="hv-badge-hot">${esc(exp.badge || 'CURATED')}</span>
+          <span class="hv-badge-tier">${exp.chapterCount} Chapters</span>
+        </div>
+      </div>
+      <div class="hv-card__body">
+        <div class="hv-card__head">
+          <h3 class="hv-card__title">${title}</h3>
+          <span class="hv-card__price">${price}</span>
+        </div>
+        <p class="hv-exp-best">${bestFor}</p>
+        <p class="hv-card__desc">${tagline}</p>
+        <div class="hv-story-trail">📖 ${emojis}${more}</div>
+        <div class="hv-card__btns">
+          <a href="${buildHref}" class="ws-btn ws-btn--gold">${lang === 'hi' ? 'कहानी बनाएँ →' : 'Build Story →'}</a>
+          <a href="/e/demo-${encodeURIComponent(exp.primaryTemplate)}" target="_blank" rel="noopener" class="ws-btn ws-btn--glass">${lang === 'hi' ? 'डेमो' : 'Demo'}</a>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function sceneCardHtml(tpl, occasionId, lang) {
   const name = esc(tpl.name[lang] || tpl.name.en);
   const desc = esc(tpl.description[lang] || tpl.description.en);
-  const price = esc(formatPrice(tpl.price, lang));
-  const mediaHtml = renderCardMedia(tpl, name);
-
   const preName = new URLSearchParams(window.location.search).get('name');
   const buildHref = `/create/${encodeURIComponent(occasionId)}/${encodeURIComponent(tpl.id)}${preName ? `?name=${encodeURIComponent(preName)}` : ''}`;
-  const chips = getStorylinePreviewChips(tpl.id, occasionId, lang);
-  const trailHtml = chips.length > 1
-    ? `<div class="hv-story-trail" title="${esc(chips.map((c) => c.fullName).join(' → '))}">📖 ${chips.length}-Ch Story: ${chips.map((c) => c.emoji).join(' → ')}</div>`
-    : '';
   return `
-    <article class="hv-card ws-tilt" data-template-id="${esc(tpl.id)}">
+    <article class="hv-card ws-tilt">
       <div class="hv-card__media" style="background:${tpl.gradient}">
-        ${mediaHtml}
+        ${renderCardMedia(tpl, name)}
         <div class="hv-card__badges">
-          <span class="hv-badge-hot">${esc(tpl.badge || 'LIVE')}</span>
-          <span class="hv-badge-tier">${chips.length} Chapters</span>
+          <span class="hv-badge-hot">${esc(tpl.badge || 'SCENE')}</span>
+          <span class="hv-badge-tier">Custom</span>
         </div>
       </div>
       <div class="hv-card__body">
         <div class="hv-card__head">
           <h3 class="hv-card__title">${name}</h3>
-          <span class="hv-card__price">${price}</span>
+          <span class="hv-card__price">from ₹49</span>
         </div>
         <p class="hv-card__desc">${desc}</p>
-        ${trailHtml}
         <div class="hv-card__btns">
-          <a href="${buildHref}" class="ws-btn ws-btn--gold">${lang === 'hi' ? 'इसे चुनें →' : 'Use this →'}</a>
+          <a href="${buildHref}" class="ws-btn ws-btn--gold">${lang === 'hi' ? 'यहाँ से शुरू करें →' : 'Start here →'}</a>
           <a href="/e/demo-${encodeURIComponent(tpl.id)}" target="_blank" rel="noopener" class="ws-btn ws-btn--glass">${lang === 'hi' ? 'डेमो' : 'Demo'}</a>
         </div>
       </div>
@@ -92,6 +114,7 @@ function loadAndRender() {
   const otherGrid = document.getElementById('other-templates');
   const invalidState = document.getElementById('invalid-state');
   const titleEl = document.getElementById('page-title');
+  const musicBadge = document.getElementById('music-badge');
   const lang = I18n.getLang();
 
   if (!occasion) {
@@ -104,18 +127,19 @@ function loadAndRender() {
 
   const occLabel = occasion.label[lang] || occasion.label.en;
   titleEl.textContent = `${occasion.emoji} ${occLabel}`;
-  document.title = `${occLabel} Templates — WishSite`;
+  document.title = `${occLabel} Story Experiences — WishSite`;
 
-  const matched = getTemplatesForOccasion(occasionId, { includeComingSoon: true });
-  const matchedIds = new Set(matched.map((t) => t.id));
-  const others = TEMPLATES.filter((t) => !matchedIds.has(t.id));
-
-  liveGrid.innerHTML = matched.map((tpl) => cardHtml(tpl, occasionId, lang)).join('');
-  if (others.length) {
-    otherGrid.innerHTML = others.map((tpl) => cardHtml(tpl, occasionId, lang)).join('');
-    otherSection.hidden = false;
-  } else {
-    otherSection.hidden = true;
+  const recMusicId = getRecommendedMusicForOccasion(occasionId);
+  const recMusic = MUSIC_MOODS.find((m) => m.id === recMusicId);
+  if (musicBadge && recMusic) {
+    musicBadge.textContent = `Auto-matched soundtrack: ${recMusic.label[lang] || recMusic.label.en}`;
+    musicBadge.hidden = false;
   }
+
+  const exps = getExperiencesForOccasion(occasionId);
+  liveGrid.innerHTML = exps.map((exp) => experienceCardHtml(exp, occasionId, lang)).join('');
+  otherGrid.innerHTML = TEMPLATES.map((tpl) => sceneCardHtml(tpl, occasionId, lang)).join('');
+  otherSection.hidden = false;
+
   initCardTilt('.hv-card.ws-tilt');
 }
