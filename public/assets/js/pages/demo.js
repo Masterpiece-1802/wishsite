@@ -1,9 +1,9 @@
 /**
  * Step 24 — public/assets/js/pages/demo.js
- * Bilingual offline demo datasets for ALL 24 WishSite interactive templates.
+ * Bilingual offline demo datasets for ALL 37 WishSite interactive templates.
  */
 
-import { getTemplateById } from '/assets/js/lib/registry.js?v=11.0';
+import { getTemplateById } from '/assets/js/lib/registry.js?v=12.0';
 
 export function svgPhoto({ emoji, from, to, label, year = '' }) {
   const safeLabel = String(label || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -313,6 +313,42 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
     base.photos = [
       { url: '/assets/images/templates/dussehra-victory.webp', caption: hi ? 'विजय का प्रकाश' : 'Triumph of Light', year: '2026' },
       { url: '/assets/images/templates/diwali-diyas.webp', caption: hi ? 'शुभ दीये' : 'Festive Glow', year: '2026' },
+    ];
+  } else if (tpl.id === 'makar-sankranti') {
+    base.occasion = 'festivals';
+    base.musicMood = 'festive-dhol';
+    base.title = hi ? 'शुभ मकर संक्रांति, आरव!' : 'Happy Makar Sankranti, Aarav!';
+    base.message = hi
+      ? 'पतंग की तरह आपके सपने ऊँचे आसमान को छुएँ और तिल-गुड़ जैसी मिठास हमेशा जीवन में बनी रहे। काई पो चे! 🪁✨'
+      : 'May your dreams soar higher than the brightest kite in the January sky, and may every season bring warmth, laughter, and sweet til-gul moments. Kai Po Che! 🪁✨';
+    base.photos = [
+      { url: '/assets/images/templates/makar-sankranti.webp', caption: hi ? 'पतंग और उत्तरायण' : 'Golden Sky & Patang', year: '2027' },
+      { url: '/assets/images/templates/balloon-release.webp', caption: hi ? 'उम्मीदों के लालटेन' : 'Sky Lantern Wishes', year: '2027' },
+    ];
+  } else if (tpl.id === 'valentines-week') {
+    base.occasion = 'valentines';
+    base.musicMood = 'romantic-piano';
+    base.title = hi ? 'आरव के लिए वैलेंटाइन वीक' : "7 Days of Love for Aarav";
+    base.message = hi
+      ? 'रोज़ डे से लेकर वैलेंटाइन डे तक — मेरी हर सुबह और हर ख़ामोश मुस्कान की सबसे प्यारी वजह तुम हो। हमेशा तुम्हारी। 💘'
+      : 'From the first red rose to every quiet promise after midnight — you turned ordinary weeks into my favorite love story. Always yours. 💘';
+    base.photos = [
+      { url: '/assets/images/templates/valentines-week.webp', caption: hi ? '8 मखमली लिफ़ाफ़े' : 'Rose to Valentine’s Day', year: '2027' },
+      { url: '/assets/images/templates/digital-bouquet.webp', caption: hi ? 'रोज़ डे' : 'Rose Day Blooms', year: '2027' },
+      { url: '/assets/images/templates/celestial-moon.webp', caption: hi ? 'प्रॉमिस डे' : 'Promise Under the Stars', year: '2027' },
+      { url: '/assets/images/templates/loveflix.webp', caption: hi ? 'मूवी नाइट' : 'Our Favourite Series', year: '2027' },
+    ];
+  } else if (tpl.id === 'parents-tribune') {
+    base.occasion = 'mothers-day';
+    base.musicMood = 'bansuri-flute';
+    base.recipientName = hi ? 'माँ और पापा' : 'Maa & Papa';
+    base.title = hi ? 'ब्रेकिंग न्यूज़: माँ-पापा घोषित हुए दुनिया के सर्वश्रेष्ठ अभिभावक' : "Breaking News: Maa & Papa Crowned World’s Greatest";
+    base.message = hi
+      ? 'बिना किसी शोर के आपने हमें उड़ना सिखाया और हर बार गिरने पर चुपचाप सँभाला। आज का पूरा अख़बार सिर्फ़ आपका दिल से शुक्रिया अदा करने के लिए छपा है।'
+      : 'You carried the heaviest days quietly so we could always feel safe, seen, and endlessly loved. Today’s entire front page exists for one reason: to say thank you for every single thing you do.';
+    base.photos = [
+      { url: '/assets/images/templates/parents-tribune.webp', caption: hi ? 'घर की नींव और सबसे बड़ी ताक़त' : 'The pillar & warmth of our home', year: '2027' },
+      { url: '/assets/images/templates/memory-lane.webp', caption: hi ? 'अनमोल पारिवारिक यादें' : 'Golden family keepsakes', year: '2026' },
     ];
   }
 

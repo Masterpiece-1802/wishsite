@@ -4,10 +4,13 @@
  * view stats, share/QR download, edit message/photos, moderate guestbook, or delete site.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=11.0';
-import * as UI from '/assets/js/core/ui.js?v=11.0';
-import { renderQRSvg, downloadQRPng } from '/assets/js/core/qr.js?v=11.0';
-import { getTemplateById, PALETTES, MUSIC_MOODS } from '/assets/js/lib/registry.js?v=11.0';
+import I18n from '/assets/js/core/i18n.js?v=12.0';
+import * as UI from '/assets/js/core/ui.js?v=12.0';
+import { QR_THEMES, renderDesignerQRSvg, downloadStyledQRPng, downloadA5GiftCardPng } from '/assets/js/core/designer-qr.js?v=12.0';
+import { downloadStoryReelVideo } from '/assets/js/core/story-video.js?v=12.0';
+import { downloadKeepsakeBackup } from '/assets/js/core/keepsake-zip.js?v=12.0';
+import { getTemplateById, PALETTES, MUSIC_MOODS } from '/assets/js/lib/registry.js?v=12.0';
+import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=12.0';
 
 const COPY = {
   en: {
@@ -21,7 +24,13 @@ const COPY = {
     copy: 'Copy',
     copied: 'Copied!',
     open: 'View live site →',
-    qrDl: 'Download QR PNG',
+    qrDl: 'Download Styled QR',
+    a5Dl: '🃏 A5 Gift Card PNG',
+    reelDl: '🎬 Download 10s Share Video (9:16 Reel)',
+    zipTitle: '📦 Offline Keepsake Backup (.zip)',
+    zipDesc: 'Save a permanent offline copy with all photos, voice note, custom song, replies, guestbook notes & a standalone keepsake.html memory book.',
+    zipBtn: '📦 Download Keepsake .zip',
+    zipDone: 'Offline Keepsake .zip downloaded!',
     editTitle: 'Edit details',
     nameLabel: 'Recipient name',
     senderLabel: 'Your name (optional)',
@@ -55,7 +64,13 @@ const COPY = {
     copy: 'कॉपी',
     copied: 'कॉपी हो गया!',
     open: 'लाइव साइट देखें →',
-    qrDl: 'QR PNG डाउनलोड करें',
+    qrDl: 'स्टाइल्ड QR डाउनलोड',
+    a5Dl: '🃏 A5 गिफ़्ट कार्ड PNG',
+    reelDl: '🎬 10s शेयर वीडियो (9:16 रील)',
+    zipTitle: '📦 ऑफ़लाइन कीपसेक बैकअप (.zip)',
+    zipDesc: 'सभी फ़ोटो, वॉइस नोट, गाना, जवाब, गेस्टबुक शुभकामनाएँ और ऑफ़लाइन keepsake.html एक .zip फ़ाइल में हमेशा के लिए सेव करें।',
+    zipBtn: '📦 कीपसेक .zip डाउनलोड करें',
+    zipDone: 'ऑफ़लाइन कीपसेक .zip डाउनलोड हो गया!',
     editTitle: 'विवरण बदलें',
     nameLabel: 'प्राप्तकर्ता का नाम',
     senderLabel: 'आपका नाम (वैकल्पिक)',
@@ -86,6 +101,8 @@ let token = '';
 let siteData = null;
 let photos = [];
 let guestbookEntries = [];
+let repliesList = [];
+let selectedQrTheme = 'gold-foil';
 let clearPinNextSave = false;
 
 function formatSecs(sec) {
@@ -113,6 +130,11 @@ function applyCopy() {
     'mg-copy': c.copy,
     'mg-open': c.open,
     'mg-qr-dl': c.qrDl,
+    'mg-a5-dl': c.a5Dl,
+    'mg-reel-dl': c.reelDl,
+    'mg-zip-title': c.zipTitle,
+    'mg-zip-desc': c.zipDesc,
+    'mg-zip-btn': c.zipBtn,
     'mg-edit-title': c.editTitle,
     'mg-name-label': c.nameLabel,
     'mg-sender-label': c.senderLabel,
@@ -132,6 +154,30 @@ function applyCopy() {
     const el = document.getElementById(id);
     if (el) el.textContent = txt;
   });
+  renderQrPills();
+}
+
+function renderQrPills() {
+  const wrap = document.getElementById('mg-qr-pills');
+  const box = document.getElementById('mg-qr-box');
+  if (!wrap || !box || !siteData) return;
+  const liveUrl = `${window.location.origin}/e/${encodeURIComponent(siteData.slug)}`;
+  const hi = I18n.getLang() === 'hi';
+  wrap.innerHTML = '';
+  QR_THEMES.forEach((th) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `qr-pill${th.id === selectedQrTheme ? ' is-active' : ''}`;
+    b.textContent = th.label[hi ? 'hi' : 'en'] || th.label.en;
+    b.setAttribute('aria-pressed', th.id === selectedQrTheme ? 'true' : 'false');
+    b.addEventListener('click', () => {
+      selectedQrTheme = th.id;
+      box.innerHTML = renderDesignerQRSvg(liveUrl, selectedQrTheme, 174);
+      renderQrPills();
+    });
+    wrap.appendChild(b);
+  });
+  box.innerHTML = renderDesignerQRSvg(liveUrl, selectedQrTheme, 174);
 }
 
 function renderPhotos() {
@@ -259,6 +305,7 @@ async function loadData() {
     photos = Array.isArray(siteData.photos) ? siteData.photos.map((p) => ({ ...p })) : [];
     guestbookEntries = Array.isArray(json.guestbookEntries) ? json.guestbookEntries : [];
     const replies = Array.isArray(json.replies) ? json.replies : [];
+    repliesList = replies;
 
     const rCount = document.getElementById('mg-replies-count');
     if (rCount) rCount.textContent = String(replies.length);
@@ -343,7 +390,7 @@ async function loadData() {
     document.getElementById('mg-open').href = liveUrl;
     document.getElementById('mg-wa').href =
       'https://wa.me/?text=' + encodeURIComponent(`I made something special for you 💝 ${liveUrl}`);
-    document.getElementById('mg-qr-box').innerHTML = renderQRSvg(liveUrl, { size: 170 });
+    renderQrPills();
 
     document.getElementById('mg-name').value = siteData.recipientName || '';
     document.getElementById('mg-sender').value = siteData.senderName || '';
@@ -389,8 +436,84 @@ async function loadData() {
       UI.toast(ok ? copy().copied : 'Long-press URL to copy', ok ? 'success' : 'warning');
     };
     document.getElementById('mg-qr-dl').onclick = () => {
-      downloadQRPng(liveUrl, `wishsite-${siteData.slug}-qr.png`);
+      downloadStyledQRPng(liveUrl, {
+        themeId: selectedQrTheme,
+        filename: `wishsite-${siteData.slug}-${selectedQrTheme}.png`,
+        lang: I18n.getLang(),
+      });
     };
+    const a5Btn = document.getElementById('mg-a5-dl');
+    if (a5Btn) {
+      a5Btn.onclick = () => {
+        downloadA5GiftCardPng(liveUrl, {
+          themeId: selectedQrTheme,
+          recipientName: siteData.recipientName || '',
+          senderName: siteData.senderName || '',
+          lang: I18n.getLang(),
+          filename: `wishsite-${siteData.slug}-a5-card.png`,
+        });
+        UI.toast(I18n.getLang() === 'hi' ? 'A5 प्रिंटेबल गिफ़्ट कार्ड सेव हो गया!' : 'High-res A5 printable gift card saved!', 'success');
+      };
+    }
+    const reelBtn = document.getElementById('mg-reel-dl');
+    if (reelBtn) {
+      reelBtn.onclick = async () => {
+        const prog = document.getElementById('mg-reel-prog');
+        const bar = document.getElementById('mg-reel-bar');
+        const hi = I18n.getLang() === 'hi';
+        reelBtn.disabled = true;
+        prog.hidden = false;
+        bar.style.width = '4%';
+        try {
+          const tplObj = getTemplateById(siteData.template);
+          const chs = resolveActiveStoryline(siteData);
+          const res = await downloadStoryReelVideo({
+            url: liveUrl,
+            recipientName: siteData.recipientName || '',
+            senderName: siteData.senderName || '',
+            message: siteData.message || '',
+            photoUrl: (photos[0] && photos[0].url) || '',
+            emoji: (tplObj && tplObj.emoji) || '✨',
+            chapterCount: chs.length || 4,
+            lang: I18n.getLang(),
+            onProgress: (p) => {
+              bar.style.width = `${Math.max(4, p)}%`;
+              reelBtn.textContent = hi ? `वीडियो बन रहा है… ${p}%` : `Generating 10s Reel… ${p}%`;
+            },
+          });
+          if (res && res.ok) {
+            UI.toast(res.fallback ? '9:16 Story Card PNG saved!' : `10s Share Reel (.${res.format}) saved! ✨`, 'success');
+          }
+        } catch (err) {
+          UI.toast(err.message || 'Video generation failed', 'error');
+        } finally {
+          reelBtn.disabled = false;
+          prog.hidden = true;
+          reelBtn.textContent = copy().reelDl;
+        }
+      };
+    }
+    const zipBtn = document.getElementById('mg-zip-btn');
+    const zipStatus = document.getElementById('mg-zip-status');
+    if (zipBtn) {
+      zipBtn.onclick = async () => {
+        zipBtn.disabled = true;
+        try {
+          const res = await downloadKeepsakeBackup({
+            siteData: { ...siteData, photos, url: liveUrl },
+            replies: repliesList,
+            guestbookEntries,
+            onStatus: (s) => { if (zipStatus) zipStatus.textContent = s; },
+          });
+          UI.toast(`${copy().zipDone} (${res.fileCount} files)`, 'success');
+        } catch (err) {
+          UI.toast(err.message || 'Could not create backup ZIP', 'error');
+        } finally {
+          zipBtn.disabled = false;
+          if (zipStatus) zipStatus.textContent = '';
+        }
+      };
+    }
   } catch (_) {
     document.getElementById('mg-loading').hidden = true;
     document.getElementById('mg-error').hidden = false;

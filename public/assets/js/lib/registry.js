@@ -1,6 +1,6 @@
 // =========================================================
 // Step 24 — public/assets/js/lib/registry.js
-// Single source of truth: 20 occasions, 18 relationships, 16 studio soundtracks & 34 LIVE chapter templates.
+// Single source of truth: 20 occasions, 18 relationships, 16 studio soundtracks & 37 LIVE chapter templates.
 // Developed by Rupraj (rupraj.co.in) — surpassing all 9 competitors combined.
 // =========================================================
 
@@ -78,7 +78,7 @@ export const MUSIC_MOODS = [
 ];
 
 // ---------------------------------------------------------
-// ALL 34 LIVE INTERACTIVE TEMPLATES
+// ALL 37 LIVE INTERACTIVE TEMPLATES
 // ---------------------------------------------------------
 export const TEMPLATES = [
   // === TIER 1: BASIC (₹49, 5 photos) ===
@@ -764,6 +764,67 @@ export const TEMPLATES = [
     gradient: 'linear-gradient(135deg, #1b0614 0%, #7c2d12 58%, #f59e0b 100%)',
     module: '/assets/js/themes/dussehra-victory.js',
     css: '/assets/themes/dussehra-victory/theme.css',
+    status: 'live',
+    customMode: '',
+  },
+  // === TIER 5: SEASONAL VIRAL & FAMILY EDITIONS (v12) ===
+  {
+    id: 'makar-sankranti',
+    emoji: '🪁',
+    badge: 'FESTIVAL',
+    name: { en: 'Makar Sankranti Patang Sky', hi: 'मकर संक्रांति पतंग उत्सव' },
+    description: {
+      en: 'Pull the golden firki 5 times to fly your kite sky-high, spark Kai Po Che fireworks & unlock Til-Gul wishes.',
+      hi: 'सुनहरी फ़िरकी 5 बार खींचें, पतंग ऊँची उड़ाएँ, काई पो चे आतिशबाज़ी और तिल-गुड़ संदेश खोलें।',
+    },
+    occasion: ['festivals', 'new-year', 'thank-you', 'friendship'],
+    theme: 'dark',
+    tier: 'basic',
+    price: 4900,
+    maxPhotos: 5,
+    gradient: 'linear-gradient(135deg, #0c4a6e 0%, #ea580c 58%, #fbbf24 100%)',
+    module: '/assets/js/themes/makar-sankranti.js',
+    css: '/assets/themes/makar-sankranti/theme.css',
+    status: 'live',
+    customMode: '',
+  },
+  {
+    id: 'valentines-week',
+    emoji: '💘',
+    badge: 'VIRAL BOX',
+    name: { en: "Valentine's Week 7-Day Box", hi: 'वैलेंटाइन वीक 8-लिफ़ाफ़े बॉक्स' },
+    description: {
+      en: '8 sealed velvet gift days (Rose, Propose, Chocolate, Teddy, Promise, Hug, Kiss & Valentine’s Day) with notes & photos.',
+      hi: '8 मखमली लिफ़ाफ़े — रोज़, प्रपोज़, चॉकलेट, टेडी, प्रॉमिस, हग, किस और वैलेंटाइन डे संदेश।',
+    },
+    occasion: ['valentines', 'proposal', 'anniversary', 'just-because'],
+    theme: 'dark',
+    tier: 'standard',
+    price: 9900,
+    maxPhotos: 10,
+    gradient: 'linear-gradient(135deg, #4c0519 0%, #9f1239 58%, #fb7185 100%)',
+    module: '/assets/js/themes/valentines-week.js',
+    css: '/assets/themes/valentines-week/theme.css',
+    status: 'live',
+    customMode: 'lines',
+  },
+  {
+    id: 'parents-tribune',
+    emoji: '🗞️',
+    badge: 'FAMILY TRIBUTE',
+    name: { en: 'The Family Chronicle Newspaper', hi: 'द फ़ैमिली क्रॉनिकल अख़बार' },
+    description: {
+      en: 'Front-page vintage newspaper tribute for Maa, Papa & Grandparents with breaking headline, stats & Lifetime Award seal.',
+      hi: 'माँ, पापा व दादा-दादी के लिए विंटेज अख़बार — ब्रेकिंग हेडलाइन, तस्वीर व लाइफ़टाइम सम्मान मोहर।',
+    },
+    occasion: ['mothers-day', 'fathers-day', 'thank-you', 'milestones', 'birthday', 'anniversary'],
+    theme: 'light',
+    tier: 'basic',
+    price: 4900,
+    maxPhotos: 5,
+    gradient: 'linear-gradient(135deg, #f5ecd7 0%, #e7d6b5 58%, #b45309 100%)',
+    module: '/assets/js/themes/parents-tribune.js',
+    css: '/assets/themes/parents-tribune/theme.css',
     status: 'live',
     customMode: '',
   },

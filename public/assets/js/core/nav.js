@@ -4,8 +4,8 @@
  * luxury footer across EVERY WishSite page (except live /e/ and /preview/ wishes).
  */
 
-import I18n from '/assets/js/core/i18n.js?v=11.0';
-import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=11.0';
+import I18n from '/assets/js/core/i18n.js?v=12.0';
+import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=12.0';
 
 const LINKS = [
   { href: '/', label: { en: 'Home', hi: 'होम' }, exact: true },
@@ -53,7 +53,7 @@ function renderNav() {
   host.innerHTML = `
     <div class="ws-nav__inner">
       <a href="/" class="ws-brand" aria-label="WishSite home">
-        <img src="/assets/images/wishsite-mark.svg?v=11.0" alt="WishSite" width="34" height="34" />
+        <img src="/assets/images/wishsite-mark.svg?v=12.0" alt="WishSite" width="34" height="34" />
         <span class="ws-brand-text">WishSite</span>
       </a>
       <nav class="ws-nav__links" aria-label="Primary navigation">
@@ -156,14 +156,14 @@ function renderFooter() {
       <div class="ws-footer__cta">
         <div>
           <strong>${hi ? 'अगले ख़ास पल के लिए तैयार?' : 'Ready to craft their unforgettable link?'}</strong>
-          <span>${hi ? '29 मल्टी-चैप्टर कहानियाँ · मुफ़्त प्रीव्यू · ₹49 से स्थायी लिंक' : '29 multi-chapter stories · Free preview · Permanent link from ₹49'}</span>
+          <span>${hi ? '32 मल्टी-चैप्टर कहानियाँ · मुफ़्त प्रीव्यू · ₹49 से स्थायी लिंक' : '32 multi-chapter stories · Free preview · Permanent link from ₹49'}</span>
         </div>
         <a href="/create" class="ws-btn ws-btn--gold ws-btn--sm">${hi ? 'कहानी बनाएँ ✨' : 'Create a WishSite →'}</a>
       </div>` : ''}
       <div class="ws-footer__grid">
         <div class="ws-footer__brand">
           <a href="/" class="ws-brand" aria-label="WishSite home">
-            <img src="/assets/images/wishsite-mark.svg?v=11.0" alt="WishSite" width="36" height="36" />
+            <img src="/assets/images/wishsite-mark.svg?v=12.0" alt="WishSite" width="36" height="36" />
             <span class="ws-brand-text">WishSite</span>
           </a>
           <p>${hi
@@ -181,7 +181,7 @@ function renderFooter() {
           <ul>
             <li><a href="/create">${hi ? 'नया विश बनाएँ' : 'Create a wish'}</a></li>
             <li><a href="/create/new-year" class="is-ny">${hi ? '🎆 नया साल 2027' : '🎆 New Year 2027'}</a></li>
-            <li><a href="/#experiences">${hi ? '34 अध्याय · 29 कहानियाँ' : '34 Chapters · 29 Stories'}</a></li>
+            <li><a href="/#experiences">${hi ? '37 अध्याय · 32 कहानियाँ' : '37 Chapters · 32 Stories'}</a></li>
             <li><a href="/pricing">${hi ? 'कीमतें' : 'Pricing'}</a></li>
             <li><a href="/faq">${hi ? 'सवाल-जवाब' : 'FAQ'}</a></li>
           </ul>

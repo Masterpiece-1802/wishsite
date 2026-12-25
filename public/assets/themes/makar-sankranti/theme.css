@@ -1,0 +1,52 @@
+.ms-root {
+  min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 2.6rem) 1rem 4rem; text-align: center;
+  color: #fff7e6;
+  background: linear-gradient(180deg, #1d4ed8 0%, #c2410c 52%, #431407 100%);
+}
+.ms-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #fde68a; font-weight: 800; margin: 0 0 0.45rem; }
+.ms-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.9rem, 7vw, 3rem); margin: 0 0 0.45rem; color: #fef3c7; }
+.ms-sub { margin: 0 auto 1.4rem; opacity: 0.92; max-width: 28rem; font-weight: 600; }
+.ms-sky {
+  position: relative; max-width: 320px; height: 260px; margin: 0 auto 1.4rem;
+  border-radius: 26px; overflow: hidden; cursor: pointer;
+  background: linear-gradient(180deg, #38bdf8 0%, #fb923c 68%, #9a3412 100%);
+  border: 2px solid rgba(253, 230, 138, 0.55); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
+}
+.ms-sun {
+  position: absolute; right: 34px; top: 32px; width: 70px; height: 70px; border-radius: 50%;
+  background: radial-gradient(circle, #fffce6 0%, #fde047 55%, rgba(251, 146, 60, 0) 100%);
+}
+.ms-cloud { position: absolute; font-size: 2rem; opacity: 0.75; pointer-events: none; }
+.ms-cloud--1 { left: 16px; top: 36px; }
+.ms-cloud--2 { right: 18px; top: 120px; font-size: 1.6rem; }
+.ms-string { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ms-kite {
+  position: absolute; left: 50%; top: 175px; font-size: 3rem; transform: translate(-50%, -50%) rotate(-8deg);
+  transition: top 0.48s cubic-bezier(0.22, 1, 0.36, 1), left 0.48s ease, transform 0.4s ease;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.32));
+}
+.ms-rival {
+  position: absolute; left: 76%; top: 68px; font-size: 2rem; opacity: 0.85;
+  transform: rotate(22deg); transition: transform 0.9s ease, opacity 0.9s ease, left 0.9s ease, top 0.9s ease;
+}
+.ms-rival.is-cut { left: 112%; top: -24px; transform: rotate(240deg); opacity: 0; }
+.ms-badge {
+  position: absolute; left: 12px; bottom: 10px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(20, 9, 36, 0.7); color: #fde68a; font-size: 0.72rem; font-weight: 800;
+}
+.ms-btn {
+  min-height: 48px; padding: 0 26px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 800;
+  background: linear-gradient(135deg, #fde047, #f59e0b); color: #2a1204; box-shadow: 0 12px 26px rgba(245, 158, 11, 0.4);
+}
+.ms-btn:disabled { opacity: 0.75; cursor: default; }
+.ms-reveal { max-width: 34rem; margin: 1.6rem auto 0; }
+.ms-tilgul {
+  margin-bottom: 1rem; padding: 12px 18px; border-radius: 16px;
+  background: rgba(253, 224, 71, 0.16); border: 1px solid rgba(253, 224, 71, 0.5); color: #fef08a;
+}
+.ms-card {
+  background: rgba(255, 247, 230, 0.1); border: 1px solid rgba(253, 230, 138, 0.35);
+  border-radius: 22px; padding: clamp(1.4rem, 5vw, 2.2rem); text-align: left; backdrop-filter: blur(10px);
+}
+.ms-msg { white-space: pre-line; font-family: 'Fraunces', Georgia, serif; font-size: 1.06rem; line-height: 1.8; margin: 0; }
+.ms-from { text-align: right; color: #fde68a; font-weight: 700; margin: 1.2rem 0 0; }

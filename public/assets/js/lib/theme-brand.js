@@ -1,7 +1,7 @@
 /**
  * WishSite v9 — public/assets/js/lib/theme-brand.js
  * Generates bespoke SVG favicons, mobile theme-colors & brand crest metadata dynamically
- * so every live WishSite tab/icon matches ALL 31 templates & color palettes.
+ * so every live WishSite tab/icon matches ALL 37 templates & color palettes.
  */
 
 const PALETTE_SWATCHES = {
@@ -48,6 +48,9 @@ const TEMPLATE_ACCENTS = {
   'darkroom-pact':       { c1: '#7f1d1d', c2: '#160506', ring: '#fbbf24', bg: '#160506' },
   'coupon-deck':         { c1: '#be123c', c2: '#581c87', ring: '#fde68a', bg: '#1c0a2e' },
   'dussehra-victory':    { c1: '#c2410c', c2: '#1b0614', ring: '#fde047', bg: '#1b0614' },
+  'makar-sankranti':     { c1: '#0284c7', c2: '#c2410c', ring: '#fde047', bg: '#0c2340' },
+  'valentines-week':     { c1: '#be123c', c2: '#4c0519', ring: '#fda4af', bg: '#220612' },
+  'parents-tribune':     { c1: '#78350f', c2: '#292524', ring: '#f5e6c8', bg: '#f5ecd7' },
 };
 
 export function getThemeColors(templateId, paletteId = 'default') {

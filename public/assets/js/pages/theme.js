@@ -1,18 +1,19 @@
 /**
- * WishSite v4 — public/assets/js/pages/theme.js
- * Multi-Chapter Storyline Engine Shell for all 24 interactive templates.
+ * WishSite v12 — public/assets/js/pages/theme.js
+ * Multi-Chapter Storyline Engine Shell for all 37 interactive templates.
  * Handles curated story sequences ("Chapter 1 → 2 → 3 → Finale"), dynamic theme favicons/logos,
  * passcode locks, reveal-date countdowns, uninterrupted ambient music, voice notes & replies.
  */
 
-import * as UI from '/assets/js/core/ui.js?v=11.0';
-import * as FX from '/assets/js/core/fx.js?v=11.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=11.0';
-import { renderQRSvg } from '/assets/js/core/qr.js?v=11.0';
-import { getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=11.0';
-import { getExperienceById } from '/assets/js/lib/experiences.js?v=11.0';
-import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=11.0';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=11.0';
+import * as UI from '/assets/js/core/ui.js?v=12.0';
+import * as FX from '/assets/js/core/fx.js?v=12.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=12.0';
+import { renderQRSvg } from '/assets/js/core/qr.js?v=12.0';
+import { downloadStoryReelVideo } from '/assets/js/core/story-video.js?v=12.0';
+import { getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=12.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=12.0';
+import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=12.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=12.0';
 
 const SHELL_I18N = {
   en: {
@@ -61,6 +62,7 @@ const SHELL_I18N = {
     ritualMeta: (n) => `${n} interactive chapters · sound on`,
     sendBack: (s) => s ? `💌 Send a wish back to ${s}` : '💌 Send a wish back',
     saveCard: '📸 Save 9:16 Story Card',
+    saveVideo: '🎬 Save 10s Share Video',
   },
   hi: {
     loading: 'आपकी कहानी तैयार हो रही है…',
@@ -106,6 +108,7 @@ const SHELL_I18N = {
     ritualMeta: (n) => `${n} इंटरैक्टिव अध्याय · संगीत के साथ`,
     sendBack: (s) => s ? `💌 ${s} को भी एक विश भेजें` : '💌 वापस एक विश भेजें',
     saveCard: '📸 9:16 स्टोरी कार्ड सेव करें',
+    saveVideo: '🎬 10s शेयर वीडियो सेव करें',
   },
 };
 
@@ -184,6 +187,7 @@ function cacheEls() {
   els.sealProg = document.getElementById('ws-seal-prog');
   els.sealMono = document.getElementById('ws-seal-mono');
   els.saveCardBtn = document.getElementById('ws-save-card');
+  els.saveVideoBtn = document.getElementById('ws-save-video');
   els.sendBackLink = document.getElementById('ws-send-back');
   els.storyTop = document.getElementById('ws-story-top');
   els.storyBars = document.getElementById('ws-story-bars');
@@ -251,6 +255,7 @@ function bindShellUI() {
 
   els.chPrev.addEventListener('click', () => goToChapter(state.chapterIndex - 1));
   if (els.saveCardBtn) els.saveCardBtn.addEventListener('click', downloadKeepsakeCard);
+  if (els.saveVideoBtn) els.saveVideoBtn.addEventListener('click', handleSaveShareVideo);
   els.chNext.addEventListener('click', () => {
     if (state.chapterIndex < state.chapters.length - 1) {
       FX.playChime('pop');
@@ -358,7 +363,7 @@ function normalizeSite(raw, fallbackId) {
 
 function loadThemeCss(cssPath) {
   return new Promise((resolve) => {
-    const versioned = `${cssPath}?v=11.0`;
+    const versioned = `${cssPath}?v=12.0`;
     const link = document.getElementById('ws-theme-css');
     if (link && link.getAttribute('href') === versioned) return resolve();
     const next = document.createElement('link');
@@ -640,6 +645,7 @@ async function mountChapter(site, templateId, isFinale) {
     els.sendBackLink.textContent = t('sendBack', site.senderName || '');
   }
   if (els.saveCardBtn) els.saveCardBtn.textContent = t('saveCard');
+  if (els.saveVideoBtn) els.saveVideoBtn.textContent = t('saveVideo');
   const rep = document.getElementById('ws-report-link');
   if (rep) rep.href = `mailto:ruprajtech@gmail.com?subject=${encodeURIComponent(`Report WishSite: ${state.slug || 'demo'}`)}`;
   els.viralWrap.hidden = state.isPreview || !isFinale;
@@ -653,7 +659,7 @@ async function mountChapter(site, templateId, isFinale) {
     if (state.chapterIndex > 0) {
       chapterSite.title = '';
     }
-    const mod = await import(`${tpl.module}?v=11.0`);
+    const mod = await import(`${tpl.module}?v=12.0`);
     const api = {
       lang: state.lang,
       isPreview: state.isPreview,
@@ -836,6 +842,40 @@ function injectPreviewBanner(site, tpl) {
   });
 }
 
+function handleSaveShareVideo() {
+  const site = state.site;
+  if (!site || !els.saveVideoBtn) return;
+  const tpl = getTemplateById(site.template) || getTemplateById('blow-candle');
+  const btn = els.saveVideoBtn;
+  const hi = state.lang === 'hi';
+  btn.disabled = true;
+  const shareUrl = state.slug && !state.isDemo ? `${window.location.origin}/e/${state.slug}` : window.location.href;
+  downloadStoryReelVideo({
+    url: shareUrl,
+    recipientName: site.recipientName || (hi ? 'आप' : 'You'),
+    senderName: site.senderName || '',
+    message: site.message || '',
+    photoUrl: (state.photos[0] && state.photos[0].url) || '',
+    emoji: (tpl && tpl.emoji) || '✨',
+    chapterCount: state.chapters.length || 4,
+    lang: state.lang,
+    onProgress: (p) => {
+      btn.textContent = hi ? `⏳ वीडियो ${p}%` : `⏳ Reel ${p}%`;
+    },
+  }).then((res) => {
+    if (res && res.ok) {
+      UI.toast(res.fallback
+        ? (hi ? '9:16 स्टोरी कार्ड PNG सेव हुआ!' : '9:16 Story Card PNG saved!')
+        : (hi ? `10s शेयर वीडियो (.${res.format}) डाउनलोड हुआ!` : `10s Share Video (.${res.format}) saved! ✨`), 'success');
+    }
+  }).catch((err) => {
+    UI.toast(err.message || 'Video generation failed', 'error');
+  }).finally(() => {
+    btn.disabled = false;
+    btn.textContent = t('saveVideo');
+  });
+}
+
 function downloadKeepsakeCard() {
   const site = state.site;
   if (!site) return;
@@ -992,7 +1032,7 @@ function showOpeningRitual(site, onOpen) {
   // PRELOAD Chapter 1 CSS + JS immediately while user views the Opening Ritual -> ZERO blank flash!
   if (firstTpl) {
     loadThemeCss(firstTpl.css);
-    import(`${firstTpl.module}?v=11.0`).catch(() => {});
+    import(`${firstTpl.module}?v=12.0`).catch(() => {});
   }
 
   let opened = false;
@@ -1134,7 +1174,7 @@ async function load() {
 
     let site;
     if (route.isDemo) {
-      const mod = await import('/assets/js/pages/demo.js?v=11.0');
+      const mod = await import('/assets/js/pages/demo.js?v=12.0');
       const savedLang = localStorage.getItem('wishsite-lang') === 'hi' ? 'hi' : 'en';
       const expId = new URLSearchParams(window.location.search).get('exp');
       const exp = expId ? getExperienceById(expId) : null;

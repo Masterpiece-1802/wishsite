@@ -9,20 +9,20 @@
 
 
     <meta name="theme-color" content="#0a0612" />
-    <link rel="manifest" href="/manifest.webmanifest?v=11.0" />
-    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=11.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11.0" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=11.0" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=11.0" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=11.0" />
-    <link rel="icon" href="/favicon.ico?v=11.0" />
+    <link rel="manifest" href="/manifest.webmanifest?v=12.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=12.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=12.0" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=12.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=12.0" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=12.0" />
+    <link rel="icon" href="/favicon.ico?v=12.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=11.0" />
-    <link rel="stylesheet" href="/assets/css/base.css?v=11.0" />
-    <link rel="stylesheet" href="/assets/css/shared.css?v=11.0" />
-    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=11.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=12.0" />
+    <link rel="stylesheet" href="/assets/css/base.css?v=12.0" />
+    <link rel="stylesheet" href="/assets/css/shared.css?v=12.0" />
+    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=12.0" />
     <style>
       .mg-body {
         min-height: 100vh;
@@ -157,6 +157,42 @@
         text-align: center;
         padding: 60px 20px;
       }
+      .qr-theme-pills {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        margin: 8px 0 12px;
+      }
+      .qr-pill {
+        appearance: none;
+        border: 1.5px solid var(--border-strong, rgba(27,14,36,0.18));
+        background: #fff;
+        color: #1b0e24;
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .qr-pill.is-active {
+        background: #1b0e24;
+        border-color: #f2c166;
+        color: #ffe8a8;
+      }
+      .reel-progress {
+        height: 6px;
+        width: 100%;
+        border-radius: 999px;
+        background: rgba(27, 14, 36, 0.1);
+        overflow: hidden;
+        margin-top: 8px;
+      }
+      .reel-progress > div {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #c8135b, #f2c166);
+      }
     </style>
       <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Manage Your Wish — WishSite" />
@@ -225,11 +261,29 @@
             <a href="#" id="mg-wa" class="btn btn-sm" target="_blank" rel="noopener" style="background:#25d366;color:#fff">💬 WhatsApp</a>
           </div>
           <div style="text-align:center;margin-top:16px">
-            <div class="mg-qr-box" id="mg-qr-box"></div>
-            <div>
-              <button type="button" class="btn btn-secondary btn-sm" id="mg-qr-dl">Download QR PNG</button>
+            <div class="qr-theme-pills" id="mg-qr-pills" role="group" aria-label="QR card theme"></div>
+            <div class="mg-qr-box" id="mg-qr-box" style="padding:0;border:0;background:transparent"></div>
+            <div class="mg-actions" style="margin-top:10px">
+              <button type="button" class="btn btn-secondary btn-sm" id="mg-qr-dl">Download Styled QR</button>
+              <button type="button" class="btn btn-primary btn-sm" id="mg-a5-dl">🃏 A5 Gift Card PNG</button>
+            </div>
+            <div style="margin-top:10px">
+              <button type="button" class="btn btn-sm btn-full" id="mg-reel-dl" style="background:linear-gradient(135deg,#2a0b38,#8a0c58);color:#fff6e5;border:1px solid #f2c166">
+                🎬 Download 10s Share Video (9:16 Reel)
+              </button>
+              <div class="reel-progress" id="mg-reel-prog" hidden><div id="mg-reel-bar"></div></div>
             </div>
           </div>
+        </section>
+
+        <!-- Offline Keepsake ZIP Backup -->
+        <section class="mg-card">
+          <h2 id="mg-zip-title">📦 Offline Keepsake Backup (.zip)</h2>
+          <p id="mg-zip-desc" style="font-size:0.88rem;color:var(--ink-500);margin:0 0 12px">
+            Download a permanent offline copy containing all photos, voice note, custom song, replies, guestbook notes, and a standalone keepsake.html page.
+          </p>
+          <button type="button" class="btn btn-secondary btn-full" id="mg-zip-btn">📦 Download Keepsake .zip</button>
+          <p id="mg-zip-status" style="font-size:0.78rem;color:var(--ink-500);margin:8px 0 0;min-height:1.1em;text-align:center"></p>
         </section>
 
         <!-- Edit Details -->
@@ -318,7 +372,7 @@
 
     <footer class="ws-footer"></footer>
 
-    <script type="module" src="/assets/js/core/nav.js?v=11.0"></script>
-    <script type="module" src="/assets/js/pages/manage.js?v=11.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=12.0"></script>
+    <script type="module" src="/assets/js/pages/manage.js?v=12.0"></script>
   </body>
 </html>

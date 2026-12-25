@@ -3,10 +3,10 @@
  * Renders all 20 searchable occasions with live chapter counts & prices.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=11.0';
-import * as UI from '/assets/js/core/ui.js?v=11.0';
-import { OCCASIONS } from '/assets/js/lib/registry.js?v=11.0';
-import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=11.0';
+import I18n from '/assets/js/core/i18n.js?v=12.0';
+import * as UI from '/assets/js/core/ui.js?v=12.0';
+import { OCCASIONS } from '/assets/js/lib/registry.js?v=12.0';
+import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=12.0';
 
 let searchTerm = '';
 

@@ -50,7 +50,7 @@ export function startAmbient(mood = 'romantic-piano', customUrl = '') {
   const key = isCustom ? 'custom' : resolveMood(mood);
   if (key === 'none') return;
 
-  const src = isCustom ? customUrl.trim() : `/assets/audio/${key}.m4a?v=11.0`;
+  const src = isCustom ? customUrl.trim() : `/assets/audio/${key}.m4a?v=12.0`;
   try {
     if (!audioEl) {
       audioEl = new Audio();

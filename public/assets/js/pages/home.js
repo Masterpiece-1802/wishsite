@@ -5,11 +5,11 @@
  * Experiences gallery, casino-grade SVG Spin & Win wheel, and EN/HI bilingual toggle.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=11.0';
-import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=11.0';
-import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=11.0';
-import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=11.0';
-import { EXPERIENCES, getFeaturedNewYearExperiences } from '/assets/js/lib/experiences.js?v=11.0';
+import I18n from '/assets/js/core/i18n.js?v=12.0';
+import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=12.0';
+import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=12.0';
+import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=12.0';
+import { EXPERIENCES, getFeaturedNewYearExperiences } from '/assets/js/lib/experiences.js?v=12.0';
 
 let activeTier = 'all';
 let searchQuery = '';
@@ -230,6 +230,15 @@ function applyHomeLang() {
   const setHtml = (sel, val) => { const el = document.querySelector(sel); if (el) el.innerHTML = val; };
   const setText = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
 
+  setText('#live-counter', hi ? 'इस हफ़्ते 1,482 सरप्राइज़ बने' : '1,482 surprises created this week');
+  setText('.hv-badges .ws-eyebrow', hi ? '✦ 37 लाइव अध्याय · 32 कहानियाँ • EN + HI' : '✦ 37 Live Chapters · 32 Stories • EN + HI');
+  setText('.hv-hero-meta .hv-stamp', hi ? '₹49 – ₹199 • एक बार' : '₹49 – ₹199 • ONE-TIME');
+  const heroMetaSpans = document.querySelectorAll('.hv-hero-meta > span:not(.hv-stamp)');
+  (hi
+    ? ['✓ भुगतान से पहले मुफ़्त प्रीव्यू', '✓ कभी एक्सपायर नहीं होता', '✓ ऐप की ज़रूरत नहीं']
+    : ['✓ Free preview before paying', '✓ Never expires', '✓ No app needed']
+  ).forEach((txt, i) => { if (heroMetaSpans[i]) heroMetaSpans[i].textContent = txt; });
+
   setHtml('.hv-hero h1', hi
     ? 'सिर्फ़ मैसेज नहीं।<br />एक <em>यादगार पल</em> भेजें जो हमेशा रहे।'
     : 'Don’t send a text.<br />Send a <em>moment</em> they’ll replay forever.');
@@ -264,8 +273,8 @@ function applyHomeLang() {
     ? 'उनका दिल <em>एक पल को थम</em> जाएगा।'
     : 'Make their heart <em>stop scrolling.</em>');
   setText('.hv-cta p', hi
-    ? '29 मल्टी-चैप्टर कहानियाँ (34 लाइव इंटरैक्टिव अध्याय)। 2 मिनट में मुफ़्त प्रीव्यू। एक बार भुगतान ₹49–₹199 — लिंक हमेशा के लिए।'
-    : '29 multi-chapter stories (34 live interactive chapters). Free preview in 2 minutes. One-time payment ₹49–₹199 — kept forever.');
+    ? '32 मल्टी-चैप्टर कहानियाँ (37 लाइव इंटरैक्टिव अध्याय)। 2 मिनट में मुफ़्त प्रीव्यू। एक बार भुगतान ₹49–₹199 — लिंक हमेशा के लिए।'
+    : '32 multi-chapter stories (37 live interactive chapters). Free preview in 2 minutes. One-time payment ₹49–₹199 — kept forever.');
   setText('.hv-cta a', hi ? 'अभी WishSite बनाएँ →' : 'Create a WishSite now →');
 
   // Translate eyebrows, craft strip, filter pills, hero personalizer CTA & tabs, pricing headers & FAQ!
@@ -318,8 +327,8 @@ function applyHomeLang() {
     ? ['कहानी का अनुभव', 'डायनामिक टैब लोगो व फ़ेविकॉन', 'लाइव इंटरैक्टिव अध्याय', 'लिंक की वैधता', 'शुरुआती कीमत', 'हिंदी + English भाषा', 'वॉइस नोट व संगीत', 'ओपन व ड्वेल-टाइम एनालिटिक्स', 'PIN लॉक + काउंटडाउन + QR']
     : ['Storyline Experience', 'Dynamic Tab Logo & Favicon', 'Live Interactive Chapters', 'Link Lifespan', 'Starting Price', 'Full English + Hindi', 'Voice Note + Built-in Music', 'Open & Dwell-Time Analytics', 'PIN Lock + Countdown + Offline QR']);
   setAll('#compare tbody tr td:nth-child(2)', hi
-    ? ['4–10 अध्यायों का इंटरैक्टिव सफ़र', '✓ हर अध्याय पर बदलता आइकॉन', '34 अध्याय · 29 कहानियाँ', 'हमेशा के लिए स्थायी', '₹49 एक बार (+ प्रोमो कोड)', '✓ पूरा UI, डेमो व विशेज़', '✓ सभी 34 अध्यायों में मुफ़्त', '✓ मैनेज लिंक में शामिल', '✓ सब मुफ़्त शामिल']
-    : ['4–10 Chapter interactive journey', '✓ Changes per chapter & theme', '34 chapters · 29 stories', 'Permanent forever', '₹49 one-time (+ promo codes)', '✓ Entire UI, demos & wishes', '✓ Free on all 34 chapters', '✓ Built into Manage link', '✓ All included free']);
+    ? ['4–10 अध्यायों का इंटरैक्टिव सफ़र', '✓ हर अध्याय पर बदलता आइकॉन', '37 अध्याय · 32 कहानियाँ', 'हमेशा के लिए स्थायी', '₹49 एक बार (+ प्रोमो कोड)', '✓ पूरा UI, डेमो व विशेज़', '✓ सभी 37 अध्यायों में मुफ़्त', '✓ मैनेज लिंक में शामिल', '✓ सब मुफ़्त शामिल']
+    : ['4–10 Chapter interactive journey', '✓ Changes per chapter & theme', '37 chapters · 32 stories', 'Permanent forever', '₹49 one-time (+ promo codes)', '✓ Entire UI, demos & wishes', '✓ Free on all 37 chapters', '✓ Built into Manage link', '✓ All included free']);
   setAll('#compare tbody tr td:nth-child(3)', hi
     ? ['सिर्फ़ एक साधारण पेज', 'स्थिर पुराना आइकॉन', '1 से 10 टेम्पलेट', '30 दिन, 90 दिन या 1 साल', '₹149 – ₹499 / $4.99–$7.99', 'सिर्फ़ English', 'बहुत कम या एक्स्ट्रा चार्ज', 'शायद ही उपलब्ध', 'सीमित / बाहरी API']
     : ['Single one-off page', 'Generic static icon', '1 to 10 templates', '30 days, 90 days, or 1 year', '₹149 – ₹499 / $4.99–$7.99', 'Mostly English only', 'Rare or extra add-on', 'Rarely included', 'Limited / external API']);
@@ -355,6 +364,19 @@ function applyHomeLang() {
   setAll('#pricing .hv-price-card small', hi
     ? ['एक बार · स्थायी लिंक', 'एक बार · स्थायी लिंक', 'एक बार · स्थायी लिंक', 'एक बार · स्थायी लिंक']
     : ['One-time · Permanent link', 'One-time · Permanent link', 'One-time · Permanent link', 'One-time · Permanent link']);
+  setAll('#pricing .hv-price-list li', hi
+    ? [
+        '4 तक इंटरैक्टिव अध्याय', '5 तक HD फ़ोटो व कैप्शन', 'पसंदीदा संगीत व वॉइस नोट', 'वैक्स-सील ओपनिंग व QR कार्ड',
+        '5–6 क्रमबद्ध अध्याय (प्रपोज़ल, माफ़ी, दोस्ती…)', '10 तक HD फ़ोटो व वर्ष टैग', 'ओपन ट्रैकिंग व रिएक्शन जवाब', '9:16 स्टोरी कार्ड व रील वीडियो',
+        '7–8 समृद्ध अध्याय (रैप्ड, लवफ़्लिक्स, विदाई…)', '12 तक HD फ़ोटो व टाइमलाइन', 'PIN लॉक व मिडनाइट टाइमर', 'मैनेज लिंक से कभी भी एडिट करें',
+        'पूरे 9–10 अध्याय (NY 2027 ग्रैंड, म्यूज़ियम, बर्थडे वॉल्ट)', '12 तक HD फ़ोटो व गेस्टबुक', '16 स्टूडियो धुनें + अपनी MP3', 'प्राथमिकता स्थायी एज होस्टिंग व बैकअप .zip',
+      ]
+    : [
+        'Up to 4 interactive chapters', 'Up to 5 HD photos + captions', 'Personalized music & voice note', 'Wax-seal opening + QR card',
+        '5–6 sequenced chapters (Proposal, Sorry, Bestie…)', 'Up to 10 HD photos + years', 'Open tracking + replies', '9:16 Keepsake Story Card',
+        '7–8 rich chapters (2026 Wrapped, LoveFlix, Farewell…)', 'Up to 12 HD photos + timeline', 'PIN lock + midnight reveal timer', 'Edit anytime via Manage link',
+        'Full 9–10 chapter epic (NY 2027 Grand, Museum, Birthday Vault)', 'Up to 12 HD photos + guestbook', '16 studio soundtracks + custom MP3', 'Priority permanent edge hosting',
+      ]);
 
   const heroInp = document.getElementById('hero-name-inp');
   if (heroInp) heroInp.placeholder = hi ? 'उनका नाम लिखें (अनन्या, माँ)…' : 'Type their name (Ananya, Maa)…';

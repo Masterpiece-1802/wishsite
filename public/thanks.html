@@ -9,20 +9,20 @@
 
 
     <meta name="theme-color" content="#0a0612" />
-    <link rel="manifest" href="/manifest.webmanifest?v=11.0" />
-    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=11.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11.0" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=11.0" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=11.0" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=11.0" />
-    <link rel="icon" href="/favicon.ico?v=11.0" />
+    <link rel="manifest" href="/manifest.webmanifest?v=12.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=12.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=12.0" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=12.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=12.0" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=12.0" />
+    <link rel="icon" href="/favicon.ico?v=12.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=11.0" />
-    <link rel="stylesheet" href="/assets/css/base.css?v=11.0" />
-    <link rel="stylesheet" href="/assets/css/shared.css?v=11.0" />
-    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=11.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=12.0" />
+    <link rel="stylesheet" href="/assets/css/base.css?v=12.0" />
+    <link rel="stylesheet" href="/assets/css/shared.css?v=12.0" />
+    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=12.0" />
     <style>
       .rc-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px dashed rgba(27,14,36,0.16); padding-bottom:12px; margin-bottom:12px; }
       .rc-brand { display:flex; align-items:center; gap:10px; }
@@ -109,6 +109,44 @@
         margin: 8px 0 12px;
         border: 1px solid rgba(245, 158, 11, 0.35);
       }
+      .qr-theme-pills {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        margin: 4px 0 12px;
+      }
+      .qr-pill {
+        appearance: none;
+        border: 1.5px solid var(--border-strong, rgba(27,14,36,0.18));
+        background: #fff;
+        color: #1b0e24;
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.16s ease;
+      }
+      .qr-pill.is-active {
+        background: #1b0e24;
+        border-color: #f2c166;
+        color: #ffe8a8;
+      }
+      .reel-progress {
+        height: 6px;
+        width: 100%;
+        border-radius: 999px;
+        background: rgba(27, 14, 36, 0.1);
+        overflow: hidden;
+        margin-top: 8px;
+      }
+      .reel-progress > div {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #c8135b, #f2c166);
+        transition: width 0.15s linear;
+      }
     </style>
       <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Your wish is live! — WishSite" />
@@ -162,7 +200,7 @@
         <section class="thanks-card" id="receipt-card" hidden>
           <div class="rc-head">
             <div class="rc-brand">
-              <img src="/assets/images/wishsite-mark.svg?v=11.0" alt="WishSite" width="36" height="36" />
+              <img src="/assets/images/wishsite-mark.svg?v=12.0" alt="WishSite" width="36" height="36" />
               <div>
                 <strong style="font-family:'Fraunces',Georgia,serif;font-size:1.1rem;display:block">WishSite · Payment Receipt</strong>
                 <small style="color:#6b5778">Operated by Rupraj (rupraj.co.in)</small>
@@ -190,13 +228,26 @@
           </div>
         </section>
 
-        <!-- Local Offline QR -->
+        <!-- Designer QR Themes + A5 Gift Card + 10s Video Reel -->
         <section class="thanks-card" style="text-align:center">
-          <p class="thanks-label" style="text-align:left" data-i18n="thanks.qrTitle">Scan or download QR</p>
-          <div class="thanks-qr-box" id="qr-box"></div>
-          <p style="font-size:0.82rem;margin:0 0 12px" data-i18n="thanks.qrHint">Perfect for printing on a gift card or cake box.</p>
-          <button type="button" class="btn btn-secondary btn-full" id="btn-qr">Download QR PNG</button>
-          <button type="button" class="btn btn-ghost btn-full" id="btn-print-fold" style="margin-top:8px;border:1px solid var(--border)">🎁 Print Folded Gift Card with QR</button>
+          <p class="thanks-label" style="text-align:left" id="lbl-qr-title">Designer QR &amp; Printable Gift Card</p>
+          <div class="qr-theme-pills" id="qr-theme-pills" role="group" aria-label="QR card theme"></div>
+          <div class="thanks-qr-box" id="qr-box" style="padding:0;border:0;background:transparent"></div>
+          <p style="font-size:0.82rem;margin:0 0 12px" id="lbl-qr-hint">Perfect for printing on a gift card, envelope, or cake box.</p>
+          <div class="thanks-btn-stack">
+            <div class="thanks-share-grid">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-qr">⬇️ Styled QR PNG</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-a5">🃏 A5 Gift Card PNG</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-full" id="btn-reel" style="background:linear-gradient(135deg,#2a0b38,#8a0c58);color:#fff6e5;border-color:#f2c166">
+              🎬 <span id="lbl-reel-btn">Download 10s Share Video (9:16 Reel)</span>
+            </button>
+            <div class="reel-progress" id="reel-progress" hidden><div id="reel-progress-bar"></div></div>
+            <small id="reel-note" style="font-size:0.74rem;color:var(--ink-500);line-height:1.4">
+              Free client-side video ready for Instagram Reels &amp; WhatsApp Status.
+            </small>
+            <button type="button" class="btn btn-ghost btn-full" id="btn-print-fold" style="margin-top:4px;border:1px solid var(--border)">🎁 Print Folded Gift Card with QR</button>
+          </div>
         </section>
 
         <!-- Hidden Print-Only Folded Gift Card (tent card for cake boxes & bouquets!) -->
@@ -225,10 +276,14 @@
     <footer class="ws-footer"></footer>
 
     <script type="module">
-      import I18n from '/assets/js/core/i18n.js?v=11.0';
-      import * as UI from '/assets/js/core/ui.js?v=11.0';
-      import * as FX from '/assets/js/core/fx.js?v=11.0';
-      import { renderQRSvg, downloadQRPng } from '/assets/js/core/qr.js?v=11.0';
+      import I18n from '/assets/js/core/i18n.js?v=12.0';
+      import * as UI from '/assets/js/core/ui.js?v=12.0';
+      import * as FX from '/assets/js/core/fx.js?v=12.0';
+      import { renderQRSvg } from '/assets/js/core/qr.js?v=12.0';
+      import { QR_THEMES, renderDesignerQRSvg, downloadStyledQRPng, downloadA5GiftCardPng } from '/assets/js/core/designer-qr.js?v=12.0';
+      import { downloadStoryReelVideo } from '/assets/js/core/story-video.js?v=12.0';
+      import { getTemplateById } from '/assets/js/lib/registry.js?v=12.0';
+      import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=12.0';
 
       async function copyText(text) {
         try {
@@ -255,14 +310,55 @@
         const yrEl = document.getElementById('footer-year');
         if (yrEl) yrEl.textContent = String(new Date().getFullYear());
 
+        let selectedTheme = 'gold-foil';
+        let siteMeta = null;
+        let liveUrl = '';
+        let slug = '';
+
+        const renderThanksLabels = () => {
+          const hi = I18n.getLang() === 'hi';
+          const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+          setT('lbl-live', hi ? 'आपका स्थायी लाइव लिंक' : 'Your permanent live link');
+          setT('lbl-view', hi ? 'अपनी लाइव साइट देखें →' : 'View your live site →');
+          setT('btn-copy-manage', hi ? 'मैनेज लिंक कॉपी करें' : 'Copy manage link');
+          setT('btn-open-manage', hi ? 'डैशबोर्ड खोलें →' : 'Open dashboard →');
+          setT('lbl-qr-title', hi ? 'डिज़ाइनर QR और प्रिंटेबल गिफ़्ट कार्ड' : 'Designer QR & Printable Gift Card');
+          setT('lbl-qr-hint', hi ? 'गिफ़्ट कार्ड, लिफ़ाफ़े या केक बॉक्स पर प्रिंट करने के लिए बेहतरीन।' : 'Perfect for printing on a gift card, envelope, or cake box.');
+          setT('btn-qr', hi ? '⬇️ स्टाइल्ड QR PNG' : '⬇️ Styled QR PNG');
+          setT('btn-a5', hi ? '🃏 A5 गिफ़्ट कार्ड PNG' : '🃏 A5 Gift Card PNG');
+          setT('lbl-reel-btn', hi ? '10s शेयर वीडियो (9:16 रील)' : 'Download 10s Share Video (9:16 Reel)');
+          setT('reel-note', hi ? 'मुफ़्त 9:16 वीडियो — सीधे Instagram Reels और WhatsApp Status के लिए।' : 'Free client-side video ready for Instagram Reels & WhatsApp Status.');
+          setT('btn-print-fold', hi ? '🎁 QR के साथ फ़ोल्डेड गिफ़्ट कार्ड प्रिंट करें' : '🎁 Print Folded Gift Card with QR');
+
+          const pillWrap = document.getElementById('qr-theme-pills');
+          if (pillWrap && liveUrl) {
+            pillWrap.innerHTML = '';
+            QR_THEMES.forEach((th) => {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = `qr-pill${th.id === selectedTheme ? ' is-active' : ''}`;
+              b.textContent = th.label[hi ? 'hi' : 'en'] || th.label.en;
+              b.setAttribute('aria-pressed', th.id === selectedTheme ? 'true' : 'false');
+              b.addEventListener('click', () => {
+                selectedTheme = th.id;
+                document.getElementById('qr-box').innerHTML = renderDesignerQRSvg(liveUrl, selectedTheme, 196);
+                renderThanksLabels();
+              });
+              pillWrap.appendChild(b);
+            });
+          }
+        };
+
         const btns = document.querySelectorAll('.lang-btn');
-        const syncLang = () => btns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === I18n.getLang() ? 'true' : 'false'));
-        syncLang();
+        const syncLang = () => {
+          btns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === I18n.getLang() ? 'true' : 'false'));
+          renderThanksLabels();
+        };
         btns.forEach((b) => b.addEventListener('click', () => I18n.setLang(b.dataset.lang)));
         I18n.onChange(syncLang);
 
         const params = new URLSearchParams(window.location.search);
-        const slug = (params.get('slug') || '').trim();
+        slug = (params.get('slug') || '').trim();
         const token = (params.get('token') || '').trim();
 
         if (!slug || !/^[a-zA-Z0-9_-]{1,64}$/.test(slug)) {
@@ -270,14 +366,21 @@
           return;
         }
 
-        const liveUrl = `${window.location.origin}/e/${encodeURIComponent(slug)}`;
+        liveUrl = `${window.location.origin}/e/${encodeURIComponent(slug)}`;
         document.getElementById('live-url').value = liveUrl;
         document.getElementById('btn-view').href = liveUrl;
         document.getElementById('btn-wa').href =
           'https://wa.me/?text=' + encodeURIComponent(`I made something special for you 💝 Open it: ${liveUrl}`);
         document.getElementById('btn-fb').href =
           'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(liveUrl);
-        document.getElementById('qr-box').innerHTML = renderQRSvg(liveUrl, { size: 196 });
+        document.getElementById('qr-box').innerHTML = renderDesignerQRSvg(liveUrl, selectedTheme, 196);
+        syncLang();
+
+        // Fetch public site info (optional, enriches A5 card & 10s video reel)
+        fetch(`/api/site/${encodeURIComponent(slug)}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((j) => { if (j && j.site) siteMeta = j.site; })
+          .catch(() => {});
 
         if (token && /^[a-zA-Z0-9_-]{16,64}$/.test(token)) {
           const manageUrl = `${window.location.origin}/manage/${encodeURIComponent(token)}`;
@@ -286,7 +389,7 @@
           document.getElementById('manage-card').hidden = false;
           document.getElementById('btn-copy-manage').addEventListener('click', async () => {
             const ok = await copyText(manageUrl);
-            UI.toast(ok ? 'Manage link copied! Bookmark it.' : 'Long-press link to copy', ok ? 'success' : 'warning');
+            UI.toast(ok ? (I18n.getLang() === 'hi' ? 'मैनेज लिंक कॉपी हो गया! इसे बुकमार्क करें।' : 'Manage link copied! Bookmark it.') : 'Long-press link to copy', ok ? 'success' : 'warning');
           });
         }
 
@@ -299,7 +402,60 @@
           UI.toast(ok ? 'Caption & link copied for Instagram!' : 'Copy failed', ok ? 'success' : 'warning');
         });
         document.getElementById('btn-qr').addEventListener('click', () => {
-          downloadQRPng(liveUrl, `wishsite-${slug}-qr.png`);
+          downloadStyledQRPng(liveUrl, { themeId: selectedTheme, filename: `wishsite-${slug}-${selectedTheme}.png`, lang: I18n.getLang() });
+          UI.toast(I18n.getLang() === 'hi' ? 'स्टाइल्ड QR PNG डाउनलोड हो गया!' : 'Styled QR PNG downloaded!', 'success');
+        });
+        document.getElementById('btn-a5').addEventListener('click', () => {
+          downloadA5GiftCardPng(liveUrl, {
+            themeId: selectedTheme,
+            recipientName: (siteMeta && siteMeta.recipientName) || '',
+            senderName: (siteMeta && siteMeta.senderName) || '',
+            lang: I18n.getLang(),
+            filename: `wishsite-${slug}-a5-card.png`,
+          });
+          UI.toast(I18n.getLang() === 'hi' ? 'A5 प्रिंटेबल गिफ़्ट कार्ड तैयार है!' : 'High-res A5 printable gift card saved!', 'success');
+        });
+        document.getElementById('btn-reel').addEventListener('click', async () => {
+          const btn = document.getElementById('btn-reel');
+          const lbl = document.getElementById('lbl-reel-btn');
+          const progWrap = document.getElementById('reel-progress');
+          const progBar = document.getElementById('reel-progress-bar');
+          const hi = I18n.getLang() === 'hi';
+          btn.disabled = true;
+          progWrap.hidden = false;
+          progBar.style.width = '4%';
+          try {
+            const tpl = siteMeta ? getTemplateById(siteMeta.template) : null;
+            const chs = siteMeta ? resolveActiveStoryline(siteMeta) : [];
+            const photoUrl = (siteMeta && Array.isArray(siteMeta.photos) && siteMeta.photos[0] && siteMeta.photos[0].url) || '';
+            const res = await downloadStoryReelVideo({
+              url: liveUrl,
+              recipientName: (siteMeta && siteMeta.recipientName) || (hi ? 'आप' : 'You'),
+              senderName: (siteMeta && siteMeta.senderName) || '',
+              message: (siteMeta && siteMeta.message) || '',
+              photoUrl,
+              emoji: (tpl && tpl.emoji) || '✨',
+              chapterCount: chs.length || 4,
+              lang: I18n.getLang(),
+              onProgress: (p) => {
+                progBar.style.width = `${Math.max(4, p)}%`;
+                lbl.textContent = hi ? `वीडियो बन रहा है… ${p}%` : `Generating 10s Reel… ${p}%`;
+              },
+            });
+            if (res && res.ok) {
+              UI.toast(res.fallback
+                ? (hi ? '9:16 स्टोरी कार्ड PNG सेव हो गया!' : '9:16 Story Card PNG saved (video fallback)!')
+                : (hi ? `10s शेयर वीडियो (.${res.format}) डाउनलोड हो गया!` : `10s Share Reel (.${res.format}) saved! ✨`), 'success');
+            } else {
+              throw new Error('Could not generate video');
+            }
+          } catch (err) {
+            UI.toast(err.message || 'Video generation failed', 'error');
+          } finally {
+            btn.disabled = false;
+            progWrap.hidden = true;
+            lbl.textContent = hi ? '10s शेयर वीडियो (9:16 रील)' : 'Download 10s Share Video (9:16 Reel)';
+          }
         });
         const foldBtn = document.getElementById('btn-print-fold');
         if (foldBtn) {
@@ -343,6 +499,6 @@
         FX.burstConfetti({ count: 70 });
       });
     </script>
-    <script type="module" src="/assets/js/core/nav.js?v=11.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=12.0"></script>
   </body>
 </html>

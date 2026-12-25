@@ -1,6 +1,6 @@
 /**
  * WishSite v3 — public/assets/js/lib/card-previews.js
- * Shared cover photography map and bespoke miniature CSS preview scenes for all 34 templates.
+ * Shared cover photography map and bespoke miniature CSS preview scenes for all 37 templates.
  */
 
 const esc = (v) =>
@@ -46,6 +46,9 @@ export const COVER_IMAGES = {
   'darkroom-pact':       '/assets/images/templates/darkroom-pact.webp',
   'coupon-deck':         '/assets/images/templates/coupon-deck.webp',
   'dussehra-victory':    '/assets/images/templates/dussehra-victory.webp',
+  'makar-sankranti':     '/assets/images/templates/makar-sankranti.webp',
+  'valentines-week':     '/assets/images/templates/valentines-week.webp',
+  'parents-tribune':     '/assets/images/templates/parents-tribune.webp',
 };
 
 export function buildMiniScene(tpl, escapedName) {

@@ -1,0 +1,43 @@
+.vw-root {
+  min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 2.6rem) 1rem 4rem; text-align: center;
+  color: #fff5f7;
+  background: radial-gradient(circle at 50% 10%, #881337 0%, #3b071e 55%, #16040d 100%);
+}
+.vw-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #fda4af; font-weight: 800; margin: 0 0 0.45rem; }
+.vw-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.9rem, 7vw, 3rem); margin: 0 0 0.45rem; color: #ffe4e6; }
+.vw-sub { margin: 0 auto 1.6rem; opacity: 0.88; font-size: 0.92rem; }
+.vw-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+  max-width: 34rem; margin: 0 auto 2rem;
+}
+@media (min-width: 600px) { .vw-grid { grid-template-columns: repeat(4, 1fr); max-width: 44rem; } }
+.vw-box {
+  display: grid; place-items: center; gap: 4px; padding: 18px 10px; border-radius: 18px;
+  background: linear-gradient(145deg, rgba(225, 29, 72, 0.28), rgba(76, 5, 25, 0.55));
+  border: 1.5px solid rgba(253, 164, 175, 0.45); color: #fff5f7; cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.vw-box:hover { transform: translateY(-3px); border-color: #fde68a; }
+.vw-box.is-open { background: linear-gradient(145deg, rgba(242, 193, 102, 0.22), rgba(190, 18, 60, 0.45)); border-color: #fde68a; }
+.vw-ico { font-size: 2rem; }
+.vw-box small { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: #fde68a; font-weight: 800; }
+.vw-box strong { font-size: 0.86rem; }
+.vw-modal {
+  position: fixed; inset: 0; z-index: 140; padding: 20px; display: grid; place-items: center;
+  background: rgba(10, 4, 14, 0.78); backdrop-filter: blur(8px);
+}
+.vw-card {
+  position: relative; width: min(100%, 420px); padding: 28px 22px; border-radius: 26px;
+  background: linear-gradient(160deg, #fffaf5, #ffeef2); color: #2a0c19; text-align: center;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); border: 2px solid #fda4af;
+}
+.vw-close {
+  position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+  border: 0; background: rgba(42, 12, 25, 0.1); color: #2a0c19; font-weight: 800; cursor: pointer;
+}
+.vw-m-ico { font-size: 2.8rem; margin-bottom: 4px; }
+.vw-card small { text-transform: uppercase; letter-spacing: 0.14em; color: #be123c; font-weight: 800; font-size: 0.72rem; }
+.vw-card h2 { font-family: 'Fraunces', Georgia, serif; margin: 4px 0 12px; font-size: 1.7rem; }
+.vw-card img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 14px; margin: 0 0 12px; }
+.vw-card p { font-size: 1rem; line-height: 1.65; margin: 0 0 14px; white-space: pre-line; }
+.vw-sign { font-style: italic; font-weight: 700; color: #9f1239; }

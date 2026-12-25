@@ -4,7 +4,7 @@
  * Replaces raw single-template names with emotionally packaged journeys!
  */
 
-import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=11.0';
+import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=12.0';
 
 const RAW_EXPERIENCES = [
   // === 🎆 FEATURED: NEW YEAR 2027 ===
@@ -485,6 +485,55 @@ const RAW_EXPERIENCES = [
     },
     bestFor: { en: 'Best for Family, Elders & Festive Greetings', hi: 'परिवार, बड़ों और त्योहारों के लिए' },
     chapters: ['dussehra-victory', 'diwali-diyas', 'fortune-card', 'balloon-release', 'letter'],
+  },
+  // === 🪁💘🗞️ NEW SEASONAL & FAMILY VIRAL STORIES (v12) ===
+  {
+    id: 'sankranti-patang-utsav',
+    badge: '🪁 SANKRANTI',
+    occasions: ['festivals', 'new-year', 'thank-you'],
+    primaryTemplate: 'makar-sankranti',
+    cover: '/assets/images/templates/makar-sankranti.webp',
+    musicMood: 'festive-dhol',
+    palette: 'sunset-peach',
+    title: { en: 'Makar Sankranti: Patang & Til-Gul Sky', hi: 'मकर संक्रांति: पतंग और तिल-गुड़ उत्सव' },
+    tagline: {
+      en: 'Pull the firki to soar sky-high, spark Kai Po Che fireworks, release sky lanterns, fortune cards & warm letter.',
+      hi: 'फ़िरकी खींचकर पतंग उड़ाएँ, काई पो चे आतिशबाज़ी, आकाश लालटेन, भाग्य कार्ड और मीठा संदेश।',
+    },
+    bestFor: { en: 'Best for Family, Friends & Uttarayan Greetings', hi: 'परिवार, दोस्तों और उत्तरायण शुभकामनाओं के लिए' },
+    chapters: ['makar-sankranti', 'balloon-release', 'fortune-card', 'letter'],
+  },
+  {
+    id: 'valentines-7-days',
+    badge: '💘 8-DAY BOX',
+    occasions: ['valentines', 'proposal', 'anniversary'],
+    primaryTemplate: 'valentines-week',
+    cover: '/assets/images/templates/valentines-week.webp',
+    musicMood: 'romantic-piano',
+    palette: 'royal-rose',
+    title: { en: "Valentine's Week: All 7 Days + Finale", hi: 'वैलेंटाइन वीक: 8 प्यार भरे लिफ़ाफ़े' },
+    tagline: {
+      en: 'Rose → Propose → Chocolate → Teddy → Promise → Hug → Kiss → Valentine’s Day velvet box, bouquet, moon & letter.',
+      hi: 'रोज़ से वैलेंटाइन डे तक 8 मखमली बॉक्स, गुलदस्ता, चाँद, प्यार की वजहें और शाही खत।',
+    },
+    bestFor: { en: 'Best for Partners, Crushes & Forever Promises', hi: 'पार्टनर, क्रश और हमेशा के वादों के लिए' },
+    chapters: ['valentines-week', 'digital-bouquet', 'reasons-why', 'celestial-moon', 'loveflix', 'letter'],
+  },
+  {
+    id: 'parents-frontpage-chronicle',
+    badge: '🗞️ PARENTS TRIBUTE',
+    occasions: ['mothers-day', 'fathers-day', 'thank-you', 'milestones'],
+    primaryTemplate: 'parents-tribune',
+    cover: '/assets/images/templates/parents-tribune.webp',
+    musicMood: 'bansuri-flute',
+    palette: 'midnight-gold',
+    title: { en: 'The Family Chronicle: Parents Front-Page Tribute', hi: 'द फ़ैमिली क्रॉनिकल: माँ-पापा विशेष अख़बार' },
+    tagline: {
+      en: 'Vintage front-page tribute newspaper with Lifetime Award seal, memory lane polaroids, jar of gratitude & letter.',
+      hi: 'विंटेज अख़बार, लाइफ़टाइम सम्मान मोहर, यादों की टाइमलाइन, आभार जार और दिल से लिखा खत।',
+    },
+    bestFor: { en: 'Best for Maa, Papa & Grandparents', hi: 'माँ, पापा और दादा-दादी के लिए' },
+    chapters: ['parents-tribune', 'memory-lane', 'jar-of-firsts', 'reasons-why', 'letter'],
   },
 ];
 
