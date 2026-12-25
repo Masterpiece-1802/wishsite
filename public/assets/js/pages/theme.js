@@ -5,14 +5,14 @@
  * passcode locks, reveal-date countdowns, uninterrupted ambient music, voice notes & replies.
  */
 
-import * as UI from '/assets/js/core/ui.js?v=9.0';
-import * as FX from '/assets/js/core/fx.js?v=9.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=9.0';
-import { renderQRSvg } from '/assets/js/core/qr.js?v=9.0';
-import { getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=9.0';
-import { getExperienceById } from '/assets/js/lib/experiences.js?v=9.0';
-import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=9.0';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=9.0';
+import * as UI from '/assets/js/core/ui.js?v=10.0';
+import * as FX from '/assets/js/core/fx.js?v=10.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=10.0';
+import { renderQRSvg } from '/assets/js/core/qr.js?v=10.0';
+import { getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=10.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=10.0';
+import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=10.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=10.0';
 
 const SHELL_I18N = {
   en: {
@@ -41,7 +41,7 @@ const SHELL_I18N = {
     musicPlay: 'Music',
     musicOn: 'Playing',
     previewBanner: 'Free Preview • Multi-Chapter Story • Keep permanently',
-    promoPh: 'Promo code (try NY2027)',
+    promoPh: 'Promo code (e.g. WISH10)',
     payBtn: (price) => `Publish Story for ${price}`,
     paying: 'Opening checkout…',
     verifying: 'Confirming & publishing…',
@@ -88,7 +88,7 @@ const SHELL_I18N = {
     musicPlay: 'संगीत',
     musicOn: 'चल रहा है',
     previewBanner: 'मुफ़्त प्रीव्यू • मल्टी-चैप्टर स्टोरी • हमेशा के लिए लिंक',
-    promoPh: 'प्रोमो कोड (जैसे NY2027)',
+    promoPh: 'प्रोमो कोड (जैसे WISH10)',
     payBtn: (price) => `${price} में स्टोरी पब्लिश करें`,
     paying: 'पेमेंट खुल रहा है…',
     verifying: 'पब्लिश हो रहा है…',
@@ -126,6 +126,9 @@ const state = {
   cleanupTemplate: null,
   musicActive: false,
   selectedReaction: '❤️',
+  chapterEnteredAt: 0,
+  currentChapterId: '',
+  dwellSent: false,
 };
 
 const els = {};
@@ -355,15 +358,19 @@ function normalizeSite(raw, fallbackId) {
 
 function loadThemeCss(cssPath) {
   return new Promise((resolve) => {
-    const versioned = `${cssPath}?v=9.0`;
+    const versioned = `${cssPath}?v=10.0`;
     const link = document.getElementById('ws-theme-css');
     if (link && link.getAttribute('href') === versioned) return resolve();
     const next = document.createElement('link');
     next.rel = 'stylesheet';
-    next.id = 'ws-theme-css';
     next.href = versioned;
-    next.onload = () => { if (link && link !== next) link.remove(); resolve(); };
-    next.onerror = () => resolve();
+    const finish = () => {
+      if (link && link !== next) link.remove();
+      next.id = 'ws-theme-css';
+      resolve();
+    };
+    next.onload = finish;
+    next.onerror = finish;
     document.head.appendChild(next);
   });
 }
@@ -540,8 +547,51 @@ function goToChapter(nextIndex) {
   mountChapter(state.site, state.chapters[safe], safe === state.chapters.length - 1);
 }
 
+function flushChapterDwell(isExit = false) {
+  if (state.isDemo || state.isPreview || !state.slug || !state.currentChapterId || !state.chapterEnteredAt) return;
+  const elapsed = Math.round((Date.now() - state.chapterEnteredAt) / 1000);
+  if (elapsed < 1 && !isExit) return;
+  const secs = Math.min(600, Math.max(1, elapsed));
+  const payload = JSON.stringify({ chapterId: state.currentChapterId, seconds: secs, isView: false });
+  state.chapterEnteredAt = Date.now();
+  try {
+    const url = `/api/site/${encodeURIComponent(state.slug)}/track`;
+    if (isExit && navigator.sendBeacon) {
+      navigator.sendBeacon(url, new Blob([payload], { type: 'application/json' }));
+    } else {
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
+    }
+  } catch (_) {}
+}
+
+function injectDemoBar(site) {
+  if (!state.isDemo || document.getElementById('ws-demo-bar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'ws-demo-bar';
+  bar.className = 'ws-demo-bar';
+  const hi = state.lang === 'hi';
+  const createHref = `/create/${encodeURIComponent(site.occasion || 'birthday')}/${encodeURIComponent(site.template || 'blow-candle')}`;
+  bar.innerHTML = `
+    <a href="/" class="ws-demo-back">← ${hi ? 'वापस' : 'Back to WishSite'}</a>
+    <span class="ws-demo-tag">${hi ? 'इंटरैक्टिव डेमो' : 'Live Demo'}</span>
+    <a href="${createHref}" class="ws-demo-cta">${hi ? 'ऐसी कहानी बनाएँ →' : 'Make this for someone →'}</a>
+  `;
+  document.body.appendChild(bar);
+  els.app.style.paddingBottom = '74px';
+}
+
 async function mountChapter(site, templateId, isFinale) {
+  flushChapterDwell(false);
   const tpl = getTemplateById(templateId) || getTemplateById('blow-candle');
+  state.currentChapterId = tpl.id;
+  state.chapterEnteredAt = Date.now();
+  if (!state.isDemo && !state.isPreview && state.slug) {
+    fetch(`/api/site/${encodeURIComponent(state.slug)}/track`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chapterId: tpl.id, seconds: 1, isView: true }),
+    }).catch(() => {});
+  }
   document.body.dataset.shellTheme = tpl.theme === 'light' ? 'light' : 'dark';
   document.body.dataset.template = tpl.id;
   document.body.dataset.palette = site.palette || 'default';
@@ -572,12 +622,13 @@ async function mountChapter(site, templateId, isFinale) {
   els.stage.classList.add('ws-chapter-enter');
   els.soundBtn.hidden = false;
 
-  // Voice Note & Reply box appear on the Finale chapter (or single-page mode)
+  // Voice Note & Reply box appear on the Finale chapter — ALWAYS pause audio when leaving finale!
   const hasVoice = Boolean(site.custom && site.custom.voiceNoteUrl);
   if (hasVoice && isFinale) {
     els.voiceAudio.src = site.custom.voiceNoteUrl;
     els.voiceWrap.hidden = false;
   } else {
+    try { els.voiceAudio.pause(); els.voiceAudio.currentTime = 0; } catch (_) {}
     els.voiceWrap.hidden = true;
   }
 
@@ -598,11 +649,11 @@ async function mountChapter(site, templateId, isFinale) {
 
   try {
     const chapterSite = { ...site, template: tpl.id };
-    // Avoid overwriting user's real title with wrong chapter headline on secondary demo chapters
-    if (state.isDemo && state.chapterIndex > 0) {
-      chapterSite.title = `${tpl.name[state.lang] || tpl.name.en}`;
+    // Avoid injecting chapter headlines or generic titles into secondary chapters' "for <Name>" slots
+    if (state.chapterIndex > 0) {
+      chapterSite.title = '';
     }
-    const mod = await import(`${tpl.module}?v=9.0`);
+    const mod = await import(`${tpl.module}?v=10.0`);
     const api = {
       lang: state.lang,
       isPreview: state.isPreview,
@@ -631,6 +682,7 @@ async function mountChapter(site, templateId, isFinale) {
   if (state.isPreview && !document.querySelector('.ws-preview-banner')) {
     injectPreviewBanner(site, getTemplateById(site.template) || tpl);
   }
+  if (state.isDemo) injectDemoBar(site);
 }
 
 function redirectAfterPublish(data) {
@@ -700,6 +752,23 @@ function injectPreviewBanner(site, tpl) {
   } catch (_) {}
 
   const btnPay = banner.querySelector('#ws-pay-btn');
+  const promoInpEl = banner.querySelector('#ws-promo-inp');
+  const PROMO_MAP = { WISH10: 10, WISH15: 15, WISH20: 20, NY2027: 20, RUPRAJ: 25, LOVE15: 15 };
+  const baseAmtPaise = payCfg.amount || tpl.price || 4900;
+  if (site.occasion === 'new-year' && promoInpEl) {
+    promoInpEl.placeholder = state.lang === 'hi' ? 'प्रोमो कोड (जैसे NY2027)' : 'Promo code (try NY2027)';
+  }
+  const syncPromoPrice = () => {
+    const code = (promoInpEl && promoInpEl.value || '').trim().toUpperCase();
+    const pct = PROMO_MAP[code] || 0;
+    const finalPaise = pct > 0 ? Math.max(1900, baseAmtPaise - Math.floor((baseAmtPaise * pct) / 100)) : baseAmtPaise;
+    const lbl = formatPrice(finalPaise, state.lang);
+    btnPay.textContent = pct > 0 ? `${t('payBtn', lbl)} (-${pct}%)` : t('payBtn', priceLabel);
+  };
+  if (promoInpEl) {
+    promoInpEl.addEventListener('input', syncPromoPrice);
+    syncPromoPrice();
+  }
   btnPay.addEventListener('click', async () => {
     btnPay.disabled = true;
     btnPay.textContent = t('paying');
@@ -836,7 +905,7 @@ function downloadKeepsakeCard() {
       line = test;
     }
   }
-  if (line && y <= 1300) ctx.fillText(line + (site.message.length > 165 ? '…' : ''), 540, y);
+  if (line && y <= 1300) ctx.fillText(line + (String(site.message || '').length > 165 ? '…' : ''), 540, y);
 
   // Chapters pill
   ctx.fillStyle = '#ffe39f';
@@ -898,13 +967,16 @@ function showOpeningRitual(site, onOpen) {
   const rInit = (site.recipientName || 'W').trim().charAt(0).toUpperCase();
   const sInit = (site.senderName || '').trim().charAt(0).toUpperCase();
 
+  const hi = state.lang === 'hi';
   const RITUAL_COPY = {
-    'wax-seal':       { icon: sInit ? `${sInit}+${rInit}` : rInit, hint: 'Press & hold the wax seal (or tap) to open', cls: '' },
-    'ribbon-box':     { icon: '🎁', hint: 'Tap to untie the golden ribbon & lift the lid!', cls: 'is-ribbon' },
-    'keypad-lock':    { icon: '🔐', hint: (site.custom && site.custom.passcodeHint) || 'Enter the secret code shared with you', cls: 'is-keypad' },
-    'mailbox':        { icon: '📬', hint: 'Tap the mailbox to slide out your letter', cls: 'is-mailbox' },
-    'knock-door':     { icon: '🚪', hint: 'Knock 3 times on the door! (0 / 3)', cls: 'is-door' },
-    'cinema-curtain': { icon: '🎭', hint: 'Tap to raise the red velvet curtains!', cls: 'is-curtain' },
+    'wax-seal':       { icon: sInit ? `${sInit}+${rInit}` : rInit, hint: hi ? 'मोहर को दबाकर रखें (या टैप करें) और खोलें' : 'Press & hold the wax seal (or tap) to open', cls: '' },
+    'ribbon-box':     { icon: '🎁', hint: hi ? 'सुनहरा रिबन खोलने के लिए टैप करें!' : 'Tap to untie the golden ribbon & lift the lid!', cls: 'is-ribbon' },
+    'pull-ribbon':    { icon: '🎀', hint: hi ? 'रिबन खींचें या टैप कर तोहफ़ा खोलें!' : 'Swipe/pull the ribbon (or tap) to unwrap!', cls: 'is-ribbon' },
+    'tear-ticket':    { icon: '🎟️', hint: hi ? 'एंट्री टिकट फाड़ने के लिए स्वाइप या टैप करें!' : 'Tear the ticket stub (swipe or tap) to enter!', cls: 'is-ticket' },
+    'keypad-lock':    { icon: '🔐', hint: (site.custom && site.custom.passcodeHint) || (hi ? 'मिला हुआ सीक्रेट कोड डालें' : 'Enter the secret code shared with you'), cls: 'is-keypad' },
+    'mailbox':        { icon: '📬', hint: hi ? 'चिट्ठी निकालने के लिए मेलबॉक्स टैप करें' : 'Tap the mailbox to slide out your letter', cls: 'is-mailbox' },
+    'knock-door':     { icon: '🚪', hint: hi ? 'दरवाज़े पर 3 बार दस्तक दें! (0 / 3)' : 'Knock 3 times on the door! (0 / 3)', cls: 'is-door' },
+    'cinema-curtain': { icon: '🎭', hint: hi ? 'लाल मखमली पर्दा उठाने के लिए टैप करें!' : 'Tap to raise the red velvet curtains!', cls: 'is-curtain' },
   };
   const cfg = RITUAL_COPY[ritualType] || RITUAL_COPY['wax-seal'];
   // Use occasion crest instead of romantic P+A initials on Diwali/Wedding/Festivals!
@@ -920,7 +992,7 @@ function showOpeningRitual(site, onOpen) {
   // PRELOAD Chapter 1 CSS + JS immediately while user views the Opening Ritual -> ZERO blank flash!
   if (firstTpl) {
     loadThemeCss(firstTpl.css);
-    import(`${firstTpl.module}?v=9.0`).catch(() => {});
+    import(`${firstTpl.module}?v=10.0`).catch(() => {});
   }
 
   let opened = false;
@@ -955,16 +1027,37 @@ function showOpeningRitual(site, onOpen) {
 
   if (ritualType === 'keypad-lock' && extraSlot) {
     const safeHint = state.isDemo
-      ? `Demo code: ${ritualCode}`
-      : ((site.custom && site.custom.passcodeHint) || 'Ask the sender for the secret code.');
-    extraSlot.innerHTML = `<form id="rt-kp-form" style="display:grid;gap:10px;width:100%;max-width:240px;margin:8px auto 0"><input id="rt-kp-inp" class="pin-input" maxlength="6" placeholder="••••" autocomplete="off" /><small id="rt-kp-hint" style="opacity:0.78"></small><button type="submit" class="shell-btn shell-btn--primary">Unlock Story 🔓</button></form>`;
+      ? (hi ? `डेमो कोड: ${ritualCode}` : `Demo code: ${ritualCode}`)
+      : ((site.custom && site.custom.passcodeHint) || (hi ? 'सीक्रेट कोड भेजने वाले से पूछें।' : 'Ask the sender for the secret code.'));
+    extraSlot.innerHTML = `<form id="rt-kp-form" style="display:grid;gap:10px;width:100%;max-width:240px;margin:8px auto 0"><input id="rt-kp-inp" class="pin-input" maxlength="6" placeholder="••••" autocomplete="off" /><small id="rt-kp-hint" style="opacity:0.78"></small><button type="submit" class="shell-btn shell-btn--primary">${hi ? 'कहानी खोलें 🔓' : 'Unlock Story 🔓'}</button></form>`;
     extraSlot.querySelector('#rt-kp-hint').textContent = safeHint;
-    extraSlot.querySelector('#rt-kp-form').addEventListener('submit', (e) => {
+    extraSlot.querySelector('#rt-kp-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const v = extraSlot.querySelector('#rt-kp-inp').value.trim().toLowerCase();
-      if (v === ritualCode) finish();
-      else UI.toast(state.isDemo ? `Incorrect code — demo code is ${ritualCode}` : 'Incorrect secret code — try again!', 'warning');
+      if (!v) return;
+      if (state.isDemo || state.isPreview) {
+        if (v === ritualCode) finish();
+        else UI.toast(hi ? `गलत कोड — डेमो कोड ${ritualCode} है` : `Incorrect code — demo code is ${ritualCode}`, 'warning');
+        return;
+      }
+      try {
+        const res = await fetch(`/api/site/${encodeURIComponent(state.slug)}/unlock`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ritualCode: v }),
+        });
+        const j = await res.json();
+        if (res.ok && j.success) finish();
+        else UI.toast(j.error || (hi ? 'गलत सीक्रेट कोड!' : 'Incorrect secret code — try again!'), 'warning');
+      } catch (_) {
+        UI.toast(hi ? 'अभी जाँचा नहीं जा सका, फिर कोशिश करें।' : 'Could not verify code right now.', 'error');
+      }
     });
+  } else if (ritualType === 'pull-ribbon' || ritualType === 'tear-ticket') {
+    els.sealBtn.onpointerdown = null;
+    els.sealBtn.onpointerup = null;
+    els.sealBtn.onclick = () => finish();
+    FX.bindSwipe(els.sealBtn, { onLeft: () => finish(), onRight: () => finish() });
   } else if (ritualType === 'knock-door') {
     els.sealBtn.onpointerdown = null;
     els.sealBtn.onpointerup = null;
@@ -1015,6 +1108,7 @@ function proceedAfterUnlock(site) {
   const launch = () => {
     // Open with tactile Wax-Seal ritual on live & demo multi-chapter stories (skip in preview for fast edits)
     if (!state.isPreview && state.chapters.length > 1) {
+      injectDemoBar(site);
       showOpeningRitual(site, () => mountChapter(site, state.chapters[0], false));
       return;
     }
@@ -1040,7 +1134,7 @@ async function load() {
 
     let site;
     if (route.isDemo) {
-      const mod = await import('/assets/js/pages/demo.js?v=9.0');
+      const mod = await import('/assets/js/pages/demo.js?v=10.0');
       const savedLang = localStorage.getItem('wishsite-lang') === 'hi' ? 'hi' : 'en';
       const expId = new URLSearchParams(window.location.search).get('exp');
       const exp = expId ? getExperienceById(expId) : null;
@@ -1104,6 +1198,10 @@ async function load() {
 function boot() {
   cacheEls();
   bindShellUI();
+  window.addEventListener('pagehide', () => flushChapterDwell(true));
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushChapterDwell(true);
+  });
   load();
 }
 

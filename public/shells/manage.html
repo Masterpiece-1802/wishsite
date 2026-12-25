@@ -9,17 +9,17 @@
 
 
     <meta name="theme-color" content="#0a0612" />
-    <link rel="manifest" href="/manifest.webmanifest?v=9.0" />
-    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=9.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=9.0" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=9.0" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=9.0" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=9.0" />
-    <link rel="icon" href="/favicon.ico?v=9.0" />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=9.0" />
-    <link rel="stylesheet" href="/assets/css/base.css?v=9.0" />
-    <link rel="stylesheet" href="/assets/css/shared.css?v=9.0" />
-    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=9.0" />
+    <link rel="manifest" href="/manifest.webmanifest?v=10.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=10.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=10.0" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=10.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=10.0" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=10.0" />
+    <link rel="icon" href="/favicon.ico?v=10.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=10.0" />
+    <link rel="stylesheet" href="/assets/css/base.css?v=10.0" />
+    <link rel="stylesheet" href="/assets/css/shared.css?v=10.0" />
+    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=10.0" />
     <style>
       .mg-body {
         min-height: 100vh;
@@ -192,10 +192,17 @@
           </div>
           <div class="mg-stat">
             <strong id="mg-replies-count">0</strong>
-            <span>Replies</span>
+            <span id="mg-replies-label">Replies</span>
           </div>
         </div>
         <p id="mg-opened-meta" style="text-align:center;font-size:0.82rem;color:var(--ink-500);margin:-8px 0 18px"></p>
+
+        <!-- Per-Chapter Dwell-Time Analytics -->
+        <section class="mg-card" id="mg-dwell-card" hidden>
+          <h2 id="mg-dwell-title">⏱️ Chapter Dwell-Time Insights</h2>
+          <p id="mg-dwell-top" style="font-weight:700;color:#9f1239;margin:0 0 12px"></p>
+          <div id="mg-dwell-list" style="display:grid;gap:10px"></div>
+        </section>
 
         <!-- Recipient Replies & Reactions -->
         <section class="mg-card" id="mg-replies-card" hidden>
@@ -246,6 +253,39 @@
               <label class="form-label" for="mg-reveal" id="mg-reveal-label">Reveal date (optional)</label>
               <input type="date" id="mg-reveal" class="form-input" />
             </div>
+            <div class="form-field mb-4">
+              <label class="form-label" for="mg-ritual" id="mg-ritual-label">Opening ritual</label>
+              <select id="mg-ritual" class="form-select">
+                <option value="wax-seal">💌 Monogram Wax Seal</option>
+                <option value="ribbon-box">🎁 Ribbon-Pull Gift Box</option>
+                <option value="pull-ribbon">🎀 Silk Ribbon Unwrap</option>
+                <option value="tear-ticket">🎟️ Tear-Strip Ticket</option>
+                <option value="keypad-lock">🔐 Secret Keypad Lock</option>
+                <option value="mailbox">📬 Mailbox Envelope</option>
+                <option value="knock-door">🚪 Knock-3-Times Door</option>
+                <option value="cinema-curtain">🎭 Cinema Curtain Rise</option>
+              </select>
+            </div>
+            <div class="form-field mb-4">
+              <label class="form-label" for="mg-palette" id="mg-palette-label">Color mood</label>
+              <select id="mg-palette" class="form-select"></select>
+            </div>
+            <div class="form-field mb-4">
+              <label class="form-label" for="mg-music" id="mg-music-label">Background soundtrack</label>
+              <select id="mg-music" class="form-select"></select>
+            </div>
+            <div class="form-field mb-4">
+              <label class="form-label" for="mg-notify" id="mg-notify-label">Email alert on open/reply (private)</label>
+              <input type="email" id="mg-notify" class="form-input" maxlength="120" placeholder="your@email.com" />
+            </div>
+            <div class="form-field mb-4">
+              <label class="form-label" for="mg-pin" id="mg-pin-label">Update / set passcode (leave blank to keep current)</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input type="text" id="mg-pin" class="form-input" maxlength="8" placeholder="New 4–8 char code" autocomplete="off" />
+                <button type="button" class="btn btn-secondary btn-sm" id="mg-pin-clear" hidden>Remove</button>
+              </div>
+              <input type="text" id="mg-pin-hint" class="form-input" maxlength="80" placeholder="Optional passcode hint" style="margin-top:8px" />
+            </div>
 
             <div class="form-field mb-4" id="mg-photos-wrap" hidden>
               <label class="form-label" id="mg-captions-label">Manage photo captions / remove photos</label>
@@ -275,7 +315,7 @@
 
     <footer class="ws-footer"></footer>
 
-    <script type="module" src="/assets/js/core/nav.js?v=9.0"></script>
-    <script type="module" src="/assets/js/pages/manage.js?v=9.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=10.0"></script>
+    <script type="module" src="/assets/js/pages/manage.js?v=10.0"></script>
   </body>
 </html>

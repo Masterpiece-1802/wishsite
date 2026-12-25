@@ -112,7 +112,7 @@ export const saveDraft = (payload) => request('/api/drafts', { method: 'POST', b
 export const getDraft = (draftId) => request(`/api/drafts/${encodeURIComponent(draftId)}`);
 export const getSite = (slug) => request(`/api/site/${encodeURIComponent(slug)}`);
 export const publishDraftDev = (draftId) => request('/api/publish', { method: 'POST', body: { draftId } });
-export const createPayOrder = (draftId) => request('/api/pay/order', { method: 'POST', body: { draftId } });
+export const createPayOrder = (draftId, promoCode = '') => request('/api/pay/order', { method: 'POST', body: { draftId, promoCode } });
 export const verifyPayment = (payload) => request('/api/pay/verify', { method: 'POST', body: payload });
 export const getManagedSite = (token) => request(`/api/manage/${encodeURIComponent(token)}`);
 export const updateManagedSite = (token, patch) => request(`/api/manage/${encodeURIComponent(token)}`, { method: 'PATCH', body: patch });

@@ -5,7 +5,8 @@
  */
 
 function computeMoonPhase(dateStr) {
-  const ts = dateStr ? new Date(`${dateStr}T00:00:00Z`).getTime() : Date.now();
+  const parsed = dateStr ? new Date(`${dateStr}T00:00:00Z`).getTime() : NaN;
+  const ts = Number.isFinite(parsed) ? parsed : Date.now();
   const synodic = 29.53058867 * 86400000;
   const knownNew = Date.UTC(2000, 0, 6, 18, 14, 0);
   const phase = (((ts - knownNew) % synodic) + synodic) % synodic / synodic; // 0..1
@@ -40,19 +41,21 @@ function moonSvg(phase) {
 }
 
 export function render(stage, site, api) {
-  const specialDate = (site.custom && site.custom.specialDate) || '2022-02-14';
+  const rawDate = (site.custom && site.custom.specialDate) || '2022-02-14';
+  const parsedLocal = new Date(`${rawDate}T00:00:00`).getTime();
+  const specialDate = Number.isFinite(parsedLocal) ? rawDate : '2022-02-14';
   const moon = computeMoonPhase(specialDate);
-  const startTs = new Date(`${specialDate}T00:00:00`).getTime();
+  const startTs = Number.isFinite(parsedLocal) ? parsedLocal : new Date('2022-02-14T00:00:00').getTime();
   const hi = api.lang === 'hi';
 
   const root = document.createElement('div');
   root.className = 'cm-root';
   root.innerHTML = `
-    <p class="cm-eyebrow">${site.custom.subtitle || (hi ? 'जब हमारी कहानी शुरू हुई' : 'The sky the day our story began')}</p>
+    <p class="cm-eyebrow" id="cm-eyebrow"></p>
     <h1 class="cm-title"></h1>
     <div class="cm-moon">${moonSvg(moon.phase)}</div>
     <p class="cm-moon-label">${moon.name} • ${moon.illum}% ${hi ? 'रोशनी' : 'illuminated'}</p>
-    <p class="cm-date">${specialDate}</p>
+    <p class="cm-date" id="cm-date"></p>
 
     <div class="cm-clock" aria-live="polite">
       <div class="cm-unit"><strong id="cm-y">0</strong><small>${hi ? 'साल' : 'Yrs'}</small></div>
@@ -69,6 +72,8 @@ export function render(stage, site, api) {
   `;
   stage.appendChild(root);
 
+  root.querySelector('#cm-eyebrow').textContent = (site.custom && site.custom.subtitle) || (hi ? 'जब हमारी कहानी शुरू हुई' : 'The sky the day our story began');
+  root.querySelector('#cm-date').textContent = specialDate;
   root.querySelector('.cm-title').textContent = site.title || site.recipientName;
   root.querySelector('#cm-msg').textContent = site.message;
   root.querySelector('#cm-from').textContent = site.senderName ? `${api.fromLabel} ${site.senderName}` : '';

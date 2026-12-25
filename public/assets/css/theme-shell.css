@@ -1,6 +1,6 @@
 /**
  * Step 24 — public/assets/css/theme-shell.css
- * Shared layout shell for all 31 templates: loading, passcode gate, reveal-date gate,
+ * Shared layout shell for all 34 templates: loading, passcode gate, reveal-date gate,
  * voice note player, recipient reply & reactions, polaroid gallery, lightbox, sound & preview banner.
  */
 
@@ -526,3 +526,19 @@ body[data-shell-theme="light"] .ws-viral-link {
 }
 
 @media (prefers-reduced-motion: reduce) { .shell-loader__logo, .ws-polaroid { animation: none; transition: none; } }
+
+.ws-demo-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(14, 7, 26, 0.94); border-top: 1px solid rgba(242, 193, 102, 0.35);
+  backdrop-filter: blur(14px);
+}
+.ws-demo-back { color: #fde68a; font-weight: 700; font-size: 0.82rem; text-decoration: none; white-space: nowrap; }
+.ws-demo-tag { display: none; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,240,220,0.68); font-weight: 800; }
+@media (min-width: 560px) { .ws-demo-tag { display: inline-block; } }
+.ws-demo-cta {
+  padding: 9px 16px; border-radius: 999px; font-weight: 800; font-size: 0.82rem; text-decoration: none;
+  background: linear-gradient(135deg, #ffe7a8, #f2c166); color: #1b0f04; white-space: nowrap;
+}
+.ws-seal-btn.is-ticket { border-radius: 20px; border-style: dashed; }

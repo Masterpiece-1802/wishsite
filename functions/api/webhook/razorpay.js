@@ -8,6 +8,8 @@ import {
   getPublicBaseUrl,
   hmacSha256Hex,
   timingSafeEqualHex,
+  parseSitePayload,
+  isPaymentAmountSufficient,
   publishDraft,
 } from '../../../lib/server.js';
 
@@ -54,15 +56,17 @@ export async function onRequestPost(context) {
     }
 
     let draftId = draftIdFromNotes;
+    let recordedAmount = paymentEntity && paymentEntity.amount ? Number(paymentEntity.amount) : null;
     try {
       const paymentRow = await env.DB.prepare(
-        'SELECT order_id, draft_id, status, site_slug FROM payments WHERE order_id = ?1'
+        'SELECT order_id, draft_id, amount, status, site_slug FROM payments WHERE order_id = ?1'
       )
         .bind(orderId)
         .first();
       if (paymentRow && paymentRow.status === 'paid' && paymentRow.site_slug) {
         return jsonResponse({ received: true, alreadyPublished: true, slug: paymentRow.site_slug });
       }
+      if (paymentRow && paymentRow.amount) recordedAmount = Number(paymentRow.amount);
       if (!draftId && paymentRow && paymentRow.draft_id) {
         draftId = paymentRow.draft_id;
       }
@@ -79,6 +83,14 @@ export async function onRequestPost(context) {
       .first();
     if (!draft) {
       return jsonResponse({ received: true, draftNotFound: true });
+    }
+
+    const dPayload = parseSitePayload(draft.payload);
+    const chCount = dPayload.custom && Array.isArray(dPayload.custom.storyChapters)
+      ? dPayload.custom.storyChapters.length
+      : 0;
+    if (recordedAmount !== null && !isPaymentAmountSufficient(recordedAmount, draft.template, chCount)) {
+      return jsonResponse({ received: true, skipped: 'amount_mismatch' }, 200);
     }
 
     const result = await publishDraft(env, draft, getPublicBaseUrl(request, env), {

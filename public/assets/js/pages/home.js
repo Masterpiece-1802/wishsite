@@ -5,11 +5,11 @@
  * Experiences gallery, casino-grade SVG Spin & Win wheel, and EN/HI bilingual toggle.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=9.0';
-import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=9.0';
-import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=9.0';
-import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=9.0';
-import { EXPERIENCES, getFeaturedNewYearExperiences } from '/assets/js/lib/experiences.js?v=9.0';
+import I18n from '/assets/js/core/i18n.js?v=10.0';
+import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=10.0';
+import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=10.0';
+import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=10.0';
+import { EXPERIENCES, getFeaturedNewYearExperiences } from '/assets/js/lib/experiences.js?v=10.0';
 
 let activeTier = 'all';
 let searchQuery = '';
@@ -35,7 +35,9 @@ function renderHeroPhone() {
   if (tagName) tagName.textContent = displayName;
   if (startBtn) {
     startBtn.href = `/create/new-year?name=${encodeURIComponent(displayName)}`;
-    startBtn.textContent = `Build for ${displayName.slice(0, 12)} →`;
+    startBtn.textContent = I18n.getLang() === 'hi'
+      ? `${displayName.slice(0, 12)} के लिए बनाएँ →`
+      : `Build for ${displayName.slice(0, 12)} →`;
   }
 
   const bgMap = {
@@ -259,9 +261,35 @@ function applyHomeLang() {
     ? 'उनका दिल <em>एक पल को थम</em> जाएगा।'
     : 'Make their heart <em>stop scrolling.</em>');
   setText('.hv-cta p', hi
-    ? '26 मल्टी-चैप्टर कहानियाँ (31 लाइव इंटरैक्टिव अध्याय)। 2 मिनट में मुफ़्त प्रीव्यू। एक बार भुगतान ₹49–₹199 — लिंक हमेशा के लिए।'
-    : '26 multi-chapter stories (31 live interactive chapters). Free preview in 2 minutes. One-time payment ₹49–₹199 — kept forever.');
+    ? '29 मल्टी-चैप्टर कहानियाँ (34 लाइव इंटरैक्टिव अध्याय)। 2 मिनट में मुफ़्त प्रीव्यू। एक बार भुगतान ₹49–₹199 — लिंक हमेशा के लिए।'
+    : '29 multi-chapter stories (34 live interactive chapters). Free preview in 2 minutes. One-time payment ₹49–₹199 — kept forever.');
   setText('.hv-cta a', hi ? 'अभी WishSite बनाएँ →' : 'Create a WishSite now →');
+
+  // Translate eyebrows, craft strip, filter pills, hero personalizer CTA & tabs, pricing headers & FAQ!
+  const setAll = (sel, arr) => {
+    const els = document.querySelectorAll(sel);
+    arr.forEach((txt, i) => { if (els[i]) els[i].textContent = txt; });
+  };
+  setText('.hv-personalize button', hi ? 'उनके लिए बनाएँ →' : 'Build for them →');
+  setAll('.hv-ptab', hi
+    ? ['🎆 नया साल', '🎂 जन्मदिन', '💍 प्रपोज़ल', '📺 LoveFlix']
+    : ['🎆 NY 2027', '🎂 Birthday', '💍 Proposal', '📺 LoveFlix']);
+  setAll('.hv-strip-item strong', hi
+    ? ['हमेशा के लिए स्थायी', 'आवाज़ व 16 स्टूडियो धुनें', 'पासकोड व काउंटडाउन', 'WhatsApp में शानदार कार्ड']
+    : ['Permanent forever', 'Voice & music scored', 'Passcode & countdown', 'Opens inside WhatsApp']);
+  setAll('.hv-pill', hi
+    ? ['सभी कहानियाँ', '🎆 नया साल 2027', '1–4 अध्याय · ₹49', '5–6 अध्याय · ₹99', '7–8 अध्याय · ₹149', '9–10 अध्याय · ₹199']
+    : ['All Stories', '🎆 NY 2027', '1–4 Ch · ₹49', '5–6 Ch · ₹99', '7–8 Ch · ₹149', '9–10 Ch · ₹199']);
+  setText('.hv-swipe-hint', hi ? '← तुलना देखने के लिए स्वाइप करें →' : '← Swipe to compare →');
+  setAll('#compare thead th', hi
+    ? ['फ़ीचर', 'WishSite (wishsite.in)', 'अन्य गिफ़्ट साइट्स']
+    : ['Feature', 'WishSite (wishsite.in)', 'Other Digital Gift Sites']);
+  setAll('#faq summary', hi
+    ? ['WishSite कितनी देर में बन जाता है?', 'क्या मेरा लिंक सच में हमेशा लाइव रहेगा?', 'क्या पब्लिश के बाद फ़ोटो या संदेश बदल सकते हैं?', 'क्या सामने वाले को कोई ऐप डाउनलोड करना होगा?']
+    : ['How fast can I build a WishSite?', 'Does my link really stay active forever?', 'Can I edit my message or photos after publishing?', 'Do they need to download an app?']);
+  setAll('#pricing .hv-price-card small', hi
+    ? ['एक बार · स्थायी लिंक', 'एक बार · स्थायी लिंक', 'एक बार · स्थायी लिंक', 'एक बार · स्थायी लिंक']
+    : ['One-time · Permanent link', 'One-time · Permanent link', 'One-time · Permanent link', 'One-time · Permanent link']);
 
   const heroInp = document.getElementById('hero-name-inp');
   if (heroInp) heroInp.placeholder = hi ? 'उनका नाम लिखें (अनन्या, माँ)…' : 'Type their name (Ananya, Maa)…';
@@ -305,6 +333,11 @@ function wireControls() {
     syncFab();
     window.addEventListener('scroll', syncFab, { passive: true });
   }
+  let lastIsMob = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+  window.addEventListener('resize', () => {
+    const nowMob = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+    if (nowMob !== lastIsMob) { lastIsMob = nowMob; renderExperiences(); }
+  }, { passive: true });
   I18n.onChange(() => {
     applyHomeLang();
     renderHeroPhone();

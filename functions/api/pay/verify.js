@@ -9,6 +9,8 @@ import {
   isRazorpayConfigured,
   hmacSha256Hex,
   timingSafeEqualHex,
+  parseSitePayload,
+  isPaymentAmountSufficient,
   publishDraft,
 } from '../../../lib/server.js';
 
@@ -37,14 +39,16 @@ export async function onRequestPost(context) {
     const baseUrl = getPublicBaseUrl(request, env);
 
     // Check if this order was already verified/published (prevents duplicates on double-click or webhook race)
+    let recordedAmount = null;
     try {
       const paymentRow = await env.DB.prepare(
-        'SELECT order_id, draft_id, status, site_slug FROM payments WHERE order_id = ?1'
+        'SELECT order_id, draft_id, amount, status, site_slug FROM payments WHERE order_id = ?1'
       )
         .bind(razorpay_order_id)
         .first();
 
       if (paymentRow) {
+        recordedAmount = Number(paymentRow.amount) || null;
         if (paymentRow.draft_id && paymentRow.draft_id !== draftId) {
           return jsonResponse({ error: 'Order does not match this draft' }, 400);
         }
@@ -78,6 +82,17 @@ export async function onRequestPost(context) {
       .first();
     if (!draft) {
       return jsonResponse({ error: 'Draft not found' }, 404);
+    }
+
+    const dPayload = parseSitePayload(draft.payload);
+    const chCount = dPayload.custom && Array.isArray(dPayload.custom.storyChapters)
+      ? dPayload.custom.storyChapters.length
+      : 0;
+    if (recordedAmount !== null && !isPaymentAmountSufficient(recordedAmount, draft.template, chCount)) {
+      return jsonResponse(
+        { error: 'Draft chapters were upgraded after checkout started. Please start a fresh payment.' },
+        409
+      );
     }
 
     const result = await publishDraft(env, draft, baseUrl, {

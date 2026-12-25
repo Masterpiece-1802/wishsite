@@ -13,8 +13,8 @@ binding     = "wishsite_photos"
 bucket_name = "wishsite-photos"
 
 [vars]
-ENVIRONMENT     = "development"
-PUBLIC_BASE_URL = "http://localhost:8788"
+ENVIRONMENT     = "production"
+PUBLIC_BASE_URL = "https://wishsite.in"
 
 # ============ PRODUCTION ============
 [env.production]

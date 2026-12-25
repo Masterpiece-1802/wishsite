@@ -1,6 +1,6 @@
 /**
  * WishSite v3 — public/assets/js/lib/card-previews.js
- * Shared cover photography map and bespoke miniature CSS preview scenes for all 31 templates.
+ * Shared cover photography map and bespoke miniature CSS preview scenes for all 34 templates.
  */
 
 const esc = (v) =>
@@ -32,6 +32,9 @@ export const COVER_IMAGES = {
   'holi-splash':      '/assets/images/templates/holi-splash.webp',
   'our-edition':      '/assets/images/templates/our-edition.webp',
   'open-when':        '/assets/images/templates/open-when.webp',
+  'darkroom-pact':    '/assets/images/templates/darkroom-pact.webp',
+  'coupon-deck':      '/assets/images/templates/coupon-deck.webp',
+  'dussehra-victory': '/assets/images/templates/dussehra-victory.webp',
 };
 
 export function buildMiniScene(tpl, escapedName) {

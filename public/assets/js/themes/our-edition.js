@@ -86,16 +86,21 @@ export function render(stage, site, api) {
     pageEl.classList.add('is-flip');
 
     if (p.kind === 'cover') {
-      pageEl.innerHTML = `<div class="oe-cover" style="background-image:linear-gradient(180deg,rgba(15,8,24,0.22),rgba(15,8,24,0.86)),url('${p.img.replace(/'/g, '%27')}')"><span class="oe-mast">OUR EDITION</span><small class="oe-kicker">${p.kicker}</small><h1 class="oe-h1"></h1><p class="oe-sub"></p></div>`;
+      const safeImg = String(p.img || '').replace(/["'<>]/g, '');
+      pageEl.innerHTML = `<div class="oe-cover"><span class="oe-mast">OUR EDITION</span><small class="oe-kicker"></small><h1 class="oe-h1"></h1><p class="oe-sub"></p></div>`;
+      if (safeImg) pageEl.querySelector('.oe-cover').style.backgroundImage = `linear-gradient(180deg,rgba(15,8,24,0.22),rgba(15,8,24,0.86)),url("${safeImg}")`;
+      pageEl.querySelector('.oe-kicker').textContent = p.kicker;
       pageEl.querySelector('.oe-h1').textContent = p.heading;
       pageEl.querySelector('.oe-sub').textContent = p.sub;
     } else if (p.kind === 'editor') {
-      pageEl.innerHTML = `<div class="oe-spread"><small class="oe-kicker oe-kicker--dark">${p.kicker}</small><h2 class="oe-h2"></h2><p class="oe-body"></p><p class="oe-sign"></p></div>`;
+      pageEl.innerHTML = `<div class="oe-spread"><small class="oe-kicker oe-kicker--dark"></small><h2 class="oe-h2"></h2><p class="oe-body"></p><p class="oe-sign"></p></div>`;
+      pageEl.querySelector('.oe-kicker').textContent = p.kicker;
       pageEl.querySelector('.oe-h2').textContent = p.heading;
       pageEl.querySelector('.oe-body').textContent = p.body;
       pageEl.querySelector('.oe-sign').textContent = p.sign;
     } else if (p.kind === 'menu') {
-      pageEl.innerHTML = `<div class="oe-spread"><small class="oe-kicker oe-kicker--dark">${p.kicker}</small><h2 class="oe-h2"></h2><ul class="oe-menu"></ul></div>`;
+      pageEl.innerHTML = `<div class="oe-spread"><small class="oe-kicker oe-kicker--dark"></small><h2 class="oe-h2"></h2><ul class="oe-menu"></ul></div>`;
+      pageEl.querySelector('.oe-kicker').textContent = p.kicker;
       pageEl.querySelector('.oe-h2').textContent = p.heading;
       p.items.forEach(([lbl, val]) => {
         const li = document.createElement('li');
@@ -105,11 +110,16 @@ export function render(stage, site, api) {
         pageEl.querySelector('.oe-menu').appendChild(li);
       });
     } else if (p.kind === 'pass') {
-      pageEl.innerHTML = `<div class="oe-spread oe-pass"><small class="oe-kicker">${p.kicker}</small><div class="oe-route"></div><p class="oe-pass-sub"></p><div class="oe-barcode"></div></div>`;
+      pageEl.innerHTML = `<div class="oe-spread oe-pass"><small class="oe-kicker"></small><div class="oe-route"></div><p class="oe-pass-sub"></p><div class="oe-barcode"></div></div>`;
+      pageEl.querySelector('.oe-kicker').textContent = p.kicker;
       pageEl.querySelector('.oe-route').textContent = p.heading;
       pageEl.querySelector('.oe-pass-sub').textContent = p.sub;
     } else {
-      pageEl.innerHTML = `<div class="oe-spread oe-plate"><small class="oe-kicker oe-kicker--dark">${p.kicker}</small><button type="button" class="oe-plate-btn"><img src="${p.img}" alt="" loading="lazy"/></button><p class="oe-plate-cap"></p></div>`;
+      pageEl.innerHTML = `<div class="oe-spread oe-plate"><small class="oe-kicker oe-kicker--dark"></small><button type="button" class="oe-plate-btn"><img alt="" loading="lazy"/></button><p class="oe-plate-cap"></p></div>`;
+      pageEl.querySelector('.oe-kicker').textContent = p.kicker;
+      const plateImg = pageEl.querySelector('img');
+      plateImg.src = p.img;
+      plateImg.alt = p.heading || 'Magazine plate';
       pageEl.querySelector('.oe-plate-cap').textContent = p.heading;
       pageEl.querySelector('.oe-plate-btn').addEventListener('click', () => api.openLightbox(p.idx));
     }

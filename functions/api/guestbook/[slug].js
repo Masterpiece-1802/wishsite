@@ -3,13 +3,13 @@
  * GET/POST/DELETE /api/guestbook/:slug — Live wish wall API for Guestbook template.
  */
 
-import { jsonResponse, cleanText, checkRateLimit } from '../../../lib/server.js';
+import { jsonResponse, cleanText, checkRateLimit, parseSitePayload, sha256Hex, timingSafeEqualHex } from '../../../lib/server.js';
 
 const SLUG_RE = /^[a-zA-Z0-9_-]{1,64}$/;
 const ALLOWED_EMOJIS = new Set(['💝', '🎉', '🎂', '✨', '❤️', '🥳', '🌟', '🙏', '💐', '🎈', '🫶', '🔥']);
 
 export async function onRequestGet(context) {
-  const { env, params } = context;
+  const { request, env, params } = context;
   const slug = String(params.slug || '').trim();
 
   if (!SLUG_RE.test(slug)) {
@@ -17,6 +17,20 @@ export async function onRequestGet(context) {
   }
 
   try {
+    const site = await env.DB.prepare('SELECT payload FROM sites WHERE slug = ?1').bind(slug).first();
+    if (site) {
+      const payload = parseSitePayload(site.payload);
+      if (payload.passcodeHash) {
+        const url = new URL(request.url);
+        const attempt = String(request.headers.get('x-wishsite-passcode') || url.searchParams.get('passcode') || '').trim().toLowerCase();
+        if (!attempt) return jsonResponse({ entries: [], locked: true });
+        const attemptHash = await sha256Hex(`wishsite-pin-v1:${attempt}`);
+        if (!timingSafeEqualHex(attemptHash, payload.passcodeHash)) {
+          return jsonResponse({ error: 'Locked', locked: true, entries: [] }, 403);
+        }
+      }
+    }
+
     const rows = await env.DB.prepare(
       'SELECT id, name, message, emoji, created_at FROM guestbook_entries WHERE slug = ?1 ORDER BY created_at DESC LIMIT 200'
     )

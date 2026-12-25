@@ -18,7 +18,7 @@ export function render(stage, site, api) {
     </button>
 
     <header class="mu-hero">
-      <p class="mu-eyebrow">${site.custom.subtitle || (hi ? 'अँधेरे में एक निजी प्रदर्शनी • टॉर्च घुमाएँ' : 'The Museum After Dark · Drag Your Light')}</p>
+      <p class="mu-eyebrow" id="mu-eyebrow"></p>
       <h1 class="mu-title"></h1>
       <p class="mu-hint" id="mu-hint">${hi ? 'अँधेरे में यादें देखने के लिए उंगली घुमाएँ 🔦' : 'Move your finger or mouse to sweep the spotlight beam 🔦'}</p>
     </header>
@@ -35,6 +35,10 @@ export function render(stage, site, api) {
   `;
   stage.appendChild(root);
 
+  const eyebrow = root.querySelector('#mu-eyebrow');
+  const darkEyebrow = (site.custom && site.custom.subtitle) || (hi ? 'अँधेरे में एक निजी प्रदर्शनी • टॉर्च घुमाएँ' : 'The Museum After Dark · Drag Your Light');
+  const litEyebrow = hi ? 'हमारी यादों की निजी प्रदर्शनी ✨' : 'The Museum of Us · Illuminated Gallery';
+  eyebrow.textContent = darkEyebrow;
   root.querySelector('.mu-title').textContent = site.title || (hi ? 'हमारा 3D म्यूज़ियम' : 'The Museum of Us');
   root.querySelector('#mu-msg').textContent = site.message;
   root.querySelector('#mu-from').textContent = site.senderName ? (hi ? `क्यूरेटर: ${site.senderName}` : `Curated by ${site.senderName}`) : '';
@@ -43,18 +47,33 @@ export function render(stage, site, api) {
   site.photos.forEach((p, i) => {
     const wing = document.createElement('article');
     wing.className = 'mu-exhibit';
-    wing.innerHTML = `
-      <div class="mu-spotlight" aria-hidden="true"></div>
-      <div class="mu-frame">
-        <button type="button" class="mu-art-btn"><img src="${p.url}" alt="" loading="lazy"/></button>
-      </div>
-      <div class="mu-label">
-        <small>EXHIBIT 0${i + 1}${p.year ? ` • ${p.year}` : ''}</small>
-        <p></p>
-      </div>
-    `;
-    wing.querySelector('p').textContent = p.caption || (hi ? 'एक अनमोल याद, हमेशा के लिए' : 'A frame worth keeping forever');
-    wing.querySelector('.mu-art-btn').addEventListener('click', () => {
+    const spot = document.createElement('div');
+    spot.className = 'mu-spotlight';
+    spot.setAttribute('aria-hidden', 'true');
+    const frame = document.createElement('div');
+    frame.className = 'mu-frame';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mu-art-btn';
+    btn.setAttribute('aria-label', p.caption || `Open exhibit ${i + 1}`);
+    const img = document.createElement('img');
+    img.src = p.url;
+    img.alt = p.caption || `Exhibit ${i + 1}`;
+    img.loading = 'lazy';
+    btn.appendChild(img);
+    frame.appendChild(btn);
+    const lbl = document.createElement('div');
+    lbl.className = 'mu-label';
+    const sm = document.createElement('small');
+    sm.textContent = `EXHIBIT ${String(i + 1).padStart(2, '0')}${p.year ? ` • ${p.year}` : ''}`;
+    const cap = document.createElement('p');
+    cap.textContent = p.caption || (hi ? 'एक अनमोल याद, हमेशा के लिए' : 'A frame worth keeping forever');
+    lbl.appendChild(sm);
+    lbl.appendChild(cap);
+    wing.appendChild(spot);
+    wing.appendChild(frame);
+    wing.appendChild(lbl);
+    btn.addEventListener('click', () => {
       fx.playChime('sparkle');
       api.openLightbox(i);
     });
@@ -87,6 +106,7 @@ export function render(stage, site, api) {
     hint.textContent = isDark
       ? (hi ? 'अँधेरे में यादें देखने के लिए उंगली घुमाएँ 🔦' : 'Move your finger or mouse to sweep the spotlight beam 🔦')
       : (hi ? 'पूरी गैलरी जगमगा उठी ✨' : 'Gallery fully illuminated ✨');
+    eyebrow.textContent = isDark ? darkEyebrow : litEyebrow;
     fx.playChime('pop');
   });
 

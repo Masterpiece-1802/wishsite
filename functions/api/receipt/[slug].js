@@ -10,6 +10,8 @@ import {
   getPublicBaseUrl,
   getTemplatePricing,
   parseSitePayload,
+  sha256Hex,
+  timingSafeEqualHex,
 } from '../../../lib/server.js';
 import { getOccasionById, getTemplateById } from '../../../public/assets/js/lib/registry.js';
 
@@ -43,8 +45,14 @@ export async function onRequestGet(context) {
       return jsonResponse({ error: 'Order not found' }, 404);
     }
 
-    if (site.manage_token && token !== site.manage_token) {
-      return jsonResponse({ error: 'Valid manage token required to view full receipt.' }, 403);
+    if (site.manage_token) {
+      const [hIn, hDb] = await Promise.all([
+        sha256Hex(`tok:${token}`),
+        sha256Hex(`tok:${site.manage_token}`),
+      ]);
+      if (!timingSafeEqualHex(hIn, hDb)) {
+        return jsonResponse({ error: 'Valid manage token required to view full receipt.' }, 403);
+      }
     }
 
     const payload = parseSitePayload(site.payload);

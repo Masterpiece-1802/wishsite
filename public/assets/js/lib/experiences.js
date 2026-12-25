@@ -4,7 +4,7 @@
  * Replaces raw single-template names with emotionally packaged journeys!
  */
 
-import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=9.0';
+import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=10.0';
 
 const RAW_EXPERIENCES = [
   // === 🎆 FEATURED: NEW YEAR 2027 ===
@@ -437,6 +437,54 @@ const RAW_EXPERIENCES = [
     },
     bestFor: { en: 'Best for Long Distance, Parents & Healing Days', hi: 'लॉन्ग डिस्टेंस, माँ-पापा और अपनों के लिए' },
     chapters: ['open-when', 'digital-bouquet', 'reasons-why', 'jar-of-firsts', 'letter'],
+  },
+  {
+    id: 'darkroom-promise-night',
+    badge: '🎞️ TACTILE LAB',
+    occasions: ['anniversary', 'valentines', 'sorry', 'proposal'],
+    primaryTemplate: 'darkroom-pact',
+    cover: '/assets/images/templates/darkroom-pact.webp',
+    musicMood: 'candlelight-guitar',
+    palette: 'royal-rose',
+    title: { en: 'Darkroom Develop & Signed Pact', hi: 'डार्करूम यादें और पक्का वादा' },
+    tagline: {
+      en: 'Develop blank film photos under amber safelight, finger-sign your promise pact, coupons & flashlight museum.',
+      hi: 'डार्करूम में फ़ोटो विकसित करें, उंगली से साइन किया वादा, कूपन और म्यूज़ियम।',
+    },
+    bestFor: { en: 'Best for Couples, Apologies & Milestones', hi: 'कपल्स और दिल के वादों के लिए' },
+    chapters: ['darkroom-pact', 'museum-of-us', 'coupon-deck', 'loveflix', 'letter'],
+  },
+  {
+    id: 'vip-coupon-date-pack',
+    badge: '🎟️ COUPON DECK',
+    occasions: ['birthday', 'siblings', 'friendship', 'just-because', 'valentines'],
+    primaryTemplate: 'coupon-deck',
+    cover: '/assets/images/templates/coupon-deck.webp',
+    musicMood: 'celebratory-pop',
+    palette: 'midnight-gold',
+    title: { en: 'VIP Date & Shagun Coupon Pack', hi: 'VIP डेट और शगुन कूपन पैक' },
+    tagline: {
+      en: 'Redeemable gold vouchers (coffee run, movie pick, free sorry card), roast & warm memories.',
+      hi: 'टैप करके रिडीम करें सुनहरे वाउचर, मज़ेदार रोस्ट और ख़ास यादें।',
+    },
+    bestFor: { en: 'Playful Gift for Partners, Siblings & Besties', hi: 'पार्टनर, भाई-बहन और दोस्तों के लिए' },
+    chapters: ['coupon-deck', 'roast', 'memory-lane', 'letter'],
+  },
+  {
+    id: 'dussehra-vijay-utsav',
+    badge: '🏹 DUSSEHRA',
+    occasions: ['festivals', 'thank-you'],
+    primaryTemplate: 'dussehra-victory',
+    cover: '/assets/images/templates/dussehra-victory.webp',
+    musicMood: 'temple-bells',
+    palette: 'sunset-peach',
+    title: { en: 'Dussehra Victory & Ravan Dahan', hi: 'विजयादशमी और रावण दहन उत्सव' },
+    tagline: {
+      en: 'Fire the golden arrow to spark Ravan Dahan fireworks, marigold shower, diyas & blessings.',
+      hi: 'सुनहरा बाण चलाकर रावण दहन करें, गेंदे के फूल बरसाएँ और आशीर्वाद बाँटें।',
+    },
+    bestFor: { en: 'Best for Family, Elders & Festive Greetings', hi: 'परिवार, बड़ों और त्योहारों के लिए' },
+    chapters: ['dussehra-victory', 'diwali-diyas', 'fortune-card', 'balloon-release', 'letter'],
   },
 ];
 

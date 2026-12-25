@@ -1,0 +1,37 @@
+.cd-root {
+  min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 2.6rem) 1rem 4rem; text-align: center;
+  color: #fff8ee;
+  background: radial-gradient(circle at 50% 10%, #581c87 0%, #1c0a2e 55%, #0c0514 100%);
+}
+.cd-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #fde68a; font-weight: 800; margin: 0 0 0.45rem; }
+.cd-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.9rem, 7vw, 2.9rem); margin: 0 0 0.5rem; color: #fef3c7; }
+.cd-sub { margin: 0 auto 1.6rem; opacity: 0.86; }
+.cd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; max-width: 44rem; margin: 0 auto 2rem; }
+.cd-voucher {
+  position: relative; display: grid; gap: 8px; padding: 20px 18px; border-radius: 18px; text-align: left;
+  cursor: pointer; color: #fff8ee;
+  background: linear-gradient(135deg, rgba(214, 22, 99, 0.36), rgba(88, 28, 135, 0.44));
+  border: 2px dashed rgba(253, 230, 138, 0.65);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+.cd-voucher:hover { transform: translateY(-3px); }
+.cd-voucher.is-redeemed {
+  background: linear-gradient(135deg, rgba(22, 101, 52, 0.4), rgba(15, 23, 42, 0.75));
+  border-color: #86efac;
+}
+.cd-num { font-size: 0.68rem; letter-spacing: 0.16em; font-weight: 800; color: #fde68a; }
+.cd-v-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.22rem; line-height: 1.25; }
+.cd-v-detail { font-size: 0.84rem; opacity: 0.85; line-height: 1.45; }
+.cd-stamp {
+  margin-top: 6px; display: inline-block; width: fit-content;
+  padding: 5px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+  background: #fde68a; color: #270e03;
+}
+.cd-voucher.is-redeemed .cd-stamp { background: #86efac; color: #052e16; }
+.cd-note {
+  max-width: 34rem; margin: 0 auto; padding: 20px; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(253, 230, 138, 0.3); text-align: left;
+  white-space: pre-line; font-family: 'Fraunces', Georgia, serif; line-height: 1.75;
+}
+.cd-from { text-align: right; color: #fde68a; font-weight: 700; margin: 1rem 0 0; }

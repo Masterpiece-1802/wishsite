@@ -72,14 +72,20 @@ export async function onRequest(context) {
     if (isDemo) {
       const tplId = slug.startsWith('demo-') ? slug.slice(5) : 'blow-candle';
       const tpl = getTemplateById(tplId);
-      if (tpl) {
-        const colors = getThemeColors(tpl.id, 'default');
-        meta.title = `${tpl.name.en} — Multi-Chapter Story Demo | WishSite`;
-        meta.ogTitle = `${tpl.emoji} ${tpl.name.en} — Interactive Story Demo`;
-        meta.description = tpl.description.en;
-        meta.themeColor = colors.bg;
-        meta.faviconUri = buildThemedFaviconDataUri(tpl.emoji, tpl.id, 'default');
+      if (!tpl) {
+        const notFoundUrl = new URL('/404.html', url.origin);
+        const nfRes = await env.ASSETS.fetch(notFoundUrl.toString());
+        return new Response(method === 'HEAD' ? null : nfRes.body, {
+          status: 404,
+          headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+        });
       }
+      const colors = getThemeColors(tpl.id, 'default');
+      meta.title = `${tpl.name.en} — Multi-Chapter Story Demo | WishSite`;
+      meta.ogTitle = `${tpl.emoji} ${tpl.name.en} — Interactive Story Demo`;
+      meta.description = tpl.description.en;
+      meta.themeColor = colors.bg;
+      meta.faviconUri = buildThemedFaviconDataUri(tpl.emoji, tpl.id, 'default');
     } else {
       const site = await env.DB.prepare(
         'SELECT slug, occasion, template, payload FROM sites WHERE slug = ?1'
@@ -99,13 +105,18 @@ export async function onRequest(context) {
       const payload = parseSitePayload(site.payload);
       const tpl = getTemplateById(site.template);
       const recipient = payload.recipientName || 'you';
-      const headline = payload.title || `A special wish for ${recipient} ✨`;
-      const snippet = (payload.message || `Open this interactive wish made for ${recipient}.`)
-        .replace(/\s+/g, ' ')
-        .slice(0, 155);
+      const isLocked = Boolean(payload.passcodeHash);
+      const headline = isLocked
+        ? `🔒 Private Wish for ${recipient}`
+        : (payload.title || `A special wish for ${recipient} ✨`);
+      const snippet = isLocked
+        ? 'This interactive wish is passcode-protected. Tap to unlock your private surprise.'
+        : (payload.message || `Open this interactive wish made for ${recipient}.`)
+            .replace(/\s+/g, ' ')
+            .slice(0, 155);
 
       const firstPhoto =
-        Array.isArray(payload.photos) && payload.photos[0] && payload.photos[0].url
+        !isLocked && Array.isArray(payload.photos) && payload.photos[0] && payload.photos[0].url
           ? payload.photos[0].url
           : '';
       const absolutePhoto = firstPhoto

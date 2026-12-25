@@ -4,8 +4,8 @@
  * celebratory confetti burst & auto-saving promo codes for checkout!
  */
 
-import UI from '/assets/js/core/ui.js?v=9.0';
-import * as FX from '/assets/js/core/fx.js?v=9.0';
+import UI from '/assets/js/core/ui.js?v=10.0';
+import * as FX from '/assets/js/core/fx.js?v=10.0';
 
 const SLICES = [
   { label: '25% OFF', code: 'RUPRAJ', msg: '🎉 JACKPOT! 25% OFF any story!', color: '#be123c' },
@@ -120,7 +120,7 @@ export function initSpinWheel() {
       copyBtn.onclick = async () => {
         try { await navigator.clipboard.writeText(slice.code); } catch (_) {}
         UI.toast(`Code ${slice.code} copied & saved for checkout!`, 'success');
-        window.location.href = '/create/new-year';
+        window.location.href = '/create';
       };
     }, 3900);
   });

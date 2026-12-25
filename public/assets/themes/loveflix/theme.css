@@ -47,3 +47,16 @@
 }
 .lf-message { margin: 0.6rem 0 0; white-space: pre-line; font-size: 1.05rem; line-height: 1.75; }
 .lf-from { margin: 1.1rem 0 0; text-align: right; color: #f87171; font-weight: 800; }
+.lf-branch-sec {
+  max-width: 56rem; margin: 1.8rem auto 0; padding: 1.25rem;
+  border-radius: 16px; background: rgba(255, 255, 255, 0.04); border: 1px solid #27272a; text-align: left;
+}
+.lf-branch-sec h2 { margin: 0.4rem 0 0.9rem; font-size: 1.18rem; }
+.lf-branch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.lf-choice {
+  padding: 14px 16px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #18181b; color: #fff; font-weight: 700; text-align: left; cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.lf-choice:hover, .lf-choice.is-picked { border-color: #e50914; background: rgba(229, 9, 20, 0.18); transform: translateY(-1px); }
+.lf-branch-out { margin: 0.9rem 0 0; padding: 12px 14px; border-radius: 10px; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.35); color: #dcfce7; font-size: 0.92rem; line-height: 1.6; }

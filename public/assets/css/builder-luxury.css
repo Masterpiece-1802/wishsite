@@ -89,9 +89,10 @@ body.builder-body, .mg-body, .thanks-body {
 .builder-progress-bar { background: linear-gradient(90deg, #d61663, #f2c166) !important; }
 
 .step-pill {
+  white-space: nowrap !important;
   border-radius: 999px !important;
-  padding: 8px 6px !important;
-  font-size: 0.76rem !important;
+  padding: 8px 4px !important;
+  font-size: 0.72rem !important;
   background: rgba(255, 255, 255, 0.72) !important;
   border: 1px solid rgba(27, 14, 36, 0.08) !important;
   transition: all 0.2s !important;
@@ -147,3 +148,7 @@ body.builder-body, .mg-body, .thanks-body {
   border-radius: 18px !important;
   padding: 16px 18px !important;
 }
+.toast-container, .ws-toast-container { top: 88px !important; }
+.story-item[draggable="true"] { cursor: grab; }
+.story-item.is-dragging { opacity: 0.45; transform: scale(0.98); }
+.story-item.is-drop-over { outline: 2px dashed #d61663; }

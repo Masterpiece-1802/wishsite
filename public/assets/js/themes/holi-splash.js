@@ -15,7 +15,7 @@ export function render(stage, site, api) {
     <h1 class="hs-title"></h1>
     <p class="hs-sub" id="hs-sub">${hi ? 'कैनवास पर 5 बार रंग उड़ाएँ और संदेश खोलें 🎨' : 'Splash 5 bursts of gulal color to uncover your wish 🎨'}</p>
     <div class="hs-canvas-wrap">
-      <canvas id="hs-canvas" width="600" height="360"></canvas>
+      <canvas id="hs-canvas" width="600" height="360" role="button" tabindex="0" aria-label="${hi ? 'गुलाल उड़ाने के लिए टैप करें' : 'Tap to splash gulal colors'}"></canvas>
       <div class="hs-hint-badge" id="hs-count">0 / 5</div>
     </div>
     <section class="hs-reveal" id="hs-reveal" hidden>
@@ -77,4 +77,11 @@ export function render(stage, site, api) {
   };
 
   cv.addEventListener('pointerdown', (e) => splashAt(e.clientX, e.clientY));
+  cv.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const r = cv.getBoundingClientRect();
+      splashAt(r.left + r.width / 2, r.top + r.height / 2);
+    }
+  });
 }

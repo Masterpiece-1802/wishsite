@@ -3,10 +3,10 @@
  * Renders all 20 searchable occasions with live chapter counts & prices.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=9.0';
-import * as UI from '/assets/js/core/ui.js?v=9.0';
-import { OCCASIONS } from '/assets/js/lib/registry.js?v=9.0';
-import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=9.0';
+import I18n from '/assets/js/core/i18n.js?v=10.0';
+import * as UI from '/assets/js/core/ui.js?v=10.0';
+import { OCCASIONS } from '/assets/js/lib/registry.js?v=10.0';
+import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=10.0';
 
 let searchTerm = '';
 
@@ -69,7 +69,12 @@ function renderOccasions() {
 
   grid.innerHTML = '';
   if (items.length === 0) {
-    grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;opacity:0.75;padding:30px">No occasions match “${searchTerm}”.</p>`;
+    const empty = document.createElement('p');
+    empty.style.cssText = 'grid-column:1/-1;text-align:center;opacity:0.75;padding:30px';
+    empty.textContent = I18n.getLang() === 'hi'
+      ? `“${searchTerm}” से मेल खाने वाला कोई अवसर नहीं मिला।`
+      : `No occasions match “${searchTerm}”.`;
+    grid.appendChild(empty);
     return;
   }
 

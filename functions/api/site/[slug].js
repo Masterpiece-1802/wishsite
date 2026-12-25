@@ -3,7 +3,7 @@
  * GET /api/site/:slug — Public site API with open tracking (views, first/last opened) & passcode masking.
  */
 
-import { jsonResponse, parseSitePayload, stripPrivatePayloadFields, sendResendAlert, escapeHtml } from '../../../lib/server.js';
+import { jsonResponse, getPublicBaseUrl, parseSitePayload, stripPrivatePayloadFields, sendResendAlert, escapeHtml } from '../../../lib/server.js';
 
 export async function onRequestGet(context) {
   const { env, params } = context;
@@ -46,11 +46,12 @@ export async function onRequestGet(context) {
     // Optional instant "Opened!" email alert via Resend (fires cleanly on first open when configured)
     const notifyEmail = payload.custom && payload.custom.notifyEmail;
     if (isFirstOpen && notifyEmail) {
+      const baseUrl = getPublicBaseUrl(context.request, env);
       const alertTask = sendResendAlert(
         env,
         notifyEmail,
         `🎉 ${payload.recipientName || 'They'} just opened your WishSite!`,
-        `<p>Your WishSite for <strong>${escapeHtml(payload.recipientName || 'them')}</strong> was just opened for the very first time!</p><p><a href="https://wishsite.in/e/${escapeHtml(site.slug)}">Open live site</a></p><p><small>— WishSite by Rupraj (ruprajtech@gmail.com)</small></p>`
+        `<p>Your WishSite for <strong>${escapeHtml(payload.recipientName || 'them')}</strong> was just opened for the very first time!</p><p><a href="${escapeHtml(baseUrl)}/e/${escapeHtml(site.slug)}">Open live site</a></p><p><small>— WishSite by Rupraj (ruprajtech@gmail.com)</small></p>`
       );
       if (typeof context.waitUntil === 'function') context.waitUntil(alertTask);
     }

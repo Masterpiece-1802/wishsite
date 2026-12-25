@@ -36,12 +36,14 @@ export function render(stage, site, api) {
         <small id="ow-m-tag"></small>
         <img id="ow-m-photo" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-bottom:12px" hidden />
         <p id="ow-m-note"></p>
-        <span class="ow-sign">${site.senderName ? `— ${site.senderName}` : ''}</span>
+        <span class="ow-sign" id="ow-sign"></span>
       </div>
     </div>
     <div id="ow-gallery"></div>
   `;
   stage.appendChild(root);
+
+  root.querySelector('#ow-sign').textContent = site.senderName ? `— ${site.senderName}` : '';
 
   root.querySelector('.ow-title').textContent = site.title || (hi ? `${site.recipientName} के लिए लिफ़ाफ़े` : `Open When… Letters for ${site.recipientName}`);
   const gal = api.createGallery();

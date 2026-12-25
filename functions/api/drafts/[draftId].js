@@ -9,6 +9,7 @@ import {
   parseSitePayload,
   isDevBypassEnabled,
   isRazorpayConfigured,
+  stripPrivatePayloadFields,
 } from '../../../lib/server.js';
 
 export async function onRequestGet(context) {
@@ -43,7 +44,7 @@ export async function onRequestGet(context) {
         priceFormatted: pricing.priceFormatted,
         tier: pricing.tier,
         maxPhotos: pricing.maxPhotos,
-        ...payloadData,
+        ...stripPrivatePayloadFields(payloadData),
       },
       paymentConfig: {
         razorpayReady: isRazorpayConfigured(env),

@@ -1,16 +1,16 @@
 /**
  * Step 24 — public/assets/js/pages/builder.js
  * WishSite v2 generic Builder SPA: Smart Wish Generator, R2 Voice Note recorder,
- * Color Palettes, Background Music selector, Passcode lock, per-photo captions & all 31 templates.
+ * Color Palettes, Background Music selector, Passcode lock, per-photo captions & all 34 templates.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=9.0';
-import * as UI from '/assets/js/core/ui.js?v=9.0';
-import * as Storage from '/assets/js/core/storage.js?v=9.0';
-import { generateWish } from '/assets/js/core/wish-ai.js?v=9.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=9.0';
-import { compressImage, validateFile } from '/assets/js/photo/compress.js?v=9.0';
-import { cropImage } from '/assets/js/photo/crop.js?v=9.0';
+import I18n from '/assets/js/core/i18n.js?v=10.0';
+import * as UI from '/assets/js/core/ui.js?v=10.0';
+import * as Storage from '/assets/js/core/storage.js?v=10.0';
+import { generateWish } from '/assets/js/core/wish-ai.js?v=10.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=10.0';
+import { compressImage, validateFile } from '/assets/js/photo/compress.js?v=10.0';
+import { cropImage } from '/assets/js/photo/crop.js?v=10.0';
 import {
   TEMPLATES,
   RELATIONSHIPS,
@@ -22,15 +22,15 @@ import {
   getPriceByChapterCount,
   getRecommendedMusicForOccasion,
   formatPrice,
-} from '/assets/js/lib/registry.js?v=9.0';
-import { getExperienceById } from '/assets/js/lib/experiences.js?v=9.0';
+} from '/assets/js/lib/registry.js?v=10.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=10.0';
 import {
   MAX_STORY_CHAPTERS,
   getDefaultStoryline,
   getRandomCuratedStory,
   sanitizeStoryChapters,
-} from '/assets/js/lib/storylines.js?v=9.0';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=9.0';
+} from '/assets/js/lib/storylines.js?v=10.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=10.0';
 
 const LOCAL_KEY_PREFIX = 'builder:v2:';
 
@@ -57,11 +57,70 @@ let state = {
   revealDate: '',
   candleCount: 5,
   palette: 'default',
-  musicMood: 'romantic',
+  musicMood: 'romantic-piano',
   passcode: '',
+  clearPasscode: false,
   hasPasscode: false,
   photos: [],
   custom: {},
+};
+
+const HEADLINE_PLACEHOLDERS = {
+  birthday: 'e.g. Happy 25th Birthday, Aarav!',
+  anniversary: 'e.g. Happy 3rd Anniversary, Love!',
+  proposal: 'e.g. Will You Be Mine, Ananya?',
+  valentines: 'e.g. Forever Yours, Aarav',
+  sorry: 'e.g. Please Forgive Me, Ananya',
+  friendship: 'e.g. Cheers to 10 Years of Chaos!',
+  'new-year': 'e.g. Cheers to 2027 Together!',
+  wedding: 'e.g. Aarav & Priya — Shubh Vivah',
+  festivals: 'e.g. Happy Diwali & Bright Blessings!',
+  siblings: 'e.g. Happy Rakhi, Best Sibling!',
+  graduation: 'e.g. So Proud of You, Graduate!',
+  farewell: 'e.g. Until We Meet Again!',
+};
+
+const OCCASION_CHIPS = {
+  birthday: [
+    ['Tum ho, toh sab theek hai ✨', 'Tum ho, toh sab theek hai ✨'],
+    ['Another year of being iconic 🎂', 'Another year older, still the main character! 🎂'],
+    ['My safe place 🤍', 'Thank you for being my safe place through every storm 🤍'],
+    ['Zero regrets 😂', 'Ten years of chaos, stolen fries, and zero regrets 😂'],
+    ['Aaj sirf tumhara din!', 'Aaj cake bhi bada, aur khushiyan usse bhi badi! 🎉'],
+  ],
+  sorry: [
+    ['Hinglish sorry 🥺', 'Meri ego se zyada zaroori tumhari muskaan hai. Maaf kar do 🥺'],
+    ['Own my mistake 🤍', 'I messed up and you deserved gentler words. I am truly sorry.'],
+    ['Ek aur mauka?', 'Chalo purani baat bhool kar ek nayi shuruaat karte hain 🙏'],
+    ['You mean more ❤️', 'Winning an argument means nothing if I lose your smile.'],
+  ],
+  festivals: [
+    ['Roshni & khushiyan 🪔', 'Aapka ghar aur dil hamesha khushiyon ke deep se jagmagata rahe! 🪔'],
+    ['Warm festive blessings ✨', 'Wishing your family peace, laughter, and endless light this season.'],
+    ['Sab khush rahein 🙏', 'Iss tyohaar par dher saara pyaar, sehat aur kamyabi mubarak ho!'],
+    ['Together in spirit 💛', 'Distance fades when our blessings travel straight to your door.'],
+  ],
+  wedding: [
+    ['Shubh Vivah 💒', 'Two hearts, one lifelong journey — wishing you endless bliss! 💒'],
+    ['Family blessings 🙏', 'Aap dono ki jodi hamesha salamat aur muskurati rahe!'],
+    ['Save the date ✨', 'Come celebrate Haldi, Sangeet, Pheras & happy chaos with us!'],
+  ],
+  anniversary: [
+    ['Favourite notification 💬', 'Still my favourite notification every single day 💬'],
+    ['Tum + Main = Ghar 🏡', 'Tumhare saath har sadharan din tyohaar jaisa lagta hai 🏡'],
+    ['To a hundred more ✨', 'Thank you for choosing me in every season — happy anniversary!'],
+  ],
+  'new-year': [
+    ['Hello 2027 🎆', 'Here is to bolder dreams, softer mornings & zero regrets in 2027! 🎆'],
+    ['Naya saal, wahi pyaar', 'Saal badla hai, mera tumhare liye saath aur pyaar nahi ❤️'],
+    ['Bigger wins ahead ✨', 'May 2027 surprise you with everything you quietly prayed for.'],
+  ],
+  default: [
+    ['Tum ho, toh sab theek hai ✨', 'Tum ho, toh sab theek hai ✨'],
+    ['Favourite notification 💬', 'Still my favourite notification every single day 💬'],
+    ['My safe place 🤍', 'Thank you for being my safe place through every storm 🤍'],
+    ['Zero regrets 😂', 'Years of laughs, late-night talks & zero regrets 😂'],
+  ],
 };
 
 const copy = () => {
@@ -129,6 +188,8 @@ function parseUrlParams() {
   } else {
     state.musicMood = getRecommendedMusicForOccasion(state.occasion);
   }
+  const MUSIC_ALIAS = { romantic: 'romantic-piano', 'festive-glow': 'sitar-ambient', lofi: 'friendship-upbeat', 'music-box': 'nostalgic-musicbox', festive: 'festive-dhol' };
+  if (MUSIC_ALIAS[state.musicMood]) state.musicMood = MUSIC_ALIAS[state.musicMood];
   maxPhotos = currentExp && currentExp.chapterCount >= 7 ? 12 : getTemplateMaxPhotos(currentTpl);
 }
 
@@ -153,10 +214,62 @@ function renderTemplateHeader() {
 
 function renderLabels() {
   const c = copy();
+  const hi = I18n.getLang() === 'hi';
   document.getElementById('photos-hint').textContent = c.photosHint(maxPhotos);
   document.querySelectorAll('#step-labels .step-pill').forEach((btn, i) => {
     if (c.stepLabels[i]) btn.textContent = c.stepLabels[i];
   });
+  const titleInp = document.getElementById('input-title');
+  if (titleInp) {
+    titleInp.placeholder = hi
+      ? (state.occasion === 'festivals' ? 'जैसे: शुभ दीपावली!' : state.occasion === 'wedding' ? 'जैसे: शुभ विवाह!' : state.occasion === 'sorry' ? 'जैसे: मुझे माफ़ कर दो' : 'जैसे: ख़ास शुभकामना!')
+      : (HEADLINE_PLACEHOLDERS[state.occasion] || 'e.g. A special surprise for you!');
+  }
+  const setTxt = (id, en, hiTxt) => { const el = document.getElementById(id); if (el) el.textContent = hi ? hiTxt : en; };
+  setTxt('ai-title', '✨ Smart Wish Generator (Free)', '✨ स्मार्ट विश जेनरेटर (मुफ़्त)');
+  setTxt('btn-ai-gen', 'Write a wish for me ✨', 'मेरे लिए विश लिखें ✨');
+  setTxt('voice-lbl', '🎙️ Add a Voice Note (optional, up to 30s)', '🎙️ वॉइस नोट जोड़ें (वैकल्पिक, 30 सेकंड तक)');
+  setTxt('extras-title', 'Final magic touches', 'आख़िरी जादुई सेटिंग्स');
+  setTxt('story-title', '📖 Storyline Chapters (Multi-Page Journey)', '📖 स्टोरी अध्याय (मल्टी-पेज सफ़र)');
+  setTxt('btn-story-shuffle', '🎲 Shuffle for Occasion', '🎲 अवसर के अनुसार बदलें');
+  setTxt('btn-story-add', '+ Add Chapter', '+ अध्याय जोड़ें');
+  setTxt('palette-lbl', '🎨 Color mood', '🎨 रंग थीम');
+  setTxt('music-lbl', '🎵 Personalized Background Soundtrack (16 Studio Loops)', '🎵 ख़ास बैकग्राउंड संगीत (16 स्टूडियो धुनें)');
+  setTxt('ritual-lbl', '🎁 Opening Ritual (how the story opens!)', '🎁 ओपनिंग रिचुअल (कहानी कैसे खुलेगी!)');
+  setTxt('vanity-lbl', '🔗 Custom Vanity Link (Free!)', '🔗 अपना ख़ास लिंक बनाएँ (मुफ़्त!)');
+  setTxt('email-lbl', '🔔 Instant "Opened!" Email Alert (optional, free)', '🔔 तुरंत "खुल गया!" ईमेल अलर्ट (मुफ़्त)');
+  setTxt('pin-lbl', '🔒 Secret 4-digit Passcode (optional)', '🔒 सीक्रेट 4-अंकों का पासकोड (वैकल्पिक)');
+  setTxt('label-sender', 'Your name (optional)', 'आपका नाम (वैकल्पिक)');
+  setTxt('label-title', 'Custom headline (optional)', 'ख़ास हेडलाइन (वैकल्पिक)');
+
+  // Populate occasion-matched Hinglish + English writer's-block chips
+  const chipsWrap = document.getElementById('starter-chips');
+  if (chipsWrap) {
+    const set = OCCASION_CHIPS[state.occasion] || OCCASION_CHIPS.default;
+    chipsWrap.innerHTML = '';
+    set.forEach(([label, line]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        const msgInp = document.getElementById('input-message');
+        if (!msgInp) return;
+        msgInp.value = msgInp.value.trim() ? `${msgInp.value.trim()}\n\n${line}` : line;
+        msgInp.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      chipsWrap.appendChild(b);
+    });
+  }
+  const bpMeta = document.getElementById('bp-meta');
+  if (bpMeta) bpMeta.textContent = hi ? 'लैपटॉप लाइव प्रीव्यू · टाइप करते ही बदलता है' : 'Laptop Live Preview · Updates as you type';
+  const pinStatus = document.getElementById('pin-status');
+  const pinClear = document.getElementById('btn-pin-clear');
+  if (pinStatus && pinClear) {
+    pinStatus.hidden = !state.hasPasscode;
+    pinClear.hidden = !state.hasPasscode;
+    pinStatus.textContent = hi ? '🔒 पासकोड अभी सेट है। बदलने के लिए नया लिखें या हटाएँ दबाएँ।' : '🔒 A passcode is currently set. Enter a new one to change, or click Remove lock.';
+  }
 }
 
 function populateRelationships(preserve = false) {
@@ -183,7 +296,7 @@ function populateMusicAndPalettes() {
     opt.textContent = m.label[lang] || m.label.en;
     musicSel.appendChild(opt);
   });
-  musicSel.value = state.musicMood || 'romantic';
+  musicSel.value = MUSIC_MOODS.some((m) => m.id === state.musicMood) ? state.musicMood : 'romantic-piano';
 
   const pGrid = document.getElementById('palette-grid');
   pGrid.innerHTML = '';
@@ -234,6 +347,7 @@ async function hydrateInitialDraft() {
   const qs = new URLSearchParams(window.location.search);
   const resumeId = qs.get('draft');
   const preName = qs.get('name');
+  const explicitExp = Boolean(qs.get('exp'));
   if (!resumeId && preName && !state.name) {
     state.name = preName.trim().slice(0, 80);
     document.getElementById('input-name').value = state.name;
@@ -273,7 +387,15 @@ async function hydrateInitialDraft() {
 
   const saved = Storage.loadDraft(localDraftKey());
   if (saved && typeof saved === 'object') {
+    const keepChapters = explicitExp && currentExp ? currentExp.chapters.slice() : null;
+    const keepName = preName ? preName.trim().slice(0, 80) : '';
+    const keepPalette = explicitExp && currentExp ? currentExp.palette : null;
+    const keepMusic = explicitExp && currentExp ? currentExp.musicMood : null;
     state = { ...state, ...saved, photos: Array.isArray(saved.photos) ? saved.photos : [], custom: saved.custom || {} };
+    if (keepChapters) { state.custom.storyChapters = keepChapters; state.custom.experienceId = currentExp.id; }
+    if (keepName) state.name = keepName;
+    if (keepPalette) state.palette = keepPalette;
+    if (keepMusic) state.musicMood = keepMusic;
     applyStateToInputs();
   }
 }
@@ -436,10 +558,13 @@ function wireVoiceRecorder() {
 
 function showIndicator(text, isError = false) {
   const el = document.getElementById('autosave-indicator');
-  document.getElementById('autosave-text').textContent = text;
+  const stamp = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+  document.getElementById('autosave-text').textContent = isError ? text : `${text} ${stamp}`;
+  const clock = document.getElementById('saved-clock');
+  if (clock && !isError) clock.textContent = I18n.getLang() === 'hi' ? `सहेजा गया ${stamp} ✓` : `Saved ${stamp} ✓`;
   el.classList.toggle('is-error', isError);
   el.classList.add('is-visible');
-  setTimeout(() => el.classList.remove('is-visible'), isError ? 3500 : 2000);
+  setTimeout(() => el.classList.remove('is-visible'), isError ? 3500 : 2200);
 }
 
 async function syncToDatabase() {
@@ -458,7 +583,8 @@ async function syncToDatabase() {
       custom: state.custom,
       language: I18n.getLang(),
     };
-    if (state.passcode) dataPayload.passcode = state.passcode;
+    if (state.clearPasscode) dataPayload.passcode = '__clear__';
+    else if (state.passcode) dataPayload.passcode = state.passcode;
 
     const res = await fetch('/api/drafts', {
       method: 'POST',
@@ -476,7 +602,18 @@ async function syncToDatabase() {
     }
     const json = await res.json();
     if (json.draftId) state.draftId = json.draftId;
-    Storage.saveDraft(localDraftKey(), { ...state, passcode: '' });
+    if (json.data) {
+      state.hasPasscode = Boolean(json.data.hasPasscode);
+      if (state.clearPasscode) state.clearPasscode = false;
+      if (Array.isArray(json.data.photos) && json.data.photos.length < state.photos.length) {
+        state.photos = json.data.photos.map((p, i) => ({ id: `r_${i}_${Date.now()}`, url: p.url, caption: p.caption || '', year: p.year || '' }));
+        updatePhotoUI();
+      }
+      const pinStatus = document.getElementById('pin-status');
+      const pinClear = document.getElementById('btn-pin-clear');
+      if (pinStatus && pinClear) { pinStatus.hidden = !state.hasPasscode; pinClear.hidden = !state.hasPasscode; }
+    }
+    Storage.saveDraft(localDraftKey(), { ...state, passcode: '', savedAt: Date.now() });
     showIndicator(copy().saved, false);
     return true;
   } catch (err) {
@@ -506,7 +643,16 @@ function showStep(num) {
 }
 
 function wireNavigation() {
-  document.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => showStep(Number(b.dataset.next))));
+  document.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => {
+    const next = Number(b.dataset.next);
+    const curName = (document.getElementById('input-name').value || state.name || '').trim();
+    if (next === 2 && !curName) {
+      UI.toast(I18n.getLang() === 'hi' ? 'कृपया पहले उनका नाम लिखें।' : 'Please enter their name before continuing.', 'warning');
+      document.getElementById('input-name').focus();
+      return;
+    }
+    showStep(next);
+  }));
   document.querySelectorAll('[data-prev]').forEach((b) => b.addEventListener('click', () => showStep(Number(b.dataset.prev))));
   document.querySelectorAll('#step-labels .step-pill').forEach((b) => b.addEventListener('click', () => showStep(Number(b.dataset.jump))));
 }
@@ -576,17 +722,22 @@ function wireInputs() {
     });
     msgInp.value = wish;
     sync();
-    UI.toast('Generated a fresh wish — tweak it however you like ✨', 'success');
+    UI.toast(I18n.getLang() === 'hi' ? 'नया विश तैयार हो गया ✨' : 'Generated a fresh wish — tweak it however you like ✨', 'success');
   });
 
-  document.querySelectorAll('#starter-chips .chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const line = chip.dataset.line || '';
-      if (!line) return;
-      msgInp.value = msgInp.value.trim() ? `${msgInp.value.trim()}\n\n${line}` : line;
-      sync();
+  const pinClearBtn = document.getElementById('btn-pin-clear');
+  if (pinClearBtn) {
+    pinClearBtn.addEventListener('click', () => {
+      state.passcode = '';
+      state.clearPasscode = true;
+      state.hasPasscode = false;
+      pinInp.value = '';
+      pinClearBtn.hidden = true;
+      const ps = document.getElementById('pin-status');
+      if (ps) ps.hidden = true;
+      saveState(true);
     });
-  });
+  }
 
   document.getElementById('builder-form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -649,12 +800,37 @@ function renderStorylineComposer() {
     if (!tpl) return;
     const row = document.createElement('div');
     row.className = 'story-item';
+    row.draggable = !isSingle;
+    row.dataset.index = String(i);
     row.innerHTML = `
-      <span class="story-item__num">${i + 1}</span>
+      <span class="story-item__num">${isSingle ? (i + 1) : '⋮⋮ ' + (i + 1)}</span>
       <span class="story-item__name">${tpl.emoji} </span>
       <span class="story-item__acts"></span>
     `;
     row.querySelector('.story-item__name').appendChild(document.createTextNode(tpl.name[lang] || tpl.name.en));
+    if (!isSingle) {
+      row.addEventListener('dragstart', (e) => {
+        row.classList.add('is-dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', String(i));
+      });
+      row.addEventListener('dragend', () => {
+        row.classList.remove('is-dragging');
+        listEl.querySelectorAll('.story-item').forEach((r) => r.classList.remove('is-drop-over'));
+      });
+      row.addEventListener('dragover', (e) => { e.preventDefault(); row.classList.add('is-drop-over'); });
+      row.addEventListener('dragleave', () => row.classList.remove('is-drop-over'));
+      row.addEventListener('drop', (e) => {
+        e.preventDefault();
+        row.classList.remove('is-drop-over');
+        const from = Number.parseInt(e.dataTransfer.getData('text/plain'), 10);
+        if (!Number.isFinite(from) || from === i) return;
+        const [moved] = chapters.splice(from, 1);
+        chapters.splice(i, 0, moved);
+        saveState();
+        renderStorylineComposer();
+      });
+    }
     const acts = row.querySelector('.story-item__acts');
     if (!isSingle) {
       if (i > 0) {
@@ -837,8 +1013,28 @@ function wireV7Controls() {
       } catch (err) {
         songStatus.textContent = err.message || 'Upload failed';
         UI.toast(songStatus.textContent, 'error');
+      } finally {
+        songInp.value = '';
       }
     });
+  }
+  const shaadiExtras = document.getElementById('shaadi-extras');
+  const shaadiSkinSel = document.getElementById('input-shaadi-skin');
+  const venueMapInp = document.getElementById('input-venue-map');
+  if (shaadiExtras) {
+    shaadiExtras.hidden = state.template !== 'shaadi-invite' && state.occasion !== 'wedding';
+    if (shaadiSkinSel) {
+      shaadiSkinSel.value = state.custom.shaadiSkin || 'rajwada';
+      shaadiSkinSel.addEventListener('change', () => { state.custom.shaadiSkin = shaadiSkinSel.value; saveState(); });
+    }
+    if (venueMapInp) {
+      venueMapInp.value = state.custom.venueMapUrl || '';
+      venueMapInp.addEventListener('input', () => {
+        if (venueMapInp.value.trim()) state.custom.venueMapUrl = venueMapInp.value.trim();
+        else delete state.custom.venueMapUrl;
+        saveState();
+      });
+    }
   }
   if (songClear) {
     songClear.addEventListener('click', () => {
@@ -853,7 +1049,7 @@ function wireV7Controls() {
 function updateLivePhonePreview() {
   const screen = document.getElementById('bp-screen');
   if (!screen) return;
-  const ritualIcons = { 'wax-seal': '💌', 'ribbon-box': '🎁', 'keypad-lock': '🔐', 'mailbox': '📬', 'knock-door': '🚪', 'cinema-curtain': '🎭' };
+  const ritualIcons = { 'wax-seal': '💌', 'ribbon-box': '🎁', 'pull-ribbon': '🎀', 'tear-ticket': '🎟️', 'keypad-lock': '🔐', 'mailbox': '📬', 'knock-door': '🚪', 'cinema-curtain': '🎭' };
   const rType = (state.custom && state.custom.openingRitual) || 'wax-seal';
   const rEl = document.getElementById('bp-ritual');
   if (rEl) rEl.textContent = ritualIcons[rType] || '💌';

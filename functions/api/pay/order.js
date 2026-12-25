@@ -9,10 +9,14 @@ import {
   getTemplatePricing,
   parseSitePayload,
   isRazorpayConfigured,
+  checkRateLimit,
 } from '../../../lib/server.js';
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  if (!(await checkRateLimit(request, 'pay_order', 15, 60))) {
+    return jsonResponse({ error: 'Too many checkout attempts. Please wait a minute.' }, 429);
+  }
 
   try {
     const body = await request.json();

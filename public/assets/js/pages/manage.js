@@ -4,10 +4,10 @@
  * view stats, share/QR download, edit message/photos, moderate guestbook, or delete site.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=9.0';
-import * as UI from '/assets/js/core/ui.js?v=9.0';
-import { renderQRSvg, downloadQRPng } from '/assets/js/core/qr.js?v=9.0';
-import { getTemplateById } from '/assets/js/lib/registry.js?v=9.0';
+import I18n from '/assets/js/core/i18n.js?v=10.0';
+import * as UI from '/assets/js/core/ui.js?v=10.0';
+import { renderQRSvg, downloadQRPng } from '/assets/js/core/qr.js?v=10.0';
+import { getTemplateById, PALETTES, MUSIC_MOODS } from '/assets/js/lib/registry.js?v=10.0';
 
 const COPY = {
   en: {
@@ -15,6 +15,8 @@ const COPY = {
     sub: 'Bookmark this private link — anyone with it can edit details or view stats.',
     views: 'Total views',
     photos: 'Photos',
+    replies: 'Replies',
+    dwellTitle: '⏱️ Chapter Dwell-Time Insights',
     shareTitle: 'Live link & share',
     copy: 'Copy',
     copied: 'Copied!',
@@ -47,6 +49,8 @@ const COPY = {
     sub: 'इस निजी लिंक को बुकमार्क करें — बाद में विवरण बदलने या व्यूज़ देखने का यही तरीका है।',
     views: 'कुल व्यूज़',
     photos: 'फ़ोटो',
+    replies: 'जवाब',
+    dwellTitle: '⏱️ किस अध्याय पर सबसे ज़्यादा समय बिताया',
     shareTitle: 'लाइव लिंक और शेयर',
     copy: 'कॉपी',
     copied: 'कॉपी हो गया!',
@@ -82,6 +86,14 @@ let token = '';
 let siteData = null;
 let photos = [];
 let guestbookEntries = [];
+let clearPinNextSave = false;
+
+function formatSecs(sec) {
+  const s = Math.max(0, Math.round(Number(sec) || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m > 0 ? `${m}m ${r}s` : `${r}s`;
+}
 
 function getToken() {
   const parts = window.location.pathname.split('/').filter(Boolean);
@@ -95,6 +107,8 @@ function applyCopy() {
     'mg-sub': c.sub,
     'mg-views-label': c.views,
     'mg-photos-label': c.photos,
+    'mg-replies-label': c.replies,
+    'mg-dwell-title': c.dwellTitle,
     'mg-share-title': c.shareTitle,
     'mg-copy': c.copy,
     'mg-open': c.open,
@@ -252,7 +266,47 @@ async function loadData() {
     if (openMeta && siteData.firstOpenedAt) {
       const f = new Date(siteData.firstOpenedAt).toLocaleString('en-IN');
       const l = siteData.lastOpenedAt ? new Date(siteData.lastOpenedAt).toLocaleString('en-IN') : f;
-      openMeta.textContent = `👀 First opened: ${f} • Last opened: ${l}`;
+      openMeta.textContent = I18n.getLang() === 'hi'
+        ? `👀 पहली बार खुला: ${f} • आख़िरी बार: ${l}`
+        : `👀 First opened: ${f} • Last opened: ${l}`;
+    }
+
+    // Per-chapter dwell-time analytics (AlwaysYou-inspired!)
+    const dwellCard = document.getElementById('mg-dwell-card');
+    const dwellTop = document.getElementById('mg-dwell-top');
+    const dwellList = document.getElementById('mg-dwell-list');
+    const dwellRows = Array.isArray(json.chapterDwell) ? json.chapterDwell : [];
+    if (dwellCard && dwellList && dwellRows.length > 0) {
+      const maxSec = Math.max(1, ...dwellRows.map((d) => Number(d.seconds) || 0));
+      const topTpl = getTemplateById(dwellRows[0].chapter_id);
+      const topName = topTpl ? (topTpl.name[I18n.getLang()] || topTpl.name.en) : dwellRows[0].chapter_id;
+      dwellTop.textContent = I18n.getLang() === 'hi'
+        ? `सबसे पसंदीदा अध्याय: ${topTpl ? topTpl.emoji + ' ' : ''}${topName} — ${formatSecs(dwellRows[0].seconds)}`
+        : `Most loved chapter: ${topTpl ? topTpl.emoji + ' ' : ''}${topName} — ${formatSecs(dwellRows[0].seconds)}`;
+      dwellList.innerHTML = '';
+      dwellRows.forEach((d) => {
+        const ch = getTemplateById(d.chapter_id);
+        const pct = Math.max(6, Math.round(((Number(d.seconds) || 0) / maxSec) * 100));
+        const row = document.createElement('div');
+        row.style.cssText = 'display:grid;gap:4px';
+        const lbl = document.createElement('div');
+        lbl.style.cssText = 'display:flex;justify-content:space-between;font-size:0.84rem;font-weight:600';
+        const left = document.createElement('span');
+        left.textContent = ch ? `${ch.emoji} ${ch.name[I18n.getLang()] || ch.name.en}` : d.chapter_id;
+        const right = document.createElement('span');
+        right.textContent = `${formatSecs(d.seconds)} · ${Number(d.views) || 0}×`;
+        lbl.appendChild(left); lbl.appendChild(right);
+        const track = document.createElement('div');
+        track.style.cssText = 'height:8px;border-radius:999px;background:rgba(27,14,36,0.08);overflow:hidden';
+        const fill = document.createElement('div');
+        fill.style.cssText = `height:100%;width:${pct}%;background:linear-gradient(90deg,#d61663,#f2c166);border-radius:999px`;
+        track.appendChild(fill);
+        row.appendChild(lbl); row.appendChild(track);
+        dwellList.appendChild(row);
+      });
+      dwellCard.hidden = false;
+    } else if (dwellCard) {
+      dwellCard.hidden = true;
     }
     const rCard = document.getElementById('mg-replies-card');
     const rList = document.getElementById('mg-replies-list');
@@ -296,6 +350,33 @@ async function loadData() {
     document.getElementById('mg-title-inp').value = siteData.title || '';
     document.getElementById('mg-message').value = siteData.message || '';
     document.getElementById('mg-reveal').value = siteData.revealDate || '';
+    const lang = I18n.getLang();
+    const palSel = document.getElementById('mg-palette');
+    if (palSel) {
+      palSel.innerHTML = PALETTES.map((p) => `<option value="${p.id}">${p.label[lang] || p.label.en}</option>`).join('');
+      palSel.value = siteData.palette || 'default';
+    }
+    const musSel = document.getElementById('mg-music');
+    if (musSel) {
+      musSel.innerHTML = MUSIC_MOODS.map((m) => `<option value="${m.id}">${m.label[lang] || m.label.en}</option>`).join('');
+      musSel.value = MUSIC_MOODS.some((m) => m.id === siteData.musicMood) ? siteData.musicMood : 'romantic-piano';
+    }
+    const ritSel = document.getElementById('mg-ritual');
+    if (ritSel) ritSel.value = (siteData.custom && siteData.custom.openingRitual) || 'wax-seal';
+    const notifyInp = document.getElementById('mg-notify');
+    if (notifyInp) notifyInp.value = (siteData.custom && siteData.custom.notifyEmail) || '';
+    const pinHint = document.getElementById('mg-pin-hint');
+    if (pinHint) pinHint.value = (siteData.custom && siteData.custom.passcodeHint) || '';
+    const pinClear = document.getElementById('mg-pin-clear');
+    if (pinClear) {
+      pinClear.hidden = !siteData.hasPasscode;
+      pinClear.onclick = () => {
+        clearPinNextSave = true;
+        document.getElementById('mg-pin').value = '';
+        pinClear.hidden = true;
+        UI.toast('Click Save changes to remove the passcode lock.', 'info');
+      };
+    }
 
     renderPhotos();
     renderGuestbook();
@@ -342,20 +423,34 @@ document.addEventListener('DOMContentLoaded', async () => {
     saveBtn.textContent = copy().saving;
 
     try {
+      const patchBody = {
+        recipientName: document.getElementById('mg-name').value.trim(),
+        senderName: document.getElementById('mg-sender').value.trim(),
+        title: document.getElementById('mg-title-inp').value.trim(),
+        message: document.getElementById('mg-message').value.trim(),
+        revealDate: document.getElementById('mg-reveal').value,
+        palette: (document.getElementById('mg-palette') || {}).value || siteData.palette || 'default',
+        musicMood: (document.getElementById('mg-music') || {}).value || siteData.musicMood || 'romantic-piano',
+        photos,
+        custom: {
+          openingRitual: (document.getElementById('mg-ritual') || {}).value || 'wax-seal',
+          notifyEmail: ((document.getElementById('mg-notify') || {}).value || '').trim(),
+          passcodeHint: ((document.getElementById('mg-pin-hint') || {}).value || '').trim(),
+        },
+      };
+      const newPin = ((document.getElementById('mg-pin') || {}).value || '').trim();
+      if (clearPinNextSave) patchBody.passcode = '__clear__';
+      else if (newPin) patchBody.passcode = newPin;
+
       const res = await fetch(`/api/manage/${encodeURIComponent(token)}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          recipientName: document.getElementById('mg-name').value.trim(),
-          senderName: document.getElementById('mg-sender').value.trim(),
-          title: document.getElementById('mg-title-inp').value.trim(),
-          message: document.getElementById('mg-message').value.trim(),
-          revealDate: document.getElementById('mg-reveal').value,
-          photos,
-        }),
+        body: JSON.stringify(patchBody),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || 'Could not save changes');
+      if (clearPinNextSave) clearPinNextSave = false;
+      if (json.site) siteData = { ...siteData, ...json.site };
       UI.toast(copy().saved, 'success');
     } catch (err) {
       UI.toast(err.message || 'Could not save changes', 'error');

@@ -3,7 +3,7 @@
  * Bilingual offline demo datasets for ALL 24 WishSite interactive templates.
  */
 
-import { getTemplateById } from '/assets/js/lib/registry.js?v=9.0';
+import { getTemplateById } from '/assets/js/lib/registry.js?v=10.0';
 
 export function svgPhoto({ emoji, from, to, label, year = '' }) {
   const safeLabel = String(label || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -288,6 +288,31 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
       { url: '/assets/images/templates/celestial-moon.webp', caption: hi ? 'उस रात का चाँद' : 'Under the Same Moon', year: '2023' },
       { url: '/assets/images/templates/digital-bouquet.webp', caption: hi ? 'बिना वजह के फूल' : 'Just-Because Flowers', year: '2024' },
       { url: '/assets/images/templates/memory-lane.webp', caption: hi ? 'हमारी यादों की गली' : 'Golden Hour Keepsakes', year: '2025' },
+    ];
+  } else if (tpl.id === 'darkroom-pact') {
+    base.occasion = 'anniversary';
+    base.musicMood = 'candlelight-guitar';
+    base.title = hi ? 'डार्करूम यादें और वादा' : 'Darkroom & Promise Pact';
+    base.photos = [
+      { url: '/assets/images/templates/darkroom-pact.webp', caption: hi ? 'अँधेरे कमरे से उभरी याद' : 'Safelight Memory #1', year: '2024' },
+      { url: '/assets/images/templates/memory-lane.webp', caption: hi ? 'सुनहरी शाम' : 'Golden Hour Print', year: '2025' },
+      { url: '/assets/images/templates/digital-bouquet.webp', caption: hi ? 'हमेशा का साथ' : 'Pressed Forever', year: '2026' },
+      { url: '/assets/images/templates/celestial-moon.webp', caption: hi ? 'एक ही आसमान' : 'Under the Same Sky', year: '2026' },
+    ];
+  } else if (tpl.id === 'coupon-deck') {
+    base.occasion = 'birthday';
+    base.musicMood = 'celebratory-pop';
+    base.title = hi ? 'आरव के लिए VIP कूपन' : 'VIP Voucher Pack for Aarav';
+    base.photos = [
+      { url: '/assets/images/templates/coupon-deck.webp', caption: hi ? 'गोल्डन वाउचर' : 'Valid Forever', year: '2026' },
+    ];
+  } else if (tpl.id === 'dussehra-victory') {
+    base.occasion = 'festivals';
+    base.musicMood = 'temple-bells';
+    base.title = hi ? 'शुभ दशहरा, आरव!' : 'Happy Dussehra, Aarav!';
+    base.photos = [
+      { url: '/assets/images/templates/dussehra-victory.webp', caption: hi ? 'विजय का प्रकाश' : 'Triumph of Light', year: '2026' },
+      { url: '/assets/images/templates/diwali-diyas.webp', caption: hi ? 'शुभ दीये' : 'Festive Glow', year: '2026' },
     ];
   }
 

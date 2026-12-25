@@ -3,7 +3,7 @@
  * POST /api/site/:slug/reply — Saves recipient reaction + sweet reply visible in sender Manage dashboard.
  */
 
-import { jsonResponse, cleanText, parseSitePayload, sendResendAlert, escapeHtml, checkRateLimit } from '../../../../lib/server.js';
+import { jsonResponse, getPublicBaseUrl, cleanText, parseSitePayload, sendResendAlert, escapeHtml, checkRateLimit } from '../../../../lib/server.js';
 
 const ALLOWED_REACTIONS = new Set(['❤️', '🥹', '😭', '😂', '🥰', '🎉', '🔥', '🤗']);
 
@@ -27,11 +27,12 @@ export async function onRequestPost(context) {
     const name = cleanText(body && body.name, 48);
     const message = cleanText(body && body.message, 400);
     const rawRx = cleanText(body && body.reaction, 8);
-    const reaction = ALLOWED_REACTIONS.has(rawRx) ? rawRx : '❤️';
+    const hasValidRx = Boolean(rawRx && ALLOWED_REACTIONS.has(rawRx));
 
-    if (!message && !reaction) {
+    if (!message && !hasValidRx) {
       return jsonResponse({ error: 'Please pick a reaction or write a reply.' }, 400);
     }
+    const reaction = hasValidRx ? rawRx : '❤️';
 
     const id =
       typeof crypto.randomUUID === 'function'
@@ -47,11 +48,12 @@ export async function onRequestPost(context) {
 
     const parsed = parseSitePayload(site.payload);
     if (parsed.custom && parsed.custom.notifyEmail) {
+      const baseUrl = getPublicBaseUrl(request, env);
       const alertTask = sendResendAlert(
         env,
         parsed.custom.notifyEmail,
         `${reaction} New reply on your WishSite!`,
-        `<p><strong>${escapeHtml(name || 'Your recipient')}</strong> reacted ${reaction}:</p><blockquote>${escapeHtml(message || '(Reaction only)')}</blockquote><p><a href="https://wishsite.in/e/${escapeHtml(slug)}">View your WishSite</a></p>`
+        `<p><strong>${escapeHtml(name || 'Your recipient')}</strong> reacted ${reaction}:</p><blockquote>${escapeHtml(message || '(Reaction only)')}</blockquote><p><a href="${escapeHtml(baseUrl)}/e/${escapeHtml(slug)}">View your WishSite</a></p>`
       );
       if (typeof context.waitUntil === 'function') context.waitUntil(alertTask);
     }

@@ -9,18 +9,18 @@
 
 
     <meta name="theme-color" content="#0a0612" />
-    <link rel="manifest" href="/manifest.webmanifest?v=9.0" />
-    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=9.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=9.0" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=9.0" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=9.0" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=9.0" />
-    <link rel="icon" href="/favicon.ico?v=9.0" />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=9.0" />
-    <link rel="stylesheet" href="/assets/css/base.css?v=9.0" />
-    <link rel="stylesheet" href="/assets/css/shared.css?v=9.0" />
-    <link rel="stylesheet" href="/assets/css/builder.css?v=9.0" />
-    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=9.0" />
+    <link rel="manifest" href="/manifest.webmanifest?v=10.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=10.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=10.0" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=10.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=10.0" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=10.0" />
+    <link rel="icon" href="/favicon.ico?v=10.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=10.0" />
+    <link rel="stylesheet" href="/assets/css/base.css?v=10.0" />
+    <link rel="stylesheet" href="/assets/css/shared.css?v=10.0" />
+    <link rel="stylesheet" href="/assets/css/builder.css?v=10.0" />
+    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=10.0" />
     <style>
       .ai-composer {
         background: linear-gradient(135deg, #fff5fa, #fff8eb);
@@ -318,10 +318,12 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="input-ritual">🎁 Opening Ritual (how the story opens!)</label>
+              <label class="form-label" for="input-ritual" id="ritual-lbl">🎁 Opening Ritual (how the story opens!)</label>
               <select id="input-ritual" class="form-select">
                 <option value="wax-seal">💌 Monogram Wax Seal (Press &amp; hold)</option>
                 <option value="ribbon-box">🎁 Ribbon-Pull Gift Box (Tap to untie)</option>
+                <option value="pull-ribbon">🎀 Silk Ribbon Unwrap (Swipe or tap)</option>
+                <option value="tear-ticket">🎟️ Tear-Strip Entry Ticket (Swipe to tear)</option>
                 <option value="keypad-lock">🔐 Secret Keypad Date Lock (Enter code)</option>
                 <option value="mailbox">📬 Mailbox Envelope (Slide letter out)</option>
                 <option value="knock-door">🚪 Knock-3-Times Door (Tap 3 times)</option>
@@ -330,8 +332,22 @@
               <input type="text" id="input-ritual-code" class="form-input" maxlength="6" placeholder="Secret code for keypad (e.g. 1402)" style="margin-top:8px" hidden />
             </div>
 
+            <div class="form-group" id="shaadi-extras" hidden>
+              <label class="form-label" for="input-shaadi-skin">💒 Regional Shaadi Skin</label>
+              <select id="input-shaadi-skin" class="form-select">
+                <option value="rajwada">Rajwada (Rajasthani Royal Gold &amp; Crimson)</option>
+                <option value="phulkari">Phulkari (Punjabi Vibrant Magenta)</option>
+                <option value="kanjivaram">Kanjivaram (South Indian Emerald Silk)</option>
+                <option value="paithani">Paithani (Maharashtrian Peacock Teal)</option>
+                <option value="nikah">Nikah (Royal Emerald &amp; Ivory Crescent)</option>
+                <option value="alpona">Alpona (Bengali Vermilion Shubho Bibaho)</option>
+              </select>
+              <label class="form-label" for="input-venue-map" style="margin-top:10px">📍 Google Maps Venue Link (optional)</label>
+              <input type="url" id="input-venue-map" class="form-input" placeholder="https://maps.google.com/?q=..." />
+            </div>
+
             <div class="form-group">
-              <label class="form-label" for="input-vanity">🔗 Custom Vanity Link (Free!)</label>
+              <label class="form-label" for="input-vanity" id="vanity-lbl">🔗 Custom Vanity Link (Free!)</label>
               <div class="vanity-row">
                 <span>wishsite.in/e/</span>
                 <input type="text" id="input-vanity" class="form-input" maxlength="34" placeholder="for-ananya-2027" autocomplete="off" />
@@ -341,13 +357,17 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="input-notify-email">🔔 Instant "Opened!" Email Alert (optional, free)</label>
+              <label class="form-label" for="input-notify-email" id="email-lbl">🔔 Instant "Opened!" Email Alert (optional, free)</label>
               <input type="email" id="input-notify-email" class="form-input" maxlength="120" placeholder="your@email.com (private — never shown publicly)" />
             </div>
 
             <div class="form-group">
               <label class="form-label" for="input-pin" id="pin-lbl">🔒 Secret 4-digit Passcode (optional)</label>
-              <input type="text" id="input-pin" class="form-input" maxlength="8" placeholder="Leave blank for open link, or e.g. 1402" autocomplete="off" />
+              <div style="display:flex;gap:8px;align-items:center">
+                <input type="text" id="input-pin" class="form-input" maxlength="8" placeholder="Leave blank for open link, or e.g. 1402" autocomplete="off" />
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-pin-clear" hidden>Remove lock</button>
+              </div>
+              <p class="form-hint" id="pin-status" hidden></p>
               <input type="text" id="input-pin-hint" class="form-input" maxlength="80" placeholder="Optional hint (e.g. Our anniversary date DDMM)" style="margin-top:8px" />
             </div>
 
@@ -380,6 +400,7 @@
             </div>
           </div>
           <p class="bp-meta" id="bp-meta">Laptop Live Preview · Updates as you type</p>
+          <p class="bp-meta" id="saved-clock" style="margin-top:4px;font-weight:700;color:#15803d"></p>
         </aside>
         </div>
       </div>
@@ -392,7 +413,7 @@
 
     <footer class="ws-footer ws-footer--compact"></footer>
 
-    <script type="module" src="/assets/js/core/nav.js?v=9.0"></script>
-    <script type="module" src="/assets/js/pages/builder.js?v=9.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=10.0"></script>
+    <script type="module" src="/assets/js/pages/builder.js?v=10.0"></script>
   </body>
 </html>

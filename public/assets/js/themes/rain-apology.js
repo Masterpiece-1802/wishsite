@@ -84,7 +84,7 @@ export function render(stage, site, api) {
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
     ctx.font = 'bold 17px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('WIPE HERE TO READ 🌧️', w / 2, h / 2);
+    ctx.fillText(api.lang === 'hi' ? 'पढ़ने के लिए बारिश पोंछें 🌧️' : 'WIPE HERE TO READ 🌧️', w / 2, h / 2);
   }
 
   function wipe(clientX, clientY) {

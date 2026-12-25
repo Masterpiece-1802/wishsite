@@ -14,7 +14,7 @@
  * ---------------------------------------------------------------
  */
 
-import { modal } from '../core/ui.js';
+import { modal } from '../core/ui.js?v=10.0';
 
 const CROPPER_JS_URL = '/assets/js/vendor/cropper.min.js';
 const CROPPER_CSS_URL = '/assets/css/cropper.min.css';

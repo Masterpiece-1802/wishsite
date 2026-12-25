@@ -1,6 +1,6 @@
 // =========================================================
 // Step 24 — public/assets/js/lib/registry.js
-// Single source of truth: 20 occasions, 18 relationships, 16 studio soundtracks & 31 LIVE chapter templates.
+// Single source of truth: 20 occasions, 18 relationships, 16 studio soundtracks & 34 LIVE chapter templates.
 // Developed by Rupraj (rupraj.co.in) — surpassing all 9 competitors combined.
 // =========================================================
 
@@ -78,7 +78,7 @@ export const MUSIC_MOODS = [
 ];
 
 // ---------------------------------------------------------
-// ALL 31 LIVE INTERACTIVE TEMPLATES
+// ALL 34 LIVE INTERACTIVE TEMPLATES
 // ---------------------------------------------------------
 export const TEMPLATES = [
   // === TIER 1: BASIC (₹49, 5 photos) ===
@@ -706,6 +706,66 @@ export const TEMPLATES = [
     css: '/assets/themes/open-when/theme.css',
     status: 'live',
     customMode: 'lines',
+  },
+  {
+    id: 'darkroom-pact',
+    emoji: '🎞️',
+    badge: 'TACTILE LAB',
+    name: { en: 'Darkroom Develop & Signed Pact', hi: 'डार्करूम फ़ोटो और वादा' },
+    description: {
+      en: 'Develop photos slowly in amber safelight, then seal your promise pact with a real finger signature.',
+      hi: 'अँधेरे डार्करूम में फ़ोटो विकसित करें और उंगली से साइन कर अपना वादा पक्का करें।',
+    },
+    occasion: ['anniversary', 'valentines', 'sorry', 'proposal', 'friendship', 'miss-you'],
+    theme: 'dark',
+    tier: 'standard',
+    price: 9900,
+    maxPhotos: 10,
+    gradient: 'linear-gradient(135deg, #160506 0%, #450a0a 60%, #b45309 100%)',
+    module: '/assets/js/themes/darkroom-pact.js',
+    css: '/assets/themes/darkroom-pact/theme.css',
+    status: 'live',
+    customMode: '',
+  },
+  {
+    id: 'coupon-deck',
+    emoji: '🎟️',
+    badge: 'VOUCHERS',
+    name: { en: 'Redeemable Date & Shagun Coupons', hi: 'रिडीम कूपन और शगुन पैक' },
+    description: {
+      en: 'Golden perforated vouchers (coffee date, free sorry, movie night, shagun) stamped on redeem!',
+      hi: 'सुनहरे वाउचर (कॉफ़ी डेट, मूवी नाइट, माफ़ी कार्ड, शगुन) — टैप कर रिडीम करें!',
+    },
+    occasion: ['birthday', 'anniversary', 'siblings', 'valentines', 'friendship', 'just-because', 'sorry'],
+    theme: 'dark',
+    tier: 'basic',
+    price: 4900,
+    maxPhotos: 5,
+    gradient: 'linear-gradient(135deg, #581c87 0%, #be123c 60%, #f59e0b 100%)',
+    module: '/assets/js/themes/coupon-deck.js',
+    css: '/assets/themes/coupon-deck/theme.css',
+    status: 'live',
+    customMode: 'lines',
+  },
+  {
+    id: 'dussehra-victory',
+    emoji: '🏹',
+    badge: 'FESTIVAL',
+    name: { en: 'Dussehra Victory & Ravan Dahan', hi: 'दशहरा और विजय बाण' },
+    description: {
+      en: 'Fire the golden arrow to spark Ravan Dahan fireworks & shower marigolds over your blessing.',
+      hi: 'सुनहरा बाण चलाकर रावण दहन करें और गेंदे के फूलों के साथ शुभकामना दें।',
+    },
+    occasion: ['festivals', 'thank-you', 'milestones'],
+    theme: 'dark',
+    tier: 'basic',
+    price: 4900,
+    maxPhotos: 5,
+    gradient: 'linear-gradient(135deg, #1b0614 0%, #7c2d12 58%, #f59e0b 100%)',
+    module: '/assets/js/themes/dussehra-victory.js',
+    css: '/assets/themes/dussehra-victory/theme.css',
+    status: 'live',
+    customMode: '',
   },
 ];
 

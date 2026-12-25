@@ -30,7 +30,11 @@ export async function onRequestPost(context) {
     const valid = validateOccasionAndTemplate(occasion, template);
     if (!valid.ok) return jsonResponse({ error: valid.error }, 400);
 
-    const pricing = getTemplatePricing(valid.template);
+    const chCount =
+      data && data.custom && Array.isArray(data.custom.storyChapters)
+        ? data.custom.storyChapters.length
+        : 0;
+    const pricing = getTemplatePricing(valid.template, '', chCount);
     const now = new Date().toISOString();
 
     if (draftId && typeof draftId === 'string' && /^[a-zA-Z0-9_-]{6,80}$/.test(draftId)) {

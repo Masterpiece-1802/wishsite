@@ -4,7 +4,8 @@
  * luxury footer across EVERY WishSite page (except live /e/ and /preview/ wishes).
  */
 
-import I18n from '/assets/js/core/i18n.js?v=9.0';
+import I18n from '/assets/js/core/i18n.js?v=10.0';
+import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=10.0';
 
 const LINKS = [
   { href: '/', label: { en: 'Home', hi: 'होम' }, exact: true },
@@ -52,7 +53,7 @@ function renderNav() {
   host.innerHTML = `
     <div class="ws-nav__inner">
       <a href="/" class="ws-brand" aria-label="WishSite home">
-        <img src="/assets/images/wishsite-mark.svg?v=9.0" alt="WishSite" width="34" height="34" />
+        <img src="/assets/images/wishsite-mark.svg?v=10.0" alt="WishSite" width="34" height="34" />
         <span class="ws-brand-text">WishSite</span>
       </a>
       <nav class="ws-nav__links" aria-label="Primary navigation">
@@ -71,6 +72,10 @@ function renderNav() {
     </div>
     <div class="ws-drawer" id="ws-mobile-drawer" hidden>
       <nav class="ws-drawer__panel" aria-label="Mobile navigation">
+        <div class="ws-drawer__head">
+          <span>${lang === 'hi' ? 'मेनू' : 'Menu'}</span>
+          <button type="button" class="ws-drawer__close" id="ws-drawer-close" aria-label="${lang === 'hi' ? 'मेनू बंद करें' : 'Close menu'}">✕</button>
+        </div>
         ${LINKS.map((l) => `<a href="${l.href}" class="ws-drawer__link${l.accent ? ' is-ny' : ''}${isActive(l.href, l.exact) ? ' is-current' : ''}">${l.href === '/' ? (lang === 'hi' ? '🏠 होम' : '🏠 Home') : l.label[lang]}</a>`).join('')}
         <div class="ws-drawer__sep"></div>
         <a href="/about" class="ws-drawer__sub">${lang === 'hi' ? 'हमारे बारे में' : 'About'}</a>
@@ -96,6 +101,8 @@ function renderNav() {
     burger.classList.toggle('is-open', open);
   });
   drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
+  const closeBtn = drawer.querySelector('#ws-drawer-close');
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
   drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
 
@@ -149,14 +156,14 @@ function renderFooter() {
       <div class="ws-footer__cta">
         <div>
           <strong>${hi ? 'अगले ख़ास पल के लिए तैयार?' : 'Ready to craft their unforgettable link?'}</strong>
-          <span>${hi ? '26 मल्टी-चैप्टर कहानियाँ · मुफ़्त प्रीव्यू · ₹49 से स्थायी लिंक' : '26 multi-chapter stories · Free preview · Permanent link from ₹49'}</span>
+          <span>${hi ? '29 मल्टी-चैप्टर कहानियाँ · मुफ़्त प्रीव्यू · ₹49 से स्थायी लिंक' : '29 multi-chapter stories · Free preview · Permanent link from ₹49'}</span>
         </div>
         <a href="/create" class="ws-btn ws-btn--gold ws-btn--sm">${hi ? 'कहानी बनाएँ ✨' : 'Create a WishSite →'}</a>
       </div>` : ''}
       <div class="ws-footer__grid">
         <div class="ws-footer__brand">
           <a href="/" class="ws-brand" aria-label="WishSite home">
-            <img src="/assets/images/wishsite-mark.svg?v=9.0" alt="WishSite" width="36" height="36" />
+            <img src="/assets/images/wishsite-mark.svg?v=10.0" alt="WishSite" width="36" height="36" />
             <span class="ws-brand-text">WishSite</span>
           </a>
           <p>${hi
@@ -174,7 +181,7 @@ function renderFooter() {
           <ul>
             <li><a href="/create">${hi ? 'नया विश बनाएँ' : 'Create a wish'}</a></li>
             <li><a href="/create/new-year" class="is-ny">${hi ? '🎆 नया साल 2027' : '🎆 New Year 2027'}</a></li>
-            <li><a href="/#experiences">${hi ? '31 अध्याय · 26 कहानियाँ' : '31 Chapters · 26 Stories'}</a></li>
+            <li><a href="/#experiences">${hi ? '34 अध्याय · 29 कहानियाँ' : '34 Chapters · 29 Stories'}</a></li>
             <li><a href="/pricing">${hi ? 'कीमतें' : 'Pricing'}</a></li>
             <li><a href="/faq">${hi ? 'सवाल-जवाब' : 'FAQ'}</a></li>
           </ul>
@@ -230,16 +237,62 @@ function renderFooter() {
   }
 }
 
+function renderSavedDraftBar() {
+  if (isLiveWishRoute() || isBuilderRoute()) return;
+  if (sessionStorage.getItem('ws-draft-bar-dismissed') === '1') return;
+  document.getElementById('ws-draft-bar')?.remove();
+  try {
+    let best = null;
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const k = localStorage.key(i) || '';
+      if (!k.startsWith('wishsite:v1:draft:') && !k.includes('builder:v2:')) continue;
+      const raw = JSON.parse(localStorage.getItem(k) || 'null');
+      const d = raw && (raw.data || raw.value || raw);
+      if (!d || typeof d !== 'object' || (!d.name && !d.message)) continue;
+      const ts = Number((raw && (raw.updatedAt || raw.savedAt)) || d.savedAt || 0) || 0;
+      if (!best || ts >= best.ts) best = { d, ts };
+    }
+    if (!best || !best.d.occasion || !best.d.template) return;
+    const hi = activeLang() === 'hi';
+    const name = String(best.d.name || (hi ? 'आपका सरप्राइज़' : 'your surprise')).slice(0, 28);
+    const bar = document.createElement('div');
+    bar.id = 'ws-draft-bar';
+    bar.className = 'ws-draft-bar';
+    const link = document.createElement('a');
+    link.href = `/create/${encodeURIComponent(best.d.occasion)}/${encodeURIComponent(best.d.template)}`;
+    link.className = 'ws-draft-bar__link';
+    link.textContent = hi
+      ? `💌 ${name} के लिए आपका ड्राफ़्ट सेव है — जारी रखें →`
+      : `💌 Continue your surprise for ${name} →`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ws-draft-bar__close';
+    btn.setAttribute('aria-label', hi ? 'बंद करें' : 'Dismiss');
+    btn.textContent = '✕';
+    btn.addEventListener('click', () => {
+      sessionStorage.setItem('ws-draft-bar-dismissed', '1');
+      bar.remove();
+    });
+    bar.appendChild(link);
+    bar.appendChild(btn);
+    document.body.appendChild(bar);
+  } catch (_) {}
+}
+
 async function bootChrome() {
   try {
     if (I18n && typeof I18n.init === 'function') await I18n.init();
   } catch (_) {}
   renderNav();
   renderFooter();
+  renderSavedDraftBar();
+  applySecondaryPageLang(activeLang());
   if (I18n && typeof I18n.onChange === 'function') {
     I18n.onChange(() => {
       renderNav();
       renderFooter();
+      renderSavedDraftBar();
+      applySecondaryPageLang(activeLang());
     });
   }
 }

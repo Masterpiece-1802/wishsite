@@ -1,0 +1,43 @@
+.dv-root {
+  min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 2.6rem) 1rem 4rem; text-align: center;
+  color: #fff6df;
+  background: radial-gradient(circle at 50% 24%, rgba(249, 115, 22, 0.34), transparent 55%),
+              linear-gradient(180deg, #1b0614 0%, #3b0f0a 60%, #1a0704 100%);
+}
+.dv-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #fde047; font-weight: 800; margin: 0 0 0.45rem; }
+.dv-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.95rem, 7.2vw, 3rem); margin: 0 0 0.5rem; color: #fef3c7; }
+.dv-sub { margin: 0 auto 1.4rem; opacity: 0.88; max-width: 28rem; }
+.dv-arena {
+  position: relative; max-width: 30rem; height: 150px; margin: 0 auto 1.4rem;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 18px;
+  border-radius: 24px; background: rgba(0, 0, 0, 0.26); border: 1px solid rgba(251, 191, 36, 0.34);
+  overflow: hidden;
+}
+.dv-bow {
+  width: 78px; height: 78px; border-radius: 50%; border: 2px solid #fde047; font-size: 2.3rem;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.28), rgba(124, 45, 18, 0.6));
+  cursor: pointer; z-index: 2; box-shadow: 0 0 28px rgba(251, 191, 36, 0.35);
+  transition: transform 0.2s;
+}
+.dv-bow:hover { transform: scale(1.06); }
+.dv-arrow {
+  position: absolute; left: 76px; top: 50%; font-size: 2.2rem; color: #fde047;
+  transform: translateY(-50%) scaleX(1.3); opacity: 0; pointer-events: none;
+  text-shadow: 0 0 16px #f97316;
+  transition: left 0.45s cubic-bezier(0.22, 0.9, 0.3, 1), opacity 0.12s;
+}
+.dv-arrow.is-flying { opacity: 1; left: calc(100% - 92px); }
+.dv-target { display: grid; place-items: center; gap: 4px; }
+.dv-effigy { font-size: 2.8rem; filter: grayscale(0.45) brightness(0.75); transition: transform 0.4s, filter 0.4s; }
+.dv-target small { font-size: 0.7rem; color: #fdba74; font-weight: 700; }
+.dv-target.is-lit .dv-effigy { filter: none; transform: scale(1.4); text-shadow: 0 0 32px #fbbf24; }
+.dv-actions { margin-bottom: 1.4rem; }
+.dv-btn { min-height: 46px; padding: 0 24px; border-radius: 999px; font-weight: 800; border: 0; cursor: pointer; }
+.dv-btn--gold { background: linear-gradient(135deg, #fde047, #f59e0b); color: #2a1204; }
+.dv-reveal { max-width: 34rem; margin: 1.5rem auto 0; }
+.dv-card {
+  background: rgba(255, 246, 220, 0.08); border: 1px solid rgba(253, 230, 138, 0.35);
+  border-radius: 22px; padding: clamp(1.4rem, 5vw, 2.2rem); text-align: left;
+}
+.dv-msg { white-space: pre-line; font-family: 'Fraunces', Georgia, serif; font-size: 1.06rem; line-height: 1.8; margin: 0; }
+.dv-from { text-align: right; color: #fde047; font-weight: 700; margin: 1.2rem 0 0; }

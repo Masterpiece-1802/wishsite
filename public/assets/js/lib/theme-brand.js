@@ -45,6 +45,9 @@ const TEMPLATE_ACCENTS = {
   'holi-splash':         { c1: '#ec4899', c2: '#06b6d4', ring: '#fef08a', bg: '#160928' },
   'our-edition':         { c1: '#4c1d95', c2: '#160c1f', ring: '#f2c166', bg: '#160c1f' },
   'open-when':           { c1: '#b45309', c2: '#3f1d38', ring: '#fde68a', bg: '#1d0e22' },
+  'darkroom-pact':       { c1: '#7f1d1d', c2: '#160506', ring: '#fbbf24', bg: '#160506' },
+  'coupon-deck':         { c1: '#be123c', c2: '#581c87', ring: '#fde68a', bg: '#1c0a2e' },
+  'dussehra-victory':    { c1: '#c2410c', c2: '#1b0614', ring: '#fde047', bg: '#1b0614' },
 };
 
 export function getThemeColors(templateId, paletteId = 'default') {

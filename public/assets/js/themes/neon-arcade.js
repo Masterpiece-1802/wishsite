@@ -15,7 +15,7 @@ export function render(stage, site, api) {
   const root = document.createElement('div');
   root.className = 'na-root';
   root.innerHTML = `
-    <p class="na-kicker">▸ PLAYER 1: ${site.recipientName.toUpperCase()}</p>
+    <p class="na-kicker" id="na-kicker"></p>
     <h1 class="na-title"></h1>
     <div class="na-meter-box">
       <div class="na-meter-lbl"><span>LOVE METER</span><strong id="na-pct">0%</strong></div>
@@ -31,6 +31,7 @@ export function render(stage, site, api) {
   `;
   stage.appendChild(root);
 
+  root.querySelector('#na-kicker').textContent = `▸ PLAYER 1: ${String(site.recipientName || 'YOU').toUpperCase()}`;
   root.querySelector('.na-title').textContent = site.title || site.recipientName;
   root.querySelector('#na-msg').textContent = site.message;
   root.querySelector('#na-from').textContent = site.senderName ? `// ${site.senderName}` : '';

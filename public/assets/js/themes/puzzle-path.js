@@ -132,8 +132,10 @@ export function render(stage, site, api) {
   // Step 2: Secret Riddle
   root.querySelector('#pz-riddle-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    const val = root.querySelector('#pz-answer').value.trim().toLowerCase();
-    if (!val || (!val.includes(riddleA) && !riddleA.includes(val))) {
+    const norm = (s) => s.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, ' ').trim();
+    const val = norm(root.querySelector('#pz-answer').value);
+    const ans = norm(riddleA);
+    if (!val || val !== ans) {
       root.querySelector('#pz-err-2').textContent = c.wrong;
       return;
     }

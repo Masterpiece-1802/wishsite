@@ -1058,3 +1058,18 @@
 @media (prefers-reduced-motion: reduce) {
   .hv-spin-fab, .hv-pulse-dot { animation: none; }
 }
+.hv-swipe-hint {
+  display: none; text-align: center; font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--rose);
+  padding: 8px 0 4px; margin: 0;
+}
+.hv-compare-box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 639px) {
+  .hv-swipe-hint { display: block; }
+  .hv-compare { min-width: 520px; }
+}
+/* High-contrast unselected hero phone tabs + prevent washed-out Grand card opacity fade */
+.hv-ptab { color: rgba(255, 244, 224, 0.92) !important; background: rgba(255, 255, 255, 0.12) !important; border-color: rgba(255, 232, 186, 0.32) !important; }
+.hv-ptab.is-active { background: linear-gradient(135deg, #ffe7a8, #f2c166) !important; color: #1b0f04 !important; border-color: transparent !important; }
+.hv-price-card--pop.ws-reveal { opacity: 1 !important; transform: translateY(14px); }
+.hv-price-card--pop.ws-reveal.is-in { transform: translateY(0); }

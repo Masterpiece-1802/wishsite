@@ -73,15 +73,15 @@ export function render(stage, site, api) {
         <p class="bc-from" id="bc-from"></p>
       </article>
       <div id="bc-gallery-slot"></div>
-      <button type="button" class="bc-btn bc-btn--ghost bc-replay" id="bc-replay">↺ Relight candles</button>
+      <button type="button" class="bc-btn bc-btn--ghost bc-replay" id="bc-replay">${api.lang === 'hi' ? '↺ मोमबत्तियाँ फिर जलाएँ' : '↺ Relight candles'}</button>
     </section>
   `;
   stage.appendChild(root);
 
   root.querySelector('.bc-eyebrow').textContent = c.eyebrow;
-  root.querySelector('.bc-title').textContent = site.title || site.recipientName;
+  root.querySelector('.bc-title').textContent = (api.chapterIndex === 0 && site.title) ? site.title : (site.recipientName || site.title);
   root.querySelector('#bc-rev-eyebrow').textContent = c.eyebrow;
-  root.querySelector('#bc-rev-title').textContent = site.title || site.recipientName;
+  root.querySelector('#bc-rev-title').textContent = (api.chapterIndex === 0 && site.title) ? site.title : (site.recipientName || site.title);
   root.querySelector('#bc-hint').textContent = c.hintTap;
   root.querySelector('#bc-mic').textContent = c.enableMic;
   root.querySelector('#bc-blow-all').textContent = c.tapAll;
