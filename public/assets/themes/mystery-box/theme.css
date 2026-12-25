@@ -6,8 +6,8 @@
 .mb-root {
   min-height: 100dvh;
   background:
-    radial-gradient(ellipse at 50% 10%, rgba(245, 185, 66, 0.2), transparent 55%),
-    linear-gradient(180deg, #160c28 0%, #3d1042 60%, #1d0c24 100%);
+    linear-gradient(180deg, rgba(22, 12, 40, 0.76) 0%, rgba(46, 12, 54, 0.86) 60%, rgba(20, 8, 28, 0.94) 100%),
+    url('/assets/images/templates/mystery-box.webp') center/cover fixed;
   color: #fff6e0;
   padding: calc(env(safe-area-inset-top, 0px) + 3rem) 1rem 3.5rem;
   text-align: center;

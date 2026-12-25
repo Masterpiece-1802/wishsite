@@ -6,9 +6,8 @@
 .bc-root {
   min-height: 100dvh;
   background:
-    radial-gradient(120% 75% at 50% 0%, rgba(255, 162, 58, 0.2), transparent 55%),
-    radial-gradient(85% 65% at 88% 95%, rgba(225, 29, 107, 0.22), transparent 60%),
-    linear-gradient(180deg, #160d2b 0%, #2a1050 55%, #3d0f3a 100%);
+    linear-gradient(180deg, rgba(16, 8, 28, 0.72) 0%, rgba(28, 10, 48, 0.84) 55%, rgba(16, 6, 26, 0.94) 100%),
+    url('/assets/images/templates/hero-bg.webp') center/cover fixed;
   color: #fff8ee;
 }
 
@@ -37,9 +36,10 @@
 
 .bc-title {
   margin: 0 0 0.75rem;
-  font-size: clamp(2rem, 8.5vw, 3rem);
-  line-height: 1.08;
-  font-weight: 800;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.2rem, 9vw, 3.4rem);
+  line-height: 1.05;
+  font-weight: 700;
   background: linear-gradient(180deg, #fff9ec 0%, #ffcf6b 65%, #ff9d2e 100%);
   -webkit-background-clip: text;
   background-clip: text;

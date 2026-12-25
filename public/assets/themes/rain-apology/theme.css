@@ -5,7 +5,9 @@
 
 .ra-root {
   min-height: 100dvh;
-  background: linear-gradient(180deg, #0b1220 0%, #172a45 55%, #2b3a55 100%);
+  background:
+    linear-gradient(180deg, rgba(11, 18, 32, 0.76) 0%, rgba(16, 28, 48, 0.88) 100%),
+    url('/assets/images/templates/rain-apology.webp') center/cover fixed;
   color: #f1f5f9;
   padding: calc(env(safe-area-inset-top, 0px) + 2.75rem) 1rem 3.5rem;
   text-align: center;

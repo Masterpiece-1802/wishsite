@@ -5,7 +5,9 @@
 
 .cm-root {
   min-height: 100dvh;
-  background: radial-gradient(circle at 50% 18%, rgba(254, 243, 199, 0.14), transparent 45%), linear-gradient(180deg, #020617 0%, #0f172a 55%, #1e1b4b 100%);
+  background:
+    linear-gradient(180deg, rgba(2, 6, 23, 0.72) 0%, rgba(15, 23, 42, 0.86) 55%, rgba(2, 6, 23, 0.94) 100%),
+    url('/assets/images/templates/celestial-moon.webp') center/cover fixed;
   color: #f8fafc;
   padding: calc(env(safe-area-inset-top, 0px) + 3rem) 1rem 3.5rem;
   text-align: center;

@@ -8,9 +8,8 @@
   min-height: 100dvh;
   overflow: hidden;
   background:
-    radial-gradient(90% 50% at 50% 100%, rgba(251, 191, 36, 0.25), transparent 65%),
-    radial-gradient(70% 50% at 80% 15%, rgba(168, 85, 247, 0.25), transparent 60%),
-    linear-gradient(180deg, #070d22 0%, #1d2759 52%, #6d3154 100%);
+    linear-gradient(180deg, rgba(7, 13, 34, 0.65) 0%, rgba(24, 30, 72, 0.72) 55%, rgba(65, 24, 52, 0.86) 100%),
+    url('/assets/images/templates/balloon-release.webp') center/cover fixed;
   color: #fff6e0;
   padding: calc(env(safe-area-inset-top, 0px) + 3rem) 1.15rem 3.5rem;
   text-align: center;

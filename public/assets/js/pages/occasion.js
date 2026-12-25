@@ -65,7 +65,9 @@ async function renderOccasions() {
     const label = occ.label[lang] || occ.label.en;
     const card = document.createElement('a');
     card.className = 'occasion-card-create';
-    card.href = `/create/${occ.id}`;
+    const qs = new URLSearchParams(window.location.search);
+    const preName = qs.get('name');
+    card.href = preName ? `/create/${occ.id}?name=${encodeURIComponent(preName)}` : `/create/${occ.id}`;
     card.setAttribute('aria-label', label);
     card.innerHTML = `
       <span class="occasion-emoji" aria-hidden="true">${occ.emoji}</span>

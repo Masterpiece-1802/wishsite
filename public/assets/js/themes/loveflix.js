@@ -8,7 +8,9 @@ export function render(stage, site, api) {
   const hi = api.lang === 'hi';
   const showTitle = (site.custom && site.custom.showTitle) || site.title || `${site.recipientName}: THE SERIES`;
   const tag = (site.custom && site.custom.subtitle) || (hi ? '99% मैच • ओरिजिनल सीरीज़ • हमेशा' : '99% Match • 2026 • Original Series • Forever');
-  const heroBg = site.photos[0] ? site.photos[0].url : '';
+  const heroBg = (site.template === 'loveflix' && site.photos[0] && !site.photos[0].url.startsWith('data:'))
+    ? site.photos[0].url
+    : '/assets/images/templates/loveflix.webp';
 
   const episodes = site.photos.length
     ? site.photos.map((p, i) => ({ num: i + 1, title: p.caption || (hi ? `एपिसोड ${i + 1}` : `Chapter ${i + 1}`), img: p.url, idx: i }))

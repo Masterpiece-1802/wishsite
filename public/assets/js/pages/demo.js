@@ -95,6 +95,21 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
       : 'I messed up and I truly hate that I hurt you. Your smile means infinitely more to me than pride or being right ever could.\n\nWhenever you are ready, I am right here with your favorite coffee and a huge hug. 🥺';
   } else if (tpl.id === 'loveflix') {
     base.title = hi ? 'हम दोनों: द सीरीज़' : 'THE TWO OF US';
+    base.photos = hi
+      ? [
+          { url: svgPhoto({ emoji: '🌙', from: '#991b1b', to: '#09090b', label: 'पहली मुलाकात', year: '2022' }), caption: 'पहली मुलाकात — पायलट एपिसोड', year: '2022' },
+          { url: svgPhoto({ emoji: '🌊', from: '#38bdf8', to: '#1e3a8a', label: 'गोवा शाम', year: '2023' }), caption: 'समुद्र किनारे वह शाम', year: '2023' },
+          { url: svgPhoto({ emoji: '☕', from: '#f59e0b', to: '#78350f', label: 'रात की चाय', year: '2024' }), caption: 'हमारी देर रात वाली गपशप', year: '2024' },
+          { url: svgPhoto({ emoji: '🎬', from: '#be123c', to: '#18181b', label: 'सबसे प्यारा अध्याय', year: '2025' }), caption: 'जब हर सीन ख़ास बन गया', year: '2025' },
+          { url: svgPhoto({ emoji: '✨', from: '#fb7185', to: '#4c0519', label: 'हमेशा साथ', year: '2026' }), caption: 'सीज़न फ़िनाले: हमेशा हम', year: '2026' },
+        ]
+      : [
+          { url: svgPhoto({ emoji: '🌙', from: '#991b1b', to: '#09090b', label: 'Pilot Night', year: '2022' }), caption: 'Pilot: The night we met', year: '2022' },
+          { url: svgPhoto({ emoji: '🌊', from: '#38bdf8', to: '#1e3a8a', label: 'Goa Sunset', year: '2023' }), caption: 'Chasing sunsets by the beach', year: '2023' },
+          { url: svgPhoto({ emoji: '☕', from: '#f59e0b', to: '#78350f', label: '2 AM Chai', year: '2024' }), caption: 'Our midnight chai confessions', year: '2024' },
+          { url: svgPhoto({ emoji: '🎬', from: '#be123c', to: '#18181b', label: 'Plot Twist', year: '2025' }), caption: 'When every scene turned golden', year: '2025' },
+          { url: svgPhoto({ emoji: '✨', from: '#fb7185', to: '#4c0519', label: 'Always Us', year: '2026' }), caption: 'Season Finale: Always us', year: '2026' },
+        ];
     base.custom = {
       showTitle: hi ? 'हम दोनों: सीज़न 1' : 'OUR STORY • SEASON 1',
       subtitle: hi ? '99% मैच • रोमांस • कॉमेडी • हमेशा' : '99% Match • 2026 • Romantic Comedy • Forever',

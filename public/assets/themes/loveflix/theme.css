@@ -12,13 +12,16 @@
 .lf-logo { font-weight: 900; font-size: 1.35rem; letter-spacing: 0.08em; color: #e50914; }
 .lf-badge { font-size: 0.65rem; font-weight: 800; padding: 3px 7px; border-radius: 4px; background: #e50914; color: #fff; letter-spacing: 0.08em; }
 .lf-hero {
-  min-height: 24rem; background-size: cover; background-position: center;
+  min-height: 28rem;
+  background-size: cover;
+  background-position: center;
   display: flex; align-items: flex-end; padding: 2.5rem 1.25rem 1.75rem;
+  background-image: linear-gradient(180deg, rgba(9,9,11,0.25), #09090b 94%), url('/assets/images/templates/loveflix.webp');
   background-color: #1c0a0d;
 }
 .lf-hero-inner { max-width: 36rem; text-align: left; }
 .lf-tag { margin: 0 0 0.45rem; font-size: 0.78rem; font-weight: 800; color: #4ade80; letter-spacing: 0.04em; }
-.lf-title { margin: 0 0 0.6rem; font-size: clamp(2rem, 9vw, 3.2rem); font-weight: 900; line-height: 1.05; text-transform: uppercase; }
+.lf-title { margin: 0 0 0.6rem; font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.85rem, 7.2vw, 2.9rem); font-weight: 700; line-height: 1.06; text-transform: uppercase; text-wrap: balance; max-width: 24ch; }
 .lf-desc { margin: 0 0 1.2rem; opacity: 0.85; line-height: 1.5; font-size: 0.95rem; }
 .lf-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 .lf-play {

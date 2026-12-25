@@ -5,17 +5,21 @@
 
 .rp-root {
   min-height: 100dvh;
-  background: radial-gradient(circle at 20% 10%, #ffe4ec, transparent 55%), linear-gradient(180deg, #fff1f5 0%, #fce7f3 60%, #fff8eb 100%);
+  background:
+    linear-gradient(180deg, rgba(255, 241, 245, 0.65) 0%, rgba(252, 231, 243, 0.85) 100%),
+    url('/assets/images/templates/runaway-proposal.webp') center/cover fixed;
   color: #4a0e2e;
   padding: calc(env(safe-area-inset-top, 0px) + 2.5rem) 1rem 3.5rem;
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
 }
 .rp-card {
   width: min(100%, 30rem);
-  background: #fff; border-radius: 28px;
-  padding: clamp(1.5rem, 6vw, 2.4rem);
-  box-shadow: 0 22px 54px rgba(190, 24, 93, 0.16);
-  border: 1px solid rgba(225, 29, 107, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  border-radius: 30px;
+  padding: clamp(1.7rem, 6vw, 2.6rem);
+  box-shadow: 0 28px 70px rgba(131, 24, 67, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.85);
 }
 .rp-hearts { font-size: 3.4rem; animation: rp-beat 1.2s ease-in-out infinite; }
 @keyframes rp-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }

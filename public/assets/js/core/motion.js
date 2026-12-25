@@ -1,0 +1,94 @@
+/**
+ * Step 25 — public/assets/js/core/motion.js
+ * Smooth scroll reveals, subtle 3D pointer tilt on showcase cards, and ambient hero stardust canvas.
+ */
+
+export function initReveals(root = document) {
+  const els = root.querySelectorAll('.ws-reveal');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach((el) => el.classList.add('is-in'));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+  );
+  els.forEach((el) => io.observe(el));
+}
+
+export function initCardTilt(selector = '.ws-tilt') {
+  if (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+  document.querySelectorAll(selector).forEach((card) => {
+    if (card.dataset.tiltBound) return;
+    card.dataset.tiltBound = '1';
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(900px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg) translateY(-4px)`;
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+export function initStardustCanvas(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  let w = 0;
+  let h = 0;
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.offsetWidth || window.innerWidth;
+    h = canvas.offsetHeight || window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  const dots = Array.from({ length: 42 }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: 1 + Math.random() * 2.2,
+    vy: -0.16 - Math.random() * 0.34,
+    vx: (Math.random() - 0.5) * 0.16,
+    a: 0.25 + Math.random() * 0.55,
+    hue: Math.random() < 0.7 ? '255, 224, 150' : '255, 160, 200',
+  }));
+
+  let raf = 0;
+  const loop = () => {
+    ctx.clearRect(0, 0, w, h);
+    dots.forEach((d) => {
+      d.x += d.vx;
+      d.y += d.vy;
+      if (d.y < -10) { d.y = h + 10; d.x = Math.random() * w; }
+      if (d.x < -10) d.x = w + 10;
+      if (d.x > w + 10) d.x = -10;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${d.hue}, ${d.a})`;
+      ctx.fill();
+    });
+    raf = requestAnimationFrame(loop);
+  };
+  loop();
+  return () => {
+    cancelAnimationFrame(raf);
+    window.removeEventListener('resize', resize);
+  };
+}

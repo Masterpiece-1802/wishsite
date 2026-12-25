@@ -1,0 +1,53 @@
+/**
+ * WishSite v3 — public/assets/js/lib/card-previews.js
+ * Shared cover photography map and bespoke miniature CSS preview scenes for all 24 templates.
+ */
+
+const esc = (v) =>
+  String(v == null ? '' : v)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+export const COVER_IMAGES = {
+  'blow-candle':      '/assets/images/templates/blow-candle.webp',
+  'letter':           '/assets/images/templates/letter.webp',
+  'digital-bouquet':  '/assets/images/templates/digital-bouquet.webp',
+  'museum-of-us':     '/assets/images/templates/museum-of-us.webp',
+  'mystery-box':      '/assets/images/templates/mystery-box.webp',
+  'balloon-release':  '/assets/images/templates/balloon-release.webp',
+  'countdown-reveal': '/assets/images/templates/countdown-reveal.webp',
+  'rain-apology':     '/assets/images/templates/rain-apology.webp',
+  'loveflix':         '/assets/images/templates/loveflix.webp',
+  'celestial-moon':   '/assets/images/templates/celestial-moon.webp',
+  'pop-balloons':     '/assets/images/templates/pop-balloons.webp',
+  'runaway-proposal': '/assets/images/templates/runaway-proposal.webp',
+};
+
+export function buildMiniScene(tpl, escapedName) {
+  const scenes = {
+    'reasons-why': `<div class="hv-scene"><div class="hv-scene-card hv-scene-card--paper"><div class="hv-scene-hearts">💗 💖 💝</div><span class="hv-scene-tag" style="color:#be123c">12 REASONS</span><span class="hv-scene-script">“Your 2 AM laugh…”</span></div></div>`,
+    'fortune-card': `<div class="hv-scene"><div style="display:flex;gap:10px;align-items:center"><div class="hv-scene-card" style="width:74px;padding:18px 6px;transform:rotate(-9deg)">🌙<br/><small style="font-size:0.56rem">LUCK</small></div><div class="hv-scene-card" style="width:86px;padding:22px 6px;border-color:#f2c166;z-index:2">🔮<br/><small style="font-size:0.58rem;color:#ffe39f">DESTINY</small></div><div class="hv-scene-card" style="width:74px;padding:18px 6px;transform:rotate(9deg)">✨<br/><small style="font-size:0.56rem">LOVE</small></div></div></div>`,
+    'photo-jigsaw': `<div class="hv-scene"><div class="hv-scene-card"><div class="hv-scene-grid">${'<span class="hv-scene-tile"></span>'.repeat(9)}</div><span class="hv-scene-tag">3×3 REAL PHOTO PUZZLE</span></div></div>`,
+    'friendship-contract': `<div class="hv-scene"><div class="hv-scene-card hv-scene-card--paper" style="text-align:left"><span class="hv-scene-tag" style="color:#92400e">OFFICIAL AGREEMENT</span><span class="hv-scene-title">Signed Forever ✓</span><span class="hv-scene-script" style="border-bottom:1.5px dashed #d97706;padding-bottom:2px;margin-top:4px;color:#92400e">Ananya &amp; Aarav</span></div></div>`,
+    'roast': `<div class="hv-scene"><div class="hv-scene-card hv-scene-card--paper" style="transform:rotate(2deg)"><span style="display:inline-block;border:2px solid #dc2626;color:#dc2626;padding:2px 8px;border-radius:4px;font-size:0.62rem;font-weight:900;transform:rotate(-4deg);margin-bottom:6px">CONFIDENTIAL</span><span class="hv-scene-title">Human Review</span><small style="color:#c8135b;font-weight:800">Loyalty 10/10 • Time 2/10</small></div></div>`,
+    'memory-lane': `<div class="hv-scene"><div style="display:flex;align-items:center"><div class="hv-scene-card hv-scene-card--paper" style="width:94px;padding:8px 8px 16px;transform:rotate(-9deg)"><div style="height:56px;border-radius:4px;background:linear-gradient(135deg,#fda4af,#c8135b)"></div><small style="font-family:var(--font-script);font-size:0.9rem">2023</small></div><div class="hv-scene-card hv-scene-card--paper" style="width:104px;padding:8px 8px 18px;transform:rotate(4deg);margin-left:-14px"><div style="height:64px;border-radius:4px;background:linear-gradient(135deg,#fcd34d,#ea580c)"></div><small style="font-family:var(--font-script);font-size:0.95rem">2026 ✨</small></div></div></div>`,
+    'jar-of-firsts': `<div class="hv-scene"><div class="hv-scene-card hv-scene-card--paper" style="border-radius:24px"><span style="font-size:2.3rem;display:block">🫙</span><span class="hv-scene-title">Jar of Moments</span><span class="hv-scene-script">+ live doodle fridge</span></div></div>`,
+    'our-wrapped': `<div class="hv-scene"><div class="hv-scene-card"><div class="hv-scene-bars"><span style="height:18px"></span><span style="height:34px"></span><span style="height:26px"></span><span style="height:42px"></span><span style="height:30px"></span></div><span class="hv-scene-title">2026 Wrapped</span><small style="color:#fde68a;font-weight:700">1,095 Days • ∞ Laughs</small></div></div>`,
+    'neon-arcade': `<div class="hv-scene"><div class="hv-scene-card" style="border-color:#22d3ee;box-shadow:0 0 26px rgba(34,211,238,0.35)"><span class="hv-scene-tag" style="color:#22d3ee">PLAYER 1 READY</span><span class="hv-scene-title" style="color:#f0abfc">LOVE METER 999%</span><div style="height:8px;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#e879f9,#facc15);margin-top:8px"></div></div></div>`,
+    'cinematic-trailer': `<div class="hv-scene"><div class="hv-scene-card" style="border-top:8px solid #000;border-bottom:8px solid #000;background:#120d16"><span class="hv-scene-tag" style="color:#f4c76c">NOW PREMIERING</span><span class="hv-scene-title" style="letter-spacing:0.08em">THE FILM</span><small style="opacity:0.75">▶ Ken Burns + Credits</small></div></div>`,
+    'guestbook': `<div class="hv-scene"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:82%"><div class="hv-scene-card hv-scene-card--paper" style="width:100%;padding:10px;transform:rotate(-3deg);font-size:0.72rem"><b>🎉 Rohan</b><br/>Keep shining!</div><div class="hv-scene-card hv-scene-card--paper" style="width:100%;padding:10px;transform:rotate(3deg);font-size:0.72rem"><b>💝 Sneha</b><br/>Best human ever!</div></div></div>`,
+    'puzzle-path': `<div class="hv-scene"><div class="hv-scene-card" style="border-color:#6ee7b7"><div style="display:flex;justify-content:center;gap:8px;margin-bottom:8px"><span style="width:28px;height:28px;border-radius:50%;background:#10b981;color:#052e16;font-weight:900;display:grid;place-items:center">1</span><span style="width:28px;height:28px;border-radius:50%;border:1.5px solid #6ee7b7;display:grid;place-items:center">2</span><span style="width:28px;height:28px;border-radius:50%;border:1.5px solid #6ee7b7;display:grid;place-items:center">🗝️</span></div><span class="hv-scene-title">Secret Vault</span></div></div>`,
+  };
+  return scenes[tpl.id] || `<div class="hv-scene"><div class="hv-scene-card"><span style="font-size:2.2rem">${esc(tpl.emoji)}</span><span class="hv-scene-title">${escapedName}</span></div></div>`;
+}
+
+export function renderCardMedia(tpl, escapedName) {
+  const cover = COVER_IMAGES[tpl.id];
+  if (cover) {
+    return `<img src="${cover}" alt="${escapedName}" loading="lazy" decoding="async" />`;
+  }
+  return buildMiniScene(tpl, escapedName);
+}

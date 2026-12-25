@@ -1,165 +1,87 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
+    <!-- WishSite v3 — public/pricing.html — Luxury Pricing & Comparison -->
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
-    <title data-i18n="meta.pricing.title">Pricing — WishSite</title>
-    <meta
-      name="description"
-      data-i18n-attr="content:meta.pricing.description"
-      content="One-time pricing from ₹49. Pay once, share forever."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pricing — WishSite</title>
+    <meta name="description" content="Simple one-time pricing from ₹49. Permanent links forever, no subscriptions, 24 live templates." />
     <link rel="canonical" href="https://wishsite.in/pricing" />
-    <meta name="robots" content="index, follow" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Pricing — WishSite" />
-    <meta property="og:description" content="One-time pricing from ₹49. Pay once, share forever." />
-    <meta property="og:url" content="https://wishsite.in/pricing" />
     <meta property="og:image" content="https://wishsite.in/og-image.png" />
-
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" href="/favicon.ico" />
-
-    <link rel="stylesheet" href="/assets/css/base.css" />
-    <link rel="stylesheet" href="/assets/css/shared.css" />
+    <link rel="stylesheet" href="/assets/css/design-system.css" />
+    <link rel="stylesheet" href="/assets/css/home-v3.css" />
   </head>
-  <body style="display: flex; flex-direction: column; min-height: 100vh">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" role="banner" id="site-header"></header>
+  <body>
+    <header class="ws-nav ws-nav--light" role="banner">
+      <div class="ws-nav__inner">
+        <a href="/" class="ws-brand"><img src="/logo.png" alt="" width="32" height="32" /><span class="ws-brand-text">WishSite</span></a>
+        <nav class="ws-nav__links"><a href="/">Home</a><a href="/#templates">24 Templates</a><a href="/faq">FAQ</a></nav>
+        <div class="ws-nav__right"><a href="/create" class="ws-btn ws-btn--rose ws-btn--sm">Create →</a></div>
+      </div>
+    </header>
 
-    <main id="main" class="static-page-main">
-      <div class="container">
-        <div class="page-header">
-          <h1 data-i18n="pricing.title">Simple, one-time pricing</h1>
-          <p data-i18n="pricing.subtitle">
-            Pay once, share forever. No subscriptions.
-          </p>
+    <main style="padding:120px 0 84px">
+      <div class="ws-container">
+        <div class="hv-head">
+          <span class="ws-eyebrow ws-eyebrow--light">Transparent Pricing</span>
+          <h1>Pay once. <em>Keep forever.</em></h1>
+          <p>No subscriptions, no 90-day expiry. Use promo code <strong>WISH20</strong> or <strong>RUPRAJ</strong> at checkout!</p>
         </div>
 
-        <div class="pricing-grid-static">
-          <!-- Basic -->
-          <div class="pricing-card-static">
-            <h2 data-i18n="pricing.basic.name">Basic</h2>
-            <div class="pricing-price" data-i18n="pricing.basic.price">₹49</div>
-            <ul class="pricing-features">
-              <li data-i18n="pricing.basic.feature1">1 template</li>
-              <li data-i18n="pricing.basic.feature2">Up to 5 photos</li>
-              <li data-i18n="pricing.basic.feature3">Permanent link</li>
-              <li data-i18n="pricing.basic.feature4">
-                WhatsApp, Instagram share
-              </li>
+        <div class="hv-pricing">
+          <article class="hv-price-card">
+            <span class="ws-eyebrow ws-eyebrow--light" style="align-self:flex-start">Basic</span>
+            <div class="hv-price-amt">₹49</div>
+            <small style="color:var(--ink-muted)">One-time · Permanent link</small>
+            <ul class="hv-price-list">
+              <li>6 viral templates (Candle, Runaway “No”, Bouquet, Reasons, Balloons, Fortune)</li>
+              <li>Up to 5 HD photos + captions</li>
+              <li>Voice notes, music, palette &amp; PIN lock</li>
+              <li>Offline PNG QR + Manage dashboard</li>
             </ul>
-            <a
-              href="/create"
-              class="btn btn-primary btn-full"
-              data-i18n="home.pricing.basicCta"
-              >Choose Basic</a
-            >
-          </div>
+            <a href="/create" class="ws-btn ws-btn--outline ws-btn--full">Start Basic (₹49)</a>
+          </article>
 
-          <!-- Standard -->
-          <div class="pricing-card-static is-popular">
-            <span
-              class="price-badge-static"
-              data-i18n="home.pricing.mostPopular"
-              >Most popular</span
-            >
-            <h2 data-i18n="pricing.standard.name">Standard</h2>
-            <div class="pricing-price" data-i18n="pricing.standard.price">
-              ₹99
-            </div>
-            <ul class="pricing-features">
-              <li data-i18n="pricing.standard.feature1">1 template</li>
-              <li data-i18n="pricing.standard.feature2">Up to 10 photos</li>
-              <li data-i18n="pricing.standard.feature3">Permanent link</li>
-              <li data-i18n="pricing.standard.feature4">All sharing options</li>
-              <li data-i18n="pricing.standard.feature5">
-                QR code for printing
-              </li>
+          <article class="hv-price-card hv-price-card--pop">
+            <span class="hv-pop-pill">✦ Most Loved</span>
+            <span class="ws-eyebrow ws-eyebrow--dark" style="align-self:flex-start">Standard</span>
+            <div class="hv-price-amt ws-gold-text">₹99</div>
+            <small style="color:rgba(255,240,220,0.68)">One-time · Permanent link</small>
+            <ul class="hv-price-list">
+              <li>8 rich worlds (Wax Letter, Rain Sorry, Photo Jigsaw, Contract, Roast, Memory Lane, Jar, Lantern)</li>
+              <li>Up to 10 HD photos + years</li>
+              <li>Open tracking + recipient replies</li>
+              <li>Smart Wish Generator + edit anytime</li>
             </ul>
-            <a
-              href="/create"
-              class="btn btn-primary btn-full"
-              data-i18n="home.pricing.standardCta"
-              >Choose Standard</a
-            >
-          </div>
+            <a href="/create" class="ws-btn ws-btn--gold ws-btn--full">Start Standard (₹99)</a>
+          </article>
 
-          <!-- Premium -->
-          <div class="pricing-card-static">
-            <h2 data-i18n="pricing.premium.name">Premium</h2>
-            <div class="pricing-price" data-i18n="pricing.premium.price">
-              ₹199
-            </div>
-            <ul class="pricing-features">
-              <li data-i18n="pricing.premium.feature1">Premium storyline</li>
-              <li data-i18n="pricing.premium.feature2">Up to 10 photos</li>
-              <li data-i18n="pricing.premium.feature3">Permanent link</li>
-              <li data-i18n="pricing.premium.feature4">Reveal-date feature</li>
-              <li data-i18n="pricing.premium.feature5">Priority support</li>
+          <article class="hv-price-card">
+            <span class="ws-eyebrow ws-eyebrow--light" style="align-self:flex-start">Premium</span>
+            <div class="hv-price-amt">₹149<span style="font-size:1.3rem;opacity:0.65">–₹199</span></div>
+            <small style="color:var(--ink-muted)">One-time · Permanent link</small>
+            <ul class="hv-price-list">
+              <li>10 flagship worlds (LoveFlix, Moon Phase, Wrapped, Neon, 3D Museum, Scratch Box, Trailer, Fireworks, Guestbook, Vault)</li>
+              <li>Up to 12 HD photos + full customization</li>
+              <li>Guestbook moderation &amp; live replies</li>
+              <li>Permanent Cloudflare edge hosting</li>
             </ul>
-            <a
-              href="/create"
-              class="btn btn-primary btn-full"
-              data-i18n="home.pricing.premiumCta"
-              >Choose Premium</a
-            >
-          </div>
+            <a href="/create" class="ws-btn ws-btn--rose ws-btn--full">Explore Premium</a>
+          </article>
         </div>
       </div>
     </main>
 
-    <footer class="site-footer" role="contentinfo" id="site-footer"></footer>
-    <script type="module">
-      // Same header/footer injection as FAQ
-      import I18n from "/assets/js/core/i18n.js";
-      document.getElementById("site-header").innerHTML = `
-      <div class="container header-inner">
-        <a href="/" class="logo"><img src="/logo.png" alt="" width="28" height="28" style="border-radius:8px" /><span class="logo-text">WishSite</span></a>
-        <nav class="header-nav">
-          <a href="/create" class="nav-link" data-i18n="nav.create">Create</a>
-          <a href="/pricing" class="nav-link" data-i18n="nav.pricing">Pricing</a>
-          <a href="/faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
-        </nav>
-        <div class="lang-switch">
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="hi">हिं</button>
-        </div>
-      </div>`;
-      document.getElementById("site-footer").innerHTML = `
-      <div class="container footer-inner">
-        <p class="footer-copy">© <span id="footer-year"></span> WishSite · Developed by <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></p>
-        <nav class="footer-nav">
-          <a href="/about">About</a>
-          <a href="/contact">Contact</a>
-          <a href="/privacy">Privacy</a>
-          <a href="/refund">Refund</a>
-        </nav>
-      </div>`;
-      I18n.init().then(() => {
-        document.getElementById("footer-year").textContent =
-          new Date().getFullYear();
-        document.querySelectorAll(".lang-btn").forEach((btn) => {
-          btn.setAttribute("aria-pressed", btn.dataset.lang === I18n.getLang());
-          btn.addEventListener("click", async () => {
-            await I18n.setLang(btn.dataset.lang);
-            document
-              .querySelectorAll(".lang-btn")
-              .forEach((b) =>
-                b.setAttribute(
-                  "aria-pressed",
-                  b.dataset.lang === I18n.getLang(),
-                ),
-              );
-          });
-        });
-      });
-    </script>
+    <footer class="ws-footer">
+      <div class="ws-container ws-footer__bottom" style="border-top:0;padding-top:0">
+        <span>© <span id="yr">2026</span> WishSite · Developed by <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></span>
+        <span><a href="/refund">Refund Policy</a> · <a href="/contact">Contact</a></span>
+      </div>
+    </footer>
+    <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
   </body>
 </html>

@@ -6,11 +6,11 @@
 .lt-root {
   min-height: 100dvh;
   background:
-    radial-gradient(circle at 15% 15%, rgba(212, 163, 115, 0.2), transparent 50%),
-    linear-gradient(180deg, #fcf6ee 0%, #f3e4da 100%);
+    linear-gradient(180deg, rgba(252, 246, 238, 0.78) 0%, rgba(243, 228, 218, 0.90) 100%),
+    url('/assets/images/templates/letter.webp') center/cover fixed;
   color: #2f1b1d;
   padding: calc(env(safe-area-inset-top, 0px) + 2.5rem) 1rem 3.5rem;
-  font-family: Georgia, "Times New Roman", "Noto Serif Devanagari", serif;
+  font-family: 'Fraunces', Georgia, "Times New Roman", "Noto Serif Devanagari", serif;
 }
 
 .lt-sealed {

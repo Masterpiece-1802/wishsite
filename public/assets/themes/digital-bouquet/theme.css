@@ -5,7 +5,9 @@
 
 .db-root {
   min-height: 100dvh;
-  background: linear-gradient(180deg, #fff5f8 0%, #f0fdf4 65%, #fefce8 100%);
+  background:
+    linear-gradient(180deg, rgba(255, 248, 244, 0.72) 0%, rgba(255, 242, 246, 0.88) 100%),
+    url('/assets/images/templates/digital-bouquet.webp') center/cover fixed;
   color: #3b1c2e;
   padding: calc(env(safe-area-inset-top, 0px) + 2.5rem) 1rem 3.5rem;
   text-align: center;

@@ -1,144 +1,43 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
-    <!-- Step 24 — public/index.html — WishSite v2 flagship homepage (24 live templates, developed by Rupraj) -->
+    <!-- WishSite v3 — Flagship Award-Grade Homepage — Developed by Rupraj (rupraj.co.in) -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="dark light" />
 
-    <title>WishSite — 24 Interactive Celebration Websites | Developed by Rupraj</title>
+    <title>WishSite — Crafted Interactive Celebration Websites | By Rupraj</title>
     <meta
       name="description"
-      content="Create unforgettable interactive wish websites in 2 minutes: LoveFlix, 3D Museum of Us, Celestial Moon Phase, Runaway 'No' Proposal, Blow-the-Candle with mic, Wipe-the-Rain Sorry, Photo Jigsaw, Live Guestbook & more. Voice notes, music, passcode lock, permanent links & QR. From ₹49."
+      content="Create unforgettable, cinema-grade interactive wish websites in 2 minutes: LoveFlix, 3D Museum of Us, Celestial Moon Phase, Runaway 'No' Proposal, Mic Cake, Wipe-the-Rain Sorry, Digital Bouquet & 17 more. Voice notes, music, PIN lock, permanent links & printable QR from ₹49."
     />
     <link rel="canonical" href="https://wishsite.in/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="WishSite" />
-    <meta property="og:title" content="WishSite — 24 Interactive Celebration Websites from ₹49" />
-    <meta
-      property="og:description"
-      content="All 24 live experiences — LoveFlix, 3D Museum, Moon Phase, Runaway Proposal, Mic Cake, Scratch Box & Live Guestbook. Free preview, permanent link forever, English & Hindi."
-    />
+    <meta property="og:title" content="WishSite — Interactive Wish Websites They'll Keep Forever" />
+    <meta property="og:description" content="24 luxury interactive experiences with voice notes, background music, passcode locks, open tracking & permanent links from ₹49." />
     <meta property="og:url" content="https://wishsite.in/" />
     <meta property="og:image" content="https://wishsite.in/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="en_IN" />
-    <meta property="og:locale:alternate" content="hi_IN" />
-
-    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="WishSite — 24 Interactive Celebration Websites" />
-    <meta
-      name="twitter:description"
-      content="Better than e-cards: voice notes, background music, passcode locks, open tracking, recipient replies & permanent links from ₹49."
-    />
+    <meta name="twitter:title" content="WishSite — Crafted Interactive Celebrations" />
     <meta name="twitter:image" content="https://wishsite.in/og-image.png" />
 
-    <!-- PWA & Icons -->
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#c8135b" />
+    <meta name="theme-color" content="#0a0612" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" href="/favicon.ico" />
 
-    <link rel="stylesheet" href="/assets/css/base.css" />
-    <link rel="stylesheet" href="/assets/css/home.css" />
-    <style>
-      .logo img { border-radius: 8px; }
-      .header-nav-home { display: none; gap: 22px; margin-right: 12px; }
-      .header-nav-home a { color: var(--ink-700); font-size: 0.9rem; font-weight: 600; }
-      .header-nav-home a:hover { color: var(--brand-600); }
-      @media (min-width: 768px) { .header-nav-home { display: flex; align-items: center; } }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/assets/css/design-system.css" />
+    <link rel="stylesheet" href="/assets/css/home-v3.css" />
 
-      .hero h1 .accent {
-        background: linear-gradient(120deg, #c8135b, #f59e0b);
-        -webkit-background-clip: text; background-clip: text; color: transparent;
-      }
-      .hero-stats {
-        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px; width: 100%; max-width: 680px; margin-top: 12px;
-      }
-      @media (min-width: 640px) { .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-      .h-stat {
-        background: #fff; border: 1px solid var(--border); border-radius: 16px;
-        padding: 12px 10px; box-shadow: var(--shadow-xs);
-      }
-      .h-stat strong { display: block; font-size: 1.35rem; font-weight: 900; color: var(--brand-600); }
-      .h-stat span { font-size: 0.74rem; font-weight: 600; color: var(--ink-500); }
-
-      .demo-highlight { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
-      .demo-chip {
-        display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
-        border-radius: 999px; background: #fff; border: 1px solid var(--border);
-        font-size: 0.8rem; font-weight: 700; color: var(--ink-700); box-shadow: var(--shadow-xs);
-      }
-      .demo-chip:hover { border-color: var(--brand-500); color: var(--brand-600); transform: translateY(-1px); }
-
-      .occasions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      @media (min-width: 640px) { .occasions-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-      @media (min-width: 960px) { .occasions-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-
-      .superpowers-grid {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
-      }
-      .sp-card {
-        background: #fff; border: 1px solid var(--border); border-radius: 18px;
-        padding: 20px; box-shadow: var(--shadow-xs);
-      }
-      .sp-icon { font-size: 1.7rem; margin-bottom: 8px; }
-      .sp-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
-      .sp-card p { font-size: 0.88rem; margin: 0; color: var(--ink-500); line-height: 1.48; }
-
-      .tpl-toolbar { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: -12px auto 26px; }
-      .tpl-search {
-        width: 100%; max-width: 420px; min-height: 46px; padding: 0 18px;
-        border-radius: 999px; border: 1.5px solid var(--border-strong);
-        background: #fff; font-size: 0.94rem;
-      }
-      .tpl-search:focus { border-color: var(--brand-600); box-shadow: 0 0 0 4px var(--brand-100); }
-      .tpl-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-      .tpl-filter-btn {
-        min-height: 38px; padding: 0 15px; border-radius: 999px;
-        border: 1.5px solid var(--border-strong); background: #fff; color: var(--ink-700);
-        font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all 160ms ease;
-      }
-      .tpl-filter-btn.is-active { background: var(--brand-600); border-color: var(--brand-600); color: #fff; }
-
-      .templates-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-      .template-thumb { font-size: 3.15rem; position: relative; }
-      .template-tier-pill {
-        position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 999px;
-        background: rgba(28, 11, 46, 0.82); color: #ffdf9a;
-        font-size: 0.66rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
-      }
-      .template-actions-home { display: flex; gap: 8px; margin-top: 8px; }
-      .template-actions-home .btn { flex: 1; padding-inline: 10px; font-size: 0.82rem; }
-      .tpl-empty { grid-column: 1 / -1; text-align: center; padding: 36px 16px; color: var(--ink-500); font-weight: 600; }
-
-      .compare-wrap {
-        overflow-x: auto; border-radius: 22px; border: 1px solid var(--border);
-        background: #fff; box-shadow: var(--shadow-sm);
-      }
-      .compare-table { width: 100%; border-collapse: collapse; min-width: 560px; text-align: left; }
-      .compare-table th, .compare-table td { padding: 14px 16px; border-bottom: 1px solid var(--ink-100); font-size: 0.9rem; }
-      .compare-table thead th { background: #1c0b2e; color: #fff; font-size: 0.85rem; letter-spacing: 0.03em; }
-      .compare-table thead th.ws-col { background: linear-gradient(135deg, #c8135b, #f59e0b); color: #fff; }
-      .compare-table tbody td.ws-col { background: #fff5fa; font-weight: 800; color: #a50f4b; }
-      .compare-table tbody tr:last-child td { border-bottom: 0; }
-      .promo-callout {
-        display: inline-flex; align-items: center; gap: 8px;
-        margin-top: 16px; padding: 10px 18px; border-radius: 999px;
-        background: #fff8eb; border: 1.5px dashed #f59e0b;
-        color: #92400e; font-size: 0.88rem; font-weight: 700;
-      }
-    </style>
-
-    <!-- JSON-LD: Organization -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -146,363 +45,433 @@
         "name": "WishSite",
         "url": "https://wishsite.in/",
         "logo": "https://wishsite.in/logo.png",
-        "email": "support@wishsite.in",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Rupraj",
-          "url": "https://rupraj.co.in"
-        },
-        "description": "24 interactive celebration websites developed by Rupraj — voice notes, music, passcode locks, permanent links & printable QR."
-      }
-    </script>
-
-    <!-- JSON-LD: WebSite -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "WishSite",
-        "url": "https://wishsite.in/",
-        "inLanguage": ["en", "hi"]
-      }
-    </script>
-
-    <!-- JSON-LD: Aggregate Offer -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "name": "WishSite Interactive Celebration Websites (24 Templates)",
-        "description": "Personalized interactive celebration websites with permanent links, voice notes, music, passcode protection, open tracking, recipient replies, and printable QR codes.",
-        "brand": { "@type": "Brand", "name": "WishSite" },
-        "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "INR",
-          "lowPrice": "49",
-          "highPrice": "199",
-          "offerCount": "24",
-          "availability": "https://schema.org/InStock",
-          "url": "https://wishsite.in/create"
-        }
-      }
-    </script>
-
-    <!-- JSON-LD: FAQPage -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "How does WishSite work?", "acceptedAnswer": { "@type": "Answer", "text": "Pick any of 12 occasions and 24 live interactive templates, add your message (or use the free Smart Wish Generator), record a voice note, upload photos, pick background music & colors, and preview 100% free. Pay once from ₹49 for a permanent link & printable QR code." } },
-          { "@type": "Question", "name": "How long does my WishSite link stay live?", "acceptedAnswer": { "@type": "Answer", "text": "Permanently! Unlike platforms that expire links after 30 days, 90 days, or 1 year, WishSite keeps your link and memories live with no recurring subscription." } },
-          { "@type": "Question", "name": "Can I record a voice note, add music, or lock it with a passcode?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! Every template supports optional 30-second voice notes, 4 built-in background melodies, 6 color mood palettes, optional 4–8 character passcode locks with hints, and scheduled reveal-date countdowns." } },
-          { "@type": "Question", "name": "Will I know when they open my surprise?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! Your private bookmarkable Manage dashboard shows total views, exact first-opened and last-opened timestamps, recipient emoji reactions & replies, and lets you edit wording/photos anytime." } }
-        ]
+        "parentOrganization": { "@type": "Organization", "name": "Rupraj", "url": "https://rupraj.co.in" }
       }
     </script>
   </head>
   <body>
-    <a href="#main" class="skip-link">Skip to content</a>
+    <a class="ws-skip" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href="/" class="logo" aria-label="WishSite — home">
-          <img src="/logo.png" alt="" width="30" height="30" />
-          <span>WishSite</span>
+    <!-- FLOATING LUXURY NAV -->
+    <header class="ws-nav" role="banner">
+      <div class="ws-nav__inner">
+        <a href="/" class="ws-brand" aria-label="WishSite home">
+          <img src="/logo.png" alt="WishSite" width="32" height="32" />
+          <span class="ws-brand-text">WishSite</span>
         </a>
-
-        <nav class="header-nav-home" aria-label="Primary">
+        <nav class="ws-nav__links" aria-label="Primary">
+          <a href="#occasions">Occasions</a>
           <a href="#templates">24 Templates</a>
-          <a href="#compare">Why Us</a>
-          <a href="/pricing" data-i18n="nav.pricing">Pricing</a>
-          <a href="/faq" data-i18n="nav.faq">FAQ</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="/faq">FAQ</a>
         </nav>
-
-        <a href="/create" class="btn btn-primary btn-sm header-cta">
-          <span data-i18n="nav.create">Create</span>
-        </a>
-
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang="en" aria-pressed="true" class="active">EN</button>
-          <button type="button" data-lang="hi" aria-pressed="false">हिं</button>
+        <div class="ws-nav__right">
+          <div class="ws-lang-pill" role="group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true" class="active">EN</button>
+            <button type="button" data-lang="hi" aria-pressed="false">हिं</button>
+          </div>
+          <a href="/create" class="ws-btn ws-btn--gold ws-btn--sm ws-nav-cta">Create →</a>
         </div>
       </div>
     </header>
 
     <main id="main">
-      <!-- HERO -->
-      <section class="hero">
-        <div class="container hero-inner">
-          <span class="hero-badge" data-i18n="home.hero.badge">
-            🔥 24 Live Interactive Wish Experiences • English & Hindi
-          </span>
-          <h1>
-            <span data-i18n="home.hero.titlePrefix">Send a wish they'll</span>
-            <span class="accent" data-i18n="home.hero.titleAccent">never forget.</span>
-          </h1>
-          <p class="hero-subtitle" data-i18n="home.hero.subtitle">
-            LoveFlix, 3D Museum, Celestial Moon Phase, Runaway “No” Proposal, Mic Cake, Wipe-the-Rain Sorry & 18 more — with voice notes, music, passcode locks & permanent links from ₹49.
-          </p>
-          <div class="hero-actions">
-            <a href="/create" class="btn btn-primary btn-lg" data-i18n="home.hero.ctaPrimary">
-              Create your wish site
-            </a>
-            <a href="#templates" class="btn btn-secondary btn-lg">
-              Explore all 24 demos ↓
-            </a>
-          </div>
+      <!-- ==================== 1. CINEMATIC HERO ==================== -->
+      <section class="hv-hero" aria-label="Hero">
+        <canvas class="hv-hero__canvas" id="hero-stardust" aria-hidden="true"></canvas>
+        <div class="ws-container hv-hero__grid">
+          <div>
+            <div class="hv-badges">
+              <span class="hv-pulse-pill"><span class="hv-pulse-dot" aria-hidden="true"></span> <span id="live-counter">1,482 surprises created this week</span></span>
+              <span class="ws-eyebrow ws-eyebrow--dark">✦ 24 Live Experiences • EN + HI</span>
+            </div>
 
-          <div class="demo-highlight" aria-label="Try viral demos">
-            <a class="demo-chip" href="/e/demo-loveflix">📺 LoveFlix</a>
-            <a class="demo-chip" href="/e/demo-runaway-proposal">💍 Runaway “No”</a>
-            <a class="demo-chip" href="/e/demo-celestial-moon">🌙 Moon Phase</a>
-            <a class="demo-chip" href="/e/demo-museum-of-us">🏛️ 3D Museum</a>
-            <a class="demo-chip" href="/e/demo-photo-jigsaw">🖼️ Photo Jigsaw</a>
-            <a class="demo-chip" href="/e/demo-rain-apology">🌧️ Rain Sorry</a>
-            <a class="demo-chip" href="/e/demo-blow-candle">🎂 Mic Cake</a>
-            <a class="demo-chip" href="/e/demo-our-wrapped">📊 Wrapped</a>
-          </div>
+            <h1>Don’t send a text.<br />Send a <em>moment</em> they’ll replay forever.</h1>
+            <p class="hv-hero__sub">
+              Cinema-grade interactive wish websites — LoveFlix series, 3D Memory Museums, astronomical Moon Phases, microphone birthday cakes, rain-wipe apologies &amp; runaway proposals. Free live preview. Permanent link from ₹49.
+            </p>
 
-          <div class="hero-stats">
-            <div class="h-stat"><strong>24</strong><span>Live Templates</span></div>
-            <div class="h-stat"><strong>12</strong><span>Occasions</span></div>
-            <div class="h-stat"><strong>Forever</strong><span>Permanent Links</span></div>
-            <div class="h-stat"><strong>₹49</strong><span>Starting Price</span></div>
-          </div>
+            <!-- LIVE NAME PERSONALIZER -->
+            <div class="hv-personalize" role="search" aria-label="Personalize live preview">
+              <input
+                type="text"
+                id="hero-name-inp"
+                maxlength="28"
+                placeholder="Type their name (e.g. Ananya, Aarav, Maa)…"
+                aria-label="Recipient name for live preview"
+              />
+              <a href="/create" id="hero-start-btn" class="ws-btn ws-btn--gold ws-btn--sm">Build for them →</a>
+            </div>
 
-          <div class="promo-callout">
-            🎁 Use promo code <strong>WISH20</strong> (20% OFF) or <strong>RUPRAJ</strong> (25% OFF) at checkout!
-          </div>
-        </div>
-      </section>
+            <div class="hv-hero-meta">
+              <span class="hv-stamp">₹49 – ₹199 • ONE-TIME</span>
+              <span>✓ Free preview before paying</span>
+              <span>✓ Never expires</span>
+              <span>✓ No app needed</span>
+            </div>
 
-      <!-- 12 OCCASIONS -->
-      <section class="home-section" aria-labelledby="occasions-heading">
-        <div class="container">
-          <header class="section-head">
-            <span class="section-eyebrow" data-i18n="home.occasions.eyebrow">Step 1</span>
-            <h2 id="occasions-heading" class="section-title" data-i18n="home.occasions.title">What are we celebrating?</h2>
-            <p class="section-subtitle">12 occasions covered — birthdays, proposals, apologies, long distance, kids & festivals.</p>
-          </header>
-          <div class="occasions-grid" id="occasionsGrid" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <!-- ALL 24 TEMPLATES -->
-      <section class="home-section" id="templates" aria-labelledby="templates-heading">
-        <div class="container">
-          <header class="section-head">
-            <span class="section-eyebrow">24 Live Experiences</span>
-            <h2 id="templates-heading" class="section-title">The biggest interactive template library</h2>
-            <p class="section-subtitle">Search or filter below. Every single template has a free instant live demo.</p>
-          </header>
-
-          <div class="tpl-toolbar">
-            <input type="search" id="tplSearch" class="tpl-search" placeholder="Search templates (e.g. proposal, moon, sorry, netflix, cake, puzzle)…" aria-label="Search templates" />
-            <div class="tpl-filters" role="group" aria-label="Filter templates by price tier">
-              <button type="button" class="tpl-filter-btn is-active" data-tier="all">All (24)</button>
-              <button type="button" class="tpl-filter-btn" data-tier="basic">Basic · ₹49 (6)</button>
-              <button type="button" class="tpl-filter-btn" data-tier="standard">Standard · ₹99 (8)</button>
-              <button type="button" class="tpl-filter-btn" data-tier="premium">Premium · ₹149–₹199 (10)</button>
+            <div class="hv-actions">
+              <a href="/create" class="ws-btn ws-btn--rose ws-btn--lg">Create a WishSite ✨</a>
+              <a href="#templates" class="ws-btn ws-btn--glass ws-btn--lg">Browse 24 live demos</a>
             </div>
           </div>
 
-          <div class="templates-grid" id="templatesGrid" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <!-- BUILT-IN SUPERPOWERS -->
-      <section class="home-section" aria-labelledby="powers-heading">
-        <div class="container">
-          <header class="section-head">
-            <span class="section-eyebrow">Included Free On Every Site</span>
-            <h2 id="powers-heading" class="section-title">Every feature people love — combined in one place</h2>
-          </header>
-          <div class="superpowers-grid">
-            <div class="sp-card"><div class="sp-icon">✨</div><h3>Smart Wish Generator</h3><p>Writer’s block? Generate heartfelt, romantic, funny, poetic, or short wishes in English & Hindi instantly.</p></div>
-            <div class="sp-card"><div class="sp-icon">🎙️</div><h3>30s Voice Notes</h3><p>Record your real voice directly inside the builder — stored privately and played inside the wish.</p></div>
-            <div class="sp-card"><div class="sp-icon">🎵</div><h3>4 Built-in Melodies</h3><p>Romantic piano, soft music box, dreamy lo-fi, or festive chimes synthesized instantly with zero lag.</p></div>
-            <div class="sp-card"><div class="sp-icon">🎨</div><h3>6 Luxury Color Moods</h3><p>Customize Signature, Royal Rose, Midnight Gold, Velvet Emerald, Sunset Peach, or Lavender Sky.</p></div>
-            <div class="sp-card"><div class="sp-icon">🔒</div><h3>Secret Passcode Lock</h3><p>Protect private wishes with a 4–8 character PIN and optional hint (verified securely server-side).</p></div>
-            <div class="sp-card"><div class="sp-icon">⏳</div><h3>Reveal-Date Countdown</h3><p>Share early — the page automatically locks behind a ticking countdown until midnight of their special day.</p></div>
-            <div class="sp-card"><div class="sp-icon">👀</div><h3>Open Tracking & Replies</h3><p>See total views, exact first & last open times, plus emoji reactions and sweet replies from your recipient.</p></div>
-            <div class="sp-card"><div class="sp-icon">📱</div><h3>Offline QR + Edit Anytime</h3><p>Download crisp print-ready PNG QR codes and edit text, captions, or photos anytime via your private Manage link.</p></div>
+          <!-- LIVE INTERACTIVE iPHONE SHOWCASE -->
+          <div class="hv-phone-stage">
+            <div class="hv-phone-wrap">
+              <div class="hv-phone-glow" aria-hidden="true"></div>
+              <div class="hv-tag" aria-live="polite">
+                <small>CRAFTED FOR</small>
+                <span id="hero-tag-name">Ananya</span>
+              </div>
+              <div class="ws-phone">
+                <div class="ws-phone__notch" aria-hidden="true"></div>
+                <div class="ws-phone__screen">
+                  <div class="hv-screen-inner" id="hero-phone-screen"></div>
+                </div>
+              </div>
+            </div>
+            <div class="hv-phone-tabs" role="tablist" aria-label="Try interactive preview">
+              <button type="button" class="hv-ptab is-active" data-preview="candle">🎂 Cake</button>
+              <button type="button" class="hv-ptab" data-preview="proposal">💍 Runaway No</button>
+              <button type="button" class="hv-ptab" data-preview="letter">💌 Wax Letter</button>
+              <button type="button" class="hv-ptab" data-preview="loveflix">📺 LoveFlix</button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- WHY WISHSITE WINS COMPARISON -->
-      <section class="home-section" id="compare" aria-labelledby="compare-heading">
-        <div class="container">
-          <header class="section-head">
-            <span class="section-eyebrow">Side-by-Side Comparison</span>
-            <h2 id="compare-heading" class="section-title">Why WishSite stands above every competitor</h2>
-            <p class="section-subtitle">Most sites charge ₹149–₹499 for a single expiring link. We pack everything into one platform starting at ₹49.</p>
+      <!-- ==================== 2. MARQUEE ==================== -->
+      <div class="ws-marquee" aria-hidden="true">
+        <div class="ws-marquee__track">
+          <span>LoveFlix Original</span><span class="ws-marquee__dot">✦</span>
+          <span>3D Museum of Us</span><span class="ws-marquee__dot">✦</span>
+          <span>Celestial Moon Phase</span><span class="ws-marquee__dot">✦</span>
+          <span>Runaway “No” Proposal</span><span class="ws-marquee__dot">✦</span>
+          <span>Mic Blow Birthday Cake</span><span class="ws-marquee__dot">✦</span>
+          <span>Wipe the Rain Sorry</span><span class="ws-marquee__dot">✦</span>
+          <span>Digital Flower Bouquet</span><span class="ws-marquee__dot">✦</span>
+          <span>Gold Scratch Mystery Box</span><span class="ws-marquee__dot">✦</span>
+          <span>Live Guestbook Wall</span><span class="ws-marquee__dot">✦</span>
+          <span>Photo Jigsaw Puzzle</span><span class="ws-marquee__dot">✦</span>
+          <span>LoveFlix Original</span><span class="ws-marquee__dot">✦</span>
+          <span>3D Museum of Us</span><span class="ws-marquee__dot">✦</span>
+          <span>Celestial Moon Phase</span><span class="ws-marquee__dot">✦</span>
+          <span>Runaway “No” Proposal</span><span class="ws-marquee__dot">✦</span>
+          <span>Mic Blow Birthday Cake</span><span class="ws-marquee__dot">✦</span>
+          <span>Wipe the Rain Sorry</span><span class="ws-marquee__dot">✦</span>
+          <span>Digital Flower Bouquet</span><span class="ws-marquee__dot">✦</span>
+          <span>Gold Scratch Mystery Box</span><span class="ws-marquee__dot">✦</span>
+          <span>Live Guestbook Wall</span><span class="ws-marquee__dot">✦</span>
+          <span>Photo Jigsaw Puzzle</span><span class="ws-marquee__dot">✦</span>
+        </div>
+      </div>
+
+      <!-- ==================== 3. CRAFT GUARANTEE STRIP ==================== -->
+      <section class="hv-strip" aria-label="Craft guarantees">
+        <div class="ws-container hv-strip__grid">
+          <div class="hv-strip-item"><div class="hv-strip-ico">♾️</div><div><strong>Permanent forever</strong><span>Never expires after 30 or 90 days</span></div></div>
+          <div class="hv-strip-item"><div class="hv-strip-ico">🎙️</div><div><strong>Voice &amp; music scored</strong><span>30s voice notes + 4 melodies</span></div></div>
+          <div class="hv-strip-item"><div class="hv-strip-ico">🔒</div><div><strong>Passcode &amp; countdown</strong><span>PIN lock + midnight reveal timer</span></div></div>
+          <div class="hv-strip-item"><div class="hv-strip-ico">💬</div><div><strong>Opens inside WhatsApp</strong><span>Rich preview card, zero app needed</span></div></div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. OCCASION CLOTHESLINE ==================== -->
+      <section class="hv-sec hv-sec--cream" id="occasions">
+        <div class="ws-container">
+          <header class="hv-head ws-reveal">
+            <span class="ws-eyebrow ws-eyebrow--light">Step 01 · Pick Your Moment</span>
+            <h2>Every feeling gets its own <em>crafted world</em></h2>
+            <p>12 curated occasions — pinned like keepsakes, ready in under 2 minutes.</p>
           </header>
-          <div class="compare-wrap">
-            <table class="compare-table">
+          <div class="hv-occ-row ws-reveal ws-delay-1" id="occasionsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. 24-TEMPLATE VELVET GALLERY ==================== -->
+      <section class="hv-sec hv-sec--dark" id="templates">
+        <div class="ws-container">
+          <header class="hv-head ws-reveal">
+            <span class="ws-eyebrow ws-eyebrow--dark">✦ 24 Live Interactive Editions</span>
+            <h2>Our private <em>collection</em></h2>
+            <p>Every template features real interactive physics, original art direction, Hindi + English support, and a free instant demo.</p>
+          </header>
+
+          <div class="hv-toolbar ws-reveal">
+            <input
+              type="search"
+              id="tplSearch"
+              class="hv-search"
+              placeholder="Search… (moon, netflix, proposal, bouquet, cake, sorry, puzzle)"
+              aria-label="Search templates"
+            />
+            <div class="hv-filters" role="group" aria-label="Filter by tier">
+              <button type="button" class="hv-pill is-active" data-tier="all">All (24)</button>
+              <button type="button" class="hv-pill" data-tier="basic">Basic · ₹49</button>
+              <button type="button" class="hv-pill" data-tier="standard">Standard · ₹99</button>
+              <button type="button" class="hv-pill" data-tier="premium">Premium · ₹149–₹199</button>
+            </div>
+          </div>
+
+          <div class="hv-gallery" id="templatesGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. BENTO SUPERPOWERS ==================== -->
+      <section class="hv-sec hv-sec--cream" id="features">
+        <div class="ws-container">
+          <header class="hv-head ws-reveal">
+            <span class="ws-eyebrow ws-eyebrow--light">Built Into Every Single Wish</span>
+            <h2>Features competitors <em>charge extra</em> for</h2>
+            <p>Every WishSite includes the entire toolkit at zero extra fees.</p>
+          </header>
+          <div class="hv-bento">
+            <article class="hv-bcard hv-bcard--dark hv-bento__wide ws-reveal">
+              <span class="hv-bcard__ico">👀</span>
+              <h3>Know the exact second they smile</h3>
+              <p>Your private bookmarkable Manage dashboard shows live view count, exact first-opened and last-opened timestamps, plus every emoji reaction and heartfelt reply they send back — and lets you edit wording or photos even after sharing.</p>
+            </article>
+            <article class="hv-bcard hv-bcard--rose ws-reveal ws-delay-1">
+              <span class="hv-bcard__ico">✨</span>
+              <h3>Smart Wish Writer</h3>
+              <p>Instant heartfelt, romantic, funny, poetic, or short messages in English &amp; Hindi — zero writer’s block.</p>
+            </article>
+            <article class="hv-bcard ws-reveal">
+              <span class="hv-bcard__ico">🎙️</span>
+              <h3>Real Voice Notes</h3>
+              <p>Record up to 30 seconds directly in the builder — plays cleanly right beneath their surprise.</p>
+            </article>
+            <article class="hv-bcard ws-reveal ws-delay-1">
+              <span class="hv-bcard__ico">🎵</span>
+              <h3>4 Procedural Melodies</h3>
+              <p>Romantic piano, music box, dreamy lo-fi, or festive chimes synthesized instantly with zero loading delay.</p>
+            </article>
+            <article class="hv-bcard ws-reveal ws-delay-2">
+              <span class="hv-bcard__ico">🔒</span>
+              <h3>PIN Lock + Countdown</h3>
+              <p>Protect private notes with a server-hashed passcode or lock them behind a midnight reveal timer.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. WHATSAPP DELIVERY PREVIEW ==================== -->
+      <section class="hv-sec hv-sec--paper">
+        <div class="ws-container hv-wa-grid">
+          <div class="ws-reveal">
+            <span class="ws-eyebrow ws-eyebrow--light">Effortless Delivery</span>
+            <h2 class="ws-serif" style="font-size:clamp(2rem,4.4vw,3rem);margin:14px 0 14px">Looks unforgettable inside <em>WhatsApp</em></h2>
+            <p style="font-size:1.02rem;color:var(--ink-soft);margin-bottom:22px">
+              Every published link automatically renders a personalized preview card with their name and cover photo — plus you get a crisp offline print-ready PNG QR code to slip inside a cake box or bouquet.
+            </p>
+            <a href="/create" class="ws-btn ws-btn--rose">Create yours in 2 minutes →</a>
+          </div>
+          <div class="hv-wa-phone ws-reveal ws-delay-1" aria-label="WhatsApp preview example">
+            <div class="hv-wa-top">
+              <span aria-hidden="true">←</span>
+              <span style="width:32px;height:32px;border-radius:50%;background:#fde68a;color:#3d0f3a;display:grid;place-items:center;font-weight:800">A</span>
+              <span>Ananya 💕</span>
+            </div>
+            <div class="hv-wa-chat">
+              <div class="hv-wa-msg">
+                <div class="hv-wa-og">
+                  <img src="/assets/images/templates/blow-candle.webp" alt="Wish preview" loading="lazy" />
+                  <div>
+                    <strong>Happy Birthday, Ananya! ✨</strong>
+                    <small>wishsite.in/e/ananya26</small>
+                  </div>
+                </div>
+                Open this with sound ON 🎂💝
+              </div>
+              <div class="hv-wa-msg hv-wa-msg--in">OMG 😭😭 I literally blew out the candles on my phone!! Best gift ever!!</div>
+              <div class="hv-wa-msg hv-wa-msg--in">Wait you even put your voice note inside?! I’m crying happy tears ❤️</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. COMPARISON MATRIX ==================== -->
+      <section class="hv-sec hv-sec--cream" id="compare">
+        <div class="ws-container">
+          <header class="hv-head ws-reveal">
+            <span class="ws-eyebrow ws-eyebrow--light">Honest Comparison</span>
+            <h2>Why <em>WishSite</em> leads the category</h2>
+            <p>Why pay ₹199–₹499 for a link that disappears in 90 days?</p>
+          </header>
+          <div class="hv-compare-box ws-reveal">
+            <table class="hv-compare">
               <thead>
                 <tr>
                   <th>Feature</th>
-                  <th class="ws-col">WishSite (wishsite.in)</th>
-                  <th>Typical Digital Gift Sites</th>
+                  <th class="win">WishSite (wishsite.in)</th>
+                  <th>Other Digital Gift Sites</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Live Interactive Templates</td><td class="ws-col">24 unique live templates</td><td>1 to 8 templates</td></tr>
-                <tr><td>Link Validity / Hosting</td><td class="ws-col">Permanent (no expiry)</td><td>30 days, 90 days, or 1 year</td></tr>
-                <tr><td>Starting Price (India)</td><td class="ws-col">₹49 one-time (promo codes too!)</td><td>₹149 – ₹499 (or $4.99–$7.99)</td></tr>
-                <tr><td>Full Bilingual (English + Hindi)</td><td class="ws-col">✓ Complete UI, wishes & demos</td><td>Usually English only</td></tr>
-                <tr><td>Voice Notes + Procedural Music</td><td class="ws-col">✓ Included on every template</td><td>Rare or paid extra</td></tr>
-                <tr><td>Open Tracking + Recipient Replies</td><td class="ws-col">✓ Built into Manage dashboard</td><td>Mostly missing</td></tr>
-                <tr><td>Passcode Lock + Reveal Countdown</td><td class="ws-col">✓ Server-hashed PIN & timer</td><td>Basic or unavailable</td></tr>
-                <tr><td>Smart Wish Generator + Offline QR</td><td class="ws-col">✓ Free, zero external tracking</td><td>Limited / external APIs</td></tr>
+                <tr><td>Live Interactive Templates</td><td class="win">24 unique templates</td><td>1 to 8 templates</td></tr>
+                <tr><td>Link Lifespan</td><td class="win">Permanent forever</td><td>30 days, 90 days, or 1 year</td></tr>
+                <tr><td>Starting Price</td><td class="win">₹49 one-time (+ promo codes)</td><td>₹149 – ₹499 / $4.99–$7.99</td></tr>
+                <tr><td>Full English + Hindi</td><td class="win">✓ Entire UI, demos &amp; wishes</td><td>Mostly English only</td></tr>
+                <tr><td>Voice Note + Built-in Music</td><td class="win">✓ Included free on all 24</td><td>Rare or extra add-on</td></tr>
+                <tr><td>Open Tracking + Replies</td><td class="win">✓ Built into Manage link</td><td>Rarely included</td></tr>
+                <tr><td>PIN Lock + Countdown + Offline QR</td><td class="win">✓ All included free</td><td>Limited / external API</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- PRICING -->
-      <section class="home-section" id="pricing" aria-labelledby="pricing-heading">
-        <div class="container">
-          <header class="section-head">
-            <span class="section-eyebrow" data-i18n="home.pricing.eyebrow">Pricing</span>
-            <h2 id="pricing-heading" class="section-title" data-i18n="home.pricing.title">Simple, one-time pricing</h2>
-            <p class="section-subtitle">No subscriptions. No hidden renewals. Preview free first.</p>
+      <!-- ==================== 9. PRICING ==================== -->
+      <section class="hv-sec hv-sec--paper" id="pricing">
+        <div class="ws-container">
+          <header class="hv-head ws-reveal">
+            <span class="ws-eyebrow ws-eyebrow--light">Simple One-Time Pricing</span>
+            <h2>Pay once. <em>Keep forever.</em></h2>
+            <p>No subscriptions. Spin the gift wheel for up to <strong>25% OFF</strong>!</p>
           </header>
-          <div class="pricing-grid">
-            <article class="price-card">
-              <p class="price-tier">Basic</p>
-              <p class="price-amount"><span class="currency">₹</span>49</p>
-              <p class="price-once">One-time payment</p>
-              <ul class="price-features">
-                <li>6 viral templates (Candle, Proposal, Bouquet, Reasons, Balloons, Fortune)</li>
-                <li>Up to 5 photos + captions</li>
-                <li>Voice note, music, palette & PIN lock</li>
-                <li>Permanent link, QR & Manage dashboard</li>
+          <div class="hv-pricing">
+            <article class="hv-price-card ws-reveal">
+              <span class="ws-eyebrow ws-eyebrow--light" style="align-self:flex-start">Basic</span>
+              <div class="hv-price-amt">₹49</div>
+              <small style="color:var(--ink-muted)">One-time · Permanent link</small>
+              <ul class="hv-price-list">
+                <li>6 viral templates (Candle, Runaway “No”, Bouquet, Reasons, Balloons, Fortune)</li>
+                <li>Up to 5 HD photos + captions</li>
+                <li>Voice note, music, palette &amp; PIN lock</li>
+                <li>Offline PNG QR + Manage link</li>
               </ul>
-              <a href="/create" class="btn btn-secondary">Start Basic (₹49)</a>
+              <a href="/create" class="ws-btn ws-btn--outline ws-btn--full">Start Basic (₹49)</a>
             </article>
 
-            <article class="price-card popular">
-              <span class="price-badge">Most popular</span>
-              <p class="price-tier">Standard</p>
-              <p class="price-amount"><span class="currency">₹</span>99</p>
-              <p class="price-once">One-time payment</p>
-              <ul class="price-features">
-                <li>8 rich experiences (Wax Letter, Rain Sorry, Photo Jigsaw, Contract, Roast, Memory Lane, Jar, Lantern)</li>
-                <li>Up to 10 photos + captions & years</li>
-                <li>Smart Wish Generator + open tracking</li>
-                <li>Permanent link, printable QR & replies</li>
+            <article class="hv-price-card hv-price-card--pop ws-reveal ws-delay-1">
+              <span class="hv-pop-pill">✦ Most Loved</span>
+              <span class="ws-eyebrow ws-eyebrow--dark" style="align-self:flex-start">Standard</span>
+              <div class="hv-price-amt ws-gold-text">₹99</div>
+              <small style="color:rgba(255,240,220,0.68)">One-time · Permanent link</small>
+              <ul class="hv-price-list">
+                <li>8 rich worlds (Wax Letter, Rain Sorry, Photo Jigsaw, Contract, Roast, Memory Lane, Jar, Lantern)</li>
+                <li>Up to 10 HD photos + timeline years</li>
+                <li>Open tracking + recipient replies</li>
+                <li>Smart Wish Generator + QR + Edit anytime</li>
               </ul>
-              <a href="/create" class="btn btn-primary">Start Standard (₹99)</a>
+              <a href="/create" class="ws-btn ws-btn--gold ws-btn--full">Start Standard (₹99)</a>
             </article>
 
-            <article class="price-card">
-              <p class="price-tier">Premium</p>
-              <p class="price-amount"><span class="currency">₹</span>149–₹199</p>
-              <p class="price-once">One-time payment</p>
-              <ul class="price-features">
-                <li>10 flagship templates (LoveFlix, Moon Phase, Wrapped, Neon, 3D Museum, Scratch Box, Trailer, Fireworks, Guestbook, Vault)</li>
-                <li>Up to 12 photos + full customization</li>
-                <li>Guestbook moderation & live replies</li>
-                <li>Permanent hosting + priority support</li>
+            <article class="hv-price-card ws-reveal ws-delay-2">
+              <span class="ws-eyebrow ws-eyebrow--light" style="align-self:flex-start">Premium</span>
+              <div class="hv-price-amt">₹149<span style="font-size:1.3rem;opacity:0.65">–₹199</span></div>
+              <small style="color:var(--ink-muted)">One-time · Permanent link</small>
+              <ul class="hv-price-list">
+                <li>10 flagship worlds (LoveFlix, Moon Phase, Wrapped, Neon, 3D Museum, Scratch Box, Trailer, Fireworks, Guestbook, Vault)</li>
+                <li>Up to 12 HD photos + full customization</li>
+                <li>Guestbook moderation &amp; live replies</li>
+                <li>Permanent Cloudflare edge hosting</li>
               </ul>
-              <a href="/create" class="btn btn-secondary">Start Premium</a>
+              <a href="/create" class="ws-btn ws-btn--rose ws-btn--full">Explore Premium</a>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- FAQ -->
-      <section class="home-section" aria-labelledby="faq-heading">
-        <div class="container">
-          <header class="section-head">
-            <span class="section-eyebrow" data-i18n="home.faq.eyebrow">FAQ</span>
-            <h2 id="faq-heading" class="section-title" data-i18n="home.faq.title">Questions?</h2>
+      <!-- ==================== 10. FAQ ==================== -->
+      <section class="hv-sec hv-sec--cream" id="faq">
+        <div class="ws-container">
+          <header class="hv-head ws-reveal">
+            <span class="ws-eyebrow ws-eyebrow--light">Questions</span>
+            <h2>Everything you <em>want to know</em></h2>
           </header>
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary data-i18n="home.faq.q1">How does it work?</summary>
-              <div class="faq-answer"><p data-i18n="home.faq.a1"></p></div>
-            </details>
-            <details class="faq-item">
-              <summary data-i18n="home.faq.q2">Can I use my own photos?</summary>
-              <div class="faq-answer"><p data-i18n="home.faq.a2"></p></div>
-            </details>
-            <details class="faq-item">
-              <summary data-i18n="home.faq.q3">Does the recipient need an app?</summary>
-              <div class="faq-answer"><p data-i18n="home.faq.a3"></p></div>
-            </details>
-            <details class="faq-item">
-              <summary data-i18n="home.faq.q4">What if I want a different template?</summary>
-              <div class="faq-answer"><p data-i18n="home.faq.a4"></p></div>
-            </details>
+          <div class="hv-faq ws-reveal">
+            <details><summary>How fast can I build a WishSite?</summary><p>About 2 minutes. Pick any occasion &amp; template, type your name (or tap the free Smart Wish Generator), drop in photos, optionally record a 30s voice note, and preview everything free before paying.</p></details>
+            <details><summary>Does my link really stay active forever?</summary><p>Yes! Unlike platforms that expire your surprise after 30 days, 90 days, or a year, WishSite hosts your page permanently with no subscriptions or surprise renewal bills.</p></details>
+            <details><summary>Can I edit my message or photos after publishing?</summary><p>Yes. Right after payment you get a private bookmarkable Manage link where you can edit text, update captions, remove photos, view visit timestamps, read recipient replies, or moderate Guestbook wishes.</p></details>
+            <details><summary>Do they need to download an app?</summary><p>Never. It opens instantaneously inside WhatsApp, Instagram, iOS Safari, and Android Chrome — in English or Hindi.</p></details>
           </div>
         </div>
       </section>
 
-      <!-- FINAL CTA -->
-      <section class="home-section">
-        <div class="container">
-          <div class="cta-banner">
-            <h2>Ready to blow them away?</h2>
-            <p>24 live experiences. Free preview in 2 minutes. One-time payment from ₹49.</p>
-            <a href="/create" class="btn">Create your WishSite →</a>
+      <!-- ==================== 11. FINAL CINEMATIC CTA ==================== -->
+      <section class="hv-sec hv-sec--paper">
+        <div class="ws-container">
+          <div class="hv-cta ws-reveal">
+            <h2>Make their heart <em>stop scrolling.</em></h2>
+            <p>24 live interactive worlds. Free preview in 2 minutes. One-time payment from ₹49 — kept forever.</p>
+            <a href="/create" class="ws-btn ws-btn--gold ws-btn--lg">Create a WishSite now →</a>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <a href="/" class="logo" aria-label="WishSite — home">
-              <img src="/logo.png" alt="" width="30" height="30" />
-              <span>WishSite</span>
+    <!-- LUXURY FOOTER -->
+    <footer class="ws-footer">
+      <div class="ws-container">
+        <div class="ws-footer__grid">
+          <div class="ws-footer__brand">
+            <a href="/" class="ws-brand" style="color:#fff8ee">
+              <img src="/logo.png" alt="WishSite" width="32" height="32" />
+              <span class="ws-brand-text">WishSite</span>
             </a>
-            <p>A new way to celebrate with your important ones. <strong>Developed by <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></strong>.</p>
+            <p>A new way to celebrate with your important ones. Developed with craft in India by <a class="rupraj-link" href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj (rupraj.co.in)</a>.</p>
           </div>
-
-          <div class="footer-col">
-            <h4>Product</h4>
+          <div class="ws-footer__col">
+            <h4>Explore</h4>
             <ul>
-              <li><a href="/create">Create</a></li>
-              <li><a href="#templates">24 Templates</a></li>
+              <li><a href="/create">Create a wish</a></li>
+              <li><a href="#templates">24 Live templates</a></li>
               <li><a href="/pricing">Pricing</a></li>
               <li><a href="/faq">FAQ</a></li>
             </ul>
           </div>
-
-          <div class="footer-col">
+          <div class="ws-footer__col">
             <h4>Company</h4>
             <ul>
-              <li><a href="/about">About</a></li>
-              <li><a href="/contact">Contact Us</a></li>
-              <li><a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj (rupraj.co.in)</a></li>
+              <li><a href="/about">About WishSite</a></li>
+              <li><a href="/contact">Contact support</a></li>
+              <li><a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></li>
               <li><a href="mailto:support@wishsite.in">support@wishsite.in</a></li>
             </ul>
           </div>
-
-          <div class="footer-col">
+          <div class="ws-footer__col">
             <h4>Legal</h4>
             <ul>
               <li><a href="/privacy">Privacy Policy</a></li>
-              <li><a href="/terms">Terms & Conditions</a></li>
+              <li><a href="/terms">Terms &amp; Conditions</a></li>
               <li><a href="/refund">Refund Policy</a></li>
             </ul>
           </div>
         </div>
-
-        <div class="footer-bottom">
+        <div class="ws-footer__bottom">
           <span>© <span id="year">2026</span> WishSite · Developed by <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></span>
           <span>Made with care in India 🇮🇳</span>
         </div>
       </div>
     </footer>
+
+    <!-- FLOATING SPIN & WIN WHEEL -->
+    <div class="hv-spin-fab" id="spin-fab-wrap">
+      <button type="button" class="hv-spin-open" id="spin-fab">🎁 Win up to 25% OFF</button>
+      <button type="button" class="hv-spin-dismiss" id="spin-dismiss" aria-label="Hide promo button">✕</button>
+    </div>
+
+    <div class="hv-modal" id="spin-modal" role="dialog" aria-modal="true" aria-labelledby="spin-title" hidden>
+      <div class="hv-modal__panel">
+        <button type="button" class="hv-modal__close" id="spin-close" aria-label="Close">✕</button>
+        <span class="ws-eyebrow ws-eyebrow--dark">Lucky Gift Wheel</span>
+        <h3 id="spin-title" class="ws-serif" style="font-size:1.75rem;margin:10px 0 4px">Spin for your <em>launch code</em></h3>
+        <p style="font-size:0.86rem;opacity:0.78">Unlock 10%, 15%, 20%, or 25% OFF any WishSite!</p>
+        <div class="hv-wheel-wrap">
+          <div class="hv-wheel-ptr" aria-hidden="true">▼</div>
+          <div class="hv-wheel" id="spin-wheel"><div class="hv-wheel-center">SPIN</div></div>
+        </div>
+        <button type="button" class="ws-btn ws-btn--gold ws-btn--full" id="spin-go">Spin the wheel ✨</button>
+        <div id="spin-result" hidden>
+          <p style="margin-top:12px;font-weight:700;color:#bbf7d0" id="spin-won-txt"></p>
+          <div class="hv-code-box" id="spin-code">RUPRAJ</div>
+          <button type="button" class="ws-btn ws-btn--glass ws-btn--sm" id="spin-copy">Copy code &amp; create →</button>
+        </div>
+      </div>
+    </div>
 
     <script type="module" src="/assets/js/pages/home.js"></script>
   </body>

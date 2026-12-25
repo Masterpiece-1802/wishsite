@@ -1,145 +1,74 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
-    <!-- Step 23 — public/shells/chooser.html — Clean static shell for /create/:occasion -->
+    <!-- WishSite v3 — public/shells/chooser.html — Luxury Art Template Gallery (/create/:occasion) -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Templates — WishSite</title>
-    <meta name="description" content="Pick an interactive wish template. Preview free, English & Hindi, from ₹49 one-time." />
+    <title>Choose a Template — WishSite</title>
+    <meta name="description" content="Pick an interactive wish template. Try any live demo free before you create." />
     <link rel="canonical" href="https://wishsite.in/create" />
-    <meta name="robots" content="index, follow" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="WishSite" />
     <meta property="og:title" content="Templates — WishSite" />
-    <meta property="og:description" content="Pick an interactive wish template. Try any live demo free." />
+    <meta property="og:description" content="Pick an interactive wish template." />
     <meta property="og:url" content="https://wishsite.in/create" />
     <meta property="og:image" content="https://wishsite.in/og-image.png" />
-
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" href="/favicon.ico" />
-
-    <link rel="stylesheet" href="/assets/css/base.css" />
-    <link rel="stylesheet" href="/assets/css/home.css" />
-    <link rel="stylesheet" href="/assets/css/shared.css" />
-    <link rel="stylesheet" href="/assets/css/create.css" />
+    <link rel="stylesheet" href="/assets/css/design-system.css" />
+    <link rel="stylesheet" href="/assets/css/home-v3.css" />
     <style>
-      .chooser-thumb {
-        height: 148px;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 3.1rem;
-        position: relative;
-        margin-bottom: 4px;
-      }
-      .chooser-price {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        background: rgba(28, 11, 46, 0.78);
-        color: #fff;
-        font-size: 0.78rem;
-        font-weight: 800;
-        padding: 4px 10px;
-        border-radius: 999px;
-      }
-      .chooser-tier {
-        position: absolute;
-        top: 10px;
-        left: 10px;
-        background: rgba(255, 255, 255, 0.88);
-        color: #3d0f3a;
-        font-size: 0.68rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        padding: 3px 9px;
-        border-radius: 999px;
-      }
-      .logo img { border-radius: 8px; }
+      body { background: var(--velvet); color: #fff8ee; min-height: 100vh; display: flex; flex-direction: column; }
+      .ch-main { flex: 1; padding: calc(env(safe-area-inset-top, 0px) + 108px) 0 88px; background: radial-gradient(ellipse at 20% 0%, rgba(214,22,99,0.2), transparent 55%), var(--velvet); }
+      .ch-back { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; font-weight: 700; color: var(--gold); margin-bottom: 18px; }
+      .ch-head { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+      .ch-head h1 { font-family: var(--font-serif); font-size: clamp(2.1rem, 5.2vw, 3.4rem); margin: 12px 0 8px; }
+      .ch-head p { color: rgba(255,240,220,0.74); }
+      .ch-divider { margin: 56px 0 26px; padding-top: 32px; border-top: 1px solid rgba(255,224,178,0.14); font-family: var(--font-serif); font-size: 1.55rem; color: #ffe39f; text-align: center; }
     </style>
-
-    <script type="application/ld+json" id="breadcrumb-jsonld">
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wishsite.in/" },
-          { "@type": "ListItem", "position": 2, "name": "Create", "item": "https://wishsite.in/create" }
-        ]
-      }
-    </script>
+    <script type="application/ld+json" id="breadcrumb-jsonld">{}</script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header" role="banner">
-      <div class="container header-inner">
-        <a href="/" class="logo" aria-label="WishSite home">
-          <img src="/logo.png" alt="" width="28" height="28" />
-          <span class="logo-text">WishSite</span>
-        </a>
-        <nav class="header-nav" aria-label="Primary">
-          <a href="/create" class="nav-link" data-i18n="nav.create">Create</a>
-          <a href="/pricing" class="nav-link" data-i18n="nav.pricing">Pricing</a>
-          <a href="/faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
-        </nav>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
+    <header class="ws-nav" role="banner">
+      <div class="ws-nav__inner">
+        <a href="/" class="ws-brand"><img src="/logo.png" alt="" width="32" height="32" /><span class="ws-brand-text">WishSite</span></a>
+        <nav class="ws-nav__links"><a href="/create">Occasions</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a></nav>
+        <div class="ws-nav__right">
+          <div class="ws-lang-pill" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
+          </div>
         </div>
       </div>
     </header>
 
-    <main id="main" class="create-main">
-      <div class="container">
-        <div class="create-step-bar" aria-live="polite">
-          <span class="step-dots" aria-hidden="true">
-            <span class="dot"></span>
-            <span class="dot is-active"></span>
-            <span class="dot"></span>
-          </span>
-          <span class="step-label" id="step-label">Step 2 of 3</span>
-        </div>
-
-        <a href="/create" class="create-back-link">
-          <span aria-hidden="true">←</span>
-          <span data-i18n="common.back">Back</span>
-        </a>
-
-        <div class="create-hero">
+    <main id="main" class="ch-main">
+      <div class="ws-container">
+        <a href="/create" class="ch-back">← All occasions</a>
+        <div class="ch-head">
+          <span class="ws-eyebrow ws-eyebrow--dark" id="step-label">Step 2 of 3 · Pick Your World</span>
           <h1 id="page-title">Templates</h1>
-          <p class="create-subtitle" data-i18n="create.chooseTemplate.subtitle">
-            Each one is a mini experience. Try a demo before you decide.
-          </p>
+          <p data-i18n="create.chooseTemplate.subtitle">Every experience comes with voice notes, music, PIN lock &amp; a permanent link.</p>
         </div>
 
-        <section id="live-templates" class="template-grid-create" aria-label="Templates"></section>
+        <section id="live-templates" class="hv-gallery" aria-label="Recommended templates"></section>
 
-        <section id="other-templates-section" class="coming-soon-section" hidden>
-          <h2 class="coming-soon-heading" id="other-heading">Also available for any occasion</h2>
-          <div id="other-templates" class="template-grid-create"></div>
+        <section id="other-templates-section" hidden>
+          <h2 class="ch-divider" id="other-heading">More worlds you can customize for this occasion</h2>
+          <div id="other-templates" class="hv-gallery"></div>
         </section>
 
-        <div id="invalid-state" class="create-empty-state" hidden>
-          <p data-i18n="errors.notFound">We couldn't find that occasion.</p>
-          <a href="/create" class="btn btn-primary">Choose an occasion</a>
+        <div id="invalid-state" style="text-align:center;padding:60px 20px" hidden>
+          <p style="margin-bottom:18px">We couldn't find that occasion.</p>
+          <a href="/create" class="ws-btn ws-btn--gold">Choose an occasion</a>
         </div>
       </div>
     </main>
 
-    <footer class="site-footer" role="contentinfo">
-      <div class="container footer-inner">
-        <p class="footer-copy">© <span id="footer-year"></span> WishSite · Developed by <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></p>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="/pricing" data-i18n="nav.pricing">Pricing</a>
-          <a href="/faq" data-i18n="nav.faq">FAQ</a>
-          <a href="/contact">Contact</a>
-        </nav>
+    <footer class="ws-footer">
+      <div class="ws-container ws-footer__bottom" style="border-top:0;padding-top:0">
+        <span>© <span id="footer-year">2026</span> WishSite · Developed by <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></span>
+        <span><a href="/contact">Support</a></span>
       </div>
     </footer>
 

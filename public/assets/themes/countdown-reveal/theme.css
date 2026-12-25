@@ -6,8 +6,8 @@
 .cd-root {
   min-height: 100dvh;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(124, 28, 90, 0.35), transparent 55%),
-    linear-gradient(180deg, #070917 0%, #1c103d 60%, #12081f 100%);
+    linear-gradient(180deg, rgba(7, 9, 23, 0.72) 0%, rgba(24, 12, 54, 0.84) 60%, rgba(10, 6, 20, 0.94) 100%),
+    url('/assets/images/templates/countdown-reveal.webp') center/cover fixed;
   color: #fff6e0;
   padding: calc(env(safe-area-inset-top, 0px) + 2.5rem) 1rem 3.5rem;
   text-align: center;

@@ -1,0 +1,100 @@
+/* =====================================================================
+   WishSite v3 — Builder Studio Luxury Theme (overrides builder.css)
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap');
+
+body.builder-body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  background: radial-gradient(ellipse at 15% 0%, rgba(214,22,99,0.09), transparent 50%),
+              radial-gradient(ellipse at 90% 100%, rgba(242,193,102,0.12), transparent 50%),
+              #fdf8f2;
+  color: #1b0e24;
+}
+
+.site-header {
+  background: rgba(255, 252, 248, 0.86) !important;
+  backdrop-filter: blur(18px) !important;
+  border-bottom: 1px solid rgba(27, 14, 36, 0.08) !important;
+}
+
+.logo-text { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.2rem; }
+
+.tpl-banner {
+  background: linear-gradient(135deg, #160a28 0%, #3d0f3e 100%) !important;
+  color: #fff8ee !important;
+  border: 1px solid rgba(242, 193, 102, 0.35) !important;
+  border-radius: 22px !important;
+  padding: 16px 18px !important;
+  box-shadow: 0 18px 40px rgba(22, 10, 40, 0.22) !important;
+}
+.tpl-banner__info strong { color: #fff8ee !important; font-family: 'Fraunces', Georgia, serif; font-size: 1.15rem !important; }
+.tpl-banner__info span { color: rgba(255, 232, 186, 0.78) !important; }
+.tpl-banner__change {
+  color: #1b0f04 !important;
+  background: linear-gradient(135deg, #ffe7a8, #f2c166);
+  padding: 7px 14px; border-radius: 999px; font-size: 0.78rem !important;
+}
+
+.builder-progress { height: 6px !important; background: rgba(27, 14, 36, 0.08) !important; }
+.builder-progress-bar { background: linear-gradient(90deg, #d61663, #f2c166) !important; }
+
+.step-pill {
+  border-radius: 999px !important;
+  padding: 8px 6px !important;
+  font-size: 0.76rem !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(27, 14, 36, 0.08) !important;
+  transition: all 0.2s !important;
+}
+.step-pill.is-active {
+  background: #1b0e24 !important;
+  color: #ffe39f !important;
+  border-color: #1b0e24 !important;
+}
+
+.builder-step {
+  border-radius: 28px !important;
+  padding: clamp(22px, 5vw, 34px) !important;
+  box-shadow: 0 20px 54px rgba(27, 14, 36, 0.08) !important;
+  border: 1px solid rgba(27, 14, 36, 0.07) !important;
+}
+.builder-title {
+  font-family: 'Fraunces', Georgia, serif !important;
+  font-size: clamp(1.65rem, 4.5vw, 2.25rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em;
+}
+.ai-composer {
+  background: linear-gradient(135deg, #1b0e2d 0%, #441046 100%) !important;
+  border: 1px solid rgba(242, 193, 102, 0.35) !important;
+  color: #fff8ee !important;
+  border-radius: 20px !important;
+  padding: 18px !important;
+}
+.ai-composer__title { color: #ffe39f !important; font-size: 0.9rem !important; }
+.ai-composer .chip {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 224, 178, 0.24) !important;
+  color: #fff8ee !important;
+}
+.ai-composer .chip.is-active {
+  background: linear-gradient(135deg, #ffe7a8, #f2c166) !important;
+  color: #1b0f04 !important;
+  border-color: transparent !important;
+}
+.ai-composer #btn-ai-gen {
+  background: linear-gradient(135deg, #ffe7a8, #f2c166) !important;
+  color: #1b0f04 !important;
+  border: 0 !important;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #ff4b8b 0%, #d61663 60%, #8a0c58 100%) !important;
+  box-shadow: 0 12px 28px rgba(214, 22, 99, 0.32) !important;
+}
+.builder-summary {
+  background: linear-gradient(135deg, #fff5fa, #fff8eb) !important;
+  border: 1.5px dashed rgba(214, 22, 99, 0.32) !important;
+  border-radius: 18px !important;
+  padding: 16px 18px !important;
+}

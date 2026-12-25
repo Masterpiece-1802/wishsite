@@ -190,7 +190,13 @@ function wireLangToggle() {
 }
 
 async function hydrateInitialDraft() {
-  const resumeId = new URLSearchParams(window.location.search).get('draft');
+  const qs = new URLSearchParams(window.location.search);
+  const resumeId = qs.get('draft');
+  const preName = qs.get('name');
+  if (!resumeId && preName && !state.name) {
+    state.name = preName.trim().slice(0, 80);
+    document.getElementById('input-name').value = state.name;
+  }
   if (resumeId) {
     try {
       UI.loading(true, I18n.t('common.loading'));
