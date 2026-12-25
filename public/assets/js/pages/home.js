@@ -5,11 +5,11 @@
  * Experiences gallery, casino-grade SVG Spin & Win wheel, and EN/HI bilingual toggle.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=10.0';
-import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=10.0';
-import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=10.0';
-import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=10.0';
-import { EXPERIENCES, getFeaturedNewYearExperiences } from '/assets/js/lib/experiences.js?v=10.0';
+import I18n from '/assets/js/core/i18n.js?v=11.0';
+import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=11.0';
+import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=11.0';
+import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=11.0';
+import { EXPERIENCES, getFeaturedNewYearExperiences } from '/assets/js/lib/experiences.js?v=11.0';
 
 let activeTier = 'all';
 let searchQuery = '';
@@ -32,10 +32,13 @@ function renderHeroPhone() {
   if (!screen) return;
 
   const displayName = heroName.trim() || 'Ananya';
+  const hi = I18n.getLang() === 'hi';
   if (tagName) tagName.textContent = displayName;
+  const tagSmall = document.querySelector('.hv-tag small');
+  if (tagSmall) tagSmall.textContent = hi ? 'ख़ास तौर पर' : 'CRAFTED FOR';
   if (startBtn) {
     startBtn.href = `/create/new-year?name=${encodeURIComponent(displayName)}`;
-    startBtn.textContent = I18n.getLang() === 'hi'
+    startBtn.textContent = hi
       ? `${displayName.slice(0, 12)} के लिए बनाएँ →`
       : `Build for ${displayName.slice(0, 12)} →`;
   }
@@ -50,38 +53,38 @@ function renderHeroPhone() {
 
   if (activePreview === 'ny2027') {
     screen.innerHTML = `
-      <span class="hv-mini-eyebrow">🎆 10-Chapter NY 2027 Story</span>
-      <div class="hv-mini-name">Happy New Year 2027, ${esc(displayName)}!</div>
-      <span class="hv-mini-script" style="color:#ffe39f">Fireworks • 2026 Wrapped • Lanterns</span>
-      <a href="/e/demo-countdown-reveal" class="hv-mini-btn">Preview 2027 Story ↗</a>
+      <span class="hv-mini-eyebrow">${hi ? '🎆 10-अध्यायों की नया साल कहानी' : '🎆 10-Chapter NY 2027 Story'}</span>
+      <div class="hv-mini-name">${hi ? `नया साल 2027 मुबारक, ${esc(displayName)}!` : `Happy New Year 2027, ${esc(displayName)}!`}</div>
+      <span class="hv-mini-script" style="color:#ffe39f">${hi ? 'आतिशबाज़ी • 2026 रैप्ड • लालटेन' : 'Fireworks • 2026 Wrapped • Lanterns'}</span>
+      <a href="/e/demo-countdown-reveal" class="hv-mini-btn">${hi ? '2027 डेमो देखें ↗' : 'Preview 2027 Story ↗'}</a>
     `;
   } else if (activePreview === 'candle') {
     screen.innerHTML = `
-      <span class="hv-mini-eyebrow">9-Chapter Birthday Story</span>
+      <span class="hv-mini-eyebrow">${hi ? '9-अध्यायों की जन्मदिन कहानी' : '9-Chapter Birthday Story'}</span>
       <div class="hv-mini-name">${esc(displayName)}</div>
       <div class="hv-mini-candles" aria-label="Tap candles to blow out">
         <button type="button" class="hv-mini-candle" aria-label="Candle 1"></button>
         <button type="button" class="hv-mini-candle" aria-label="Candle 2"></button>
         <button type="button" class="hv-mini-candle" aria-label="Candle 3"></button>
       </div>
-      <span class="hv-mini-script" id="hp-status">tap a flame!</span>
-      <a href="/e/demo-blow-candle" class="hv-mini-btn">Open full demo ↗</a>
+      <span class="hv-mini-script" id="hp-status">${hi ? 'लौ पर टैप करें!' : 'tap a flame!'}</span>
+      <a href="/e/demo-blow-candle" class="hv-mini-btn">${hi ? 'पूरा डेमो खोलें ↗' : 'Open full demo ↗'}</a>
     `;
     screen.querySelectorAll('.hv-mini-candle').forEach((c) => c.addEventListener('click', () => {
       c.classList.add('is-out');
       const left = screen.querySelectorAll('.hv-mini-candle:not(.is-out)').length;
       const st = screen.querySelector('#hp-status');
-      if (st) st.textContent = left === 0 ? 'Wish unlocked! 🎉' : `${left} left to blow!`;
+      if (st) st.textContent = left === 0 ? (hi ? 'दुआ पूरी हुई! 🎉' : 'Wish unlocked! 🎉') : (hi ? `${left} मोमबत्ती बाकी!` : `${left} left to blow!`);
     }));
   } else if (activePreview === 'proposal') {
     screen.innerHTML = `
-      <span class="hv-mini-eyebrow">6-Chapter Proposal Story</span>
-      <div class="hv-mini-name" style="font-size:1.4rem">Will you be mine forever?</div>
+      <span class="hv-mini-eyebrow">${hi ? '6-अध्यायों की प्रपोज़ल कहानी' : '6-Chapter Proposal Story'}</span>
+      <div class="hv-mini-name" style="font-size:1.4rem">${hi ? 'क्या हमेशा मेरे साथ रहोगी?' : 'Will you be mine forever?'}</div>
       <div style="display:flex;gap:8px;align-items:center;margin:10px 0">
-        <a href="/e/demo-runaway-proposal" class="hv-mini-btn">Yes! ❤️</a>
-        <button type="button" class="hv-mini-no" id="hp-no">No</button>
+        <a href="/e/demo-runaway-proposal" class="hv-mini-btn">${hi ? 'हाँ! ❤️' : 'Yes! ❤️'}</a>
+        <button type="button" class="hv-mini-no" id="hp-no">${hi ? 'नहीं' : 'No'}</button>
       </div>
-      <span class="hv-mini-script" id="hp-no-note">try tapping “No” 😉</span>
+      <span class="hv-mini-script" id="hp-no-note">${hi ? '“नहीं” दबाकर देखो 😉' : 'try tapping “No” 😉'}</span>
     `;
     const noBtn = screen.querySelector('#hp-no');
     let hops = 0;
@@ -91,14 +94,14 @@ function renderHeroPhone() {
       const dy = (Math.random() - 0.5) * 60;
       noBtn.style.transform = `translate(${dx}px, ${dy}px) scale(${Math.max(0.6, 1 - hops * 0.1)})`;
       const note = screen.querySelector('#hp-no-note');
-      if (note) note.textContent = hops > 2 ? 'just tap Yes already! 😂' : 'nice try! 😉';
+      if (note) note.textContent = hops > 2 ? (hi ? 'अब हाँ दबा दो! 😂' : 'just tap Yes already! 😂') : (hi ? 'अरे बच गया! 😉' : 'nice try! 😉');
     });
   } else {
     screen.innerHTML = `
-      <span style="color:#e50914;font-weight:900;letter-spacing:0.14em;font-size:0.75rem;margin-bottom:4px">LOVEFLIX • 7 CHAPTERS</span>
-      <div class="hv-mini-name" style="text-transform:uppercase">${esc(displayName)}: The Series</div>
-      <span class="hv-mini-eyebrow" style="color:#4ade80">99% Match • Season 1</span>
-      <a href="/e/demo-loveflix" class="hv-mini-btn" style="margin-top:10px">▶ Play Premiere</a>
+      <span style="color:#e50914;font-weight:900;letter-spacing:0.14em;font-size:0.75rem;margin-bottom:4px">${hi ? 'LOVEFLIX • 7 अध्याय' : 'LOVEFLIX • 7 CHAPTERS'}</span>
+      <div class="hv-mini-name" style="text-transform:uppercase">${esc(displayName)}: ${hi ? 'हमारी सीरीज़' : 'The Series'}</div>
+      <span class="hv-mini-eyebrow" style="color:#4ade80">${hi ? '99% मैच • सीज़न 1' : '99% Match • Season 1'}</span>
+      <a href="/e/demo-loveflix" class="hv-mini-btn" style="margin-top:10px">${hi ? '▶ सीरीज़ चलाएँ' : '▶ Play Premiere'}</a>
     `;
   }
 }
@@ -137,10 +140,10 @@ function expCardHtml(exp, lang) {
   return `
     <article class="hv-card ws-tilt">
       <div class="hv-card__media">
-        <img src="${esc(exp.cover)}" alt="${title}" loading="lazy" decoding="async" />
+        <img src="${esc(exp.cover)}" alt="${title}" width="800" height="600" loading="lazy" decoding="async" />
         <div class="hv-card__badges">
           <span class="hv-badge-hot">${esc(exp.badge || 'CURATED')}</span>
-          <span class="hv-badge-tier">${exp.chapterCount} Chapters</span>
+          <span class="hv-badge-tier">${exp.chapterCount} ${lang === 'hi' ? 'अध्याय' : 'Chapters'}</span>
         </div>
       </div>
       <div class="hv-card__body">
@@ -277,6 +280,68 @@ function applyHomeLang() {
   setAll('.hv-strip-item strong', hi
     ? ['हमेशा के लिए स्थायी', 'आवाज़ व 16 स्टूडियो धुनें', 'पासकोड व काउंटडाउन', 'WhatsApp में शानदार कार्ड']
     : ['Permanent forever', 'Voice & music scored', 'Passcode & countdown', 'Opens inside WhatsApp']);
+  setAll('.hv-strip-item span', hi
+    ? ['30 या 90 दिन बाद बंद नहीं होता', '30s वॉइस नोट + 16 धुनें + कस्टम MP3', 'PIN लॉक व मिडनाइट टाइमर', 'रिच प्रीव्यू कार्ड, ऐप नहीं चाहिए']
+    : ['Never expires after 30 or 90 days', '30s voice notes + 16 studio tracks + custom MP3', 'PIN lock + midnight reveal timer', 'Rich preview card, zero app needed']);
+  setAll('.hv-ny-unit small', hi ? ['दिन', 'घंटे', 'मिनट', 'सेकंड'] : ['Days', 'Hours', 'Mins', 'Secs']);
+  setText('.hv-ny-head .ws-eyebrow', hi ? '🎆 सीज़न स्पेशल · NY2027 कोड पर 20% छूट' : '🎆 Limited Season Spotlight · Code NY2027 for 20% OFF');
+  setText('#occasions .ws-eyebrow', hi ? 'चरण 01 · अपना अवसर चुनें' : 'Step 01 · Pick Your Occasion');
+  setText('#occasions .hv-head p', hi ? 'चुनें कि आप किसका जश्न मना रहे हैं और उसी रिश्ते के लिए बनी 4 से 10 अध्यायों की कहानी पाएँ।' : 'Choose who you’re celebrating and unlock curated 4-to-10-chapter journeys crafted for that exact bond.');
+  setText('#experiences .ws-eyebrow', hi ? '✦ अवसर के अनुसार मल्टी-चैप्टर कहानियाँ' : '✦ Purpose-Built Multi-Chapter Journeys');
+  setText('#experiences .hv-head p', hi ? 'हर कहानी में 4 से 10 इंटरैक्टिव अध्याय व ख़ास संगीत होता है (₹49 से ₹199)।' : 'Every experience sequences 4 to 10 interactive chapters with personalized music. More chapters = richer gift (₹49 to ₹199 max).');
+  setAll('#features .hv-bcard h3', hi
+    ? ['जानें वे किस पल मुस्कुराए', 'स्मार्ट विश राइटर', 'असली वॉइस नोट्स', '16 स्टूडियो धुनें + अपलोड', 'PIN लॉक व काउंटडाउन']
+    : ['Know the exact second they smile', 'Smart Wish Writer', 'Real Voice Notes', '16 Studio Soundtracks + Upload', 'PIN Lock + Countdown']);
+  setAll('#features .hv-bcard p', hi
+    ? [
+        'निजी मैनेज लिंक पर देखें कुल व्यूज़, किस अध्याय पर कितना समय बिताया, पहली/आख़िरी बार कब खुला और उनके प्यारे जवाब — बाद में एडिट भी करें।',
+        'हिंदी और English में तुरंत भावुक, रोमांटिक, मज़ेदार या शायर संदेश लिखें।',
+        'बिल्डर से सीधे 30 सेकंड की अपनी आवाज़ रिकॉर्ड करें — कहानी के नीचे चलती है।',
+        'नया साल, जन्मदिन, पियानो, सितार, शहनाई, ढोल, बाँसुरी व अपनी MP3 अपलोड करें।',
+        'निजी बातों को पासकोड से लॉक करें या मिडनाइट काउंटडाउन के पीछे छिपाएँ।',
+      ]
+    : [
+        'Your private bookmarkable Manage dashboard shows live view count, exact first-opened and last-opened timestamps, plus every emoji reaction and heartfelt reply they send back — and lets you edit wording or photos even after sharing.',
+        'Instant heartfelt, romantic, funny, poetic, or short messages in English & Hindi — zero writer’s block.',
+        'Record up to 30 seconds directly in the builder — plays cleanly right beneath their surprise.',
+        'New Year shimmer, birthday sparkle, romantic piano, apology rain, best-friend lo-fi & festive glow — auto-matched per occasion.',
+        'Protect private notes with a server-hashed passcode or lock them behind a midnight reveal timer.',
+      ]);
+  setText('#features .ws-eyebrow', hi ? 'हर विश में मुफ़्त शामिल' : 'Built Into Every Single Wish');
+  setText('#features .hv-head p', hi ? 'हर WishSite में सभी फ़ीचर बिना किसी एक्स्ट्रा चार्ज के शामिल हैं।' : 'Every WishSite includes the entire toolkit at zero extra fees.');
+  setText('.hv-wa-grid .ws-eyebrow', hi ? 'बेहद आसान शेयरिंग' : 'Effortless Delivery');
+  setText('.hv-wa-grid p', hi ? 'हर लिंक WhatsApp में उनके नाम और कवर फ़ोटो के साथ शानदार प्रीव्यू बनाता है — साथ ही प्रिंट-रेडी PNG QR कोड भी।' : 'Every published link automatically renders a personalized preview card with their name and cover photo — plus you get a crisp offline print-ready PNG QR code to slip inside a cake box or bouquet.');
+  setText('.hv-wa-grid a.ws-btn', hi ? '2 मिनट में अपना बनाएँ →' : 'Create yours in 2 minutes →');
+  setText('#compare .ws-eyebrow', hi ? 'ईमानदार तुलना' : 'Honest Comparison');
+  setText('#compare .hv-head p', hi ? '90 दिन में बंद होने वाले लिंक के लिए ₹199–₹499 क्यों दें?' : 'Why pay ₹199–₹499 for a link that disappears in 90 days?');
+  setAll('#compare tbody tr td:first-child', hi
+    ? ['कहानी का अनुभव', 'डायनामिक टैब लोगो व फ़ेविकॉन', 'लाइव इंटरैक्टिव अध्याय', 'लिंक की वैधता', 'शुरुआती कीमत', 'हिंदी + English भाषा', 'वॉइस नोट व संगीत', 'ओपन व ड्वेल-टाइम एनालिटिक्स', 'PIN लॉक + काउंटडाउन + QR']
+    : ['Storyline Experience', 'Dynamic Tab Logo & Favicon', 'Live Interactive Chapters', 'Link Lifespan', 'Starting Price', 'Full English + Hindi', 'Voice Note + Built-in Music', 'Open & Dwell-Time Analytics', 'PIN Lock + Countdown + Offline QR']);
+  setAll('#compare tbody tr td:nth-child(2)', hi
+    ? ['4–10 अध्यायों का इंटरैक्टिव सफ़र', '✓ हर अध्याय पर बदलता आइकॉन', '34 अध्याय · 29 कहानियाँ', 'हमेशा के लिए स्थायी', '₹49 एक बार (+ प्रोमो कोड)', '✓ पूरा UI, डेमो व विशेज़', '✓ सभी 34 अध्यायों में मुफ़्त', '✓ मैनेज लिंक में शामिल', '✓ सब मुफ़्त शामिल']
+    : ['4–10 Chapter interactive journey', '✓ Changes per chapter & theme', '34 chapters · 29 stories', 'Permanent forever', '₹49 one-time (+ promo codes)', '✓ Entire UI, demos & wishes', '✓ Free on all 34 chapters', '✓ Built into Manage link', '✓ All included free']);
+  setAll('#compare tbody tr td:nth-child(3)', hi
+    ? ['सिर्फ़ एक साधारण पेज', 'स्थिर पुराना आइकॉन', '1 से 10 टेम्पलेट', '30 दिन, 90 दिन या 1 साल', '₹149 – ₹499 / $4.99–$7.99', 'सिर्फ़ English', 'बहुत कम या एक्स्ट्रा चार्ज', 'शायद ही उपलब्ध', 'सीमित / बाहरी API']
+    : ['Single one-off page', 'Generic static icon', '1 to 10 templates', '30 days, 90 days, or 1 year', '₹149 – ₹499 / $4.99–$7.99', 'Mostly English only', 'Rare or extra add-on', 'Rarely included', 'Limited / external API']);
+  setText('#pricing .ws-eyebrow', hi ? 'अध्याय के अनुसार एक बार कीमत' : 'Chapter-Based One-Time Pricing');
+  setHtml('#pricing .hv-head p', hi ? 'कोई सब्सक्रिप्शन नहीं, कोई एक्सपायरी नहीं। <strong>NY2027</strong> कोड से <strong>20% छूट</strong> पाएँ — या नीचे स्पिन व्हील घुमाएँ!' : 'No subscriptions, no expiry. Use <strong>NY2027</strong> for <strong>20% OFF</strong> — or spin the gift wheel for a surprise bonus!');
+  setAll('#pricing .hv-price-card .ws-eyebrow', hi ? ['मिनी · 1–4 अध्याय', 'सिग्नेचर · 5–6 अध्याय', 'डिलक्स · 7–8 अध्याय', 'ग्रैंड · 9–10 अध्याय'] : ['Mini · 1–4 Ch', 'Signature · 5–6 Ch', 'Deluxe · 7–8 Ch', 'Grand · 9–10 Ch']);
+  setText('.hv-pop-pill', hi ? '✦ सबसे ख़ास' : '✦ Best Value');
+  setAll('#pricing .hv-price-card a.ws-btn', hi ? ['मिनी शुरू करें (₹49)', 'सिग्नेचर शुरू करें (₹99)', 'डिलक्स शुरू करें (₹149)', 'ग्रैंड देखें (₹199)'] : ['Start Mini (₹49)', 'Start Signature (₹99)', 'Start Deluxe (₹149)', 'Browse Grand (₹199)']);
+  setText('#faq .ws-eyebrow', hi ? 'सवाल-जवाब' : 'Questions');
+  setAll('#faq details p', hi
+    ? [
+        'लगभग 2 मिनट। अवसर व कहानी चुनें, नाम लिखें (या स्मार्ट विश राइटर दबाएँ), फ़ोटो व वॉइस नोट जोड़ें और भुगतान से पहले मुफ़्त प्रीव्यू देखें।',
+        'जी हाँ! 30 या 90 दिन में बंद होने वाली साइट्स के उलट WishSite आपका लिंक बिना किसी रिन्यूअल बिल के हमेशा लाइव रखता है।',
+        'जी हाँ। पेमेंट के तुरंत बाद एक निजी मैनेज लिंक मिलता है जहाँ आप संदेश, कैप्शन, फ़ोटो, ओपन टाइम और अध्याय ड्वेल-टाइम देख व बदल सकते हैं।',
+        'बिल्कुल नहीं। यह WhatsApp, Instagram, Safari और Chrome में हिंदी व English में तुरंत खुलता है।',
+      ]
+    : [
+        'About 2 minutes. Pick any occasion & template, type your name (or tap the free Smart Wish Generator), drop in photos, optionally record a 30s voice note, and preview everything free before paying.',
+        'Yes! Unlike platforms that expire your surprise after 30 days, 90 days, or a year, WishSite hosts your page permanently with no subscriptions or surprise renewal bills.',
+        'Yes. Right after payment you get a private bookmarkable Manage link where you can edit text, update captions, remove photos, view visit timestamps, read recipient replies, or moderate Guestbook wishes.',
+        'Never. It opens instantaneously inside WhatsApp, Instagram, iOS Safari, and Android Chrome — in English or Hindi.',
+      ]);
   setAll('.hv-pill', hi
     ? ['सभी कहानियाँ', '🎆 नया साल 2027', '1–4 अध्याय · ₹49', '5–6 अध्याय · ₹99', '7–8 अध्याय · ₹149', '9–10 अध्याय · ₹199']
     : ['All Stories', '🎆 NY 2027', '1–4 Ch · ₹49', '5–6 Ch · ₹99', '7–8 Ch · ₹149', '9–10 Ch · ₹199']);

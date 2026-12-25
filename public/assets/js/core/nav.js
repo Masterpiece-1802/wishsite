@@ -4,8 +4,8 @@
  * luxury footer across EVERY WishSite page (except live /e/ and /preview/ wishes).
  */
 
-import I18n from '/assets/js/core/i18n.js?v=10.0';
-import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=10.0';
+import I18n from '/assets/js/core/i18n.js?v=11.0';
+import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=11.0';
 
 const LINKS = [
   { href: '/', label: { en: 'Home', hi: 'होम' }, exact: true },
@@ -53,7 +53,7 @@ function renderNav() {
   host.innerHTML = `
     <div class="ws-nav__inner">
       <a href="/" class="ws-brand" aria-label="WishSite home">
-        <img src="/assets/images/wishsite-mark.svg?v=10.0" alt="WishSite" width="34" height="34" />
+        <img src="/assets/images/wishsite-mark.svg?v=11.0" alt="WishSite" width="34" height="34" />
         <span class="ws-brand-text">WishSite</span>
       </a>
       <nav class="ws-nav__links" aria-label="Primary navigation">
@@ -163,7 +163,7 @@ function renderFooter() {
       <div class="ws-footer__grid">
         <div class="ws-footer__brand">
           <a href="/" class="ws-brand" aria-label="WishSite home">
-            <img src="/assets/images/wishsite-mark.svg?v=10.0" alt="WishSite" width="36" height="36" />
+            <img src="/assets/images/wishsite-mark.svg?v=11.0" alt="WishSite" width="36" height="36" />
             <span class="ws-brand-text">WishSite</span>
           </a>
           <p>${hi

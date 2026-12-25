@@ -4,7 +4,7 @@
    Developed by Rupraj (rupraj.co.in)
    ===================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+/* Fonts are loaded via parallel <link> in HTML to eliminate render-blocking CSS @import waterfall */
 
 :root {
   /* Core Luxury Palette */

@@ -4,13 +4,13 @@
  * Color Palettes, Background Music selector, Passcode lock, per-photo captions & all 34 templates.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=10.0';
-import * as UI from '/assets/js/core/ui.js?v=10.0';
-import * as Storage from '/assets/js/core/storage.js?v=10.0';
-import { generateWish } from '/assets/js/core/wish-ai.js?v=10.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=10.0';
-import { compressImage, validateFile } from '/assets/js/photo/compress.js?v=10.0';
-import { cropImage } from '/assets/js/photo/crop.js?v=10.0';
+import I18n from '/assets/js/core/i18n.js?v=11.0';
+import * as UI from '/assets/js/core/ui.js?v=11.0';
+import * as Storage from '/assets/js/core/storage.js?v=11.0';
+import { generateWish } from '/assets/js/core/wish-ai.js?v=11.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=11.0';
+import { compressImage, validateFile } from '/assets/js/photo/compress.js?v=11.0';
+import { cropImage } from '/assets/js/photo/crop.js?v=11.0';
 import {
   TEMPLATES,
   RELATIONSHIPS,
@@ -22,15 +22,15 @@ import {
   getPriceByChapterCount,
   getRecommendedMusicForOccasion,
   formatPrice,
-} from '/assets/js/lib/registry.js?v=10.0';
-import { getExperienceById } from '/assets/js/lib/experiences.js?v=10.0';
+} from '/assets/js/lib/registry.js?v=11.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=11.0';
 import {
   MAX_STORY_CHAPTERS,
   getDefaultStoryline,
   getRandomCuratedStory,
   sanitizeStoryChapters,
-} from '/assets/js/lib/storylines.js?v=10.0';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=10.0';
+} from '/assets/js/lib/storylines.js?v=11.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=11.0';
 
 const LOCAL_KEY_PREFIX = 'builder:v2:';
 
@@ -269,6 +269,40 @@ function renderLabels() {
     pinStatus.hidden = !state.hasPasscode;
     pinClear.hidden = !state.hasPasscode;
     pinStatus.textContent = hi ? '🔒 पासकोड अभी सेट है। बदलने के लिए नया लिखें या हटाएँ दबाएँ।' : '🔒 A passcode is currently set. Enter a new one to change, or click Remove lock.';
+  }
+  // Translate Builder Step 4 remaining hints, options & buttons
+  const storyHint = document.getElementById('story-hint');
+  if (storyHint) {
+    storyHint.innerHTML = hi
+      ? '<strong>4 से 10 इंटरैक्टिव अध्याय</strong> चुनें। ज़्यादा अध्याय = बड़ी कहानी (4 Ch ₹49 · 5–6 Ch ₹99 · 7–8 Ch ₹149 · 9–10 Ch ₹199)।'
+      : 'Sequence <strong>4 to 10 interactive chapters</strong>. More chapters = richer journey &amp; tier (4 Ch ₹49 · 5–6 Ch ₹99 · 7–8 Ch ₹149 · 9–10 Ch ₹199).';
+  }
+  const singleLbl = document.querySelector('.story-toggle span');
+  if (singleLbl) singleLbl.textContent = hi ? 'सिर्फ़ सिंगल-पेज मोड (अतिरिक्त अध्याय हटाएँ)' : 'Single-page mode only (skip extra chapters)';
+  const checkVanity = document.getElementById('btn-check-vanity');
+  if (checkVanity) checkVanity.textContent = hi ? 'जाँचें' : 'Check';
+  const vanityStatus = document.getElementById('vanity-status');
+  if (vanityStatus && /Leave blank|खाली/.test(vanityStatus.textContent)) {
+    vanityStatus.textContent = hi ? 'खाली छोड़ें या अपना यादगार लिंक मुफ़्त चुनें।' : 'Leave blank for an instant short link, or claim a memorable name free.';
+  }
+  const musicBtn = document.getElementById('btn-music-preview');
+  if (musicBtn && !Ambient.isAmbientPlaying()) musicBtn.textContent = hi ? '▶ सुनें' : '▶ Preview';
+  const ritOpts = {
+    'wax-seal': hi ? '💌 मोनोग्राम वैक्स सील (दबाकर रखें)' : '💌 Monogram Wax Seal (Press & hold)',
+    'ribbon-box': hi ? '🎁 रिबन गिफ़्ट बॉक्स (टैप कर खोलें)' : '🎁 Ribbon-Pull Gift Box (Tap to untie)',
+    'pull-ribbon': hi ? '🎀 सिल्क रिबन अनरैप (स्वाइप या टैप)' : '🎀 Silk Ribbon Unwrap (Swipe or tap)',
+    'tear-ticket': hi ? '🎟️ एंट्री टिकट फाड़ें (स्वाइप करें)' : '🎟️ Tear-Strip Entry Ticket (Swipe to tear)',
+    'keypad-lock': hi ? '🔐 सीक्रेट कीपैड लॉक (कोड डालें)' : '🔐 Secret Keypad Date Lock (Enter code)',
+    mailbox: hi ? '📬 मेलबॉक्स लिफ़ाफ़ा (चिट्ठी निकालें)' : '📬 Mailbox Envelope (Slide letter out)',
+    'knock-door': hi ? '🚪 दरवाज़े पर 3 बार दस्तक दें' : '🚪 Knock-3-Times Door (Tap 3 times)',
+    'cinema-curtain': hi ? '🎭 लाल मखमली सिनेमा पर्दा' : '🎭 Red Velvet Cinema Curtain Rise',
+  };
+  document.querySelectorAll('#input-ritual option').forEach((opt) => {
+    if (ritOpts[opt.value]) opt.textContent = ritOpts[opt.value];
+  });
+  const voiceStatus = document.getElementById('voice-status');
+  if (voiceStatus && /Tap record|रिकॉर्ड दबाएँ/.test(voiceStatus.textContent)) {
+    voiceStatus.textContent = hi ? 'फ़ोन या लैपटॉप माइक से सीधे बोलने के लिए रिकॉर्ड दबाएँ।' : 'Tap record to speak directly from your phone or laptop mic.';
   }
 }
 

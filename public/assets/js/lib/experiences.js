@@ -4,7 +4,7 @@
  * Replaces raw single-template names with emotionally packaged journeys!
  */
 
-import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=10.0';
+import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=11.0';
 
 const RAW_EXPERIENCES = [
   // === 🎆 FEATURED: NEW YEAR 2027 ===
@@ -31,7 +31,7 @@ const RAW_EXPERIENCES = [
     badge: 'TRENDING 2027',
     occasions: ['new-year', 'friendship', 'anniversary'],
     primaryTemplate: 'our-wrapped',
-    cover: '/assets/images/templates/loveflix.webp',
+    cover: '/assets/images/templates/our-wrapped.webp',
     musicMood: 'friendship-upbeat',
     palette: 'lavender-sky',
     title: { en: 'Our 2026 Wrapped — Year in Review', hi: 'हमारा 2026 रैप्ड — यादों का सफ़र' },
@@ -98,7 +98,7 @@ const RAW_EXPERIENCES = [
     badge: 'HILARIOUS',
     occasions: ['birthday', 'friendship', 'siblings'],
     primaryTemplate: 'roast',
-    cover: '/assets/images/templates/mystery-box.webp',
+    cover: '/assets/images/templates/roast.webp',
     musicMood: 'friendship-upbeat',
     palette: 'sunset-peach',
     title: { en: 'The Roast, Contract & Cake Edition', hi: 'रोस्ट, कॉन्ट्रैक्ट और केक जश्न' },
@@ -198,7 +198,7 @@ const RAW_EXPERIENCES = [
     badge: 'GRAND APOLOGY',
     occasions: ['sorry'],
     primaryTemplate: 'rain-apology',
-    cover: '/assets/images/templates/rain-apology.webp',
+    cover: '/assets/images/templates/reasons-why.webp',
     musicMood: 'apology-rain',
     palette: 'royal-rose',
     title: { en: 'The Ultimate Peace Offering (9 Chapters)', hi: 'मनाने का सबसे प्यारा तरीक़ा (9 अध्याय)' },
@@ -216,7 +216,7 @@ const RAW_EXPERIENCES = [
     badge: 'BEST FRIEND',
     occasions: ['friendship', 'siblings'],
     primaryTemplate: 'friendship-contract',
-    cover: '/assets/images/templates/memory-lane.webp',
+    cover: '/assets/images/templates/friendship-contract.webp',
     musicMood: 'friendship-upbeat',
     palette: 'emerald-dream',
     title: { en: 'Best Friend Chaos, Roast & Contract', hi: 'पक्की दोस्ती: रोस्ट और कॉन्ट्रैक्ट' },
@@ -232,7 +232,7 @@ const RAW_EXPERIENCES = [
     badge: 'FAREWELL',
     occasions: ['farewell', 'graduation', 'teachers-day'],
     primaryTemplate: 'memory-lane',
-    cover: '/assets/images/templates/memory-lane.webp',
+    cover: '/assets/images/templates/cinematic-trailer.webp',
     musicMood: 'farewell-warm',
     palette: 'sunset-peach',
     title: { en: 'Farewell & Thank You — Team Keepsake', hi: 'विदाई व शुक्रिया — यादों की किताब' },
@@ -248,7 +248,7 @@ const RAW_EXPERIENCES = [
     badge: 'CELEBRATE',
     occasions: ['graduation', 'thank-you', 'teachers-day'],
     primaryTemplate: 'our-wrapped',
-    cover: '/assets/images/templates/balloon-release.webp',
+    cover: '/assets/images/templates/guestbook.webp',
     musicMood: 'birthday-sparkle',
     palette: 'midnight-gold',
     title: { en: 'So Proud of You — Milestone Story', hi: 'आप पर गर्व है — कामयाबी की कहानी' },
@@ -298,7 +298,7 @@ const RAW_EXPERIENCES = [
     badge: 'FESTIVE',
     occasions: ['festivals', 'wedding'],
     primaryTemplate: 'balloon-release',
-    cover: '/assets/images/templates/countdown-reveal.webp',
+    cover: '/assets/images/templates/festival-lights.webp',
     musicMood: 'festive-glow',
     palette: 'midnight-gold',
     title: { en: 'Festival of Lights & Blessings', hi: 'रोशनी और खुशियों का त्योहार' },
@@ -314,7 +314,7 @@ const RAW_EXPERIENCES = [
     badge: '₹49 QUICK',
     occasions: ['just-because', 'get-well', 'miss-you', 'milestones'],
     primaryTemplate: 'jar-of-firsts',
-    cover: '/assets/images/templates/digital-bouquet.webp',
+    cover: '/assets/images/templates/jar-of-firsts.webp',
     musicMood: 'candlelight-guitar',
     palette: 'emerald-dream',
     title: { en: 'Little Reminder I Love You', hi: 'प्यार भरा छोटा-सा सरप्राइज़' },

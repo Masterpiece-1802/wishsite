@@ -1073,3 +1073,8 @@
 .hv-ptab.is-active { background: linear-gradient(135deg, #ffe7a8, #f2c166) !important; color: #1b0f04 !important; border-color: transparent !important; }
 .hv-price-card--pop.ws-reveal { opacity: 1 !important; transform: translateY(14px); }
 .hv-price-card--pop.ws-reveal.is-in { transform: translateY(0); }
+/* Zero-visual-change rendering optimization for below-the-fold sections */
+#features, #compare, #pricing, #faq, .ws-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
+}

@@ -3,10 +3,10 @@
  * Renders all 20 searchable occasions with live chapter counts & prices.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=10.0';
-import * as UI from '/assets/js/core/ui.js?v=10.0';
-import { OCCASIONS } from '/assets/js/lib/registry.js?v=10.0';
-import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=10.0';
+import I18n from '/assets/js/core/i18n.js?v=11.0';
+import * as UI from '/assets/js/core/ui.js?v=11.0';
+import { OCCASIONS } from '/assets/js/lib/registry.js?v=11.0';
+import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=11.0';
 
 let searchTerm = '';
 
@@ -83,7 +83,12 @@ function renderOccasions() {
     const exps = getExperiencesForOccasion(occ.id);
     const minCh = Math.min(...exps.map((e) => e.chapterCount));
     const maxCh = Math.max(...exps.map((e) => e.chapterCount));
-    const chLabel = minCh === maxCh ? `${minCh} Chapters` : `${minCh}–${maxCh} Chapters`;
+    const chLabel = lang === 'hi'
+      ? (minCh === maxCh ? `${minCh} अध्याय` : `${minCh}–${maxCh} अध्याय`)
+      : (minCh === maxCh ? `${minCh} Chapters` : `${minCh}–${maxCh} Chapters`);
+    const storyWord = lang === 'hi'
+      ? (exps.length === 1 ? 'कहानी' : 'कहानियाँ')
+      : (exps.length === 1 ? 'story' : 'stories');
 
     const card = document.createElement('a');
     card.className = `occasion-card-create${occ.featured ? ' is-ny' : ''}`;
@@ -92,7 +97,7 @@ function renderOccasions() {
     card.innerHTML = `
       <span class="occasion-emoji" aria-hidden="true">${occ.emoji}</span>
       <span class="occasion-label">${label}</span>
-      <span class="occasion-meta">${exps.length} stor${exps.length === 1 ? 'y' : 'ies'} · ${chLabel}</span>
+      <span class="occasion-meta">${exps.length} ${storyWord} · ${chLabel}</span>
     `;
     grid.appendChild(card);
   });

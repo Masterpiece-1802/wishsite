@@ -4,9 +4,9 @@
  * of /create/:occasion, with an expandable 34-scene custom-build section below.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=10.0';
-import * as UI from '/assets/js/core/ui.js?v=10.0';
-import { initCardTilt } from '/assets/js/core/motion.js?v=10.0';
+import I18n from '/assets/js/core/i18n.js?v=11.0';
+import * as UI from '/assets/js/core/ui.js?v=11.0';
+import { initCardTilt } from '/assets/js/core/motion.js?v=11.0';
 import {
   TEMPLATES,
   MUSIC_MOODS,
@@ -14,9 +14,9 @@ import {
   getTemplateById,
   getRecommendedMusicForOccasion,
   formatPrice,
-} from '/assets/js/lib/registry.js?v=10.0';
-import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=10.0';
-import { renderCardMedia } from '/assets/js/lib/card-previews.js?v=10.0';
+} from '/assets/js/lib/registry.js?v=11.0';
+import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=11.0';
+import { renderCardMedia } from '/assets/js/lib/card-previews.js?v=11.0';
 
 const esc = (v) =>
   String(v == null ? '' : v)
@@ -54,10 +54,10 @@ function experienceCardHtml(exp, occasionId, lang) {
   return `
     <article class="hv-card ws-tilt">
       <div class="hv-card__media">
-        <img src="${esc(exp.cover)}" alt="${title}" loading="lazy" decoding="async" />
+        <img src="${esc(exp.cover)}" alt="${title}" width="800" height="600" loading="lazy" decoding="async" />
         <div class="hv-card__badges">
           <span class="hv-badge-hot">${esc(exp.badge || 'CURATED')}</span>
-          <span class="hv-badge-tier">${exp.chapterCount} Chapters</span>
+          <span class="hv-badge-tier">${exp.chapterCount} ${lang === 'hi' ? 'अध्याय' : 'Chapters'}</span>
         </div>
       </div>
       <div class="hv-card__body">
@@ -88,13 +88,13 @@ function sceneCardHtml(tpl, occasionId, lang) {
         ${renderCardMedia(tpl, name)}
         <div class="hv-card__badges">
           <span class="hv-badge-hot">${esc(tpl.badge || 'SCENE')}</span>
-          <span class="hv-badge-tier">Custom</span>
+          <span class="hv-badge-tier">${lang === 'hi' ? 'कस्टम' : 'Custom'}</span>
         </div>
       </div>
       <div class="hv-card__body">
         <div class="hv-card__head">
           <h3 class="hv-card__title">${name}</h3>
-          <span class="hv-card__price">from ₹49</span>
+          <span class="hv-card__price">${lang === 'hi' ? '₹49 से' : 'from ₹49'}</span>
         </div>
         <p class="hv-card__desc">${desc}</p>
         <div class="hv-card__btns">

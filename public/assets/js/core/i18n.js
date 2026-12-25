@@ -88,7 +88,7 @@ function detectLang() {
  * @param {string} lang
  * @returns {Promise<object>}
  */
-const LOCALE_CACHE_PREFIX = 'wishsite-locale-v10:';
+const LOCALE_CACHE_PREFIX = 'wishsite-locale-v11:';
 
 async function fetchDict(lang) {
   if (dictCache.has(lang)) return dictCache.get(lang);
@@ -104,7 +104,7 @@ async function fetchDict(lang) {
     }
   } catch (_) {}
 
-  const res = await fetch(`${LOCALES_BASE}/${lang}.json?v=10.0`, {
+  const res = await fetch(`${LOCALES_BASE}/${lang}.json?v=11.0`, {
     headers: { Accept: 'application/json' },
   });
 
