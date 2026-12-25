@@ -5,21 +5,23 @@
 
 /* ---------- 1. DESIGN TOKENS ---------- */
 :root {
-  /* Brand palette */
-  --brand-50:  #fff5f5;
-  --brand-100: #ffe0e0;
-  --brand-200: #ffc7c7;
-  --brand-400: #ff8585;
-  --brand-500: #ff6b6b;   /* coral — used for icons, accents */
-  --brand-600: #e54545;   /* buttons — passes AA on white */
-  --brand-700: #c73a3a;   /* button hover */
-  --brand-800: #a12f2f;
+  /* Brand palette — harmonized with WishSite logo (magenta-rose, plum, marigold gold) */
+  --brand-50:  #fff2f7;
+  --brand-100: #ffdde9;
+  --brand-200: #ffbbd4;
+  --brand-400: #f14c8c;
+  --brand-500: #e11d6b;   /* primary vibrant magenta-rose */
+  --brand-600: #c8135b;   /* buttons — strong AA contrast on white */
+  --brand-700: #a50f4b;   /* hover */
+  --brand-800: #7f0d3b;
+  --plum-900:  #1c0b2e;
+  --plum-700:  #5b1163;
 
-  /* Celebration accent (marigold) */
-  --accent-100: #fff3e0;
-  --accent-400: #ffb74d;
-  --accent-500: #ffa726;
-  --accent-700: #e68a00;
+  /* Celebration accent (marigold / champagne gold) */
+  --accent-100: #fff4db;
+  --accent-400: #ffca63;
+  --accent-500: #f59e0b;
+  --accent-700: #b45309;
 
   /* Semantic */
   --success: #16a34a;
@@ -487,7 +489,7 @@ strong { font-weight: 600; }
 .gap-4 { gap: var(--sp-4); } .gap-6 { gap: var(--sp-6); }
 .gap-8 { gap: var(--sp-8); }
 
-.hidden { display: none !important; }
+.hidden, [hidden] { display: none !important; }
 
 /* ---------- 12. PRINT ---------- */
 @media print {

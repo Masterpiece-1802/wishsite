@@ -1,55 +1,93 @@
 /**
- * Step 21 — functions/api/pay/verify.js
- * POST /api/pay/verify
- * Verifies Razorpay signature and publishes the site.
+ * Step 23 — functions/api/pay/verify.js
+ * POST /api/pay/verify — Verifies Razorpay HMAC signature (constant-time) and publishes idempotently.
  */
+
+import {
+  jsonResponse,
+  getPublicBaseUrl,
+  isRazorpayConfigured,
+  hmacSha256Hex,
+  timingSafeEqualHex,
+  publishDraft,
+} from '../../../lib/server.js';
 
 export async function onRequestPost(context) {
   const { request, env } = context;
 
   try {
-    const { razorpay_order_id, razorpay_payment_id, razorpay_signature, draftId } = await request.json();
-    
-    const secret = env.RAZORPAY_KEY_SECRET || 'YOUR_SECRET';
-    
-    // 1. Verify Signature
-    const text = `${razorpay_order_id}|${razorpay_payment_id}`;
-    const encoder = new TextEncoder();
-    const key = await crypto.subtle.importKey(
-      'raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
-    );
-    const signatureBuffer = await crypto.subtle.sign('HMAC', key, encoder.encode(text));
-    const expectedSignature = Array.from(new Uint8Array(signatureBuffer))
-      .map(b => b.toString(16).padStart(2, '0')).join('');
+    const body = await request.json();
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature, draftId } = body || {};
 
-    if (expectedSignature !== razorpay_signature) {
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !draftId) {
+      return jsonResponse({ error: 'Missing payment fields' }, 400);
+    }
+
+    if (!isRazorpayConfigured(env)) {
+      return jsonResponse({ error: 'Payment gateway not configured' }, 503);
+    }
+
+    const secret = String(env.RAZORPAY_KEY_SECRET).trim();
+    const expected = await hmacSha256Hex(secret, `${razorpay_order_id}|${razorpay_payment_id}`);
+
+    if (!timingSafeEqualHex(expected, String(razorpay_signature))) {
       return jsonResponse({ error: 'Invalid payment signature' }, 400);
     }
 
-    // 2. Fetch Draft & Publish
-    const draft = await env.DB.prepare('SELECT * FROM drafts WHERE id = ?1').bind(draftId).first();
-    if (!draft) return jsonResponse({ error: 'Draft not found' }, 404);
+    const baseUrl = getPublicBaseUrl(request, env);
 
-    const slug = crypto.randomUUID().split('-')[0];
-    const now = new Date().toISOString();
-    const siteId = crypto.randomUUID();
+    // Check if this order was already verified/published (prevents duplicates on double-click or webhook race)
+    try {
+      const paymentRow = await env.DB.prepare(
+        'SELECT order_id, draft_id, status, site_slug FROM payments WHERE order_id = ?1'
+      )
+        .bind(razorpay_order_id)
+        .first();
 
-    await env.DB.prepare(
-      'INSERT INTO sites (id, slug, occasion, template, payload, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)'
-    ).bind(siteId, slug, draft.occasion, draft.template, draft.payload, now).run();
+      if (paymentRow) {
+        if (paymentRow.draft_id && paymentRow.draft_id !== draftId) {
+          return jsonResponse({ error: 'Order does not match this draft' }, 400);
+        }
+        if (paymentRow.status === 'paid' && paymentRow.site_slug) {
+          let manageToken = '';
+          try {
+            const existingSite = await env.DB.prepare(
+              'SELECT manage_token FROM sites WHERE slug = ?1'
+            )
+              .bind(paymentRow.site_slug)
+              .first();
+            manageToken = (existingSite && existingSite.manage_token) || '';
+          } catch (_) {
+            /* legacy schema */
+          }
+          const slug = paymentRow.site_slug;
+          const url = `${baseUrl}/e/${slug}`;
+          const manageUrl = manageToken ? `${baseUrl}/manage/${manageToken}` : '';
+          const thanksUrl = manageToken
+            ? `${baseUrl}/thanks?slug=${encodeURIComponent(slug)}&token=${encodeURIComponent(manageToken)}`
+            : `${baseUrl}/thanks?slug=${encodeURIComponent(slug)}`;
+          return jsonResponse({ success: true, slug, url, manageToken, manageUrl, thanksUrl });
+        }
+      }
+    } catch (_) {
+      /* payments table optional until migration 003 runs */
+    }
 
-    // Optionally mark draft as paid/deleted here
+    const draft = await env.DB.prepare('SELECT * FROM drafts WHERE id = ?1')
+      .bind(draftId)
+      .first();
+    if (!draft) {
+      return jsonResponse({ error: 'Draft not found' }, 404);
+    }
 
-    return jsonResponse({ success: true, slug, url: `/e/${slug}` });
+    const result = await publishDraft(env, draft, baseUrl, {
+      orderId: razorpay_order_id,
+      paymentId: razorpay_payment_id,
+    });
+
+    return jsonResponse(result);
   } catch (err) {
     console.error('Verify error:', err);
-    return jsonResponse({ error: 'Verification failed' }, 500);
+    return jsonResponse({ error: 'Payment verification failed' }, 500);
   }
-}
-
-function jsonResponse(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'Content-Type': 'application/json' },
-  });
 }

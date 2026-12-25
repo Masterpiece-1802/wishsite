@@ -9,7 +9,9 @@
     <title>Not Found — WishSite</title>
     <meta name="robots" content="noindex, nofollow" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/shared.css" />
   </head>
@@ -48,7 +50,7 @@
       import I18n from "/assets/js/core/i18n.js";
       document.getElementById("site-header").innerHTML = `
       <div class="container header-inner">
-        <a href="/" class="logo"><span class="logo-mark">✨</span><span class="logo-text">WishSite</span></a>
+        <a href="/" class="logo"><img src="/logo.png" alt="" width="28" height="28" style="border-radius:8px" /><span class="logo-text">WishSite</span></a>
       </div>`;
       document.getElementById("site-footer").innerHTML = `
       <div class="container footer-inner">

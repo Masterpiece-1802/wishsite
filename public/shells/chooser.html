@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <!-- Step 23 — public/shells/chooser.html — Clean static shell for /create/:occasion -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Templates — WishSite</title>
+    <meta name="description" content="Pick an interactive wish template. Preview free, English & Hindi, from ₹49 one-time." />
+    <link rel="canonical" href="https://wishsite.in/create" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WishSite" />
+    <meta property="og:title" content="Templates — WishSite" />
+    <meta property="og:description" content="Pick an interactive wish template. Try any live demo free." />
+    <meta property="og:url" content="https://wishsite.in/create" />
+    <meta property="og:image" content="https://wishsite.in/og-image.png" />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/home.css" />
+    <link rel="stylesheet" href="/assets/css/shared.css" />
+    <link rel="stylesheet" href="/assets/css/create.css" />
+    <style>
+      .chooser-thumb {
+        height: 148px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.1rem;
+        position: relative;
+        margin-bottom: 4px;
+      }
+      .chooser-price {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(28, 11, 46, 0.78);
+        color: #fff;
+        font-size: 0.78rem;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+      .chooser-tier {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: rgba(255, 255, 255, 0.88);
+        color: #3d0f3a;
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 3px 9px;
+        border-radius: 999px;
+      }
+      .logo img { border-radius: 8px; }
+    </style>
+
+    <script type="application/ld+json" id="breadcrumb-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wishsite.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Create", "item": "https://wishsite.in/create" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a href="/" class="logo" aria-label="WishSite home">
+          <img src="/logo.png" alt="" width="28" height="28" />
+          <span class="logo-text">WishSite</span>
+        </a>
+        <nav class="header-nav" aria-label="Primary">
+          <a href="/create" class="nav-link" data-i18n="nav.create">Create</a>
+          <a href="/pricing" class="nav-link" data-i18n="nav.pricing">Pricing</a>
+          <a href="/faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="create-main">
+      <div class="container">
+        <div class="create-step-bar" aria-live="polite">
+          <span class="step-dots" aria-hidden="true">
+            <span class="dot"></span>
+            <span class="dot is-active"></span>
+            <span class="dot"></span>
+          </span>
+          <span class="step-label" id="step-label">Step 2 of 3</span>
+        </div>
+
+        <a href="/create" class="create-back-link">
+          <span aria-hidden="true">←</span>
+          <span data-i18n="common.back">Back</span>
+        </a>
+
+        <div class="create-hero">
+          <h1 id="page-title">Templates</h1>
+          <p class="create-subtitle" data-i18n="create.chooseTemplate.subtitle">
+            Each one is a mini experience. Try a demo before you decide.
+          </p>
+        </div>
+
+        <section id="live-templates" class="template-grid-create" aria-label="Templates"></section>
+
+        <section id="other-templates-section" class="coming-soon-section" hidden>
+          <h2 class="coming-soon-heading" id="other-heading">Also available for any occasion</h2>
+          <div id="other-templates" class="template-grid-create"></div>
+        </section>
+
+        <div id="invalid-state" class="create-empty-state" hidden>
+          <p data-i18n="errors.notFound">We couldn't find that occasion.</p>
+          <a href="/create" class="btn btn-primary">Choose an occasion</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <p class="footer-copy">© <span id="footer-year"></span> WishSite · Operated by Rupiah</p>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="/pricing" data-i18n="nav.pricing">Pricing</a>
+          <a href="/faq" data-i18n="nav.faq">FAQ</a>
+          <a href="/contact">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="/assets/js/pages/template.js"></script>
+  </body>
+</html>

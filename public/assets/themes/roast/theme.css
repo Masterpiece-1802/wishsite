@@ -1,0 +1,101 @@
+/**
+ * Step 23 — public/assets/themes/roast/theme.css
+ * The Roast — crisp editorial dossier card with red stamps & warm heartfelt reveal.
+ */
+
+.rs-root {
+  min-height: 100dvh;
+  background: linear-gradient(180deg, #fff5eb 0%, #ffe6eb 100%);
+  color: #1f1224;
+  padding: calc(env(safe-area-inset-top, 0px) + 2.5rem) 1rem 3.5rem;
+}
+
+.rs-dossier {
+  position: relative;
+  max-width: 34rem;
+  margin: 0 auto;
+  background: #fffefb;
+  border: 2px solid #2b1332;
+  border-radius: 18px;
+  padding: clamp(1.3rem, 5vw, 2rem);
+  box-shadow: 8px 8px 0 #2b1332;
+  text-align: left;
+}
+
+.rs-stamp {
+  display: inline-block;
+  border: 2px solid #dc2626;
+  color: #dc2626;
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  border-radius: 6px;
+  transform: rotate(-3deg);
+  margin-bottom: 0.85rem;
+}
+
+.rs-eyebrow { margin: 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: #7c3f68; font-weight: 700; }
+.rs-title { margin: 0.25rem 0 1.25rem; font-size: clamp(1.7rem, 7vw, 2.35rem); font-weight: 900; line-height: 1.1; }
+
+.rs-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.rs-stat {
+  background: #fff5eb;
+  border: 1px solid #2b1332;
+  border-radius: 10px;
+  padding: 0.65rem 0.45rem;
+  text-align: center;
+}
+.rs-stat span { display: block; font-size: 0.68rem; text-transform: uppercase; opacity: 0.72; }
+.rs-stat strong { font-size: 1.05rem; font-weight: 900; color: #c8135b; }
+
+.rs-hint { font-size: 0.88rem; color: #5c5c6b; margin: 0 0 0.75rem; font-weight: 600; }
+.rs-items { display: grid; gap: 0.65rem; margin-bottom: 1.4rem; }
+.rs-item {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-radius: 12px;
+  border: 1.5px dashed #dc2626;
+  background: #fef2f2;
+  color: #991b1b;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.rs-item.is-open {
+  border-style: solid;
+  border-color: #2b1332;
+  background: #fffbeb;
+  color: #1f1224;
+  font-weight: 600;
+}
+
+.rs-btn {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 999px;
+  border: 0;
+  background: #2b1332;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.rs-twist { max-width: 34rem; margin: 2.25rem auto 0; text-align: center; }
+.rs-twist__title { font-size: 1.55rem; color: #c8135b; margin: 0 0 1rem; }
+.rs-heart {
+  background: #fff;
+  border-radius: 22px;
+  padding: clamp(1.3rem, 5vw, 2rem);
+  text-align: left;
+  box-shadow: 0 16px 38px rgba(91, 17, 99, 0.12);
+}
+.rs-message { margin: 0; white-space: pre-line; font-size: 1.06rem; line-height: 1.75; }
+.rs-from { margin: 1.2rem 0 0; text-align: right; color: #c8135b; font-weight: 700; }

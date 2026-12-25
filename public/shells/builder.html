@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <!-- Step 23 — public/shells/builder.html — Clean static shell for /create/:occasion/:template -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Build Your Wish — WishSite</title>
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/shared.css" />
+    <link rel="stylesheet" href="/assets/css/builder.css" />
+  </head>
+  <body class="builder-body">
+    <a class="skip-link" href="#main">Skip to builder</a>
+
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a href="/create" class="create-back-link" id="builder-back" style="margin:0;padding-left:0">
+          <span aria-hidden="true">←</span>
+          <span data-i18n="common.back">Back</span>
+        </a>
+        <a href="/" class="logo" aria-label="WishSite home">
+          <img src="/logo.png" alt="" width="28" height="28" class="logo-img" />
+          <span class="logo-text">WishSite</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="builder-main">
+      <div class="container builder-container">
+        <!-- Selected Template Summary Pill -->
+        <div class="tpl-banner" id="tpl-banner">
+          <span class="tpl-banner__emoji" id="tpl-emoji" aria-hidden="true">✨</span>
+          <div class="tpl-banner__info">
+            <strong id="tpl-name">Loading template…</strong>
+            <span id="tpl-meta">Interactive wish site</span>
+          </div>
+          <a href="/create" id="tpl-change" class="tpl-banner__change">Change</a>
+        </div>
+
+        <!-- Step Indicators -->
+        <div class="builder-progress-wrap" aria-live="polite">
+          <div class="builder-progress">
+            <div class="builder-progress-bar" id="progress-bar"></div>
+          </div>
+          <div class="builder-step-labels" id="step-labels">
+            <button type="button" class="step-pill is-active" data-jump="1">1. Details</button>
+            <button type="button" class="step-pill" data-jump="2">2. Message</button>
+            <button type="button" class="step-pill" data-jump="3">3. Photos</button>
+            <button type="button" class="step-pill" data-jump="4">4. Extras</button>
+          </div>
+        </div>
+
+        <form id="builder-form" novalidate>
+          <!-- STEP 1: Details -->
+          <section class="builder-step is-active" id="step-1">
+            <h1 class="builder-title" data-i18n="create.builder.title">Fill in your details</h1>
+
+            <div class="form-group">
+              <label class="form-label" for="input-name" data-i18n="create.builder.nameLabel">Their name *</label>
+              <input
+                type="text"
+                id="input-name"
+                class="form-input"
+                maxlength="80"
+                placeholder="e.g. Mummy, Rahul, Priya"
+                data-i18n-attr="placeholder:create.builder.namePlaceholder"
+                autocomplete="off"
+                required
+              />
+              <div class="suggestion-chips" id="name-suggestions">
+                <button type="button" class="chip" data-val="Priya">Priya</button>
+                <button type="button" class="chip" data-val="Aarav">Aarav</button>
+                <button type="button" class="chip" data-val="Mummy">Mummy</button>
+                <button type="button" class="chip" data-val="Papa">Papa</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-sender" id="label-sender">Your name (optional)</label>
+              <input
+                type="text"
+                id="input-sender"
+                class="form-input"
+                maxlength="80"
+                placeholder="e.g. From Ananya"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-title" id="label-title">Custom headline (optional)</label>
+              <input
+                type="text"
+                id="input-title"
+                class="form-input"
+                maxlength="120"
+                placeholder="e.g. Happy 25th Birthday, Aarav!"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-relationship" data-i18n="create.builder.relationshipLabel">Who is this for?</label>
+              <select id="input-relationship" class="form-select"></select>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full mt-4" data-next="2" data-i18n="common.next">
+              Next →
+            </button>
+          </section>
+
+          <!-- STEP 2: Message -->
+          <section class="builder-step" id="step-2">
+            <h1 class="builder-title" data-i18n="create.builder.messageLabel">Your message</h1>
+
+            <div class="form-group">
+              <textarea
+                id="input-message"
+                class="form-textarea"
+                rows="7"
+                maxlength="3500"
+                placeholder="Write from the heart..."
+                data-i18n-attr="placeholder:create.builder.messagePlaceholder"
+                required
+              ></textarea>
+              <p class="form-hint" id="char-count" style="text-align:right">0 / 3500</p>
+            </div>
+
+            <div class="suggestions-block">
+              <p class="form-hint" data-i18n="create.builder.messageSuggestionsLabel">Need inspiration? Tap a suggestion.</p>
+              <div class="suggestion-chips" id="message-suggestions"></div>
+            </div>
+
+            <div class="builder-nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev="1" data-i18n="common.back">Back</button>
+              <button type="button" class="btn btn-primary" data-next="3" data-i18n="common.next">Next →</button>
+            </div>
+          </section>
+
+          <!-- STEP 3: Photos -->
+          <section class="builder-step" id="step-3">
+            <h1 class="builder-title" data-i18n="create.builder.photosLabel">Add photos</h1>
+            <p class="form-hint" id="photos-hint" style="margin-bottom:var(--sp-4)">
+              Photos are compressed automatically in your browser. Add captions below each photo!
+            </p>
+
+            <div class="photo-grid" id="photo-grid">
+              <label class="photo-upload-btn" id="photo-upload-label" tabindex="0">
+                <input type="file" id="photo-input" accept="image/*" multiple hidden />
+                <span class="upload-icon" aria-hidden="true">+</span>
+                <span data-i18n="create.builder.addPhoto">Add photo</span>
+              </label>
+            </div>
+            <p class="form-hint" id="photo-count" style="margin-top:var(--sp-2)">0 of 5 photos</p>
+
+            <!-- Per-photo captions list -->
+            <div class="captions-list" id="captions-list" hidden></div>
+
+            <div class="builder-nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev="2" data-i18n="common.back">Back</button>
+              <button type="button" class="btn btn-primary" data-next="4" data-i18n="common.next">Next →</button>
+            </div>
+          </section>
+
+          <!-- STEP 4: Template Extras & Reveal Date -->
+          <section class="builder-step" id="step-4">
+            <h1 class="builder-title" id="extras-title">Final touches</h1>
+
+            <!-- Template-specific dynamic fields injected by builder.js -->
+            <div id="custom-fields-container"></div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-reveal" data-i18n="create.builder.revealDateLabel">Reveal on a specific date (optional)</label>
+              <input type="date" id="input-reveal" class="form-input" />
+              <p class="form-hint" data-i18n="create.builder.revealDateHint">
+                Hide the wish behind a countdown until a special day.
+              </p>
+            </div>
+
+            <div class="builder-summary" id="builder-summary"></div>
+
+            <div class="builder-nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev="3" data-i18n="common.back">Back</button>
+              <button type="submit" class="btn btn-primary" id="btn-preview" data-i18n="create.builder.previewButton">
+                Preview my wish ✨
+              </button>
+            </div>
+          </section>
+        </form>
+      </div>
+    </main>
+
+    <div class="autosave-indicator" id="autosave-indicator" role="status" aria-live="polite">
+      <span class="dot"></span>
+      <span id="autosave-text">Draft saved</span>
+    </div>
+
+    <script type="module" src="/assets/js/pages/builder.js"></script>
+  </body>
+</html>

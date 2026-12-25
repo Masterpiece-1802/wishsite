@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <!-- Step 23 — public/privacy.html — Privacy Policy (Razorpay ready) -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Privacy Policy — WishSite</title>
+    <meta name="description" content="How WishSite (Rupiah) handles photos, wish messages, payments, and privacy." />
+    <link rel="canonical" href="https://wishsite.in/privacy" />
+    <meta property="og:title" content="Privacy Policy — WishSite" />
+    <meta property="og:url" content="https://wishsite.in/privacy" />
+    <meta property="og:image" content="https://wishsite.in/og-image.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/shared.css" />
+  </head>
+  <body style="display:flex;flex-direction:column;min-height:100vh">
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a href="/" class="logo"><img src="/logo.png" alt="" width="28" height="28" style="border-radius:8px" /><span>WishSite</span></a>
+        <a href="/create" class="btn btn-primary btn-sm">Create</a>
+      </div>
+    </header>
+    <main class="static-page-main">
+      <div class="container container-narrow">
+        <div class="page-header">
+          <h1>Privacy Policy</h1>
+          <p>Last updated: December 2026</p>
+        </div>
+        <article class="card stack" style="padding:clamp(22px,4vw,36px)">
+          <p>WishSite (<strong>wishsite.in</strong>), operated by <strong>Rupiah</strong>, respects your privacy. This policy explains what data we collect when you create or view a wish site.</p>
+          <h2 style="font-size:1.2rem">1. Information We Collect</h2>
+          <p>We store the content you voluntarily submit in the builder: recipient name, sender name (optional), messages, optional photos, captions, reveal date, and language preference. Guestbook entries submitted by visitors are stored alongside that wish site.</p>
+          <h2 style="font-size:1.2rem">2. How We Store & Protect Data</h2>
+          <p>Content is stored securely on Cloudflare D1 and uploaded photos on Cloudflare R2 object storage. Published wish sites use unlisted random URLs and include <code>noindex</code> directives so search engines do not list your private celebrations.</p>
+          <h2 style="font-size:1.2rem">3. Payments</h2>
+          <p>All payments are processed securely through <strong>Razorpay</strong>. WishSite never sees, processes, or stores your card number, CVV, UPI PIN, or bank password.</p>
+          <h2 style="font-size:1.2rem">4. Microphone Permission</h2>
+          <p>The “Blow the Candle” template optionally requests microphone access solely inside your browser to detect blowing audio in real time. Audio is <strong>never recorded, saved, or transmitted</strong> to any server.</p>
+          <h2 style="font-size:1.2rem">5. Deletion & Contact</h2>
+          <p>You can permanently delete your wish site anytime using your private Manage link, or email <a href="mailto:support@wishsite.in">support@wishsite.in</a> for data removal requests.</p>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">© <span id="yr">2026</span> WishSite · Operated by Rupiah</p>
+        <nav class="footer-nav"><a href="/terms">Terms</a><a href="/refund">Refund</a><a href="/contact">Contact</a></nav>
+      </div>
+    </footer>
+    <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+  </body>
+</html>

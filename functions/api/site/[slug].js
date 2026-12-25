@@ -1,53 +1,53 @@
 /**
- * Step 19 — functions/api/site/[slug].js
- * GET /api/site/:slug
- * Fetches live site data for the Theme page.
+ * Step 23 — functions/api/site/[slug].js
+ * GET /api/site/:slug — Returns public site data (never exposes manage_token) & increments view count.
  */
+
+import { jsonResponse, parseSitePayload } from '../../../lib/server.js';
 
 export async function onRequestGet(context) {
   const { env, params } = context;
-  const { slug } = params;
+  const slug = String(params.slug || '').trim();
+
+  if (!slug || !/^[a-zA-Z0-9_-]{1,64}$/.test(slug)) {
+    return jsonResponse({ error: 'Not found' }, 404);
+  }
 
   try {
-    // Look up the site in D1
-    const site = await env.DB.prepare(
-      'SELECT * FROM sites WHERE slug = ?1'
-    ).bind(slug).first();
+    const site = await env.DB.prepare('SELECT * FROM sites WHERE slug = ?1')
+      .bind(slug)
+      .first();
 
     if (!site) {
-      return new Response(JSON.stringify({ error: 'Not found' }), { 
-        status: 404,
-        headers: { 'Content-Type': 'application/json' }
-      });
+      return jsonResponse({ error: 'Not found' }, 404);
     }
 
-    // The database stores the form data as a JSON string in the "payload" column.
-    // We parse it and merge it with the site's meta info.
-    let payloadData = {};
-    try {
-      payloadData = JSON.parse(site.payload);
-    } catch (e) {
-      console.error('Failed to parse site payload', e);
+    // Increment view counter asynchronously so response stays snappy
+    const bumpViews = env.DB.prepare('UPDATE sites SET views = COALESCE(views, 0) + 1 WHERE id = ?1')
+      .bind(site.id)
+      .run()
+      .catch(() => {});
+
+    if (typeof context.waitUntil === 'function') {
+      context.waitUntil(bumpViews);
+    } else {
+      await bumpViews;
     }
 
-    const responseData = {
+    const payloadData = parseSitePayload(site.payload);
+
+    return jsonResponse({
       site: {
         slug: site.slug,
         occasion: site.occasion,
         template: site.template,
-        ...payloadData, // Spreads recipientName, message, photos, etc.
-      }
-    };
-
-    return new Response(JSON.stringify(responseData), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' },
+        createdAt: site.created_at,
+        views: (Number(site.views) || 0) + 1,
+        ...payloadData,
+      },
     });
   } catch (err) {
     console.error('Fetch site error:', err);
-    return new Response(JSON.stringify({ error: 'Database error' }), { 
-      status: 500,
-      headers: { 'Content-Type': 'application/json' }
-    });
+    return jsonResponse({ error: 'Database error' }, 500);
   }
 }

@@ -1,10 +1,11 @@
 {
   "name": "WishSite",
   "short_name": "WishSite",
+  "description": "A new way to celebrate with your important ones.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ff6b6b",
+  "background_color": "#fffaf7",
+  "theme_color": "#d61663",
   "icons": [
     { "src": "/assets/images/logos/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/assets/images/logos/icon-512.png", "sizes": "512x512", "type": "image/png" }

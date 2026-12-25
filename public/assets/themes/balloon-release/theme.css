@@ -1,0 +1,90 @@
+/**
+ * Step 23 — public/assets/themes/balloon-release/theme.css
+ * Balloon Release — twilight aurora sky with glowing rising sky lanterns.
+ */
+
+.br-root {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 50% at 50% 100%, rgba(251, 191, 36, 0.25), transparent 65%),
+    radial-gradient(70% 50% at 80% 15%, rgba(168, 85, 247, 0.25), transparent 60%),
+    linear-gradient(180deg, #070d22 0%, #1d2759 52%, #6d3154 100%);
+  color: #fff6e0;
+  padding: calc(env(safe-area-inset-top, 0px) + 3rem) 1.15rem 3.5rem;
+  text-align: center;
+}
+
+.br-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.br-lantern {
+  position: absolute;
+  bottom: -4rem;
+  width: 96px;
+  padding: 18px 8px;
+  border-radius: 36px 36px 18px 18px;
+  background: linear-gradient(180deg, #fff5c2 0%, #fbbf24 58%, #d97706 100%);
+  color: #451a03;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.25;
+  box-shadow: 0 0 36px 12px rgba(251, 191, 36, 0.55);
+  animation: br-rise 8.5s ease-in forwards;
+}
+.br-lantern__txt { position: relative; z-index: 2; display: block; word-break: break-word; }
+
+@keyframes br-rise {
+  0% { transform: translateY(0) translateX(0) scale(0.9); opacity: 0; }
+  12% { opacity: 1; }
+  60% { transform: translateY(-60vh) translateX(18px) scale(0.76); opacity: 0.95; }
+  100% { transform: translateY(-120vh) translateX(-14px) scale(0.5); opacity: 0; }
+}
+
+.br-content { position: relative; z-index: 2; max-width: 34rem; margin: 0 auto; }
+.br-eyebrow { margin: 0 0 0.4rem; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: #fde68a; }
+.br-title { margin: 0 0 0.65rem; font-size: clamp(2rem, 8.5vw, 3rem); }
+.br-hint { opacity: 0.82; line-height: 1.5; margin: 0 0 1.4rem; }
+
+.br-form { display: grid; gap: 0.7rem; max-width: 24rem; margin: 0 auto; }
+.br-input {
+  min-height: 50px;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(253, 230, 138, 0.45);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1rem;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+.br-input::placeholder { color: rgba(255, 246, 224, 0.6); }
+.br-btn {
+  min-height: 50px;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  color: #361a04;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35);
+}
+.br-status { min-height: 1.5em; margin-top: 0.9rem; color: #fde68a; font-weight: 600; }
+
+.br-card {
+  margin-top: 1.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(253, 230, 138, 0.25);
+  border-radius: 24px;
+  padding: clamp(1.3rem, 5vw, 2rem);
+  text-align: left;
+  backdrop-filter: blur(12px);
+}
+.br-message { margin: 0; white-space: pre-line; font-size: 1.06rem; line-height: 1.75; }
+.br-from { margin: 1.2rem 0 0; text-align: right; color: #fde68a; font-weight: 700; }

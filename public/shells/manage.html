@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <!-- Step 23 — public/shells/manage.html — Bookmarkable owner dashboard (/manage/:token) -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Manage Your Wish — WishSite</title>
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/shared.css" />
+    <style>
+      .mg-body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(180deg, #fffaf7 0%, #fff2f7 100%);
+      }
+      .mg-wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 24px 18px 64px;
+        width: 100%;
+      }
+      .mg-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--r-xl);
+        padding: clamp(18px, 4vw, 26px);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 18px;
+      }
+      .mg-card h2 {
+        font-size: 1.15rem;
+        margin-bottom: 12px;
+      }
+      .mg-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .mg-stat {
+        background: var(--brand-50);
+        border: 1px solid var(--brand-100);
+        border-radius: var(--r-lg);
+        padding: 16px;
+        text-align: center;
+      }
+      .mg-stat strong {
+        display: block;
+        font-size: 1.85rem;
+        color: var(--brand-600);
+        line-height: 1.1;
+      }
+      .mg-stat span {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--ink-500);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .mg-url-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .mg-url-input {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 12px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--r-md);
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 0.84rem;
+        background: var(--ink-50);
+      }
+      .mg-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+      }
+      .mg-qr-box {
+        display: inline-block;
+        padding: 12px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--r-md);
+        margin: 8px 0 12px;
+      }
+      .mg-photo-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .mg-photo-item {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 8px;
+        border: 1px solid var(--border);
+        border-radius: var(--r-md);
+        background: var(--ink-50);
+      }
+      .mg-photo-item img {
+        width: 52px;
+        height: 64px;
+        object-fit: cover;
+        border-radius: 8px;
+        flex-shrink: 0;
+      }
+      .mg-photo-item input {
+        flex: 1;
+        min-width: 0;
+      }
+      .mg-gb-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--r-md);
+        margin-bottom: 8px;
+      }
+      .mg-gb-item p {
+        margin: 4px 0 0;
+        font-size: 0.9rem;
+      }
+      .mg-danger {
+        border-color: #fecaca;
+        background: #fef2f2;
+      }
+      .mg-btn-danger {
+        background: #dc2626;
+        color: #fff;
+      }
+      .mg-btn-danger:hover {
+        background: #b91c1c;
+        color: #fff;
+      }
+      .mg-state {
+        text-align: center;
+        padding: 60px 20px;
+      }
+    </style>
+  </head>
+  <body class="mg-body">
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a href="/" class="logo" aria-label="WishSite home">
+          <img src="/logo.png" alt="" width="28" height="28" style="border-radius:8px" />
+          <span class="logo-text">WishSite</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="mg-wrap">
+      <div id="mg-loading" class="mg-state">
+        <p data-i18n="common.loading">Loading your wish site…</p>
+      </div>
+
+      <div id="mg-error" class="mg-state" hidden>
+        <h1 style="font-size:1.6rem;margin-bottom:8px" id="mg-err-title">Manage link not found</h1>
+        <p id="mg-err-body" style="margin-bottom:20px">Please double-check the bookmark link you saved after publishing.</p>
+        <a href="/" class="btn btn-primary" data-i18n="errors.backHome">Back to home</a>
+      </div>
+
+      <div id="mg-content" hidden>
+        <div style="text-align:center;margin-bottom:22px">
+          <span class="badge badge-brand" id="mg-tpl-badge">WishSite</span>
+          <h1 style="font-size:clamp(1.6rem,5vw,2.2rem);margin:10px 0 6px" id="mg-heading">Manage your wish site</h1>
+          <p id="mg-sub" style="font-size:0.92rem">Bookmark this private URL — it lets you edit details or view stats anytime.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="mg-stats">
+          <div class="mg-stat">
+            <strong id="mg-views">0</strong>
+            <span id="mg-views-label">Total views</span>
+          </div>
+          <div class="mg-stat">
+            <strong id="mg-photos-count">0</strong>
+            <span id="mg-photos-label">Photos</span>
+          </div>
+        </div>
+
+        <!-- Share & Live URL -->
+        <section class="mg-card">
+          <h2 id="mg-share-title">Live link & share</h2>
+          <div class="mg-url-row">
+            <input type="text" class="mg-url-input" id="mg-live-url" readonly aria-label="Live wish link" />
+            <button type="button" class="btn btn-secondary btn-sm" id="mg-copy">Copy</button>
+          </div>
+          <div class="mg-actions">
+            <a href="#" id="mg-open" class="btn btn-primary btn-sm" target="_blank" rel="noopener">View live site →</a>
+            <a href="#" id="mg-wa" class="btn btn-sm" target="_blank" rel="noopener" style="background:#25d366;color:#fff">💬 WhatsApp</a>
+          </div>
+          <div style="text-align:center;margin-top:16px">
+            <div class="mg-qr-box" id="mg-qr-box"></div>
+            <div>
+              <button type="button" class="btn btn-secondary btn-sm" id="mg-qr-dl">Download QR PNG</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Edit Details -->
+        <section class="mg-card">
+          <h2 id="mg-edit-title">Edit details</h2>
+          <form id="mg-edit-form" novalidate>
+            <div class="form-field mb-4">
+              <label class="form-label" for="mg-name" id="mg-name-label">Recipient name</label>
+              <input type="text" id="mg-name" class="form-input" maxlength="80" required />
+            </div>
+            <div class="form-field mb-4">
+              <label class="form-label" for="mg-sender" id="mg-sender-label">Your name (optional)</label>
+              <input type="text" id="mg-sender" class="form-input" maxlength="80" />
+            </div>
+            <div class="form-field mb-4">
+              <label class="form-label" for="mg-title-inp" id="mg-headline-label">Headline (optional)</label>
+              <input type="text" id="mg-title-inp" class="form-input" maxlength="120" />
+            </div>
+            <div class="form-field mb-4">
+              <label class="form-label" for="mg-message" id="mg-msg-label">Message</label>
+              <textarea id="mg-message" class="form-textarea" rows="6" maxlength="3500" required></textarea>
+            </div>
+            <div class="form-field mb-4">
+              <label class="form-label" for="mg-reveal" id="mg-reveal-label">Reveal date (optional)</label>
+              <input type="date" id="mg-reveal" class="form-input" />
+            </div>
+
+            <div class="form-field mb-4" id="mg-photos-wrap" hidden>
+              <label class="form-label" id="mg-captions-label">Manage photo captions / remove photos</label>
+              <div class="mg-photo-list" id="mg-photo-list"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="mg-save-btn">Save changes</button>
+          </form>
+        </section>
+
+        <!-- Guestbook Moderation (only shown for guestbook sites) -->
+        <section class="mg-card" id="mg-gb-card" hidden>
+          <h2 id="mg-gb-title">Guestbook wishes</h2>
+          <div id="mg-gb-list"></div>
+        </section>
+
+        <!-- Danger Zone -->
+        <section class="mg-card mg-danger">
+          <h2 id="mg-danger-title" style="color:#b91c1c">Delete wish site</h2>
+          <p id="mg-danger-body" style="font-size:0.88rem;margin-bottom:14px">
+            Permanently removes this live wish link. This cannot be undone.
+          </p>
+          <button type="button" class="btn mg-btn-danger btn-sm" id="mg-delete-btn">Delete site</button>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <p class="footer-copy">© <span id="footer-year"></span> WishSite · Operated by Rupiah</p>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="/assets/js/pages/manage.js"></script>
+  </body>
+</html>

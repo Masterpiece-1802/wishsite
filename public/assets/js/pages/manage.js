@@ -1,0 +1,354 @@
+/**
+ * Step 23 — public/assets/js/pages/manage.js
+ * Bookmarkable owner dashboard logic (/manage/:token):
+ * view stats, share/QR download, edit message/photos, moderate guestbook, or delete site.
+ */
+
+import I18n from '/assets/js/core/i18n.js';
+import * as UI from '/assets/js/core/ui.js';
+import { renderQRSvg, downloadQRPng } from '/assets/js/core/qr.js';
+import { getTemplateById } from '/assets/js/lib/registry.js';
+
+const COPY = {
+  en: {
+    heading: 'Manage your wish site',
+    sub: 'Bookmark this private link — anyone with it can edit details or view stats.',
+    views: 'Total views',
+    photos: 'Photos',
+    shareTitle: 'Live link & share',
+    copy: 'Copy',
+    copied: 'Copied!',
+    open: 'View live site →',
+    qrDl: 'Download QR PNG',
+    editTitle: 'Edit details',
+    nameLabel: 'Recipient name',
+    senderLabel: 'Your name (optional)',
+    headlineLabel: 'Custom headline (optional)',
+    msgLabel: 'Message',
+    revealLabel: 'Reveal date (optional)',
+    captionsLabel: 'Photo captions / remove photos',
+    save: 'Save changes',
+    saving: 'Saving…',
+    saved: 'Changes saved live!',
+    gbTitle: 'Guestbook wishes',
+    gbEmpty: 'No wishes posted yet.',
+    remove: 'Remove',
+    dangerTitle: 'Delete wish site',
+    dangerBody: 'Permanently removes this live link and all guestbook notes. This cannot be undone.',
+    delBtn: 'Delete site',
+    delTitle: 'Delete this wish site?',
+    delMsg: 'This link will immediately stop working. Are you sure?',
+    deleted: 'Wish site deleted.',
+    errTitle: 'Manage link not found',
+    errBody: 'Please check your saved bookmark link or contact support@wishsite.in.',
+  },
+  hi: {
+    heading: 'अपनी विश-साइट प्रबंधित करें',
+    sub: 'इस निजी लिंक को बुकमार्क करें — बाद में विवरण बदलने या व्यूज़ देखने का यही तरीका है।',
+    views: 'कुल व्यूज़',
+    photos: 'फ़ोटो',
+    shareTitle: 'लाइव लिंक और शेयर',
+    copy: 'कॉपी',
+    copied: 'कॉपी हो गया!',
+    open: 'लाइव साइट देखें →',
+    qrDl: 'QR PNG डाउनलोड करें',
+    editTitle: 'विवरण बदलें',
+    nameLabel: 'प्राप्तकर्ता का नाम',
+    senderLabel: 'आपका नाम (वैकल्पिक)',
+    headlineLabel: 'हेडलाइन (वैकल्पिक)',
+    msgLabel: 'संदेश',
+    revealLabel: 'रिवील तारीख (वैकल्पिक)',
+    captionsLabel: 'फ़ोटो कैप्शन / फ़ोटो हटाएँ',
+    save: 'बदलाव सहेजें',
+    saving: 'सहेजा जा रहा है…',
+    saved: 'बदलाव तुरंत लाइव हो गए!',
+    gbTitle: 'गेस्टबुक शुभकामनाएँ',
+    gbEmpty: 'अभी कोई शुभकामना नहीं आई है।',
+    remove: 'हटाएँ',
+    dangerTitle: 'विश-साइट हटाएँ',
+    dangerBody: 'यह लाइव लिंक हमेशा के लिए हट जाएगा। इसे वापस नहीं लाया जा सकता।',
+    delBtn: 'साइट हटाएँ',
+    delTitle: 'क्या आप साइट हटाना चाहते हैं?',
+    delMsg: 'यह लिंक तुरंत बंद हो जाएगा। क्या आप पक्का चाहते हैं?',
+    deleted: 'साइट हटा दी गई।',
+    errTitle: 'मैनेज लिंक नहीं मिला',
+    errBody: 'कृपया अपना बुकमार्क किया लिंक जाँचें या support@wishsite.in पर संपर्क करें।',
+  },
+};
+
+const copy = () => COPY[I18n.getLang()] || COPY.en;
+
+let token = '';
+let siteData = null;
+let photos = [];
+let guestbookEntries = [];
+
+function getToken() {
+  const parts = window.location.pathname.split('/').filter(Boolean);
+  return parts[0] === 'manage' && parts[1] ? decodeURIComponent(parts[1]) : '';
+}
+
+function applyCopy() {
+  const c = copy();
+  const map = {
+    'mg-heading': c.heading,
+    'mg-sub': c.sub,
+    'mg-views-label': c.views,
+    'mg-photos-label': c.photos,
+    'mg-share-title': c.shareTitle,
+    'mg-copy': c.copy,
+    'mg-open': c.open,
+    'mg-qr-dl': c.qrDl,
+    'mg-edit-title': c.editTitle,
+    'mg-name-label': c.nameLabel,
+    'mg-sender-label': c.senderLabel,
+    'mg-headline-label': c.headlineLabel,
+    'mg-msg-label': c.msgLabel,
+    'mg-reveal-label': c.revealLabel,
+    'mg-captions-label': c.captionsLabel,
+    'mg-save-btn': c.save,
+    'mg-gb-title': c.gbTitle,
+    'mg-danger-title': c.dangerTitle,
+    'mg-danger-body': c.dangerBody,
+    'mg-delete-btn': c.delBtn,
+    'mg-err-title': c.errTitle,
+    'mg-err-body': c.errBody,
+  };
+  Object.entries(map).forEach(([id, txt]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  });
+}
+
+function renderPhotos() {
+  const wrap = document.getElementById('mg-photos-wrap');
+  const list = document.getElementById('mg-photo-list');
+  const countEl = document.getElementById('mg-photos-count');
+  countEl.textContent = String(photos.length);
+  list.innerHTML = '';
+
+  if (photos.length === 0) {
+    wrap.hidden = true;
+    return;
+  }
+  wrap.hidden = false;
+  photos.forEach((p, idx) => {
+    const row = document.createElement('div');
+    row.className = 'mg-photo-item';
+    const img = document.createElement('img');
+    img.src = p.url;
+    img.alt = p.caption || `Photo ${idx + 1}`;
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'form-input';
+    inp.maxLength = 140;
+    inp.value = p.caption || '';
+    inp.placeholder = `Caption #${idx + 1}`;
+    inp.addEventListener('input', () => {
+      p.caption = inp.value.trim();
+    });
+    const rm = document.createElement('button');
+    rm.type = 'button';
+    rm.className = 'btn btn-secondary btn-sm';
+    rm.textContent = copy().remove;
+    rm.addEventListener('click', () => {
+      photos.splice(idx, 1);
+      renderPhotos();
+    });
+    row.appendChild(img);
+    row.appendChild(inp);
+    row.appendChild(rm);
+    list.appendChild(row);
+  });
+}
+
+function renderGuestbook() {
+  const card = document.getElementById('mg-gb-card');
+  const box = document.getElementById('mg-gb-list');
+  if (!siteData || siteData.template !== 'guestbook') {
+    card.hidden = true;
+    return;
+  }
+  card.hidden = false;
+  box.innerHTML = '';
+  if (guestbookEntries.length === 0) {
+    const p = document.createElement('p');
+    p.textContent = copy().gbEmpty;
+    box.appendChild(p);
+    return;
+  }
+  guestbookEntries.forEach((entry) => {
+    const row = document.createElement('div');
+    row.className = 'mg-gb-item';
+    const info = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = `${entry.emoji || '💝'} ${entry.name}`;
+    const msg = document.createElement('p');
+    msg.textContent = entry.message;
+    info.appendChild(title);
+    info.appendChild(msg);
+
+    const rm = document.createElement('button');
+    rm.type = 'button';
+    rm.className = 'btn btn-secondary btn-sm';
+    rm.textContent = copy().remove;
+    rm.addEventListener('click', async () => {
+      try {
+        const res = await fetch(
+          `/api/guestbook/${encodeURIComponent(siteData.slug)}?token=${encodeURIComponent(token)}&entryId=${encodeURIComponent(entry.id)}`,
+          { method: 'DELETE' }
+        );
+        if (!res.ok) throw new Error('Could not remove wish');
+        guestbookEntries = guestbookEntries.filter((x) => x.id !== entry.id);
+        renderGuestbook();
+        UI.toast('Wish removed', 'success');
+      } catch (err) {
+        UI.toast(err.message || 'Error', 'error');
+      }
+    });
+
+    row.appendChild(info);
+    row.appendChild(rm);
+    box.appendChild(row);
+  });
+}
+
+async function copyLink(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (_) {}
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  const ok = document.execCommand('copy');
+  ta.remove();
+  return ok;
+}
+
+async function loadData() {
+  token = getToken();
+  if (!token) {
+    document.getElementById('mg-loading').hidden = true;
+    document.getElementById('mg-error').hidden = false;
+    return;
+  }
+
+  try {
+    const res = await fetch(`/api/manage/${encodeURIComponent(token)}`);
+    if (!res.ok) throw new Error('Not found');
+    const json = await res.json();
+    siteData = json.site;
+    photos = Array.isArray(siteData.photos) ? siteData.photos.map((p) => ({ ...p })) : [];
+    guestbookEntries = Array.isArray(json.guestbookEntries) ? json.guestbookEntries : [];
+
+    const tpl = getTemplateById(siteData.template);
+    const liveUrl = `${window.location.origin}/e/${encodeURIComponent(siteData.slug)}`;
+
+    document.getElementById('mg-tpl-badge').textContent = tpl
+      ? `${tpl.emoji} ${tpl.name[I18n.getLang()] || tpl.name.en}`
+      : siteData.template;
+    document.getElementById('mg-views').textContent = String(siteData.views || 0);
+    document.getElementById('mg-live-url').value = liveUrl;
+    document.getElementById('mg-open').href = liveUrl;
+    document.getElementById('mg-wa').href =
+      'https://wa.me/?text=' + encodeURIComponent(`I made something special for you 💝 ${liveUrl}`);
+    document.getElementById('mg-qr-box').innerHTML = renderQRSvg(liveUrl, { size: 170 });
+
+    document.getElementById('mg-name').value = siteData.recipientName || '';
+    document.getElementById('mg-sender').value = siteData.senderName || '';
+    document.getElementById('mg-title-inp').value = siteData.title || '';
+    document.getElementById('mg-message').value = siteData.message || '';
+    document.getElementById('mg-reveal').value = siteData.revealDate || '';
+
+    renderPhotos();
+    renderGuestbook();
+
+    document.getElementById('mg-loading').hidden = true;
+    document.getElementById('mg-content').hidden = false;
+
+    document.getElementById('mg-copy').onclick = async () => {
+      const ok = await copyLink(liveUrl);
+      UI.toast(ok ? copy().copied : 'Long-press URL to copy', ok ? 'success' : 'warning');
+    };
+    document.getElementById('mg-qr-dl').onclick = () => {
+      downloadQRPng(liveUrl, `wishsite-${siteData.slug}-qr.png`);
+    };
+  } catch (_) {
+    document.getElementById('mg-loading').hidden = true;
+    document.getElementById('mg-error').hidden = false;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await I18n.init();
+  const yr = document.getElementById('footer-year');
+  if (yr) yr.textContent = String(new Date().getFullYear());
+
+  const buttons = document.querySelectorAll('.lang-btn');
+  const syncBtns = () => buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === I18n.getLang() ? 'true' : 'false'));
+  syncBtns();
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => I18n.setLang(btn.dataset.lang));
+  });
+  I18n.onChange(() => {
+    syncBtns();
+    applyCopy();
+    renderPhotos();
+    renderGuestbook();
+  });
+  applyCopy();
+
+  document.getElementById('mg-edit-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const saveBtn = document.getElementById('mg-save-btn');
+    saveBtn.disabled = true;
+    saveBtn.textContent = copy().saving;
+
+    try {
+      const res = await fetch(`/api/manage/${encodeURIComponent(token)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          recipientName: document.getElementById('mg-name').value.trim(),
+          senderName: document.getElementById('mg-sender').value.trim(),
+          title: document.getElementById('mg-title-inp').value.trim(),
+          message: document.getElementById('mg-message').value.trim(),
+          revealDate: document.getElementById('mg-reveal').value,
+          photos,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Could not save changes');
+      UI.toast(copy().saved, 'success');
+    } catch (err) {
+      UI.toast(err.message || 'Could not save changes', 'error');
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = copy().save;
+    }
+  });
+
+  document.getElementById('mg-delete-btn').addEventListener('click', async () => {
+    const ok = await UI.confirm({
+      title: copy().delTitle,
+      message: copy().delMsg,
+      confirmText: copy().delBtn,
+      danger: true,
+    });
+    if (!ok) return;
+    try {
+      const res = await fetch(`/api/manage/${encodeURIComponent(token)}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error('Could not delete site');
+      UI.toast(copy().deleted, 'success');
+      setTimeout(() => { window.location.href = '/'; }, 700);
+    } catch (err) {
+      UI.toast(err.message || 'Could not delete site', 'error');
+    }
+  });
+
+  await loadData();
+});

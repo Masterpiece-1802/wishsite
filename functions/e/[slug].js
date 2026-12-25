@@ -1,10 +1,36 @@
 /**
- * Step 18 — functions/e/[slug].js
- * Intercepts /e/:slug and serves the static theme shell.
+ * Step 23 — functions/e/[slug].js
+ * Serves /e/:slug with real HTTP 404 for unknown slugs and server-side OG meta injection
+ * so WhatsApp / Instagram / Facebook previews show the recipient's name & cover photo.
  */
 
+import { getTemplateById } from '../../public/assets/js/lib/registry.js';
+import { escapeHtml, getPublicBaseUrl, parseSitePayload } from '../../lib/server.js';
+
+function injectMeta(html, meta) {
+  const tags = [
+    `<title>${escapeHtml(meta.title)}</title>`,
+    `<meta name="description" content="${escapeHtml(meta.description)}" />`,
+    `<meta name="robots" content="${escapeHtml(meta.robots || 'noindex, nofollow')}" />`,
+    `<meta name="theme-color" content="${escapeHtml(meta.themeColor || '#160d2b')}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="WishSite" />`,
+    `<meta property="og:title" content="${escapeHtml(meta.ogTitle || meta.title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
+    `<meta property="og:url" content="${escapeHtml(meta.url)}" />`,
+    `<meta property="og:image" content="${escapeHtml(meta.image)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${escapeHtml(meta.ogTitle || meta.title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
+    `<meta name="twitter:image" content="${escapeHtml(meta.image)}" />`,
+    `<link rel="canonical" href="${escapeHtml(meta.url)}" />`,
+  ].join('\n    ');
+
+  return html.replace(/<!--\s*WS_DYNAMIC_META_START\s*-->[\s\S]*?<!--\s*WS_DYNAMIC_META_END\s*-->/i, tags);
+}
+
 export async function onRequest(context) {
-  const { request, env } = context;
+  const { request, env, params } = context;
   const method = request.method.toUpperCase();
 
   if (method !== 'GET' && method !== 'HEAD') {
@@ -15,30 +41,94 @@ export async function onRequest(context) {
   }
 
   try {
+    const slug = decodeURIComponent(String(params.slug || '')).trim();
     const url = new URL(request.url);
-    const assetUrl = new URL('/e/index.html', url.origin);
+    const baseUrl = getPublicBaseUrl(request, env);
+    const isDemo =
+      slug === 'demo' ||
+      slug.startsWith('demo-') ||
+      url.searchParams.get('demo') === '1';
 
-    // Directly fetch the static asset
-    const assetResponse = await env.ASSETS.fetch(assetUrl.toString());
+    let meta = {
+      title: 'A wish for you ✨ | WishSite',
+      ogTitle: 'Someone made you a wish! ✨',
+      description: 'Open this interactive celebration site made just for you.',
+      url: `${baseUrl}/e/${encodeURIComponent(slug)}`,
+      image: `${baseUrl}/og-image.png`,
+      themeColor: '#160d2b',
+      robots: isDemo ? 'index, follow' : 'noindex, nofollow',
+    };
 
-    if (!assetResponse.ok) {
-      return new Response(
-        'Theme shell missing. Please verify that the file exists at: public/e/index.html',
-        { status: 500, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
-      );
+    if (isDemo) {
+      const tplId = slug.startsWith('demo-') ? slug.slice(5) : 'blow-candle';
+      const tpl = getTemplateById(tplId);
+      if (tpl) {
+        meta.title = `${tpl.name.en} — Live Demo | WishSite`;
+        meta.ogTitle = `${tpl.emoji} ${tpl.name.en} — Interactive WishSite Demo`;
+        meta.description = tpl.description.en;
+      }
+    } else {
+      const site = await env.DB.prepare(
+        'SELECT slug, occasion, template, payload FROM sites WHERE slug = ?1'
+      )
+        .bind(slug)
+        .first();
+
+      if (!site) {
+        const notFoundUrl = new URL('/404.html', url.origin);
+        const nfRes = await env.ASSETS.fetch(notFoundUrl.toString());
+        return new Response(method === 'HEAD' ? null : nfRes.body, {
+          status: 404,
+          headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+        });
+      }
+
+      const payload = parseSitePayload(site.payload);
+      const tpl = getTemplateById(site.template);
+      const recipient = payload.recipientName || 'you';
+      const headline = payload.title || `A special wish for ${recipient} ✨`;
+      const snippet = (payload.message || `Open this interactive wish made for ${recipient}.`)
+        .replace(/\s+/g, ' ')
+        .slice(0, 155);
+
+      const firstPhoto =
+        Array.isArray(payload.photos) && payload.photos[0] && payload.photos[0].url
+          ? payload.photos[0].url
+          : '';
+      const absolutePhoto = firstPhoto
+        ? firstPhoto.startsWith('http')
+          ? firstPhoto
+          : `${baseUrl}${firstPhoto.startsWith('/') ? '' : '/'}${firstPhoto}`
+        : `${baseUrl}/og-image.png`;
+
+      meta = {
+        title: `${headline} | WishSite`,
+        ogTitle: headline,
+        description: snippet,
+        url: `${baseUrl}/e/${encodeURIComponent(site.slug)}`,
+        image: absolutePhoto,
+        themeColor: tpl && tpl.theme === 'light' ? '#fffaf7' : '#160d2b',
+        robots: 'noindex, nofollow',
+      };
     }
 
-    const headers = new Headers(assetResponse.headers);
-    headers.set('Content-Type', 'text/html; charset=utf-8');
-    headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
-    
-    return new Response(method === 'HEAD' ? null : assetResponse.body, {
+    const assetUrl = new URL('/e/index.html', url.origin);
+    const assetResponse = await env.ASSETS.fetch(assetUrl.toString());
+    if (!assetResponse.ok) {
+      return new Response('Theme shell missing (public/e/index.html)', { status: 500 });
+    }
+
+    const html = injectMeta(await assetResponse.text(), meta);
+    return new Response(method === 'HEAD' ? null : html, {
       status: 200,
-      headers,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': isDemo ? 'public, max-age=300' : 'public, max-age=0, must-revalidate',
+      },
     });
   } catch (err) {
-    const msg = err && err.message ? err.message : 'unknown error';
-    return new Response('Theme router error: ' + msg, {
+    console.error('Theme router error:', err);
+    return new Response('Could not load this wish right now. Please retry.', {
       status: 500,
       headers: { 'Content-Type': 'text/plain; charset=utf-8' },
     });

@@ -1,0 +1,103 @@
+/**
+ * Step 23 — public/assets/themes/letter/theme.css
+ * The Letter — warm parchment envelope & tactile wax seal stationery aesthetic.
+ */
+
+.lt-root {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(212, 163, 115, 0.2), transparent 50%),
+    linear-gradient(180deg, #fcf6ee 0%, #f3e4da 100%);
+  color: #2f1b1d;
+  padding: calc(env(safe-area-inset-top, 0px) + 2.5rem) 1rem 3.5rem;
+  font-family: Georgia, "Times New Roman", "Noto Serif Devanagari", serif;
+}
+
+.lt-sealed {
+  min-height: 75dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.lt-eyebrow { margin: 0 0 0.4rem; font-family: system-ui, sans-serif; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: #8c4a50; font-weight: 700; }
+.lt-name { margin: 0 0 2rem; font-size: clamp(2rem, 8vw, 3rem); color: #3f1821; }
+
+.lt-envelope {
+  position: relative;
+  width: min(88vw, 22rem);
+  height: 14rem;
+  background: linear-gradient(180deg, #fffdf9 0%, #f4e6d8 100%);
+  border-radius: 14px;
+  border: 1px solid #d9bfae;
+  box-shadow: 0 22px 48px rgba(74, 34, 42, 0.18);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.lt-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  background: linear-gradient(180deg, #edd6c4 0%, #e4c7b2 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-bottom: 1px solid rgba(110, 62, 52, 0.16);
+}
+.lt-seal {
+  position: relative;
+  z-index: 2;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 220, 195, 0.45);
+  background: radial-gradient(circle at 32% 30%, #d93654 0%, #9f1239 58%, #630824 100%);
+  color: #ffe8d2;
+  font-family: system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  box-shadow: 0 10px 24px rgba(100, 8, 36, 0.42), inset 0 2px 6px rgba(255,255,255,0.28);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.lt-seal:hover, .lt-seal:active { transform: scale(1.08); }
+.lt-hint { margin-top: 1.4rem; font-family: system-ui, sans-serif; font-size: 0.9rem; color: #7a4c51; }
+
+.lt-reader { max-width: 34rem; margin: 0 auto; }
+.lt-paper {
+  min-height: 22rem;
+  background: #fffdf8;
+  border: 1px solid #e2cbbd;
+  border-radius: 20px;
+  padding: clamp(1.5rem, 6vw, 2.5rem);
+  box-shadow: 0 20px 44px rgba(74, 34, 42, 0.12);
+}
+.lt-page-meta { font-family: system-ui, sans-serif; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: #9c6a6d; margin-bottom: 1rem; }
+.lt-heading { font-size: 1.55rem; color: #7f1d2e; margin: 0 0 1rem; }
+.lt-text { margin: 0; white-space: pre-line; font-size: 1.1rem; line-height: 1.85; color: #2f1b1d; }
+.lt-sig { margin-top: 1.8rem; text-align: right; }
+.lt-closing { margin: 0; font-style: italic; color: #7a4c51; }
+.lt-sender { margin: 0.25rem 0 0; font-size: 1.25rem; font-weight: 700; color: #9f1239; }
+
+.lt-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+  font-family: system-ui, sans-serif;
+}
+.lt-nav-btn {
+  flex: 1;
+  min-height: 46px;
+  border-radius: 999px;
+  border: 1px solid #cfaea0;
+  background: #fff;
+  color: #4a222a;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lt-nav-btn--primary { background: #9f1239; border-color: #9f1239; color: #fff; }
+.lt-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }

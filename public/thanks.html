@@ -1,107 +1,248 @@
 <!doctype html>
 <html lang="en" data-theme="light">
   <head>
+    <!-- Step 23 — public/thanks.html — Bilingual post-payment share & manage page with offline QR -->
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
-    <title>Live! — WishSite</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Your wish is live! — WishSite</title>
     <meta name="robots" content="noindex, nofollow" />
+
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" href="/favicon.ico" />
+
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/shared.css" />
+    <style>
+      .thanks-body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(180deg, #fff5fa 0%, #fffaf2 100%);
+      }
+      .thanks-wrap {
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 24px 18px 64px;
+        width: 100%;
+      }
+      .thanks-hero { text-align: center; margin: 12px 0 24px; }
+      .thanks-emoji { font-size: 56px; line-height: 1; display: inline-block; }
+      .thanks-hero h1 { font-size: 1.7rem; margin: 10px 0 6px; }
+      .thanks-hero p { font-size: 0.96rem; margin: 0; color: var(--ink-500); }
+      .thanks-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 16px;
+      }
+      .thanks-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 700;
+        margin: 0 0 10px;
+        color: var(--ink-500);
+      }
+      .thanks-url-row { display: flex; gap: 8px; margin-bottom: 14px; }
+      .thanks-url-input {
+        flex: 1;
+        min-width: 0;
+        padding: 11px 12px;
+        font-size: 0.85rem;
+        border: 1px solid var(--border-strong);
+        border-radius: 10px;
+        background: var(--ink-50);
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      }
+      .thanks-btn-stack { display: flex; flex-direction: column; gap: 10px; }
+      .thanks-share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .thanks-qr-box {
+        display: inline-block;
+        padding: 12px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin: 6px 0 10px;
+      }
+      .thanks-manage {
+        background: #fff8eb;
+        border: 1.5px dashed #f59e0b;
+      }
+      .thanks-manage code {
+        display: block;
+        background: #fff;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 0.78rem;
+        word-break: break-all;
+        margin: 8px 0 12px;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+      }
+    </style>
   </head>
-  <body style="display: flex; flex-direction: column; min-height: 100vh">
-    <header class="site-header" role="banner" id="site-header"></header>
-
-    <main id="main" class="static-page-main">
-      <div class="container">
-        <div class="thanks-box">
-          <h1 data-i18n="thanks.title">Your wish site is live! 🎉</h1>
-          <p data-i18n="thanks.subtitle">
-            Share it with the person you made it for.
-          </p>
-
-          <div class="share-grid">
-            <a
-              href="#"
-              class="btn btn-primary"
-              id="btn-wa"
-              data-i18n="thanks.shareWhatsApp"
-              >Share on WhatsApp</a
-            >
-            <button
-              class="btn btn-secondary"
-              id="btn-copy"
-              data-i18n="thanks.copyLink"
-            >
-              Copy link
-            </button>
-          </div>
-
-          <div class="manage-box">
-            <p
-              style="font-weight: 600; margin-top: 0"
-              data-i18n="thanks.manageLink"
-            >
-              Save this link to manage your site
-            </p>
-            <p
-              style="font-size: 0.875rem; color: var(--ink-500)"
-              data-i18n="thanks.manageHint"
-            >
-              Bookmark this — it's the only way to edit or view stats later.
-            </p>
-            <code>https://wishsite.pages.dev/manage/demo-token-12345</code>
-          </div>
-
-          <a
-            href="/"
-            class="btn btn-ghost"
-            style="margin-top: var(--sp-6)"
-            data-i18n="thanks.backHome"
-            >Back to home</a
-          >
+  <body class="thanks-body">
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a href="/" class="logo">
+          <img src="/logo.png" alt="" width="28" height="28" style="border-radius:8px" />
+          <span class="logo-text">WishSite</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
         </div>
+      </div>
+    </header>
+
+    <main id="main" style="flex:1">
+      <div class="thanks-wrap" id="thanks-content" hidden>
+        <div class="thanks-hero">
+          <span class="thanks-emoji" aria-hidden="true">🎉</span>
+          <h1 data-i18n="thanks.title">Your wish site is live! 🎉</h1>
+          <p data-i18n="thanks.subtitle">Share it with the person you made it for.</p>
+        </div>
+
+        <section class="thanks-card">
+          <p class="thanks-label" id="lbl-live">Your permanent live link</p>
+          <div class="thanks-url-row">
+            <input type="text" class="thanks-url-input" id="live-url" readonly aria-label="Your live link" />
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy" data-i18n="common.copy">Copy</button>
+          </div>
+          <div class="thanks-btn-stack">
+            <a href="#" class="btn" id="btn-wa" target="_blank" rel="noopener" style="background:#25d366;color:#fff">
+              💬 <span data-i18n="thanks.shareWhatsApp">Share on WhatsApp</span>
+            </a>
+            <div class="thanks-share-grid">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-ig">📸 <span data-i18n="thanks.shareInstagram">Copy for Instagram</span></button>
+              <a href="#" class="btn btn-secondary btn-sm" id="btn-fb" target="_blank" rel="noopener">📘 <span data-i18n="thanks.shareFacebook">Facebook</span></a>
+            </div>
+            <a href="#" class="btn btn-primary" id="btn-view" target="_blank" rel="noopener">
+              <span id="lbl-view">View your live site →</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Manage / Bookmark Card -->
+        <section class="thanks-card thanks-manage" id="manage-card" hidden>
+          <p class="thanks-label" style="color:#b45309" data-i18n="thanks.manageLink">Save this private link to manage your site</p>
+          <p style="font-size:0.86rem;margin:0;color:#78350f" data-i18n="thanks.manageHint">
+            Bookmark this — it's the only way to edit details, moderate wishes, or view stats later.
+          </p>
+          <code id="manage-url-text"></code>
+          <div class="thanks-share-grid">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-manage">Copy manage link</button>
+            <a href="#" class="btn btn-primary btn-sm" id="btn-open-manage">Open dashboard →</a>
+          </div>
+        </section>
+
+        <!-- Local Offline QR -->
+        <section class="thanks-card" style="text-align:center">
+          <p class="thanks-label" style="text-align:left" data-i18n="thanks.qrTitle">Scan or download QR</p>
+          <div class="thanks-qr-box" id="qr-box"></div>
+          <p style="font-size:0.82rem;margin:0 0 12px" data-i18n="thanks.qrHint">Perfect for printing on a gift card or cake box.</p>
+          <button type="button" class="btn btn-secondary btn-full" id="btn-qr">Download QR PNG</button>
+        </section>
+
+        <div style="text-align:center;margin-top:20px">
+          <a href="/" class="btn btn-ghost" data-i18n="thanks.backHome">Back to home</a>
+        </div>
+      </div>
+
+      <div id="thanks-error" style="text-align:center;padding:60px 20px" hidden>
+        <h1 style="font-size:1.5rem">Hmm, something’s missing.</h1>
+        <p style="margin:8px 0 20px">We couldn’t find the site link. If you just paid, please check your receipt email or contact support@wishsite.in.</p>
+        <a href="/" class="btn btn-primary">Go to WishSite</a>
       </div>
     </main>
 
-    <footer class="site-footer" role="contentinfo" id="site-footer"></footer>
-    <script type="module">
-      import I18n from "/assets/js/core/i18n.js";
-      import * as UI from "/assets/js/core/ui.js";
-
-      // Inject Header/Footer
-      document.getElementById("site-header").innerHTML = `
-      <div class="container header-inner">
-        <a href="/" class="logo"><span class="logo-mark">✨</span><span class="logo-text">WishSite</span></a>
-      </div>`;
-      document.getElementById("site-footer").innerHTML = `
+    <footer class="site-footer" role="contentinfo">
       <div class="container footer-inner">
-        <p class="footer-copy">© <span id="footer-year"></span> WishSite</p>
-      </div>`;
+        <p class="footer-copy">© <span id="footer-year"></span> WishSite · Operated by Rupiah</p>
+      </div>
+    </footer>
 
-      I18n.init().then(() => {
-        document.getElementById("footer-year").textContent =
-          new Date().getFullYear();
+    <script type="module">
+      import I18n from '/assets/js/core/i18n.js';
+      import * as UI from '/assets/js/core/ui.js';
+      import * as FX from '/assets/js/core/fx.js';
+      import { renderQRSvg, downloadQRPng } from '/assets/js/core/qr.js';
 
-        const dummyUrl = "https://wishsite.pages.dev/e/demo-birthday";
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (_) {}
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      }
 
-        document.getElementById("btn-wa").href =
-          `https://wa.me/?text=Check out this wish site! ${encodeURIComponent(dummyUrl)}`;
+      document.addEventListener('DOMContentLoaded', async () => {
+        await I18n.init();
+        document.getElementById('footer-year').textContent = String(new Date().getFullYear());
 
-        document
-          .getElementById("btn-copy")
-          .addEventListener("click", async () => {
-            try {
-              await navigator.clipboard.writeText(dummyUrl);
-              UI.toast(I18n.t("thanks.linkCopied"), "success");
-            } catch (e) {
-              UI.toast(I18n.t("errors.generic"), "error");
-            }
+        const btns = document.querySelectorAll('.lang-btn');
+        const syncLang = () => btns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === I18n.getLang() ? 'true' : 'false'));
+        syncLang();
+        btns.forEach((b) => b.addEventListener('click', () => I18n.setLang(b.dataset.lang)));
+        I18n.onChange(syncLang);
+
+        const params = new URLSearchParams(window.location.search);
+        const slug = (params.get('slug') || '').trim();
+        const token = (params.get('token') || '').trim();
+
+        if (!slug || !/^[a-zA-Z0-9_-]{1,64}$/.test(slug)) {
+          document.getElementById('thanks-error').hidden = false;
+          return;
+        }
+
+        const liveUrl = `${window.location.origin}/e/${encodeURIComponent(slug)}`;
+        document.getElementById('live-url').value = liveUrl;
+        document.getElementById('btn-view').href = liveUrl;
+        document.getElementById('btn-wa').href =
+          'https://wa.me/?text=' + encodeURIComponent(`I made something special for you 💝 Open it: ${liveUrl}`);
+        document.getElementById('btn-fb').href =
+          'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(liveUrl);
+        document.getElementById('qr-box').innerHTML = renderQRSvg(liveUrl, { size: 196 });
+
+        if (token && /^[a-zA-Z0-9_-]{16,64}$/.test(token)) {
+          const manageUrl = `${window.location.origin}/manage/${encodeURIComponent(token)}`;
+          document.getElementById('manage-url-text').textContent = manageUrl;
+          document.getElementById('btn-open-manage').href = manageUrl;
+          document.getElementById('manage-card').hidden = false;
+          document.getElementById('btn-copy-manage').addEventListener('click', async () => {
+            const ok = await copyText(manageUrl);
+            UI.toast(ok ? 'Manage link copied! Bookmark it.' : 'Long-press link to copy', ok ? 'success' : 'warning');
           });
+        }
+
+        document.getElementById('btn-copy').addEventListener('click', async () => {
+          const ok = await copyText(liveUrl);
+          UI.toast(ok ? I18n.t('thanks.linkCopied') : 'Long-press the link to copy', ok ? 'success' : 'warning');
+        });
+        document.getElementById('btn-ig').addEventListener('click', async () => {
+          const ok = await copyText(`Made something special ✨ ${liveUrl}`);
+          UI.toast(ok ? 'Caption & link copied for Instagram!' : 'Copy failed', ok ? 'success' : 'warning');
+        });
+        document.getElementById('btn-qr').addEventListener('click', () => {
+          downloadQRPng(liveUrl, `wishsite-${slug}-qr.png`);
+        });
+
+        document.getElementById('thanks-content').hidden = false;
+        FX.burstConfetti({ count: 70 });
       });
     </script>
   </body>

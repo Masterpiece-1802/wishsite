@@ -1,0 +1,100 @@
+/**
+ * Step 23 — public/assets/themes/cinematic-trailer/theme.css
+ * Cinematic Trailer — obsidian film noir widescreen letterbox & warm gold typography.
+ */
+
+.ct-root {
+  min-height: 100dvh;
+  background: #07070b;
+  color: #f9f3e6;
+  padding: calc(env(safe-area-inset-top, 0px) + 1.5rem) 1rem 3.5rem;
+  text-align: center;
+}
+
+.ct-stage {
+  position: relative;
+  max-width: 48rem;
+  height: min(68dvh, 28rem);
+  margin: 0 auto 1.25rem;
+  border-radius: 16px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #2b0f21 0%, #09090d 75%);
+  border: 1px solid rgba(244, 199, 108, 0.28);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.7);
+}
+.ct-bar { position: absolute; left: 0; right: 0; height: 28px; background: #000; z-index: 4; }
+.ct-bar--top { top: 0; }
+.ct-bar--bottom { bottom: 0; }
+
+.ct-frame {
+  position: absolute;
+  inset: 28px 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.ct-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.66) contrast(1.06);
+  animation: ct-ken 3.2s ease-out forwards;
+}
+@keyframes ct-ken {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+.ct-caption {
+  position: relative;
+  z-index: 2;
+  max-width: 24ch;
+  padding: 0.75rem 1.2rem;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.48);
+  font-size: clamp(1.1rem, 4.5vw, 1.55rem);
+  font-weight: 700;
+  color: #fff6dc;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.ct-title-card { padding: 1.5rem; }
+.ct-kicker { display: block; font-size: 0.72rem; letter-spacing: 0.28em; color: #f4c76c; margin-bottom: 0.85rem; }
+.ct-headline { margin: 0; font-size: clamp(1.85rem, 8vw, 3.2rem); letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; }
+.ct-sub { margin: 0.9rem 0 0; color: #f4c76c; font-weight: 600; }
+
+.ct-progress { position: absolute; left: 0; right: 0; bottom: 28px; height: 3px; background: rgba(255,255,255,0.16); z-index: 5; }
+.ct-progress span { display: block; height: 100%; width: 0%; background: #f4c76c; transition: width 0.5s ease; }
+
+.ct-controls { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+.ct-btn {
+  min-height: 46px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 199, 108, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f9f3e6;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ct-btn--primary { background: linear-gradient(135deg, #f4c76c, #d4891c); color: #1c1004; border: 0; }
+
+.ct-credits { max-width: 38rem; margin: 2.5rem auto 0; }
+.ct-credit-eyebrow { font-size: 0.74rem; letter-spacing: 0.25em; color: #f4c76c; margin: 0 0 0.4rem; }
+.ct-credit-title { margin: 0 0 1.25rem; font-size: clamp(1.8rem, 7vw, 2.5rem); }
+.ct-letter {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(244, 199, 108, 0.2);
+  border-radius: 22px;
+  padding: clamp(1.3rem, 5vw, 2rem);
+  text-align: left;
+}
+.ct-message { margin: 0; white-space: pre-line; font-size: 1.06rem; line-height: 1.75; }
+.ct-from { margin: 1.2rem 0 0; text-align: right; color: #f4c76c; font-weight: 700; }
+.ct-replay { margin-top: 1.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-bg-photo { animation: none; }
+}

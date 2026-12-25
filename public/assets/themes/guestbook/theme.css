@@ -1,0 +1,86 @@
+/**
+ * Step 23 — public/assets/themes/guestbook/theme.css
+ * The Guestbook — festive pastel bulletin board wish wall.
+ */
+
+.gb-root {
+  min-height: 100dvh;
+  background: linear-gradient(180deg, #fdf2ff 0%, #fff0f5 55%, #fff8e6 100%);
+  color: #2b1332;
+  padding: calc(env(safe-area-inset-top, 0px) + 2.5rem) 1rem 3.5rem;
+}
+
+.gb-hero { max-width: 36rem; margin: 0 auto; text-align: center; }
+.gb-eyebrow { margin: 0 0 0.35rem; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: #a21caf; font-weight: 700; }
+.gb-title { margin: 0 0 1.25rem; font-size: clamp(2rem, 8.5vw, 3rem); }
+
+.gb-host-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: clamp(1.3rem, 5vw, 2rem);
+  text-align: left;
+  border: 1px solid rgba(192, 38, 211, 0.14);
+  box-shadow: 0 16px 38px rgba(91, 17, 99, 0.1);
+}
+.gb-message { margin: 0; white-space: pre-line; font-size: 1.05rem; line-height: 1.7; }
+.gb-from { margin: 1.1rem 0 0; text-align: right; color: #c026d3; font-weight: 700; }
+
+.gb-form-card {
+  max-width: 34rem;
+  margin: 2rem auto;
+  background: #fff;
+  border-radius: 22px;
+  padding: 1.35rem;
+  border: 1px solid rgba(192, 38, 211, 0.16);
+  box-shadow: 0 12px 28px rgba(91, 17, 99, 0.08);
+}
+.gb-form-card h2 { margin: 0 0 0.75rem; font-size: 1.2rem; }
+.gb-note { margin: 0 0 0.75rem; font-size: 0.8rem; color: #9333ea; font-weight: 600; }
+.gb-form { display: grid; gap: 0.7rem; }
+.gb-input {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  border: 1.5px solid #e5d4ea;
+  font: inherit;
+  background: #fcf8fe;
+}
+.gb-emojis { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.gb-emoji-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  background: #f5eff7;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.gb-emoji-btn.is-active { border-color: #c026d3; background: #fae8ff; transform: scale(1.08); }
+.gb-btn {
+  min-height: 48px;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(135deg, #c026d3, #e11d6b);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gb-wall-section { max-width: 48rem; margin: 2rem auto 0; }
+.gb-wall-title { text-align: center; font-size: 1.25rem; margin: 0 0 1.25rem; }
+.gb-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.gb-wish {
+  background: #fffdf7;
+  border-radius: 16px;
+  padding: 1rem;
+  border: 1px solid rgba(91, 17, 99, 0.08);
+  box-shadow: 0 10px 24px rgba(91, 17, 99, 0.08);
+  transform: rotate(var(--tilt, 0deg));
+}
+.gb-wish__head { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.45rem; font-size: 1rem; }
+.gb-wish p { margin: 0; line-height: 1.55; font-size: 0.94rem; color: #3d2144; }
+.gb-empty { grid-column: 1 / -1; text-align: center; opacity: 0.7; }

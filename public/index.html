@@ -1,230 +1,214 @@
 <!doctype html>
 <html lang="en" data-theme="light">
   <head>
+    <!-- Step 23 — public/index.html — WishSite homepage with all 12 live templates & full SEO -->
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
 
-    <!-- ============================================================
-       SEO
-       ============================================================ -->
     <title>WishSite — A new way to celebrate with your important ones</title>
     <meta
       name="description"
-      content="Create a personal, interactive wish-site for someone you love — blow out a candle, pop balloons, reveal photos. Free preview, one-time payment from ₹49."
+      content="Create a personalised, interactive celebration website for someone you love — blow out candles with your mic, pop balloons, scratch a mystery box, cinematic trailer & live guestbook. 12 live templates, English & Hindi, from ₹49 one-time."
     />
-    <link rel="canonical" href="https://wishsite.pages.dev/" />
+    <link rel="canonical" href="https://wishsite.in/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
 
-    <!-- ============================================================
-       Open Graph (WhatsApp / Instagram / Facebook)
-       ============================================================ -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="WishSite" />
-    <meta property="og:title" content="WishSite — A new way to celebrate" />
+    <meta property="og:title" content="WishSite — A new way to celebrate with your important ones" />
     <meta
       property="og:description"
-      content="Create a personal, interactive wish-site for someone you love — from ₹49, one-time."
+      content="12 interactive celebration websites in English & Hindi. Preview free, pay once from ₹49, share a permanent link forever."
     />
-    <meta property="og:url" content="https://wishsite.pages.dev/" />
-    <meta
-      property="og:image"
-      content="https://wishsite.pages.dev/og-image.png"
-    />
+    <meta property="og:url" content="https://wishsite.in/" />
+    <meta property="og:image" content="https://wishsite.in/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="WishSite — celebrate with a tiny interactive site"
-    />
+    <meta property="og:image:alt" content="WishSite — 12 interactive wish websites from ₹49" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:locale:alternate" content="hi_IN" />
 
-    <!-- ============================================================
-       Twitter / X
-       ============================================================ -->
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="WishSite — A new way to celebrate" />
+    <meta name="twitter:title" content="WishSite — Interactive celebration websites" />
     <meta
       name="twitter:description"
-      content="An interactive wish-site for someone you love. From ₹49, one-time."
+      content="Create a magical interactive wish site in minutes. 12 live templates, English & Hindi, from ₹49 one-time."
     />
-    <meta
-      name="twitter:image"
-      content="https://wishsite.pages.dev/og-image.png"
-    />
+    <meta name="twitter:image" content="https://wishsite.in/og-image.png" />
 
-    <!-- ============================================================
-       PWA + icons
-       ============================================================ -->
+    <!-- PWA & Icons -->
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#ff6b6b" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="theme-color" content="#c8135b" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" href="/favicon.ico" />
 
-    <!-- ============================================================
-       Styles (base → home)
-       ============================================================ -->
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/home.css" />
+    <style>
+      .tpl-filters {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin: -16px auto 26px;
+      }
+      .tpl-filter-btn {
+        min-height: 38px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1.5px solid var(--border-strong);
+        background: #fff;
+        color: var(--ink-700);
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 160ms ease;
+      }
+      .tpl-filter-btn.is-active {
+        background: var(--brand-600);
+        border-color: var(--brand-600);
+        color: #fff;
+      }
+      .template-actions-home {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .template-actions-home .btn {
+        flex: 1;
+        padding-inline: 10px;
+        font-size: 0.82rem;
+      }
+      .templates-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      }
+      .template-thumb {
+        font-size: 3.1rem;
+      }
+      .template-tier-pill {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgba(28, 11, 46, 0.72);
+        color: #ffdf9a;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .hero h1 .accent {
+        background: linear-gradient(120deg, #c8135b, #f59e0b);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .logo img { border-radius: 8px; }
+      .header-nav-home {
+        display: none;
+        gap: 22px;
+        margin-right: 12px;
+      }
+      .header-nav-home a {
+        color: var(--ink-700);
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .header-nav-home a:hover { color: var(--brand-600); }
+      @media (min-width: 768px) {
+        .header-nav-home { display: flex; align-items: center; }
+      }
+      .demo-highlight {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .demo-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid var(--border);
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--ink-700);
+        box-shadow: var(--shadow-xs);
+      }
+      .demo-chip:hover {
+        border-color: var(--brand-400);
+        color: var(--brand-600);
+      }
+    </style>
 
-    <!-- ============================================================
-       JSON-LD — Organization
-       ============================================================ -->
+    <!-- JSON-LD: Organization -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "WishSite",
-        "url": "https://wishsite.pages.dev/",
-        "logo": "https://wishsite.pages.dev/favicon.svg",
-        "description": "A new way to celebrate with your important ones — personal, interactive wish-sites."
+        "legalName": "Rupiah",
+        "url": "https://wishsite.in/",
+        "logo": "https://wishsite.in/logo.png",
+        "email": "support@wishsite.in",
+        "description": "A new way to celebrate with your important ones — personal, interactive celebration websites."
       }
     </script>
 
-    <!-- ============================================================
-       JSON-LD — WebSite
-       ============================================================ -->
+    <!-- JSON-LD: WebSite -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "WishSite",
-        "url": "https://wishsite.pages.dev/",
+        "url": "https://wishsite.in/",
         "inLanguage": ["en", "hi"]
       }
     </script>
 
-    <!-- ============================================================
-       JSON-LD — ItemList of templates
-       Only blow-candle is purchasable today. Others are CreativeWork
-       (no Offer) so search engines don't advertise unavailable SKUs.
-       ============================================================ -->
+    <!-- JSON-LD: Product Catalog (all 12 live experiences) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "name": "WishSite templates",
+        "name": "WishSite Interactive Templates",
+        "numberOfItems": 12,
         "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "item": {
-              "@type": "Product",
-              "name": "Blow the Candle",
-              "description": "Tap or blow into your microphone to extinguish a birthday candle.",
-              "category": "Birthday",
-              "offers": {
-                "@type": "Offer",
-                "price": "49",
-                "priceCurrency": "INR",
-                "availability": "https://schema.org/InStock",
-                "url": "https://wishsite.pages.dev/create?template=blow-candle"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "item": {
-              "@type": "CreativeWork",
-              "name": "Pop the Balloons",
-              "description": "Tap balloons to reveal photos."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "item": {
-              "@type": "CreativeWork",
-              "name": "Roast Card",
-              "description": "A mock performance review with playful burns."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "item": {
-              "@type": "CreativeWork",
-              "name": "Mystery Box",
-              "description": "Scratch to unlock layered surprises."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "item": {
-              "@type": "CreativeWork",
-              "name": "Cinematic Trailer",
-              "description": "An auto-playing title sequence just for them."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 6,
-            "item": {
-              "@type": "CreativeWork",
-              "name": "Letter",
-              "description": "A page-by-page letter, swipe to continue."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 7,
-            "item": {
-              "@type": "CreativeWork",
-              "name": "Countdown Reveal",
-              "description": "A timer that transforms the page at zero."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 8,
-            "item": {
-              "@type": "CreativeWork",
-              "name": "Guestbook",
-              "description": "A live wall where friends add their wishes."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 9,
-            "item": {
-              "@type": "CreativeWork",
-              "name": "Puzzle Path",
-              "description": "Solve tiny puzzles to unlock the message."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 10,
-            "item": {
-              "@type": "CreativeWork",
-              "name": "Memory Lane",
-              "description": "A photo timeline with captions."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 11,
-            "item": {
-              "@type": "CreativeWork",
-              "name": "Fortune Card",
-              "description": "Tap to flip a card and reveal their wish."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 12,
-            "item": {
-              "@type": "CreativeWork",
-              "name": "Balloon Release",
-              "description": "Write a wish and release a balloon."
-            }
-          }
+          { "@type": "ListItem", "position": 1, "item": { "@type": "Product", "name": "Blow the Candle", "offers": { "@type": "Offer", "price": "49", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://wishsite.in/create/birthday/blow-candle" } } },
+          { "@type": "ListItem", "position": 2, "item": { "@type": "Product", "name": "Pop the Balloons", "offers": { "@type": "Offer", "price": "49", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://wishsite.in/create/birthday/pop-balloons" } } },
+          { "@type": "ListItem", "position": 3, "item": { "@type": "Product", "name": "Fortune Card", "offers": { "@type": "Offer", "price": "49", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://wishsite.in/create/new-year/fortune-card" } } },
+          { "@type": "ListItem", "position": 4, "item": { "@type": "Product", "name": "The Roast", "offers": { "@type": "Offer", "price": "99", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://wishsite.in/create/birthday/roast" } } },
+          { "@type": "ListItem", "position": 5, "item": { "@type": "Product", "name": "The Letter", "offers": { "@type": "Offer", "price": "99", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://wishsite.in/create/valentines/letter" } } },
+          { "@type": "ListItem", "position": 6, "item": { "@type": "Product", "name": "Memory Lane", "offers": { "@type": "Offer", "price": "99", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://wishsite.in/create/anniversary/memory-lane" } } },
+          { "@type": "ListItem", "position": 7, "item": { "@type": "Product", "name": "Balloon Release", "offers": { "@type": "Offer", "price": "99", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://wishsite.in/create/festivals/balloon-release" } } },
+          { "@type": "ListItem", "position": 8, "item": { "@type": "Product", "name": "Mystery Box", "offers": { "@type": "Offer", "price": "199", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://wishsite.in/create/birthday/mystery-box" } } },
+          { "@type": "ListItem", "position": 9, "item": { "@type": "Product", "name": "Cinematic Trailer", "offers": { "@type": "Offer", "price": "199", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://wishsite.in/create/anniversary/cinematic-trailer" } } },
+          { "@type": "ListItem", "position": 10, "item": { "@type": "Product", "name": "Countdown Reveal", "offers": { "@type": "Offer", "price": "199", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://wishsite.in/create/new-year/countdown-reveal" } } },
+          { "@type": "ListItem", "position": 11, "item": { "@type": "Product", "name": "The Guestbook", "offers": { "@type": "Offer", "price": "199", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://wishsite.in/create/birthday/guestbook" } } },
+          { "@type": "ListItem", "position": 12, "item": { "@type": "Product", "name": "Puzzle Path", "offers": { "@type": "Offer", "price": "199", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://wishsite.in/create/valentines/puzzle-path" } } }
+        ]
+      }
+    </script>
+
+    <!-- JSON-LD: FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "How does WishSite work?", "acceptedAnswer": { "@type": "Answer", "text": "Pick an occasion, choose one of our 12 interactive templates, add your message and photos, and preview free. Pay once from ₹49 to get a permanent shareable link plus a printable QR code." } },
+          { "@type": "Question", "name": "Can I use my own photos?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add up to 5 photos on Basic or 10 photos on Standard & Premium. Photos are cropped and compressed directly in your browser so pages load fast on mobile." } },
+          { "@type": "Question", "name": "Does the recipient need an app?", "acceptedAnswer": { "@type": "Answer", "text": "No app required. Every wish site opens instantaneously inside WhatsApp, Instagram, Safari, or Chrome on any phone." } },
+          { "@type": "Question", "name": "Can I edit my wish after publishing?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! After publishing you receive a private bookmarkable Manage link where you can update wording, captions, remove photos, view visit counts, or moderate guestbook wishes." } }
         ]
       }
     </script>
@@ -232,68 +216,58 @@
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
 
-    <!-- ============================================================
-       HEADER
-       ============================================================ -->
     <header class="site-header">
       <div class="container header-inner">
         <a href="/" class="logo" aria-label="WishSite — home">
-          <img src="/logo.jpeg" alt="" width="28" height="28" />
+          <img src="/logo.png" alt="" width="30" height="30" />
           <span>WishSite</span>
         </a>
+
+        <nav class="header-nav-home" aria-label="Primary">
+          <a href="#templates">Templates</a>
+          <a href="/pricing" data-i18n="nav.pricing">Pricing</a>
+          <a href="/faq" data-i18n="nav.faq">FAQ</a>
+          <a href="/about">About</a>
+        </nav>
 
         <a href="/create" class="btn btn-primary btn-sm header-cta">
           <span data-i18n="nav.create">Create</span>
         </a>
 
         <div class="lang-switch" role="group" aria-label="Language">
-          <button
-            type="button"
-            data-lang="en"
-            aria-pressed="true"
-            class="active"
-          >
-            EN
-          </button>
+          <button type="button" data-lang="en" aria-pressed="true" class="active">EN</button>
           <button type="button" data-lang="hi" aria-pressed="false">हिं</button>
         </div>
       </div>
     </header>
 
     <main id="main">
-      <!-- ==========================================================
-         HERO
-         ========================================================== -->
+      <!-- HERO -->
       <section class="hero">
         <div class="container hero-inner">
           <span class="hero-badge" data-i18n="home.hero.badge">
-            ✨ New — blow out a candle with your mic
+            ✨ All 12 interactive wish experiences are LIVE
           </span>
           <h1>
             <span data-i18n="home.hero.titlePrefix">Send a wish they'll</span>
-            <span class="accent" data-i18n="home.hero.titleAccent"
-              >never forget.</span
-            >
+            <span class="accent" data-i18n="home.hero.titleAccent">never forget.</span>
           </h1>
           <p class="hero-subtitle" data-i18n="home.hero.subtitle">
-            A personal, interactive wish-site for someone you love — one
-            beautiful page at a time. Tap, blow, reveal, smile.
+            Create a personalised, interactive celebration site in minutes. Share a permanent link. From ₹49.
           </p>
           <div class="hero-actions">
-            <a
-              href="/create"
-              class="btn btn-primary btn-lg"
-              data-i18n="home.hero.ctaPrimary"
-            >
-              Create a wish-site
+            <a href="/create" class="btn btn-primary btn-lg" data-i18n="home.hero.ctaPrimary">
+              Create your wish site
             </a>
-            <a
-              href="#templates"
-              class="btn btn-secondary btn-lg"
-              data-i18n="home.hero.ctaSecondary"
-            >
-              See templates
+            <a href="/e/demo-blow-candle" class="btn btn-secondary btn-lg" data-i18n="home.hero.ctaSecondary">
+              Try live demo 🎂
             </a>
+          </div>
+          <div class="demo-highlight" aria-label="Quick live demos">
+            <a class="demo-chip" href="/e/demo-blow-candle">🎂 Blow Candle</a>
+            <a class="demo-chip" href="/e/demo-mystery-box">🎁 Scratch Box</a>
+            <a class="demo-chip" href="/e/demo-cinematic-trailer">🎬 Movie Trailer</a>
+            <a class="demo-chip" href="/e/demo-guestbook">📖 Live Wish Wall</a>
           </div>
           <div class="hero-trust">
             <span data-i18n="home.hero.trust1">Free preview</span>
@@ -303,369 +277,197 @@
         </div>
       </section>
 
-      <!-- ==========================================================
-         OCCASIONS
-         ========================================================== -->
+      <!-- OCCASIONS -->
       <section class="home-section" aria-labelledby="occasions-heading">
         <div class="container">
           <header class="section-head">
-            <span class="section-eyebrow" data-i18n="home.occasions.eyebrow"
-              >Pick a moment</span
-            >
-            <h2
-              id="occasions-heading"
-              class="section-title"
-              data-i18n="home.occasions.title"
-            >
-              What are we celebrating?
-            </h2>
-            <p class="section-subtitle" data-i18n="home.occasions.subtitle">
-              Every occasion gets its own story to tell.
-            </p>
+            <span class="section-eyebrow" data-i18n="home.occasions.eyebrow">Step 1</span>
+            <h2 id="occasions-heading" class="section-title" data-i18n="home.occasions.title">Pick an occasion</h2>
+            <p class="section-subtitle" data-i18n="home.occasions.subtitle">Every wish site starts here.</p>
           </header>
-          <div
-            class="occasions-grid"
-            id="occasionsGrid"
-            aria-live="polite"
-          ></div>
+          <div class="occasions-grid" id="occasionsGrid" aria-live="polite"></div>
         </div>
       </section>
 
-      <!-- ==========================================================
-         HOW IT WORKS
-         ========================================================== -->
+      <!-- HOW IT WORKS -->
       <section class="home-section" aria-labelledby="how-heading">
         <div class="container">
           <header class="section-head">
-            <span class="section-eyebrow" data-i18n="home.howItWorks.eyebrow"
-              >How it works</span
-            >
-            <h2
-              id="how-heading"
-              class="section-title"
-              data-i18n="home.howItWorks.title"
-            >
-              Four tiny steps
-            </h2>
-            <p class="section-subtitle" data-i18n="home.howItWorks.subtitle">
-              From a spark to a smile in a few minutes.
-            </p>
+            <span class="section-eyebrow" data-i18n="home.howItWorks.eyebrow">Simple</span>
+            <h2 id="how-heading" class="section-title" data-i18n="home.howItWorks.title">How it works</h2>
+            <p class="section-subtitle" data-i18n="home.howItWorks.subtitle">Four steps from idea to shared celebration.</p>
           </header>
           <div class="steps-grid">
             <article class="step-card">
-              <h3 data-i18n="home.howItWorks.step1Title">Pick a moment</h3>
-              <p data-i18n="home.howItWorks.step1Text">
-                Birthday, anniversary, or just because — start with the
-                occasion.
-              </p>
+              <h3 data-i18n="home.howItWorks.step1Title">Pick an occasion</h3>
+              <p data-i18n="home.howItWorks.step1Text">Birthday, anniversary, festival — whatever you're celebrating.</p>
             </article>
             <article class="step-card">
               <h3 data-i18n="home.howItWorks.step2Title">Choose a template</h3>
-              <p data-i18n="home.howItWorks.step2Text">
-                Each template is a tiny interactive story, not a static card.
-              </p>
+              <p data-i18n="home.howItWorks.step2Text">Blow candles, pop balloons, scratch gold foil, or build a live guestbook.</p>
             </article>
             <article class="step-card">
-              <h3 data-i18n="home.howItWorks.step3Title">Add their story</h3>
-              <p data-i18n="home.howItWorks.step3Text">
-                Photos, words, a hidden message — the details that make them
-                smile.
-              </p>
+              <h3 data-i18n="home.howItWorks.step3Title">Add your words & photos</h3>
+              <p data-i18n="home.howItWorks.step3Text">Type your message, drop in photos, add captions, and optional reveal date.</p>
             </article>
             <article class="step-card">
-              <h3 data-i18n="home.howItWorks.step4Title">Share the link</h3>
-              <p data-i18n="home.howItWorks.step4Text">
-                Preview free. Pay once. Send by WhatsApp, and it opens forever.
-              </p>
+              <h3 data-i18n="home.howItWorks.step4Title">Pay once & share</h3>
+              <p data-i18n="home.howItWorks.step4Text">Preview free. Pay once from ₹49. Share a permanent link & QR code anywhere.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ==========================================================
-         TEMPLATES
-         ========================================================== -->
-      <section
-        class="home-section"
-        id="templates"
-        aria-labelledby="templates-heading"
-      >
+      <!-- ALL 12 TEMPLATES -->
+      <section class="home-section" id="templates" aria-labelledby="templates-heading">
         <div class="container">
           <header class="section-head">
-            <span class="section-eyebrow" data-i18n="home.showcase.eyebrow"
-              >The templates</span
-            >
-            <h2
-              id="templates-heading"
-              class="section-title"
-              data-i18n="home.showcase.title"
-            >
-              Pick a story to tell
-            </h2>
+            <span class="section-eyebrow" data-i18n="home.showcase.eyebrow">12 Live Experiences</span>
+            <h2 id="templates-heading" class="section-title" data-i18n="home.showcase.title">Pick a story to tell</h2>
             <p class="section-subtitle" data-i18n="home.showcase.subtitle">
-              Twelve planned. One live today. More landing every month.
+              All 12 experiences are live — open any demo free before you create.
             </p>
           </header>
-          <div
-            class="templates-grid"
-            id="templatesGrid"
-            aria-live="polite"
-          ></div>
+
+          <div class="tpl-filters" role="group" aria-label="Filter templates by price">
+            <button type="button" class="tpl-filter-btn is-active" data-tier="all">All (12)</button>
+            <button type="button" class="tpl-filter-btn" data-tier="basic">Basic · ₹49</button>
+            <button type="button" class="tpl-filter-btn" data-tier="standard">Standard · ₹99</button>
+            <button type="button" class="tpl-filter-btn" data-tier="premium">Premium · ₹199</button>
+          </div>
+
+          <div class="templates-grid" id="templatesGrid" aria-live="polite"></div>
         </div>
       </section>
 
-      <!-- ==========================================================
-         PRICING
-         ========================================================== -->
-      <section
-        class="home-section"
-        id="pricing"
-        aria-labelledby="pricing-heading"
-      >
+      <!-- PRICING -->
+      <section class="home-section" id="pricing" aria-labelledby="pricing-heading">
         <div class="container">
           <header class="section-head">
-            <span class="section-eyebrow" data-i18n="home.pricing.eyebrow"
-              >Pricing</span
-            >
-            <h2
-              id="pricing-heading"
-              class="section-title"
-              data-i18n="home.pricing.title"
-            >
-              Simple, one-time pricing
-            </h2>
-            <p class="section-subtitle" data-i18n="home.pricing.subtitle">
-              No subscription. No hidden fees. Pay once, keep the link forever.
-            </p>
+            <span class="section-eyebrow" data-i18n="home.pricing.eyebrow">Pricing</span>
+            <h2 id="pricing-heading" class="section-title" data-i18n="home.pricing.title">Simple, one-time pricing</h2>
+            <p class="section-subtitle" data-i18n="home.pricing.subtitle">Pay once. Share forever. No subscriptions.</p>
           </header>
-
           <div class="pricing-grid">
             <article class="price-card">
               <p class="price-tier" data-i18n="pricing.basic.name">Basic</p>
               <p class="price-amount"><span class="currency">₹</span>49</p>
-              <p class="price-once" data-i18n="home.pricing.once">
-                One-time payment
-              </p>
+              <p class="price-once" data-i18n="home.pricing.once">One-time payment</p>
               <ul class="price-features">
-                <li data-i18n="pricing.basic.feature1">1 template</li>
+                <li>Blow Candle, Pop Balloons, Fortune Card</li>
                 <li data-i18n="pricing.basic.feature2">Up to 5 photos</li>
-                <li data-i18n="pricing.basic.feature3">Permanent link</li>
-                <li data-i18n="pricing.basic.feature4">
-                  WhatsApp, Instagram, Facebook share
-                </li>
+                <li data-i18n="pricing.basic.feature3">Permanent link + QR code</li>
+                <li>Private Manage dashboard</li>
               </ul>
-              <a
-                href="/create"
-                class="btn btn-secondary"
-                data-i18n="home.pricing.basicCta"
-              >
-                Choose Basic
-              </a>
+              <a href="/create" class="btn btn-secondary" data-i18n="home.pricing.basicCta">Choose Basic</a>
             </article>
 
             <article class="price-card popular">
-              <span class="price-badge" data-i18n="home.pricing.mostPopular"
-                >Most popular</span
-              >
-              <p class="price-tier" data-i18n="pricing.standard.name">
-                Standard
-              </p>
+              <span class="price-badge" data-i18n="home.pricing.mostPopular">Most popular</span>
+              <p class="price-tier" data-i18n="pricing.standard.name">Standard</p>
               <p class="price-amount"><span class="currency">₹</span>99</p>
-              <p class="price-once" data-i18n="home.pricing.once">
-                One-time payment
-              </p>
+              <p class="price-once" data-i18n="home.pricing.once">One-time payment</p>
               <ul class="price-features">
-                <li data-i18n="pricing.standard.feature1">1 template</li>
-                <li data-i18n="pricing.standard.feature2">Up to 10 photos</li>
-                <li data-i18n="pricing.standard.feature3">Permanent link</li>
-                <li data-i18n="pricing.standard.feature4">
-                  All sharing options
-                </li>
-                <li data-i18n="pricing.standard.feature5">
-                  QR code for printing
-                </li>
+                <li>The Roast, The Letter, Memory Lane, Lantern</li>
+                <li data-i18n="pricing.standard.feature2">Up to 10 photos with captions</li>
+                <li data-i18n="pricing.standard.feature3">Permanent link + printable QR</li>
+                <li>Edit anytime via Manage link</li>
               </ul>
-              <a
-                href="/create"
-                class="btn btn-primary"
-                data-i18n="home.pricing.standardCta"
-              >
-                Choose Standard
-              </a>
+              <a href="/create" class="btn btn-primary" data-i18n="home.pricing.standardCta">Choose Standard</a>
             </article>
 
             <article class="price-card">
               <p class="price-tier" data-i18n="pricing.premium.name">Premium</p>
               <p class="price-amount"><span class="currency">₹</span>199</p>
-              <p class="price-once" data-i18n="home.pricing.once">
-                One-time payment
-              </p>
+              <p class="price-once" data-i18n="home.pricing.once">One-time payment</p>
               <ul class="price-features">
-                <li data-i18n="pricing.premium.feature1">
-                  Premium storyline (Puzzle, Cinematic, Mystery Box)
-                </li>
-                <li data-i18n="pricing.premium.feature2">Up to 10 photos</li>
-                <li data-i18n="pricing.premium.feature3">Permanent link</li>
-                <li data-i18n="pricing.premium.feature4">
-                  Reveal-date feature
-                </li>
-                <li data-i18n="pricing.premium.feature5">Priority support</li>
+                <li>Mystery Box, Trailer, Countdown, Guestbook, Puzzle</li>
+                <li data-i18n="pricing.premium.feature2">Up to 10 photos + custom prompts</li>
+                <li data-i18n="pricing.premium.feature4">Reveal-date countdown lock</li>
+                <li>Live view counter & guestbook moderation</li>
               </ul>
-              <a
-                href="/create"
-                class="btn btn-secondary"
-                data-i18n="home.pricing.premiumCta"
-              >
-                Choose Premium
-              </a>
+              <a href="/create" class="btn btn-secondary" data-i18n="home.pricing.premiumCta">Choose Premium</a>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ==========================================================
-         TRUST
-         ========================================================== -->
+      <!-- TRUST -->
       <section class="home-section" aria-labelledby="trust-heading">
         <div class="container">
           <header class="section-head">
-            <h2
-              id="trust-heading"
-              class="section-title"
-              data-i18n="home.trust.title"
-            >
-              Made with care
-            </h2>
+            <h2 id="trust-heading" class="section-title" data-i18n="home.trust.title">Built to last</h2>
           </header>
           <div class="trust-grid">
             <div class="trust-point">
               <div class="icon" aria-hidden="true">👀</div>
               <h3 data-i18n="home.trust.point1Title">Preview before you pay</h3>
-              <p data-i18n="home.trust.point1Text">
-                See exactly what they'll see, then decide. No commitment until
-                you share.
-              </p>
+              <p data-i18n="home.trust.point1Text">See every animation and photo live for free before spending a single rupee.</p>
             </div>
             <div class="trust-point">
               <div class="icon" aria-hidden="true">♾️</div>
-              <h3 data-i18n="home.trust.point2Title">Permanent link</h3>
-              <p data-i18n="home.trust.point2Text">
-                Share once, celebrate forever. The link never expires.
-              </p>
+              <h3 data-i18n="home.trust.point2Title">Permanent link + QR</h3>
+              <p data-i18n="home.trust.point2Text">Hosted on Cloudflare’s global edge — instant loading on 4G and never expires.</p>
             </div>
             <div class="trust-point">
-              <div class="icon" aria-hidden="true">📱</div>
-              <h3 data-i18n="home.trust.point3Title">Made for phones</h3>
-              <p data-i18n="home.trust.point3Text">
-                Perfectly at home in WhatsApp. Works on any modern phone, no app
-                needed.
-              </p>
+              <div class="icon" aria-hidden="true">🔒</div>
+              <h3 data-i18n="home.trust.point3Title">Private by default</h3>
+              <p data-i18n="home.trust.point3Text">Unlisted links hidden from search engines — only people you share with can open it.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==========================================================
-         FAQ
-         ========================================================== -->
+      <!-- FAQ -->
       <section class="home-section" aria-labelledby="faq-heading">
         <div class="container">
           <header class="section-head">
-            <span class="section-eyebrow" data-i18n="home.faq.eyebrow"
-              >Questions</span
-            >
-            <h2
-              id="faq-heading"
-              class="section-title"
-              data-i18n="home.faq.title"
-            >
-              You ask, we answer
-            </h2>
+            <span class="section-eyebrow" data-i18n="home.faq.eyebrow">FAQ</span>
+            <h2 id="faq-heading" class="section-title" data-i18n="home.faq.title">Questions?</h2>
           </header>
           <div class="faq-list">
             <details class="faq-item">
               <summary data-i18n="home.faq.q1">How does it work?</summary>
-              <div class="faq-answer">
-                <p data-i18n="home.faq.a1">
-                  Pick an occasion, choose a template, add your story, and
-                  preview it free. When you're happy, pay once — we publish it
-                  to a permanent link you can share in any chat.
-                </p>
-              </div>
+              <div class="faq-answer"><p data-i18n="home.faq.a1"></p></div>
             </details>
             <details class="faq-item">
-              <summary data-i18n="home.faq.q2">
-                Can I use my own photos?
-              </summary>
-              <div class="faq-answer">
-                <p data-i18n="home.faq.a2">
-                  Yes. Add up to 10 photos per site. We compress them in your
-                  browser before they travel, so your pages stay quick even on a
-                  phone.
-                </p>
-              </div>
+              <summary data-i18n="home.faq.q2">Can I use my own photos?</summary>
+              <div class="faq-answer"><p data-i18n="home.faq.a2"></p></div>
             </details>
             <details class="faq-item">
-              <summary data-i18n="home.faq.q3">
-                Does the recipient need an app?
-              </summary>
-              <div class="faq-answer">
-                <p data-i18n="home.faq.a3">
-                  No. Your wish-site opens in any modern browser — WhatsApp,
-                  Instagram, or just tapping a link. Works on iPhone and
-                  Android.
-                </p>
-              </div>
+              <summary data-i18n="home.faq.q3">Does the recipient need an app?</summary>
+              <div class="faq-answer"><p data-i18n="home.faq.a3"></p></div>
             </details>
             <details class="faq-item">
-              <summary data-i18n="home.faq.q4">
-                What if I want a different template?
-              </summary>
-              <div class="faq-answer">
-                <p data-i18n="home.faq.a4">
-                  Twelve templates are planned. Blow-the-Candle is live today;
-                  the rest are rolling out over the coming months.
-                </p>
-              </div>
+              <summary data-i18n="home.faq.q4">What if I want a different template?</summary>
+              <div class="faq-answer"><p data-i18n="home.faq.a4"></p></div>
             </details>
           </div>
         </div>
       </section>
 
-      <!-- ==========================================================
-         FINAL CTA
-         ========================================================== -->
+      <!-- CTA BANNER -->
       <section class="home-section">
         <div class="container">
           <div class="cta-banner">
-            <h2 data-i18n="home.cta.title">Make someone's day</h2>
-            <p data-i18n="home.cta.subtitle">
-              They'll remember the moment they opened it. Start with the
-              occasion.
-            </p>
-            <a href="/create" class="btn" data-i18n="home.cta.button"
-              >Create a wish-site</a
-            >
+            <h2 data-i18n="home.cta.title">Ready to make someone's day?</h2>
+            <p data-i18n="home.cta.subtitle">It takes about 5 minutes. Preview is free.</p>
+            <a href="/create" class="btn" data-i18n="home.cta.button">Start creating</a>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- ============================================================
-       FOOTER
-       ============================================================ -->
+    <!-- FOOTER -->
     <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
             <a href="/" class="logo" aria-label="WishSite — home">
-              <img src="/favicon.svg" alt="" width="28" height="28" />
+              <img src="/logo.png" alt="" width="30" height="30" />
               <span>WishSite</span>
             </a>
-            <p>
-              A new way to celebrate with your important ones — one interactive
-              page at a time.
-            </p>
+            <p>A new way to celebrate with your important ones — interactive wish websites built in India by <strong>Rupiah</strong>.</p>
           </div>
 
           <div class="footer-col">
@@ -674,6 +476,7 @@
               <li><a href="/create" data-i18n="nav.create">Create</a></li>
               <li><a href="/pricing" data-i18n="nav.pricing">Pricing</a></li>
               <li><a href="/faq" data-i18n="nav.faq">FAQ</a></li>
+              <li><a href="/e/demo-blow-candle">Live Demo</a></li>
             </ul>
           </div>
 
@@ -681,22 +484,24 @@
             <h4>Company</h4>
             <ul>
               <li><a href="/about">About</a></li>
-              <li><a href="mailto:hi@wishsite.pages.dev">Contact</a></li>
+              <li><a href="/contact">Contact Us</a></li>
+              <li><a href="mailto:support@wishsite.in">support@wishsite.in</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
             <h4>Legal</h4>
             <ul>
-              <li><a href="/privacy">Privacy</a></li>
-              <li><a href="/terms">Terms</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms & Conditions</a></li>
+              <li><a href="/refund">Refund Policy</a></li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <span>© <span id="year">2025</span> WishSite</span>
-          <span>Made with care in India</span>
+          <span>© <span id="year">2026</span> WishSite · Registered MSME under Rupiah</span>
+          <span>Made with care in India 🇮🇳</span>
         </div>
       </div>
     </footer>

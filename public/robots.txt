@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /preview/
+Disallow: /manage/
+Disallow: /thanks
+Disallow: /shells/
+
+Sitemap: https://wishsite.in/sitemap.xml

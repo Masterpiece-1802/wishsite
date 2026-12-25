@@ -1,39 +1,57 @@
 /**
- * Step 21 Fix — functions/api/drafts/[draftId].js
- * GET /api/drafts/:draftId
- * Fetches draft data for the Preview page.
+ * Step 23 — functions/api/drafts/[draftId].js
+ * GET /api/drafts/:draftId — Fetch draft data and server-authoritative pricing for Preview.
  */
 
+import {
+  jsonResponse,
+  getTemplatePricing,
+  parseSitePayload,
+  isDevBypassEnabled,
+  isRazorpayConfigured,
+} from '../../../lib/server.js';
+
 export async function onRequestGet(context) {
-  const { env, params } = context;
-  const { draftId } = params;
+  const { request, env, params } = context;
+  const draftId = String(params.draftId || '').trim();
+
+  if (!draftId || !/^[a-zA-Z0-9_-]{6,80}$/.test(draftId)) {
+    return jsonResponse({ error: 'Invalid draft ID' }, 400);
+  }
 
   try {
-    const draft = await env.DB.prepare('SELECT * FROM drafts WHERE id = ?1').bind(draftId).first();
+    const draft = await env.DB.prepare('SELECT * FROM drafts WHERE id = ?1')
+      .bind(draftId)
+      .first();
 
     if (!draft) {
-      return new Response(JSON.stringify({ error: 'Draft not found' }), { 
-        status: 404, headers: { 'Content-Type': 'application/json' }
-      });
+      return jsonResponse({ error: 'Draft not found' }, 404);
     }
 
-    let payloadData = {};
-    try { payloadData = JSON.parse(draft.payload); } catch (e) {}
+    const payloadData = parseSitePayload(draft.payload);
+    const pricing = getTemplatePricing(draft.template);
 
-    return new Response(JSON.stringify({
+    return jsonResponse({
       draft: {
         id: draft.id,
         occasion: draft.occasion,
         template: draft.template,
-        ...payloadData
-      }
-    }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' },
+        price: pricing.amount,
+        priceFormatted: pricing.priceFormatted,
+        tier: pricing.tier,
+        maxPhotos: pricing.maxPhotos,
+        ...payloadData,
+      },
+      paymentConfig: {
+        razorpayReady: isRazorpayConfigured(env),
+        devBypassEnabled: isDevBypassEnabled(request, env),
+        amount: pricing.amount,
+        priceFormatted: pricing.priceFormatted,
+        tier: pricing.tier,
+      },
     });
   } catch (err) {
-    return new Response(JSON.stringify({ error: 'Database error' }), { 
-      status: 500, headers: { 'Content-Type': 'application/json' }
-    });
+    console.error('Fetch draft error:', err);
+    return jsonResponse({ error: 'Database error' }, 500);
   }
 }

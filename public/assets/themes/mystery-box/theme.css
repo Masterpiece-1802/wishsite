@@ -1,0 +1,77 @@
+/**
+ * Step 23 — public/assets/themes/mystery-box/theme.css
+ * Mystery Box — royal plum & gold scratch-off foil surprise aesthetic.
+ */
+
+.mb-root {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(245, 185, 66, 0.2), transparent 55%),
+    linear-gradient(180deg, #160c28 0%, #3d1042 60%, #1d0c24 100%);
+  color: #fff6e0;
+  padding: calc(env(safe-area-inset-top, 0px) + 3rem) 1rem 3.5rem;
+  text-align: center;
+}
+.mb-eyebrow { margin: 0 0 0.35rem; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: #f5b942; }
+.mb-title { margin: 0 0 0.5rem; font-size: clamp(1.9rem, 8vw, 2.85rem); }
+.mb-hint { opacity: 0.8; margin: 0 0 1.6rem; font-size: 0.94rem; }
+
+.mb-scratch-wrap {
+  position: relative;
+  width: min(100%, 22rem);
+  height: 190px;
+  margin: 0 auto 1.25rem;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(245, 185, 66, 0.55);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
+}
+.mb-underlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #fff8e6, #fde5b3);
+  color: #361a04;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+.mb-step-tag { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.16em; color: #a15208; margin-bottom: 0.5rem; }
+.mb-clue { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.45; }
+
+.mb-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.35s ease;
+}
+
+.mb-btn {
+  min-height: 48px;
+  padding: 0.8rem 1.7rem;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(135deg, #ffe08a, #f59e0b);
+  color: #361a04;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mb-gift { margin-top: 2rem; }
+.mb-card {
+  max-width: 34rem;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(245, 185, 66, 0.32);
+  border-radius: 24px;
+  padding: clamp(1.4rem, 5vw, 2.2rem);
+  backdrop-filter: blur(12px);
+  text-align: left;
+}
+.mb-gift-emoji { display: block; text-align: center; font-size: 3rem; margin-bottom: 0.75rem; }
+.mb-message { margin: 0; white-space: pre-line; font-size: 1.06rem; line-height: 1.75; }
+.mb-from { margin: 1.2rem 0 0; text-align: right; color: #f5b942; font-weight: 700; }
