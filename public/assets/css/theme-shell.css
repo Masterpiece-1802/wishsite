@@ -52,11 +52,225 @@ button { font: inherit; color: inherit; }
 }
 
 .shell-loader { display: grid; gap: 0.9rem; justify-items: center; }
-.shell-loader__logo {
-  width: 68px; height: 68px; border-radius: 18px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+.shell-loader__crest {
+  width: 72px; height: 72px; border-radius: 22px;
+  display: grid; place-items: center; font-size: 2.1rem;
+  background: linear-gradient(135deg, #c8135b 0%, #3b0b4f 100%);
+  border: 2px solid rgba(242, 193, 102, 0.72);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
   animation: ws-bob 1.7s ease-in-out infinite;
 }
+/* Storyline Top Floating Progress Pill */
+.ws-story-top {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: calc(env(safe-area-inset-left, 0px) + 12px);
+  right: 108px;
+  max-width: 340px;
+  z-index: 89;
+  padding: 7px 11px 8px;
+  border-radius: 16px;
+  background: rgba(16, 10, 30, 0.72);
+  border: 1px solid rgba(255, 224, 178, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff8ee;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+body[data-shell-theme="light"] .ws-story-top {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(31, 18, 36, 0.14);
+  color: #2b1332;
+  box-shadow: 0 6px 18px rgba(91, 17, 99, 0.12);
+}
+.ws-story-bars {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+.ws-story-bar {
+  height: 3.5px;
+  border-radius: 99px;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.24);
+  cursor: pointer;
+  transition: background 0.25s, transform 0.2s;
+}
+body[data-shell-theme="light"] .ws-story-bar { background: rgba(43, 19, 50, 0.16); }
+.ws-story-bar.is-done { background: rgba(242, 193, 102, 0.85); }
+.ws-story-bar.is-active { background: linear-gradient(90deg, #ff9d2e, #f43f5e); transform: scaleY(1.3); }
+.ws-story-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ws-brand-crest {
+  width: 22px; height: 22px; border-radius: 7px;
+  display: inline-grid; place-items: center;
+  font-size: 0.78rem; flex-shrink: 0;
+  border: 1.5px solid #f2c166;
+  background: linear-gradient(135deg, #c8135b, #3b0b4f);
+}
+/* Push template content slightly below floating progress bar */
+body.has-story #stage { padding-top: 56px; }
+
+/* Bottom Storyline Chapter Switcher Card */
+.ws-story-nav {
+  max-width: 34rem;
+  margin: 1.5rem auto 0;
+  padding: 0 1rem;
+}
+.ws-story-nav__card {
+  padding: 18px;
+  border-radius: 22px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(242, 193, 102, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+}
+body[data-shell-theme="light"] .ws-story-nav__card {
+  background: #ffffff;
+  border-color: rgba(200, 19, 91, 0.24);
+  box-shadow: 0 12px 30px rgba(91, 17, 99, 0.1);
+}
+.ws-story-nav__hint {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  opacity: 0.84;
+}
+.ws-story-nav__btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.ws-story-next-btn { flex: 1; min-width: 190px; }
+.ws-story-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.ws-story-dot {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+body[data-shell-theme="light"] .ws-story-dot {
+  background: #f8eff6;
+  border-color: rgba(91, 17, 99, 0.14);
+}
+.ws-story-dot.is-active {
+  background: linear-gradient(135deg, #ffd97f 0%, #ff9d2e 100%);
+  color: #2a1508;
+  border-color: transparent;
+}
+.ws-chapter-enter { animation: ws-ch-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes ws-ch-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Wax-Seal Opening Ritual (beats TaDaYoo & BlushMoments) */
+.ws-ritual {
+  background: radial-gradient(circle at 50% 32%, rgba(214, 22, 99, 0.26), transparent 62%), #0f081d;
+  color: #fff8ee;
+}
+.ws-ritual__card {
+  width: min(100%, 26rem);
+  padding: 2.2rem 1.5rem 2rem;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(242, 193, 102, 0.3);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.ws-ritual__eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ffe39f;
+}
+.ws-ritual__title {
+  margin: 4px 0 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.9rem, 7vw, 2.65rem);
+  line-height: 1.08;
+  color: #fff9f0;
+}
+.ws-ritual__from { margin: 0 0 12px; font-family: 'Caveat', cursive; font-size: 1.55rem; color: #fbcfe8; }
+.ws-seal-btn {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  margin: 6px 0 10px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.ws-seal-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ws-seal-track { fill: none; stroke: rgba(242, 193, 102, 0.2); stroke-width: 5; }
+.ws-seal-prog {
+  fill: none;
+  stroke: #f2c166;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 339.29;
+  stroke-dashoffset: 339.29;
+  transition: stroke-dashoffset 0.08s linear;
+}
+.ws-seal-core {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff5c8a, #9f1239 62%, #4c0519 100%);
+  border: 2px solid rgba(255, 224, 178, 0.72);
+  box-shadow: 0 12px 32px rgba(214, 22, 99, 0.55), inset 0 2px 10px rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  transition: transform 0.18s ease;
+}
+.ws-seal-btn:active .ws-seal-core,
+.ws-seal-btn.is-holding .ws-seal-core { transform: scale(0.92); }
+.ws-seal-mono { font-family: 'Fraunces', Georgia, serif; font-size: 2rem; font-weight: 700; color: #fff4dc; }
+.ws-ritual__hint { margin: 4px 0 0; font-size: 0.84rem; font-weight: 700; color: rgba(255, 244, 220, 0.85); }
+.ws-ritual__meta { margin: 0; font-size: 0.72rem; letter-spacing: 0.08em; color: rgba(255, 224, 178, 0.72); text-transform: uppercase; }
+
+/* Keepsake Story Card + Send Back Buttons */
+.ws-keepsake-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ws-ks-btn { min-height: 40px; padding: 0 16px; font-size: 0.8rem; }
+
+@media (prefers-reduced-motion: reduce) { .ws-chapter-enter { animation: none; } }
 @keyframes ws-bob {
   0%, 100% { transform: translateY(0) rotate(-2deg); }
   50% { transform: translateY(-9px) rotate(2deg); }

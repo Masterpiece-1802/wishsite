@@ -1,18 +1,20 @@
 /**
- * Step 24 — public/assets/js/pages/theme.js
- * WishSite v2 Template Engine Shell.
- * Powers all 24 live templates, passcode locks, reveal-date countdowns, ambient Web Audio music,
- * sender voice notes, color palettes, recipient reply/reactions & promo-enabled Razorpay checkout.
+ * WishSite v4 — public/assets/js/pages/theme.js
+ * Multi-Chapter Storyline Engine Shell for all 24 interactive templates.
+ * Handles curated story sequences ("Chapter 1 → 2 → 3 → Finale"), dynamic theme favicons/logos,
+ * passcode locks, reveal-date countdowns, uninterrupted ambient music, voice notes & replies.
  */
 
 import * as UI from '/assets/js/core/ui.js';
 import * as FX from '/assets/js/core/fx.js';
 import * as Ambient from '/assets/js/core/ambient.js';
 import { getTemplateById, formatPrice } from '/assets/js/lib/registry.js';
+import { resolveActiveStoryline } from '/assets/js/lib/storylines.js';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js';
 
 const SHELL_I18N = {
   en: {
-    loading: 'Preparing your celebration…',
+    loading: 'Preparing your story…',
     errTitle: 'This wish isn’t here',
     errBody: 'The link may be wrong, or this wish hasn’t been published yet.',
     retry: 'Try again',
@@ -23,7 +25,7 @@ const SHELL_I18N = {
     next: 'Next photo',
     photos: 'Memories',
     from: 'With love,',
-    madeWith: '✨ Made with WishSite — create yours from ₹49',
+    madeWith: '✨ Made with WishSite — create your story from ₹49',
     gateTitle: 'A surprise is waiting for you…',
     gateBody: (name) => `This wish for ${name} unlocks when the countdown reaches zero.`,
     pinTitle: (name) => `Secret wish for ${name}`,
@@ -36,16 +38,30 @@ const SHELL_I18N = {
     replySent: 'Reaction sent! They will love reading this 💖',
     musicPlay: 'Music',
     musicOn: 'Playing',
-    previewBanner: 'Free Preview • Pay once to keep permanently',
+    previewBanner: 'Free Preview • Multi-Chapter Story • Keep permanently',
     promoPh: 'Promo code (try WISH20 or RUPRAJ)',
-    payBtn: (price) => `Publish for ${price}`,
+    payBtn: (price) => `Publish Story for ${price}`,
     paying: 'Opening checkout…',
     verifying: 'Confirming & publishing…',
     editBtn: 'Edit',
     mockPay: '⚡ Local Dev Bypass (skip Razorpay)',
+    chLabel: (i, total, name) => `Ch ${i}/${total} · ${name}`,
+    chPrev: '← Prev',
+    chNext: (emoji, name) => `Next: ${emoji} ${name} →`,
+    chHint: (left, hasVoice) => hasVoice && left > 0
+      ? `✨ ${left} more chapter${left === 1 ? '' : 's'} + a voice note waiting ahead!`
+      : `✨ ${left} more interactive chapter${left === 1 ? '' : 's'} left in this story`,
+    chFinaleHint: '🎉 Final Chapter — replay any chapter or send a reply below!',
+    chReplay: '↺ Start Story Over',
+    ritualEyebrow: 'A private interactive story',
+    ritualFrom: (s) => s ? `with love, from ${s}` : 'made just for you',
+    ritualHint: 'Press & hold the seal (or tap) to open',
+    ritualMeta: (n) => `${n} interactive chapters · sound on`,
+    sendBack: (s) => s ? `💌 Send a wish back to ${s}` : '💌 Send a wish back',
+    saveCard: '📸 Save 9:16 Story Card',
   },
   hi: {
-    loading: 'आपका जश्न तैयार हो रहा है…',
+    loading: 'आपकी कहानी तैयार हो रही है…',
     errTitle: 'यह विश यहाँ नहीं है',
     errBody: 'लिंक गलत हो सकता है, या यह विश अभी पब्लिश नहीं हुआ है।',
     retry: 'फिर कोशिश करें',
@@ -56,7 +72,7 @@ const SHELL_I18N = {
     next: 'अगली फ़ोटो',
     photos: 'यादें',
     from: 'प्यार के साथ,',
-    madeWith: '✨ WishSite से बनाया — अपना ₹49 से बनाएँ',
+    madeWith: '✨ WishSite से बनाया — अपनी कहानी ₹49 से बनाएँ',
     gateTitle: 'आपके लिए एक सरप्राइज़ इंतज़ार कर रहा है…',
     gateBody: (name) => `${name} के लिए यह विश काउंटडाउन पूरा होने पर खुलेगा।`,
     pinTitle: (name) => `${name} के लिए निजी विश`,
@@ -69,13 +85,25 @@ const SHELL_I18N = {
     replySent: 'आपका जवाब भेज दिया गया! 💖',
     musicPlay: 'संगीत',
     musicOn: 'चल रहा है',
-    previewBanner: 'मुफ़्त प्रीव्यू • एक बार भुगतान, हमेशा के लिए लिंक',
+    previewBanner: 'मुफ़्त प्रीव्यू • मल्टी-चैप्टर स्टोरी • हमेशा के लिए लिंक',
     promoPh: 'प्रोमो कोड (जैसे WISH20 / RUPRAJ)',
-    payBtn: (price) => `${price} में पब्लिश करें`,
+    payBtn: (price) => `${price} में स्टोरी पब्लिश करें`,
     paying: 'पेमेंट खुल रहा है…',
     verifying: 'पब्लिश हो रहा है…',
     editBtn: 'बदलें',
     mockPay: '⚡ लोकल डेव बायपास',
+    chLabel: (i, total, name) => `अध्याय ${i}/${total} · ${name}`,
+    chPrev: '← पिछला',
+    chNext: (emoji, name) => `आगे: ${emoji} ${name} →`,
+    chHint: (left) => `✨ आगे ${left} और इंटरैक्टिव अध्याय बाकी हैं`,
+    chFinaleHint: '🎉 आख़िरी अध्याय — कोई भी अध्याय दोबारा देखें या नीचे जवाब भेजें!',
+    chReplay: '↺ शुरू से देखें',
+    ritualEyebrow: 'आपके लिए एक ख़ास इंटरैक्टिव कहानी',
+    ritualFrom: (s) => s ? `प्यार के साथ, ${s} की तरफ़ से` : 'सिर्फ़ आपके लिए बनाया गया',
+    ritualHint: 'मुहर दबाकर रखें (या टैप करें) और खोलें',
+    ritualMeta: (n) => `${n} इंटरैक्टिव अध्याय · संगीत के साथ`,
+    sendBack: (s) => s ? `💌 ${s} को भी एक विश भेजें` : '💌 वापस एक विश भेजें',
+    saveCard: '📸 9:16 स्टोरी कार्ड सेव करें',
   },
 };
 
@@ -86,6 +114,8 @@ const state = {
   isDemo: false,
   lang: 'en',
   site: null,
+  chapters: [],
+  chapterIndex: 0,
   paymentConfig: null,
   photos: [],
   lightboxIndex: 0,
@@ -140,6 +170,24 @@ function cacheEls() {
   els.gMins = document.getElementById('g-mins');
   els.gSecs = document.getElementById('g-secs');
   els.btnGateSkip = document.getElementById('btn-gate-skip');
+  els.ritualEyebrow = document.getElementById('ritual-eyebrow');
+  els.ritualTitle = document.getElementById('ritual-title');
+  els.ritualFrom = document.getElementById('ritual-from');
+  els.ritualHint = document.getElementById('ritual-hint');
+  els.ritualMeta = document.getElementById('ritual-meta');
+  els.sealBtn = document.getElementById('ws-seal-btn');
+  els.sealProg = document.getElementById('ws-seal-prog');
+  els.sealMono = document.getElementById('ws-seal-mono');
+  els.saveCardBtn = document.getElementById('ws-save-card');
+  els.sendBackLink = document.getElementById('ws-send-back');
+  els.storyTop = document.getElementById('ws-story-top');
+  els.storyBars = document.getElementById('ws-story-bars');
+  els.storyLabel = document.getElementById('ws-story-label');
+  els.storyNav = document.getElementById('ws-story-nav');
+  els.storyHint = document.getElementById('ws-story-hint');
+  els.chPrev = document.getElementById('ws-ch-prev');
+  els.chNext = document.getElementById('ws-ch-next');
+  els.storyDots = document.getElementById('ws-story-dots');
   els.voiceWrap = document.getElementById('ws-voice-wrap');
   els.voiceLabel = document.getElementById('ws-voice-label');
   els.voiceAudio = document.getElementById('ws-voice-audio');
@@ -195,7 +243,17 @@ function bindShellUI() {
     }
   });
 
-  // Recipient reactions & reply
+  els.chPrev.addEventListener('click', () => goToChapter(state.chapterIndex - 1));
+  if (els.saveCardBtn) els.saveCardBtn.addEventListener('click', downloadKeepsakeCard);
+  els.chNext.addEventListener('click', () => {
+    if (state.chapterIndex < state.chapters.length - 1) {
+      FX.playChime('pop');
+      goToChapter(state.chapterIndex + 1);
+    } else {
+      goToChapter(0);
+    }
+  });
+
   document.querySelectorAll('#ws-reactions .ws-rx-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.selectedReaction = btn.dataset.rx || '❤️';
@@ -294,12 +352,13 @@ function normalizeSite(raw, fallbackId) {
 
 function loadThemeCss(cssPath) {
   return new Promise((resolve) => {
+    const versioned = `${cssPath}?v=4.0`;
     const link = document.getElementById('ws-theme-css');
-    if (link && link.getAttribute('href') === cssPath) return resolve();
+    if (link && link.getAttribute('href') === versioned) return resolve();
     const next = document.createElement('link');
     next.rel = 'stylesheet';
     next.id = 'ws-theme-css';
-    next.href = cssPath;
+    next.href = versioned;
     next.onload = () => { if (link && link !== next) link.remove(); resolve(); };
     next.onerror = () => resolve();
     document.head.appendChild(next);
@@ -416,12 +475,85 @@ function showRevealGate(site, targetMs, onUnlock) {
   setShellScreen('gate');
 }
 
-async function mountTemplate(site) {
-  const tpl = getTemplateById(site.template) || getTemplateById('blow-candle');
+function renderStoryChrome() {
+  const total = state.chapters.length;
+  const isStory = total > 1;
+  document.body.classList.toggle('has-story', isStory);
+  els.storyTop.hidden = !isStory;
+  els.storyNav.hidden = !isStory;
+  if (!isStory) return;
+
+  const idx = state.chapterIndex;
+  const curTpl = getTemplateById(state.chapters[idx]) || getTemplateById('blow-candle');
+  const curName = curTpl.name[state.lang] || curTpl.name.en;
+  els.storyLabel.textContent = t('chLabel', idx + 1, total, curName);
+
+  // Top progress bars
+  els.storyBars.innerHTML = '';
+  state.chapters.forEach((id, i) => {
+    const bar = document.createElement('button');
+    bar.type = 'button';
+    bar.className = `ws-story-bar${i < idx ? ' is-done' : ''}${i === idx ? ' is-active' : ''}`;
+    const chTpl = getTemplateById(id);
+    bar.setAttribute('aria-label', `Chapter ${i + 1}: ${chTpl ? chTpl.name.en : id}`);
+    bar.addEventListener('click', () => goToChapter(i));
+    els.storyBars.appendChild(bar);
+  });
+
+  // Bottom navigation card
+  const isLast = idx === total - 1;
+  const left = total - 1 - idx;
+  const hasVoice = Boolean(state.site && state.site.custom && state.site.custom.voiceNoteUrl);
+  els.storyHint.textContent = isLast ? t('chFinaleHint') : t('chHint', left, hasVoice);
+  els.chPrev.textContent = t('chPrev');
+  els.chPrev.hidden = idx === 0;
+  if (isLast) {
+    els.chNext.textContent = t('chReplay');
+    els.chNext.className = 'shell-btn shell-btn--ghost';
+  } else {
+    const nextTpl = getTemplateById(state.chapters[idx + 1]);
+    els.chNext.textContent = t('chNext', (nextTpl && nextTpl.emoji) || '✨', nextTpl ? nextTpl.name[state.lang] || nextTpl.name.en : 'Next');
+    els.chNext.className = 'shell-btn shell-btn--primary ws-story-next-btn';
+  }
+
+  // Clickable chapter jump pills
+  els.storyDots.innerHTML = '';
+  state.chapters.forEach((id, i) => {
+    const chTpl = getTemplateById(id);
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = `ws-story-dot${i === idx ? ' is-active' : ''}`;
+    dot.textContent = `${i + 1}. ${(chTpl && chTpl.emoji) || '✨'}`;
+    dot.title = chTpl ? chTpl.name[state.lang] || chTpl.name.en : id;
+    dot.addEventListener('click', () => goToChapter(i));
+    els.storyDots.appendChild(dot);
+  });
+}
+
+function goToChapter(nextIndex) {
+  const safe = Math.max(0, Math.min(state.chapters.length - 1, nextIndex));
+  if (safe === state.chapterIndex && els.stage.childElementCount > 0) return;
+  state.chapterIndex = safe;
+  mountChapter(state.site, state.chapters[safe], safe === state.chapters.length - 1);
+}
+
+async function mountChapter(site, templateId, isFinale) {
+  const tpl = getTemplateById(templateId) || getTemplateById('blow-candle');
   document.body.dataset.shellTheme = tpl.theme === 'light' ? 'light' : 'dark';
   document.body.dataset.template = tpl.id;
   document.body.dataset.palette = site.palette || 'default';
-  document.title = `${site.title || tpl.name[state.lang] || site.recipientName} ✨ | WishSite`;
+
+  const tabTitle = state.chapters.length > 1
+    ? `${tpl.emoji} (${state.chapterIndex + 1}/${state.chapters.length}) ${site.title || site.recipientName} | WishSite`
+    : `${site.title || tpl.name[state.lang] || site.recipientName} ✨ | WishSite`;
+
+  applyDynamicBrand({
+    emoji: tpl.emoji || '✨',
+    templateId: tpl.id,
+    paletteId: site.palette || 'default',
+    themeColor: tpl.theme === 'light' ? '#fffaf7' : undefined,
+    title: tabTitle,
+  });
 
   await loadThemeCss(tpl.css);
 
@@ -432,49 +564,68 @@ async function mountTemplate(site) {
 
   FX.clearFx();
   els.stage.innerHTML = '';
+  els.stage.classList.remove('ws-chapter-enter');
+  void els.stage.offsetWidth;
+  els.stage.classList.add('ws-chapter-enter');
   els.soundBtn.hidden = false;
 
-  // Voice Note Player
-  if (site.custom && site.custom.voiceNoteUrl) {
+  // Voice Note & Reply box appear on the Finale chapter (or single-page mode)
+  const hasVoice = Boolean(site.custom && site.custom.voiceNoteUrl);
+  if (hasVoice && isFinale) {
     els.voiceAudio.src = site.custom.voiceNoteUrl;
     els.voiceWrap.hidden = false;
   } else {
     els.voiceWrap.hidden = true;
   }
 
-  // Reply box (hidden in preview mode so senders don't reply to themselves before publishing)
-  els.replyWrap.hidden = state.isPreview;
-
-  // Viral footer
+  els.replyWrap.hidden = state.isPreview || !isFinale;
   const ref = state.slug || site.slug || '';
   els.viralLink.href = ref && !state.isDemo ? `/?ref=${encodeURIComponent(ref)}` : '/create';
-  els.viralWrap.hidden = state.isPreview;
+  if (els.sendBackLink) {
+    els.sendBackLink.href = site.senderName ? `/create?name=${encodeURIComponent(site.senderName)}` : '/create';
+    els.sendBackLink.textContent = t('sendBack', site.senderName || '');
+  }
+  if (els.saveCardBtn) els.saveCardBtn.textContent = t('saveCard');
+  els.viralWrap.hidden = state.isPreview || !isFinale;
 
+  renderStoryChrome();
   setShellScreen('stage');
 
   try {
-    const mod = await import(tpl.module);
+    const chapterSite = { ...site, template: tpl.id };
+    // Avoid overwriting user's real title with wrong chapter headline on secondary demo chapters
+    if (state.isDemo && state.chapterIndex > 0) {
+      chapterSite.title = `${tpl.name[state.lang] || tpl.name.en}`;
+    }
+    const mod = await import(`${tpl.module}?v=4.0`);
     const api = {
       lang: state.lang,
       isPreview: state.isPreview,
       isDemo: state.isDemo,
       slug: state.slug,
+      chapterIndex: state.chapterIndex,
+      chapterCount: state.chapters.length,
       fromLabel: t('from'),
       photosLabel: t('photos'),
       openLightbox,
       createGallery: (heading) => renderGalleryHTML(state.photos, heading || t('photos')),
+      nextChapter: () => {
+        if (state.chapterIndex < state.chapters.length - 1) goToChapter(state.chapterIndex + 1);
+      },
       fx: FX,
       toast: UI.toast,
     };
-    const cleanup = await mod.render(els.stage, site, api);
+    const cleanup = await mod.render(els.stage, chapterSite, api);
     if (typeof cleanup === 'function') state.cleanupTemplate = cleanup;
   } catch (err) {
-    console.error('[theme] render error:', err);
-    UI.toast('Could not load template visuals. Please refresh.', 'error');
+    console.error('[theme] chapter render error:', err);
+    UI.toast('Could not load chapter visuals. Please refresh.', 'error');
     setShellScreen('error');
   }
 
-  if (state.isPreview) injectPreviewBanner(site, tpl);
+  if (state.isPreview && !document.querySelector('.ws-preview-banner')) {
+    injectPreviewBanner(site, getTemplateById(site.template) || tpl);
+  }
 }
 
 function redirectAfterPublish(data) {
@@ -497,7 +648,7 @@ function injectPreviewBanner(site, tpl) {
   const banner = document.createElement('div');
   banner.className = 'ws-preview-banner';
   banner.innerHTML = `
-    <div class="ws-preview-banner__top">${t('previewBanner')}</div>
+    <div class="ws-preview-banner__top">${t('previewBanner')} (${state.chapters.length} chapters)</div>
     <div class="ws-preview-banner__promo">
       <input type="text" id="ws-promo-inp" placeholder="${t('promoPh')}" maxlength="24" />
     </div>
@@ -534,7 +685,7 @@ function injectPreviewBanner(site, tpl) {
   }
 
   document.body.appendChild(banner);
-  els.app.style.paddingBottom = payCfg.devBypassEnabled ? '195px' : '155px';
+  els.app.style.paddingBottom = payCfg.devBypassEnabled ? '205px' : '160px';
 
   const btnPay = banner.querySelector('#ws-pay-btn');
   btnPay.addEventListener('click', async () => {
@@ -562,7 +713,7 @@ function injectPreviewBanner(site, tpl) {
         amount: orderData.amount,
         currency: orderData.currency || 'INR',
         name: 'WishSite',
-        description: `${tpl.name.en} — Permanent Wish Site`,
+        description: `${tpl.name.en} (${state.chapters.length}-Chapter Story)`,
         image: `${window.location.origin}/logo.png`,
         order_id: orderData.orderId,
         theme: { color: '#c8135b' },
@@ -604,14 +755,201 @@ function injectPreviewBanner(site, tpl) {
   });
 }
 
+function downloadKeepsakeCard() {
+  const site = state.site;
+  if (!site) return;
+  const tpl = getTemplateById(site.template) || getTemplateById('blow-candle');
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1920;
+  const ctx = canvas.getContext('2d');
+
+  // Dark velvet gradient backdrop
+  const g = ctx.createLinearGradient(0, 0, 1080, 1920);
+  g.addColorStop(0, '#0b0614');
+  g.addColorStop(0.45, '#2b0d38');
+  g.addColorStop(1, '#5a1236');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 1080, 1920);
+
+  // Subtle radial glow
+  const glow = ctx.createRadialGradient(540, 620, 60, 540, 620, 560);
+  glow.addColorStop(0, 'rgba(242,193,102,0.28)');
+  glow.addColorStop(1, 'rgba(242,193,102,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 1080, 1920);
+
+  // Gold-foil outer frame
+  ctx.strokeStyle = 'rgba(242,193,102,0.65)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(64, 64, 952, 1792);
+  ctx.strokeStyle = 'rgba(242,193,102,0.25)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(86, 86, 908, 1748);
+
+  // Crest emoji
+  ctx.textAlign = 'center';
+  ctx.font = '180px "Apple Color Emoji","Segoe UI Emoji",sans-serif';
+  ctx.fillText((tpl && tpl.emoji) || '✨', 540, 480);
+
+  // Eyebrow
+  ctx.fillStyle = '#ffe39f';
+  ctx.font = '700 32px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('A WISHSITE KEEPSAKE', 540, 620);
+
+  // Recipient Name
+  ctx.fillStyle = '#fff9f0';
+  ctx.font = '700 104px Georgia, serif';
+  ctx.fillText(String(site.recipientName || 'You').slice(0, 20), 540, 770);
+
+  // Divider line
+  ctx.fillStyle = '#f2c166';
+  ctx.fillRect(420, 835, 240, 4);
+
+  // Wrapped message snippet
+  const snippet = String(site.message || '').replace(/\s+/g, ' ').slice(0, 180);
+  ctx.fillStyle = 'rgba(255,244,225,0.92)';
+  ctx.font = 'italic 46px Georgia, serif';
+  const words = snippet.split(' ');
+  let line = '';
+  let y = 960;
+  for (const w of words) {
+    const test = line ? `${line} ${w}` : w;
+    if (ctx.measureText(test).width > 760) {
+      ctx.fillText(line, 540, y);
+      line = w;
+      y += 72;
+      if (y > 1340) break;
+    } else {
+      line = test;
+    }
+  }
+  if (line && y <= 1340) ctx.fillText(line + (site.message.length > 180 ? '…' : ''), 540, y);
+
+  // Chapters pill
+  ctx.fillStyle = '#ffe39f';
+  ctx.font = '700 30px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText(`${state.chapters.length}-CHAPTER INTERACTIVE STORY`, 540, 1520);
+
+  // From line
+  if (site.senderName) {
+    ctx.fillStyle = '#fbcfe8';
+    ctx.font = '600 44px Georgia, serif';
+    ctx.fillText(`— ${site.senderName}`, 540, 1600);
+  }
+
+  // Footer brand
+  ctx.fillStyle = 'rgba(255,240,220,0.68)';
+  ctx.font = '700 28px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('wishsite.in  •  Crafted by Rupraj', 540, 1775);
+
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `wishsite-${String(site.recipientName || 'keepsake').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    UI.toast('9:16 Keepsake Story Card saved! Share on Instagram or WhatsApp Status ✨', 'success');
+  }, 'image/png');
+}
+
+function showOpeningRitual(site, onOpen) {
+  els.ritualEyebrow.textContent = t('ritualEyebrow');
+  els.ritualTitle.textContent = site.recipientName || 'You';
+  els.ritualFrom.textContent = t('ritualFrom', site.senderName || '');
+  els.ritualHint.textContent = t('ritualHint');
+  els.ritualMeta.textContent = t('ritualMeta', state.chapters.length);
+  const rInit = (site.recipientName || 'W').trim().charAt(0).toUpperCase();
+  const sInit = (site.senderName || '').trim().charAt(0).toUpperCase();
+  els.sealMono.textContent = sInit ? `${sInit}+${rInit}` : rInit;
+
+  const CIRC = 339.29;
+  let raf = 0;
+  let startTs = 0;
+  let opened = false;
+  const HOLD_MS = 650;
+
+  const finish = () => {
+    if (opened) return;
+    opened = true;
+    cancelAnimationFrame(raf);
+    els.sealProg.style.strokeDashoffset = '0';
+    // Auto-start ambient music safely on the user's real gesture!
+    const mood = site.musicMood || 'romantic';
+    if (mood !== 'none' && !state.musicActive) {
+      try {
+        FX.setMuted(false);
+        Ambient.startAmbient(mood);
+        state.musicActive = true;
+        els.soundIco.textContent = '🔊';
+        els.soundTxt.textContent = t('musicOn');
+      } catch (_) {}
+    }
+    FX.playChime('fanfare');
+    FX.vibrate(24);
+    FX.burstConfetti({ count: 65 });
+    onOpen();
+  };
+
+  const holdStart = (e) => {
+    if (opened) return;
+    if (e.type === 'pointerdown') e.preventDefault();
+    startTs = performance.now();
+    els.sealBtn.classList.add('is-holding');
+    const tick = (now) => {
+      const p = Math.min(1, (now - startTs) / HOLD_MS);
+      els.sealProg.style.strokeDashoffset = String(CIRC * (1 - p));
+      if (p >= 1) finish();
+      else raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  };
+
+  const holdEnd = () => {
+    if (opened) return;
+    cancelAnimationFrame(raf);
+    els.sealBtn.classList.remove('is-holding');
+    // Allow quick tap fallback too so impatient mobile users open effortlessly
+    const heldMs = startTs ? performance.now() - startTs : 0;
+    if (heldMs > 0 && heldMs < HOLD_MS) {
+      finish();
+    } else {
+      els.sealProg.style.strokeDashoffset = String(CIRC);
+    }
+  };
+
+  els.sealBtn.onpointerdown = holdStart;
+  els.sealBtn.onpointerup = holdEnd;
+  els.sealBtn.onpointerleave = () => { if (!opened) { cancelAnimationFrame(raf); els.sealBtn.classList.remove('is-holding'); els.sealProg.style.strokeDashoffset = String(CIRC); } };
+  els.sealBtn.onclick = () => finish();
+
+  setShellScreen('ritual');
+}
+
 function proceedAfterUnlock(site) {
   applyShellI18n();
+  state.chapters = resolveActiveStoryline(site);
+  state.chapterIndex = 0;
+
+  const launch = () => {
+    // Open with tactile Wax-Seal ritual on live & demo multi-chapter stories (skip in preview for fast edits)
+    if (!state.isPreview && state.chapters.length > 1) {
+      showOpeningRitual(site, () => mountChapter(site, state.chapters[0], false));
+      return;
+    }
+    mountChapter(site, state.chapters[0], state.chapters.length === 1);
+  };
+
   const targetMs = parseRevealTarget(site.revealDate);
   if (targetMs && targetMs > Date.now() && !state.isDemo && site.template !== 'countdown-reveal') {
-    showRevealGate(site, targetMs, () => mountTemplate(site));
+    showRevealGate(site, targetMs, launch);
     return;
   }
-  mountTemplate(site);
+  launch();
 }
 
 async function load() {
@@ -625,7 +963,7 @@ async function load() {
 
     let site;
     if (route.isDemo) {
-      const mod = await import('/assets/js/pages/demo.js');
+      const mod = await import('/assets/js/pages/demo.js?v=4.0');
       const savedLang = localStorage.getItem('wishsite-lang') === 'hi' ? 'hi' : 'en';
       site = normalizeSite(mod.getDemoSite(route.demoTemplate, savedLang), route.id);
     } else if (route.isPreview) {
@@ -646,9 +984,18 @@ async function load() {
     state.photos = site.photos;
     state.lang = site.language;
 
+    // Immediately show themed crest on loading/PIN screens
+    const primaryTpl = getTemplateById(site.template);
+    const crest = document.getElementById('shell-loader-crest');
+    if (crest && primaryTpl) crest.textContent = primaryTpl.emoji || '✨';
+    applyDynamicBrand({
+      emoji: (primaryTpl && primaryTpl.emoji) || '✨',
+      templateId: site.template,
+      paletteId: site.palette || 'default',
+    });
+
     if (site.locked && !state.isPreview && !state.isDemo) {
-      const tpl = getTemplateById(site.template);
-      document.body.dataset.shellTheme = tpl && tpl.theme === 'light' ? 'light' : 'dark';
+      document.body.dataset.shellTheme = primaryTpl && primaryTpl.theme === 'light' ? 'light' : 'dark';
       document.body.dataset.palette = site.palette || 'default';
       applyShellI18n();
       els.pinTitle.textContent = t('pinTitle', site.recipientName);
@@ -676,4 +1023,4 @@ function boot() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
 else boot();
 
-window.WishSiteTheme = { state, openLightbox, closeLightbox, version: 'step-24-v2' };
+window.WishSiteTheme = { state, goToChapter, openLightbox, closeLightbox, version: 'v4-storyline' };

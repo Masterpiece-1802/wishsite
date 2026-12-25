@@ -26,8 +26,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" href="/favicon.ico" />
 
-    <link rel="stylesheet" href="/assets/css/theme-shell.css" />
-    <link rel="stylesheet" href="/assets/themes/blow-candle/theme.css" id="ws-theme-css" />
+    <link rel="stylesheet" href="/assets/css/theme-shell.css?v=4.0" />
+    <link rel="stylesheet" href="/assets/themes/blow-candle/theme.css?v=4.0" id="ws-theme-css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -35,6 +35,15 @@
 
   <body>
     <a class="skip-link" href="#stage">Skip to celebration</a>
+
+    <!-- Floating Storyline Progress Bar (shown when wish has 2+ chapters) -->
+    <nav class="ws-story-top" id="ws-story-top" aria-label="Story chapters" hidden>
+      <div class="ws-story-bars" id="ws-story-bars"></div>
+      <div class="ws-story-meta">
+        <span id="ws-brand-crest" class="ws-brand-crest" aria-hidden="true">✨</span>
+        <span id="ws-story-label">Chapter 1 of 4</span>
+      </div>
+    </nav>
 
     <button type="button" class="ws-sound-btn" id="ws-sound-btn" aria-label="Toggle music & sound" hidden>
       <span id="ws-sound-ico">🎵</span>
@@ -45,7 +54,7 @@
       <!-- 1. LOADING -->
       <section class="shell-screen" data-shell-screen="loading" aria-live="polite">
         <div class="shell-loader">
-          <img src="/logo.png" alt="WishSite" class="shell-loader__logo" width="68" height="68" />
+          <div class="shell-loader__crest" id="shell-loader-crest" aria-hidden="true">✨</div>
           <p class="shell-loader__text" id="loading-text">Preparing your celebration…</p>
         </div>
       </section>
@@ -99,8 +108,40 @@
         </div>
       </section>
 
+      <!-- 4b. PRESS-AND-HOLD WAX SEAL OPENING RITUAL (unlocks audio + reveals Story!) -->
+      <section class="shell-screen ws-ritual" data-shell-screen="ritual" hidden aria-labelledby="ritual-title">
+        <div class="ws-ritual__card">
+          <span class="ws-ritual__eyebrow" id="ritual-eyebrow">A private interactive story</span>
+          <h1 class="ws-ritual__title" id="ritual-title">For You</h1>
+          <p class="ws-ritual__from" id="ritual-from"></p>
+          <button type="button" class="ws-seal-btn" id="ws-seal-btn" aria-label="Press and hold to break wax seal and open story">
+            <svg class="ws-seal-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ws-seal-track" cx="60" cy="60" r="54" />
+              <circle class="ws-seal-prog" id="ws-seal-prog" cx="60" cy="60" r="54" />
+            </svg>
+            <span class="ws-seal-core" id="ws-seal-core">
+              <span class="ws-seal-mono" id="ws-seal-mono">✨</span>
+            </span>
+          </button>
+          <p class="ws-ritual__hint" id="ritual-hint">Press &amp; hold the seal (or tap) to open</p>
+          <p class="ws-ritual__meta" id="ritual-meta"></p>
+        </div>
+      </section>
+
       <!-- 5. ACTIVE TEMPLATE STAGE -->
       <main id="stage" data-shell-screen="stage" hidden></main>
+
+      <!-- Storyline Chapter Navigation Bar (Next / Previous Chapter) -->
+      <div class="ws-story-nav" id="ws-story-nav" hidden>
+        <div class="ws-story-nav__card">
+          <p class="ws-story-nav__hint" id="ws-story-hint">✨ More surprises wait in the next chapter</p>
+          <div class="ws-story-nav__btns">
+            <button type="button" class="shell-btn shell-btn--ghost" id="ws-ch-prev">← Prev</button>
+            <button type="button" class="shell-btn shell-btn--primary ws-story-next-btn" id="ws-ch-next">Next Chapter →</button>
+          </div>
+          <div class="ws-story-dots" id="ws-story-dots" aria-label="Jump to chapter"></div>
+        </div>
+      </div>
 
       <!-- Optional Voice Note Player (rendered under stage when sender recorded one) -->
       <div class="ws-voice-wrap" id="ws-voice-wrap" hidden>
@@ -132,8 +173,12 @@
         </div>
       </div>
 
-      <!-- Viral Footer -->
+      <!-- Viral Footer + 9:16 Keepsake Story Export & Send Back -->
       <div class="ws-viral-wrap" id="ws-viral-wrap" hidden>
+        <div class="ws-keepsake-row">
+          <button type="button" class="shell-btn shell-btn--ghost ws-ks-btn" id="ws-save-card">📸 Save 9:16 Story Card</button>
+          <a class="shell-btn shell-btn--ghost ws-ks-btn" id="ws-send-back" href="/create">💌 Send a wish back</a>
+        </div>
         <a class="ws-viral-link" id="ws-viral-link" href="/">✨ Create your own wish site from ₹49</a>
         <a class="ws-viral-credit" href="https://rupraj.co.in" target="_blank" rel="noopener">Developed by Rupraj</a>
       </div>
@@ -148,6 +193,6 @@
       <p class="lightbox__caption" id="lightbox-caption"></p>
     </div>
 
-    <script type="module" src="/assets/js/pages/theme.js"></script>
+    <script type="module" src="/assets/js/pages/theme.js?v=4.0"></script>
   </body>
 </html>

@@ -11,6 +11,7 @@ import { generateWish } from '/assets/js/core/wish-ai.js';
 import { compressImage, validateFile } from '/assets/js/photo/compress.js';
 import { cropImage } from '/assets/js/photo/crop.js';
 import {
+  TEMPLATES,
   RELATIONSHIPS,
   PALETTES,
   MUSIC_MOODS,
@@ -19,6 +20,13 @@ import {
   getTemplateMaxPhotos,
   formatPrice,
 } from '/assets/js/lib/registry.js';
+import {
+  MAX_STORY_CHAPTERS,
+  getDefaultStoryline,
+  getRandomCuratedStory,
+  sanitizeStoryChapters,
+} from '/assets/js/lib/storylines.js';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js';
 
 const LOCAL_KEY_PREFIX = 'builder:v2:';
 
@@ -81,7 +89,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   populateMusicAndPalettes();
   wireLangToggle();
   await hydrateInitialDraft();
+  ensureStoryChapters();
   renderCustomFields();
+  renderStorylineComposer();
+  wireStorylineComposer();
   renderLabels();
   wireNavigation();
   wireInputs();
@@ -114,6 +125,11 @@ function renderTemplateHeader() {
   changeEl.href = `/create/${encodeURIComponent(state.occasion)}`;
   changeEl.textContent = copy().change;
   document.getElementById('builder-back').href = `/create/${encodeURIComponent(state.occasion)}`;
+  applyDynamicBrand({
+    emoji: currentTpl.emoji || '✨',
+    templateId: currentTpl.id,
+    paletteId: state.palette || 'default',
+  });
 }
 
 function renderLabels() {
@@ -162,6 +178,11 @@ function populateMusicAndPalettes() {
       state.palette = p.id;
       pGrid.querySelectorAll('.palette-chip').forEach((x) => x.classList.remove('is-active'));
       b.classList.add('is-active');
+      applyDynamicBrand({
+        emoji: currentTpl.emoji || '✨',
+        templateId: currentTpl.id,
+        paletteId: state.palette || 'default',
+      });
       saveState();
     });
     pGrid.appendChild(b);
@@ -183,6 +204,7 @@ function wireLangToggle() {
     populateRelationships(true);
     populateMusicAndPalettes();
     renderCustomFields();
+    renderStorylineComposer();
     renderLabels();
     updatePhotoUI();
     updateSummary();
@@ -522,6 +544,15 @@ function wireInputs() {
     UI.toast('Generated a fresh wish — tweak it however you like ✨', 'success');
   });
 
+  document.querySelectorAll('#starter-chips .chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const line = chip.dataset.line || '';
+      if (!line) return;
+      msgInp.value = msgInp.value.trim() ? `${msgInp.value.trim()}\n\n${line}` : line;
+      sync();
+    });
+  });
+
   document.getElementById('builder-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -553,14 +584,135 @@ function wireInputs() {
   });
 }
 
+function ensureStoryChapters() {
+  if (!state.custom || typeof state.custom !== 'object') state.custom = {};
+  if (state.custom.singleMode === true) {
+    state.custom.storyChapters = [state.template];
+  } else if (!Array.isArray(state.custom.storyChapters) || state.custom.storyChapters.length === 0) {
+    state.custom.storyChapters = getDefaultStoryline(state.template, state.occasion);
+  } else {
+    state.custom.storyChapters = sanitizeStoryChapters(state.custom.storyChapters, state.template);
+  }
+}
+
+function renderStorylineComposer() {
+  const listEl = document.getElementById('story-list');
+  const selEl = document.getElementById('story-add-select');
+  const addRow = document.getElementById('story-add-row');
+  const singleCb = document.getElementById('story-single-toggle');
+  if (!listEl || !selEl) return;
+
+  ensureStoryChapters();
+  const lang = I18n.getLang();
+  const chapters = state.custom.storyChapters;
+  const isSingle = state.custom.singleMode === true;
+  if (singleCb) singleCb.checked = isSingle;
+
+  listEl.innerHTML = '';
+  chapters.forEach((id, i) => {
+    const tpl = getTemplateById(id);
+    if (!tpl) return;
+    const row = document.createElement('div');
+    row.className = 'story-item';
+    row.innerHTML = `
+      <span class="story-item__num">${i + 1}</span>
+      <span class="story-item__name">${tpl.emoji} </span>
+      <span class="story-item__acts"></span>
+    `;
+    row.querySelector('.story-item__name').appendChild(document.createTextNode(tpl.name[lang] || tpl.name.en));
+    const acts = row.querySelector('.story-item__acts');
+    if (!isSingle) {
+      if (i > 0) {
+        const up = document.createElement('button');
+        up.type = 'button'; up.className = 'story-act'; up.textContent = '↑'; up.title = 'Move up';
+        up.addEventListener('click', () => {
+          [chapters[i - 1], chapters[i]] = [chapters[i], chapters[i - 1]];
+          saveState(); renderStorylineComposer();
+        });
+        acts.appendChild(up);
+      }
+      if (i < chapters.length - 1) {
+        const dn = document.createElement('button');
+        dn.type = 'button'; dn.className = 'story-act'; dn.textContent = '↓'; dn.title = 'Move down';
+        dn.addEventListener('click', () => {
+          [chapters[i + 1], chapters[i]] = [chapters[i], chapters[i + 1]];
+          saveState(); renderStorylineComposer();
+        });
+        acts.appendChild(dn);
+      }
+      if (chapters.length > 1) {
+        const rm = document.createElement('button');
+        rm.type = 'button'; rm.className = 'story-act'; rm.textContent = '✕'; rm.title = 'Remove chapter';
+        rm.addEventListener('click', () => {
+          state.custom.storyChapters = chapters.filter((_, idx) => idx !== i);
+          saveState(); renderStorylineComposer();
+        });
+        acts.appendChild(rm);
+      }
+    }
+    listEl.appendChild(row);
+  });
+
+  // Populate add-chapter dropdown with remaining templates
+  const used = new Set(chapters);
+  const avail = TEMPLATES.filter((t) => !used.has(t.id));
+  selEl.innerHTML = avail.map((t) => `<option value="${t.id}">${t.emoji} ${t.name[lang] || t.name.en}</option>`).join('');
+  if (addRow) addRow.hidden = isSingle || chapters.length >= MAX_STORY_CHAPTERS || avail.length === 0;
+  const shuffleBtn = document.getElementById('btn-story-shuffle');
+  if (shuffleBtn) shuffleBtn.hidden = isSingle;
+}
+
+function wireStorylineComposer() {
+  const addBtn = document.getElementById('btn-story-add');
+  const selEl = document.getElementById('story-add-select');
+  const shuffleBtn = document.getElementById('btn-story-shuffle');
+  const singleCb = document.getElementById('story-single-toggle');
+
+  if (addBtn && selEl) {
+    addBtn.addEventListener('click', () => {
+      ensureStoryChapters();
+      const id = selEl.value;
+      if (!id || state.custom.storyChapters.length >= MAX_STORY_CHAPTERS) return;
+      state.custom.storyChapters.push(id);
+      saveState();
+      renderStorylineComposer();
+    });
+  }
+
+  if (shuffleBtn) {
+    shuffleBtn.addEventListener('click', () => {
+      state.custom.singleMode = false;
+      state.custom.storyChapters = getRandomCuratedStory(state.template, state.occasion);
+      saveState();
+      renderStorylineComposer();
+      UI.toast('Fresh 4-chapter story shuffled for your occasion! 🎲', 'success');
+    });
+  }
+
+  if (singleCb) {
+    singleCb.addEventListener('change', () => {
+      if (singleCb.checked) {
+        state.custom.singleMode = true;
+        state.custom.storyChapters = [state.template];
+      } else {
+        delete state.custom.singleMode;
+        state.custom.storyChapters = getDefaultStoryline(state.template, state.occasion);
+      }
+      saveState();
+      renderStorylineComposer();
+    });
+  }
+}
+
 function updateSummary() {
   const box = document.getElementById('builder-summary');
   if (!box) return;
   const c = copy();
   const lang = I18n.getLang();
+  const chCount = (state.custom && Array.isArray(state.custom.storyChapters) && state.custom.storyChapters.length) || 1;
   box.innerHTML = '';
   const st = document.createElement('strong');
-  st.textContent = `${currentTpl.emoji} ${c.summaryTitle}: ${currentTpl.name[lang] || currentTpl.name.en} (${formatPrice(currentTpl.price, lang)})`;
+  st.textContent = `${currentTpl.emoji} ${c.summaryTitle}: ${currentTpl.name[lang] || currentTpl.name.en} (${chCount}-Chapter Story • ${formatPrice(currentTpl.price, lang)})`;
   const p = document.createElement('p');
   p.textContent = `${c.summaryFree} • ${state.photos.length}/${maxPhotos} photos`;
   box.appendChild(st); box.appendChild(p);

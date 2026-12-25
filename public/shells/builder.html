@@ -12,10 +12,10 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" href="/favicon.ico" />
 
-    <link rel="stylesheet" href="/assets/css/base.css" />
-    <link rel="stylesheet" href="/assets/css/shared.css" />
-    <link rel="stylesheet" href="/assets/css/builder.css" />
-    <link rel="stylesheet" href="/assets/css/builder-luxury.css" />
+    <link rel="stylesheet" href="/assets/css/base.css?v=4.0" />
+    <link rel="stylesheet" href="/assets/css/shared.css?v=4.0" />
+    <link rel="stylesheet" href="/assets/css/builder.css?v=4.0" />
+    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=4.0" />
     <style>
       .ai-composer {
         background: linear-gradient(135deg, #fff5fa, #fff8eb);
@@ -42,6 +42,38 @@
       .rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #dc2626; display: inline-block; animation: rec-blink 1s infinite; }
       @keyframes rec-blink { 50% { opacity: 0.25; } }
       .extras-divider { border: 0; border-top: 1px dashed var(--ink-200); margin: 20px 0; }
+      .story-box {
+        background: linear-gradient(135deg, #fff9ee, #fff2f7);
+        border: 1.5px solid rgba(200, 19, 91, 0.22);
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 18px;
+      }
+      .story-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+      .story-head strong { font-size: 0.94rem; color: var(--brand-700); }
+      .story-list { display: grid; gap: 8px; margin: 10px 0; }
+      .story-item {
+        display: flex; align-items: center; gap: 8px;
+        padding: 8px 10px; border-radius: 12px;
+        background: #fff; border: 1px solid rgba(27, 14, 36, 0.1);
+        font-size: 0.85rem; font-weight: 700;
+      }
+      .story-item__num {
+        width: 24px; height: 24px; border-radius: 50%;
+        background: linear-gradient(135deg, #c8135b, #f59e0b);
+        color: #fff; font-size: 0.72rem; font-weight: 800;
+        display: grid; place-items: center; flex-shrink: 0;
+      }
+      .story-item__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .story-item__acts { display: flex; gap: 4px; }
+      .story-act {
+        width: 28px; height: 28px; border-radius: 8px;
+        border: 1px solid rgba(27, 14, 36, 0.14); background: #faf5fb;
+        font-size: 0.75rem; font-weight: 800; cursor: pointer;
+      }
+      .story-add-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+      .story-add-row select { flex: 1; min-width: 170px; min-height: 40px; }
+      .story-toggle { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 700; color: var(--ink-500); margin-top: 10px; cursor: pointer; }
     </style>
   </head>
   <body class="builder-body">
@@ -133,6 +165,13 @@
                 <button type="button" class="chip" data-tone="short">⚡ Short</button>
               </div>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-ai-gen">Write a wish for me ✨</button>
+              <div class="ai-tones" id="starter-chips" style="margin-top:10px;margin-bottom:0">
+                <button type="button" class="chip" data-line="Tum ho, toh sab theek hai ✨">Tum ho, toh sab theek hai</button>
+                <button type="button" class="chip" data-line="Still my favourite notification every single day 💬">Favourite notification</button>
+                <button type="button" class="chip" data-line="Thank you for being my safe place through every storm 🤍">My safe place</button>
+                <button type="button" class="chip" data-line="Ten years of chaos, stolen fries, and zero regrets 😂">Zero regrets</button>
+                <button type="button" class="chip" data-line="Meri ego se zyada zaroori tumhari muskaan hai. Maaf kar do 🥺">Hinglish sorry</button>
+              </div>
             </div>
 
             <div class="form-group">
@@ -186,6 +225,25 @@
           <section class="builder-step" id="step-4">
             <h1 class="builder-title" id="extras-title">Final magic touches</h1>
 
+            <div class="story-box" id="story-box">
+              <div class="story-head">
+                <strong id="story-title">📖 Storyline Chapters (Multi-Page Journey)</strong>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-story-shuffle">🎲 Shuffle for Occasion</button>
+              </div>
+              <p class="form-hint" id="story-hint" style="margin:0 0 8px">
+                Instead of one single page, your recipient taps “Next Chapter →” through this curated sequence. Reorder or customize up to 5 chapters!
+              </p>
+              <div class="story-list" id="story-list"></div>
+              <div class="story-add-row" id="story-add-row">
+                <select id="story-add-select" class="form-select"></select>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-story-add">+ Add Chapter</button>
+              </div>
+              <label class="story-toggle">
+                <input type="checkbox" id="story-single-toggle" />
+                <span>Single-page mode only (skip extra chapters)</span>
+              </label>
+            </div>
+
             <div id="custom-fields-container"></div>
 
             <hr class="extras-divider" />
@@ -228,6 +286,6 @@
       <span id="autosave-text">Draft saved</span>
     </div>
 
-    <script type="module" src="/assets/js/pages/builder.js"></script>
+    <script type="module" src="/assets/js/pages/builder.js?v=4.0"></script>
   </body>
 </html>

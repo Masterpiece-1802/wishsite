@@ -16,6 +16,7 @@ export const COVER_IMAGES = {
   'letter':           '/assets/images/templates/letter.webp',
   'digital-bouquet':  '/assets/images/templates/digital-bouquet.webp',
   'museum-of-us':     '/assets/images/templates/museum-of-us.webp',
+  'memory-lane':      '/assets/images/templates/memory-lane.webp',
   'mystery-box':      '/assets/images/templates/mystery-box.webp',
   'balloon-release':  '/assets/images/templates/balloon-release.webp',
   'countdown-reveal': '/assets/images/templates/countdown-reveal.webp',

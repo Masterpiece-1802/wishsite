@@ -5,9 +5,13 @@
  */
 
 import { getTemplateById } from '../../public/assets/js/lib/registry.js';
+import { buildThemedFaviconDataUri, getThemeColors } from '../../public/assets/js/lib/theme-brand.js';
 import { escapeHtml, getPublicBaseUrl, parseSitePayload } from '../../lib/server.js';
 
 function injectMeta(html, meta) {
+  const faviconTag = meta.faviconUri
+    ? `<link rel="icon" type="image/svg+xml" href="${escapeHtml(meta.faviconUri)}" />\n    <link rel="apple-touch-icon" href="${escapeHtml(meta.faviconUri)}" />`
+    : '';
   const tags = [
     `<title>${escapeHtml(meta.title)}</title>`,
     `<meta name="description" content="${escapeHtml(meta.description)}" />`,
@@ -24,9 +28,15 @@ function injectMeta(html, meta) {
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(meta.image)}" />`,
     `<link rel="canonical" href="${escapeHtml(meta.url)}" />`,
-  ].join('\n    ');
+    faviconTag,
+  ].filter(Boolean).join('\n    ');
 
-  return html.replace(/<!--\s*WS_DYNAMIC_META_START\s*-->[\s\S]*?<!--\s*WS_DYNAMIC_META_END\s*-->/i, tags);
+  let out = html;
+  if (meta.faviconUri) {
+    // Remove static favicon links so browser picks the themed SVG crest immediately
+    out = out.replace(/<link\s+rel="(?:icon|apple-touch-icon)"[^>]*>\s*/gi, '');
+  }
+  return out.replace(/<!--\s*WS_DYNAMIC_META_START\s*-->[\s\S]*?<!--\s*WS_DYNAMIC_META_END\s*-->/i, tags);
 }
 
 export async function onRequest(context) {
@@ -63,9 +73,12 @@ export async function onRequest(context) {
       const tplId = slug.startsWith('demo-') ? slug.slice(5) : 'blow-candle';
       const tpl = getTemplateById(tplId);
       if (tpl) {
-        meta.title = `${tpl.name.en} — Live Demo | WishSite`;
-        meta.ogTitle = `${tpl.emoji} ${tpl.name.en} — Interactive WishSite Demo`;
+        const colors = getThemeColors(tpl.id, 'default');
+        meta.title = `${tpl.name.en} — 4-Chapter Story Demo | WishSite`;
+        meta.ogTitle = `${tpl.emoji} ${tpl.name.en} — Interactive Story Demo`;
         meta.description = tpl.description.en;
+        meta.themeColor = colors.bg;
+        meta.faviconUri = buildThemedFaviconDataUri(tpl.emoji, tpl.id, 'default');
       }
     } else {
       const site = await env.DB.prepare(
@@ -101,13 +114,15 @@ export async function onRequest(context) {
           : `${baseUrl}${firstPhoto.startsWith('/') ? '' : '/'}${firstPhoto}`
         : `${baseUrl}/og-image.png`;
 
+      const colors = getThemeColors(site.template, payload.palette || 'default');
       meta = {
         title: `${headline} | WishSite`,
         ogTitle: headline,
         description: snippet,
         url: `${baseUrl}/e/${encodeURIComponent(site.slug)}`,
         image: absolutePhoto,
-        themeColor: tpl && tpl.theme === 'light' ? '#fffaf7' : '#160d2b',
+        themeColor: tpl && tpl.theme === 'light' ? '#fffaf7' : colors.bg,
+        faviconUri: buildThemedFaviconDataUri((tpl && tpl.emoji) || '✨', site.template, payload.palette || 'default'),
         robots: 'noindex, nofollow',
       };
     }

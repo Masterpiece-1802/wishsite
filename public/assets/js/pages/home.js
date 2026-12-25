@@ -10,6 +10,7 @@ import UI from '/assets/js/core/ui.js';
 import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js';
 import { OCCASIONS, TEMPLATES, formatPrice } from '/assets/js/lib/registry.js';
 import { renderCardMedia } from '/assets/js/lib/card-previews.js';
+import { getStorylinePreviewChips } from '/assets/js/lib/storylines.js';
 
 let activeTier = 'all';
 let searchQuery = '';
@@ -146,6 +147,10 @@ function renderTemplates() {
       const price = esc(formatPrice(tpl.price, lang));
       const occ = esc((tpl.occasion && tpl.occasion[0]) || 'birthday');
       const mediaHtml = renderCardMedia(tpl, name);
+      const chips = getStorylinePreviewChips(tpl.id, occ, lang);
+      const trailHtml = chips.length > 1
+        ? `<div class="hv-story-trail" title="${esc(chips.map((c) => c.fullName).join(' → '))}">📖 ${chips.length}-Ch Story: ${chips.map((c) => c.emoji).join(' → ')}</div>`
+        : '';
 
       return `
         <article class="hv-card ws-tilt">
@@ -153,7 +158,7 @@ function renderTemplates() {
             ${mediaHtml}
             <div class="hv-card__badges">
               <span class="hv-badge-hot">${esc(tpl.badge || 'LIVE')}</span>
-              <span class="hv-badge-tier">${esc(tpl.tier)}</span>
+              <span class="hv-badge-tier">${chips.length} Chapters</span>
             </div>
           </div>
           <div class="hv-card__body">
@@ -162,6 +167,7 @@ function renderTemplates() {
               <span class="hv-card__price">${price}</span>
             </div>
             <p class="hv-card__desc">${desc}</p>
+            ${trailHtml}
             <div class="hv-card__btns">
               <a href="/create/${occ}/${esc(tpl.id)}" class="ws-btn ws-btn--gold">${useLabel}</a>
               <a href="/e/demo-${esc(tpl.id)}" class="ws-btn ws-btn--glass">${demoLabel}</a>
