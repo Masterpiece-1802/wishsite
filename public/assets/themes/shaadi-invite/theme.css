@@ -1,0 +1,27 @@
+.sh-root {
+  min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 3.5rem) 1rem 4rem; text-align: center;
+  color: #fff6df; background: radial-gradient(circle at 50% 10%, #7f1d1d 0%, #3b0a14 55%, #160409 100%);
+}
+.sh-crest { font-size: 1.5rem; color: #fde68a; letter-spacing: 0.3em; margin-bottom: 0.5rem; }
+.sh-eyebrow { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: #fcd34d; font-weight: 800; margin: 0 0 0.5rem; }
+.sh-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(2rem, 8vw, 3.2rem); margin: 0 0 0.4rem; color: #fef3c7; }
+.sh-date { margin: 0 0 1.8rem; color: rgba(254, 243, 199, 0.8); font-style: italic; }
+.sh-events { max-width: 30rem; margin: 0 auto 1.6rem; display: grid; gap: 10px; text-align: left; }
+.sh-ev {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px;
+  background: rgba(253, 230, 138, 0.08); border: 1px solid rgba(253, 230, 138, 0.35);
+}
+.sh-ev-num { font-family: 'Fraunces', Georgia, serif; font-size: 1.25rem; font-weight: 700; color: #fcd34d; }
+.sh-note {
+  max-width: 30rem; margin: 0 auto 1.5rem; padding: 20px; border-radius: 18px;
+  background: rgba(255, 246, 223, 0.06); border: 1px solid rgba(253, 230, 138, 0.28); text-align: left;
+  white-space: pre-line; font-family: 'Fraunces', Georgia, serif; line-height: 1.75;
+}
+.sh-from { text-align: right; color: #fcd34d; font-weight: 700; margin: 1rem 0 0; }
+.sh-rsvp { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 30rem; margin: 0 auto 1.5rem; }
+.sh-btn {
+  min-height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 800; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; border: 0; cursor: pointer;
+}
+.sh-btn--gold { background: linear-gradient(135deg, #fde68a, #d97706); color: #270e03; }
+.sh-btn--ghost { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(253, 230, 138, 0.45); color: #fef3c7; }

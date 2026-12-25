@@ -1,0 +1,37 @@
+.oe-root {
+  min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 3.2rem) 1rem 4rem;
+  display: grid; place-items: center; background: #140f17; color: #1b141a;
+}
+.oe-mag { width: min(100%, 26rem); display: grid; gap: 14px; }
+.oe-page { border-radius: 20px; overflow: hidden; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55); background: #faf5ee; min-height: 30rem; display: flex; flex-direction: column; }
+.oe-page.is-flip { animation: oe-in 0.36s ease both; }
+@keyframes oe-in { from { opacity: 0.4; transform: rotateY(-12deg) scale(0.98); } to { opacity: 1; transform: rotateY(0) scale(1); } }
+.oe-cover {
+  flex: 1; background-size: cover; background-position: center; color: #fff8ee;
+  padding: 28px 22px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left;
+}
+.oe-mast { position: relative; margin-bottom: auto; font-family: 'Fraunces', Georgia, serif; font-size: 2rem; letter-spacing: 0.16em; text-align: center; border-bottom: 1px solid rgba(255,248,238,0.5); padding-bottom: 10px; }
+.oe-kicker { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 800; color: #fde68a; margin-bottom: 6px; display: block; }
+.oe-kicker--dark { color: #9f1239; }
+.oe-h1 { font-family: 'Fraunces', Georgia, serif; font-size: clamp(2rem, 8vw, 2.8rem); line-height: 1.05; margin: 0 0 8px; }
+.oe-sub { margin: 0; font-style: italic; opacity: 0.9; }
+.oe-spread { flex: 1; padding: 30px 24px; display: flex; flex-direction: column; justify-content: center; text-align: left; }
+.oe-h2 { font-family: 'Fraunces', Georgia, serif; font-size: 1.65rem; margin: 4px 0 14px; color: #1b141a; }
+.oe-body { white-space: pre-line; font-family: 'Fraunces', Georgia, serif; font-size: 0.98rem; line-height: 1.8; margin: 0; max-height: 20rem; overflow-y: auto; }
+.oe-sign { text-align: right; font-weight: 700; color: #9f1239; margin: 16px 0 0; font-style: italic; }
+.oe-menu { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.oe-menu li { display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(27,20,26,0.2); padding-bottom: 8px; font-weight: 600; font-size: 0.94rem; }
+.oe-menu b { color: #9f1239; font-weight: 800; }
+.oe-pass { background: linear-gradient(150deg, #1b0e2e, #4c0519); color: #fff8ee; text-align: center; }
+.oe-route { font-family: 'Fraunces', Georgia, serif; font-size: 2.3rem; font-weight: 700; color: #fde68a; margin: 12px 0; }
+.oe-pass-sub { opacity: 0.85; font-size: 0.88rem; }
+.oe-barcode { height: 42px; margin-top: 22px; background: repeating-linear-gradient(90deg, #fff8ee 0 2px, transparent 2px 5px, #fff8ee 5px 9px, transparent 9px 11px); border-radius: 4px; opacity: 0.78; }
+.oe-plate-btn { border: 0; padding: 0; background: none; cursor: zoom-in; border-radius: 10px; overflow: hidden; margin-top: 8px; }
+.oe-plate-btn img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+.oe-plate-cap { margin: 10px 0 0; font-family: 'Caveat', cursive; font-size: 1.45rem; text-align: center; color: #3d1d30; }
+.oe-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.oe-counter { font-size: 0.78rem; font-weight: 800; color: rgba(255,248,238,0.75); }
+.oe-btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.1); color: #fff; font-weight: 700; cursor: pointer; }
+.oe-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.oe-btn--dark { background: linear-gradient(135deg, #ffe7a8, #f2c166); color: #1b0f04; border: 0; }
+@media (prefers-reduced-motion: reduce) { .oe-page.is-flip { animation: none; } }

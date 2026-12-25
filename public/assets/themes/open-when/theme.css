@@ -1,0 +1,34 @@
+.ow-root {
+  min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 3.5rem) 1rem 4rem; text-align: center;
+  color: #3a1d28; background: linear-gradient(165deg, #fdf6ee 0%, #f8e9e4 55%, #f3dde7 100%);
+}
+.ow-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #be123c; font-weight: 800; margin: 0 0 0.5rem; }
+.ow-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.95rem, 7.6vw, 3rem); margin: 0 0 0.5rem; }
+.ow-sub { margin: 0 auto 1.6rem; color: #6e4555; }
+.ow-grid { max-width: 34rem; margin: 0 auto 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.ow-env {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 18px;
+  border-radius: 18px; border: 1.5px solid rgba(190, 18, 60, 0.22); cursor: pointer;
+  background: linear-gradient(180deg, #fffdf9, #f9ede8); color: #3a1d28;
+  box-shadow: 0 12px 26px rgba(91, 17, 63, 0.1); transition: transform 0.2s ease, border-color 0.2s;
+}
+.ow-env:hover { transform: translateY(-4px); border-color: #be123c; }
+.ow-env.is-opened { background: #fff; opacity: 0.86; }
+.ow-seal { font-size: 2rem; }
+.ow-env strong { font-family: 'Fraunces', Georgia, serif; font-size: 1.05rem; }
+.ow-env small { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #be123c; font-weight: 700; }
+.ow-modal {
+  position: fixed; inset: 0; z-index: 160; background: rgba(14, 7, 20, 0.72);
+  backdrop-filter: blur(8px); display: grid; place-items: center; padding: 18px;
+}
+.ow-paper {
+  position: relative; width: min(100%, 26rem); padding: 32px 24px; border-radius: 22px; text-align: left;
+  background: #fffdf7; color: #2b1322; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+}
+.ow-close {
+  position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+  border: 0; background: #f3e8ee; color: #3a1d28; cursor: pointer; font-weight: 800;
+}
+.ow-paper small { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #be123c; display: block; margin-bottom: 10px; }
+.ow-paper p { font-family: 'Fraunces', Georgia, serif; font-size: 1.08rem; line-height: 1.8; margin: 0 0 14px; }
+.ow-sign { display: block; text-align: right; color: #be123c; font-style: italic; font-weight: 700; }

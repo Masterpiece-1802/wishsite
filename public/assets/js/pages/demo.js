@@ -217,6 +217,22 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
     base.title = hi ? 'आरव की विश वॉल' : "Aarav's Wish Wall";
   } else if (tpl.id === 'balloon-release') {
     base.title = hi ? 'एक विश आकाश में छोड़ें' : 'Release a Wish Into the Sky';
+  } else if (tpl.id === 'diwali-diyas') {
+    base.title = hi ? 'शुभ दीपावली, आरव!' : 'Happy Diwali, Aarav!';
+  } else if (tpl.id === 'karwa-chauth-moon') {
+    base.title = hi ? 'चाँद की रोशनी में, आरव' : 'Under the Moon, Aarav';
+  } else if (tpl.id === 'rakhi-bond') {
+    base.title = hi ? 'हैप्पी राखी, आरव!' : 'Happy Rakhi, Aarav!';
+    base.custom = { subtitle: hi ? '₹501 शगुन + एक डिनर ट्रीट!' : 'Redeem for ₹501 Shagun + Dinner Treat!' };
+  } else if (tpl.id === 'shaadi-invite') {
+    base.title = hi ? 'आरव और प्रिया का शुभ विवाह' : 'Celebrating Aarav & Priya';
+    base.custom = { specialDate: 'February 14, 2027 · Udaipur' };
+  } else if (tpl.id === 'holi-splash') {
+    base.title = hi ? 'होली है! मुबारक आरव' : 'Happy Holi, Aarav!';
+  } else if (tpl.id === 'our-edition') {
+    base.title = hi ? 'आरव: द स्पेशल इश्यू' : 'THE AARAV ISSUE';
+  } else if (tpl.id === 'open-when') {
+    base.title = hi ? 'जब भी याद आए, खोलना' : 'Open When… For Aarav';
   }
 
   return base;

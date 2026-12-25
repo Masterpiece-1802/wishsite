@@ -88,6 +88,40 @@
       }
       .music-row { display: flex; gap: 8px; align-items: center; }
       .music-row select { flex: 1; }
+      /* Laptop-only Split-Screen Live Preview (strictly hidden on phone/tablet < 1024px!) */
+      .builder-layout { display: block; max-width: 1080px; margin: 0 auto; }
+      .builder-preview-pane { display: none; }
+      @media (min-width: 1024px) {
+        .builder-container { max-width: 1080px !important; }
+        .builder-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+        .builder-preview-pane { display: block; position: sticky; top: 94px; }
+      }
+      .bp-phone {
+        width: 300px; margin: 0 auto; padding: 10px; border-radius: 40px;
+        background: linear-gradient(155deg, #3a2e45 0%, #120c1b 50%, #2a1d36 100%);
+        box-shadow: 0 32px 70px rgba(27, 14, 36, 0.34), 0 0 0 1px rgba(242, 193, 102, 0.25);
+      }
+      .bp-screen {
+        position: relative; min-height: 520px; border-radius: 32px; overflow: hidden;
+        padding: 36px 18px 24px; color: #fff8ee; text-align: center;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+        background: linear-gradient(160deg, #1b0e2e 0%, #4c0519 100%);
+        background-size: cover; background-position: center;
+      }
+      .bp-screen::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,7,22,0.45), rgba(12,7,22,0.86)); }
+      .bp-screen > * { position: relative; z-index: 2; }
+      .bp-ritual {
+        width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; font-size: 1.75rem;
+        background: radial-gradient(circle, #ff4b8b, #8a0c58); border: 2px solid #f2c166;
+        box-shadow: 0 10px 26px rgba(214,22,99,0.5);
+      }
+      .bp-label { font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #ffe39f; font-weight: 800; }
+      .bp-name { font-family: 'Fraunces', Georgia, serif; font-size: 1.65rem; font-weight: 700; line-height: 1.1; margin: 0; word-break: break-word; color: #fff9f0 !important; }
+      .bp-msg { font-size: 0.82rem; line-height: 1.5; color: rgba(255,244,225,0.92) !important; max-height: 112px; overflow: hidden; }
+      .bp-trail { font-size: 0.78rem; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid rgba(242,193,102,0.35); color: #ffe39f; font-weight: 700; }
+      .bp-meta { font-size: 0.72rem; color: #6b5778; text-align: center; margin-top: 10px; font-weight: 700; }
+      .vanity-row { display: flex; gap: 6px; align-items: center; }
+      .vanity-row span { font-size: 0.82rem; font-weight: 700; color: var(--ink-500); white-space: nowrap; }
     </style>
   </head>
   <body class="builder-body">
@@ -97,6 +131,8 @@
 
     <main id="main" class="builder-main">
       <div class="container builder-container">
+        <div class="builder-layout">
+        <div class="builder-editor-col">
         <div class="tpl-banner" id="tpl-banner">
           <span class="tpl-banner__emoji" id="tpl-emoji" aria-hidden="true">✨</span>
           <div class="tpl-banner__info">
@@ -259,12 +295,47 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="input-music" id="music-lbl">🎵 Personalized Background Soundtrack</label>
+              <label class="form-label" for="input-music" id="music-lbl">🎵 Personalized Background Soundtrack (16 Studio Loops)</label>
               <div class="music-row">
                 <select id="input-music" class="form-select"></select>
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-music-preview">▶ Preview</button>
               </div>
-              <p class="form-hint">Auto-matched to your occasion — change or preview anytime!</p>
+              <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <label class="btn btn-ghost btn-sm" style="cursor:pointer;border:1px dashed var(--ink-300)">
+                  <input type="file" id="input-bg-song" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/ogg,audio/wav,.mp3,.m4a" hidden />
+                  🎶 Or upload your own MP3 / M4A (≤ 5 MB)
+                </label>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-bg-song-clear" hidden>Remove song</button>
+                <span class="form-hint" id="bg-song-status" style="margin:0"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-ritual">🎁 Opening Ritual (how the story opens!)</label>
+              <select id="input-ritual" class="form-select">
+                <option value="wax-seal">💌 Monogram Wax Seal (Press &amp; hold)</option>
+                <option value="ribbon-box">🎁 Ribbon-Pull Gift Box (Tap to untie)</option>
+                <option value="keypad-lock">🔐 Secret Keypad Date Lock (Enter code)</option>
+                <option value="mailbox">📬 Mailbox Envelope (Slide letter out)</option>
+                <option value="knock-door">🚪 Knock-3-Times Door (Tap 3 times)</option>
+                <option value="cinema-curtain">🎭 Red Velvet Cinema Curtain Rise</option>
+              </select>
+              <input type="text" id="input-ritual-code" class="form-input" maxlength="6" placeholder="Secret code for keypad (e.g. 1402)" style="margin-top:8px" hidden />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-vanity">🔗 Custom Vanity Link (Free!)</label>
+              <div class="vanity-row">
+                <span>wishsite.in/e/</span>
+                <input type="text" id="input-vanity" class="form-input" maxlength="34" placeholder="for-ananya-2027" autocomplete="off" />
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-check-vanity">Check</button>
+              </div>
+              <p class="form-hint" id="vanity-status">Leave blank for an instant short link, or claim a memorable name free.</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-notify-email">🔔 Instant "Opened!" Email Alert (optional, free)</label>
+              <input type="email" id="input-notify-email" class="form-input" maxlength="120" placeholder="your@email.com (private — never shown publicly)" />
             </div>
 
             <div class="form-group">
@@ -287,6 +358,23 @@
             </div>
           </section>
         </form>
+        </div>
+
+        <!-- Laptop-only Sticky Live Phone Preview (hidden on < 1024px) -->
+        <aside class="builder-preview-pane" aria-label="Live phone preview">
+          <div class="bp-phone">
+            <div class="bp-screen" id="bp-screen">
+              <div class="bp-ritual" id="bp-ritual">💌</div>
+              <span class="bp-label" id="bp-eyebrow">LIVE STORY PREVIEW</span>
+              <h3 class="bp-name" id="bp-name">Their Name</h3>
+              <p class="bp-msg" id="bp-msg">Start typing your message and watch this live phone update instantly…</p>
+              <div class="bp-trail" id="bp-trail">📖 4 Chapters</div>
+              <small id="bp-from" style="opacity:0.8;font-style:italic"></small>
+            </div>
+          </div>
+          <p class="bp-meta" id="bp-meta">Laptop Live Preview · Updates as you type</p>
+        </aside>
+        </div>
       </div>
     </main>
 
@@ -296,6 +384,6 @@
     </div>
 
     <script type="module" src="/assets/js/core/nav.js?v=6.0"></script>
-    <script type="module" src="/assets/js/pages/builder.js?v=5.0"></script>
+    <script type="module" src="/assets/js/pages/builder.js?v=7.0"></script>
   </body>
 </html>

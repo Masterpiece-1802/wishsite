@@ -1,27 +1,55 @@
 /**
- * Step 24 — public/assets/themes/museum-of-us/theme.css
- * 3D Museum of Us — museum spotlight dark gallery with ornate gold frames & 3D tilt.
+ * WishSite v7 — public/assets/themes/museum-of-us/theme.css
+ * The Museum After Dark — real draggable flashlight beam over ornate gold-framed gallery.
  */
 
 .mu-root {
+  --tx: 50vw;
+  --ty: 36vh;
+  position: relative;
   min-height: 100dvh;
   background:
     linear-gradient(180deg, rgba(13, 13, 16, 0.78) 0%, rgba(20, 16, 14, 0.88) 55%, rgba(10, 10, 12, 0.96) 100%),
     url('/assets/images/templates/museum-of-us.webp') center/cover fixed;
-  color: #f5f5f4; padding: calc(env(safe-area-inset-top, 0px) + 3rem) 1rem 4rem; text-align: center;
+  color: #f5f5f4; padding: calc(env(safe-area-inset-top, 0px) + 4rem) 1rem 4rem; text-align: center;
 }
-.mu-hero { max-width: 36rem; margin: 0 auto 2.5rem; }
+/* Real radial flashlight darkness mask */
+.mu-torch {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background: radial-gradient(circle 165px at var(--tx) var(--ty), rgba(255, 240, 200, 0.03) 0%, rgba(8, 5, 14, 0.62) 55%, rgba(4, 2, 8, 0.91) 100%);
+}
+.mu-root.is-dark-tour .mu-torch { opacity: 1; }
+
+.mu-lights-btn {
+  position: relative;
+  z-index: 45;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 16px; margin-bottom: 1.25rem;
+  border-radius: 999px; border: 1px solid rgba(253, 230, 138, 0.55);
+  background: rgba(20, 12, 28, 0.85); color: #fef3c7;
+  font-weight: 800; font-size: 0.78rem; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+}
+
+.mu-hero { max-width: 36rem; margin: 0 auto 2.5rem; position: relative; z-index: 2; }
 .mu-eyebrow { margin: 0 0 0.45rem; font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; color: #d4af37; font-weight: 700; }
-.mu-title { margin: 0; font-family: Georgia, serif; font-size: clamp(2.1rem, 8.5vw, 3.2rem); color: #fef3c7; }
+.mu-title { margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(2.1rem, 8.5vw, 3.2rem); color: #fef3c7; }
+.mu-hint { margin: 0.7rem 0 0; font-size: 0.82rem; color: rgba(254, 243, 199, 0.78); }
 
 .mu-hall {
+  position: relative; z-index: 2;
   display: grid; gap: 2.8rem; max-width: 32rem; margin: 0 auto 3.5rem; perspective: 1100px;
 }
 .mu-exhibit { position: relative; padding-top: 2.2rem; }
 .mu-spotlight {
   position: absolute; top: 0; left: 50%; transform: translateX(-50%);
   width: 240px; height: 260px; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0%, rgba(254, 243, 199, 0.26), transparent 72%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(254, 243, 199, 0.28), transparent 72%);
 }
 .mu-frame {
   position: relative; background: #292524; padding: 14px; border-radius: 6px;
@@ -37,12 +65,13 @@
   background: #fef3c7; color: #292524; border-radius: 6px; box-shadow: 0 10px 24px rgba(0,0,0,0.4);
 }
 .mu-label small { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.16em; color: #92400e; }
-.mu-label p { margin: 4px 0 0; font-family: Georgia, serif; font-size: 0.96rem; font-weight: 600; }
+.mu-label p { margin: 4px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: 0.96rem; font-weight: 600; }
 
-.mu-exit { max-width: 34rem; margin: 0 auto; }
+.mu-exit { position: relative; z-index: 2; max-width: 34rem; margin: 0 auto; }
 .mu-plaque {
   background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.4);
   border-radius: 18px; padding: clamp(1.5rem, 5vw, 2.3rem); text-align: left;
 }
-.mu-message { margin: 0; white-space: pre-line; font-family: Georgia, serif; font-size: 1.08rem; line-height: 1.8; }
+.mu-message { margin: 0; white-space: pre-line; font-family: 'Fraunces', Georgia, serif; font-size: 1.08rem; line-height: 1.8; }
 .mu-from { margin: 1.35rem 0 0; text-align: right; color: #d4af37; font-weight: 700; font-style: italic; }
+@media (prefers-reduced-motion: reduce) { .mu-torch { transition: none; } }

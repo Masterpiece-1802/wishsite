@@ -3,7 +3,7 @@
  * POST /api/site/:slug/reply — Saves recipient reaction + sweet reply visible in sender Manage dashboard.
  */
 
-import { jsonResponse, cleanText } from '../../../../lib/server.js';
+import { jsonResponse, cleanText, parseSitePayload, sendResendAlert, escapeHtml } from '../../../../lib/server.js';
 
 const ALLOWED_REACTIONS = new Set(['❤️', '🥹', '😭', '😂', '🥰', '🎉', '🔥', '🤗']);
 
@@ -15,7 +15,7 @@ export async function onRequestPost(context) {
   }
 
   try {
-    const site = await env.DB.prepare('SELECT id FROM sites WHERE slug = ?1').bind(slug).first();
+    const site = await env.DB.prepare('SELECT id, payload FROM sites WHERE slug = ?1').bind(slug).first();
     if (!site) return jsonResponse({ error: 'Site not found' }, 404);
 
     const body = await request.json();
@@ -41,6 +41,17 @@ export async function onRequestPost(context) {
     )
       .bind(id, slug, name, reaction, message, now)
       .run();
+
+    const parsed = parseSitePayload(site.payload);
+    if (parsed.custom && parsed.custom.notifyEmail) {
+      const alertTask = sendResendAlert(
+        env,
+        parsed.custom.notifyEmail,
+        `${reaction} New reply on your WishSite!`,
+        `<p><strong>${escapeHtml(name || 'Your recipient')}</strong> reacted ${reaction}:</p><blockquote>${escapeHtml(message || '(Reaction only)')}</blockquote><p><a href="https://wishsite.in/e/${escapeHtml(slug)}">View your WishSite</a></p>`
+      );
+      if (typeof context.waitUntil === 'function') context.waitUntil(alertTask);
+    }
 
     return jsonResponse({ success: true, reply: { id, name, reaction, message, created_at: now } }, 201);
   } catch (err) {

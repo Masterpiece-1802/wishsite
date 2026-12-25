@@ -5,12 +5,13 @@
  * passcode locks, reveal-date countdowns, uninterrupted ambient music, voice notes & replies.
  */
 
-import * as UI from '/assets/js/core/ui.js?v=5.0';
-import * as FX from '/assets/js/core/fx.js?v=5.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=5.0';
-import { getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=5.0';
-import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=5.0';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=5.0';
+import * as UI from '/assets/js/core/ui.js?v=7.0';
+import * as FX from '/assets/js/core/fx.js?v=7.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=7.0';
+import { renderQRSvg } from '/assets/js/core/qr.js?v=7.0';
+import { getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=7.0';
+import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=7.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=7.0';
 
 const SHELL_I18N = {
   en: {
@@ -227,10 +228,11 @@ function bindShellUI() {
   });
 
   els.soundBtn.addEventListener('click', () => {
-    const mood = (state.site && state.site.musicMood) || 'romantic';
+    const mood = (state.site && state.site.musicMood) || 'romantic-piano';
+    const customUrl = (state.site && state.site.custom && state.site.custom.bgMusicUrl) || '';
     if (!state.musicActive) {
       FX.setMuted(false);
-      if (mood !== 'none') Ambient.startAmbient(mood);
+      if (customUrl || mood !== 'none') Ambient.startAmbient(mood, customUrl);
       state.musicActive = true;
       els.soundIco.textContent = '🔊';
       els.soundTxt.textContent = t('musicOn');
@@ -586,6 +588,8 @@ async function mountChapter(site, templateId, isFinale) {
     els.sendBackLink.textContent = t('sendBack', site.senderName || '');
   }
   if (els.saveCardBtn) els.saveCardBtn.textContent = t('saveCard');
+  const rep = document.getElementById('ws-report-link');
+  if (rep) rep.href = `mailto:ruprajtech@gmail.com?subject=${encodeURIComponent(`Report WishSite: ${state.slug || 'demo'}`)}`;
   els.viralWrap.hidden = state.isPreview || !isFinale;
 
   renderStoryChrome();
@@ -597,7 +601,7 @@ async function mountChapter(site, templateId, isFinale) {
     if (state.isDemo && state.chapterIndex > 0) {
       chapterSite.title = `${tpl.name[state.lang] || tpl.name.en}`;
     }
-    const mod = await import(`${tpl.module}?v=4.0`);
+    const mod = await import(`${tpl.module}?v=7.0`);
     const api = {
       lang: state.lang,
       isPreview: state.isPreview,
@@ -804,19 +808,19 @@ function downloadKeepsakeCard() {
   ctx.font = '700 32px -apple-system, BlinkMacSystemFont, sans-serif';
   ctx.fillText('A WISHSITE KEEPSAKE', 540, 620);
 
-  // Recipient Name
+  // Recipient Name (supports Hindi Devanagari!)
   ctx.fillStyle = '#fff9f0';
-  ctx.font = '700 104px Georgia, serif';
+  ctx.font = '700 96px "Noto Sans Devanagari", Georgia, serif';
   ctx.fillText(String(site.recipientName || 'You').slice(0, 20), 540, 770);
 
   // Divider line
   ctx.fillStyle = '#f2c166';
   ctx.fillRect(420, 835, 240, 4);
 
-  // Wrapped message snippet
-  const snippet = String(site.message || '').replace(/\s+/g, ' ').slice(0, 180);
+  // Wrapped message snippet (Devanagari safe)
+  const snippet = String(site.message || '').replace(/\s+/g, ' ').slice(0, 165);
   ctx.fillStyle = 'rgba(255,244,225,0.92)';
-  ctx.font = 'italic 46px Georgia, serif';
+  ctx.font = 'italic 44px "Noto Sans Devanagari", Georgia, serif';
   const words = snippet.split(' ');
   let line = '';
   let y = 960;
@@ -825,59 +829,93 @@ function downloadKeepsakeCard() {
     if (ctx.measureText(test).width > 760) {
       ctx.fillText(line, 540, y);
       line = w;
-      y += 72;
-      if (y > 1340) break;
+      y += 68;
+      if (y > 1300) break;
     } else {
       line = test;
     }
   }
-  if (line && y <= 1340) ctx.fillText(line + (site.message.length > 180 ? '…' : ''), 540, y);
+  if (line && y <= 1300) ctx.fillText(line + (site.message.length > 165 ? '…' : ''), 540, y);
 
   // Chapters pill
   ctx.fillStyle = '#ffe39f';
-  ctx.font = '700 30px -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText(`${state.chapters.length}-CHAPTER INTERACTIVE STORY`, 540, 1520);
+  ctx.font = '700 30px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(`${state.chapters.length}-CHAPTER INTERACTIVE STORY`, 540, 1410);
 
-  // From line
   if (site.senderName) {
     ctx.fillStyle = '#fbcfe8';
-    ctx.font = '600 44px Georgia, serif';
-    ctx.fillText(`— ${site.senderName}`, 540, 1600);
+    ctx.font = '600 42px "Noto Sans Devanagari", Georgia, serif';
+    ctx.fillText(`— ${site.senderName}`, 540, 1490);
   }
 
-  // Footer brand
-  ctx.fillStyle = 'rgba(255,240,220,0.68)';
-  ctx.font = '700 28px -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText('wishsite.in  •  Crafted by Rupraj', 540, 1775);
+  // Embed real scannable QR code badge at bottom!
+  const finalizeExport = () => {
+    ctx.fillStyle = 'rgba(255,240,220,0.72)';
+    ctx.font = '700 28px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText('wishsite.in  •  Scan to replay forever', 540, 1805);
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `wishsite-${String(site.recipientName || 'keepsake').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      UI.toast('9:16 Story Card + QR saved! Share on Instagram or WhatsApp Status ✨', 'success');
+    }, 'image/png');
+  };
 
-  canvas.toBlob((blob) => {
-    if (!blob) return;
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `wishsite-${String(site.recipientName || 'keepsake').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-    UI.toast('9:16 Keepsake Story Card saved! Share on Instagram or WhatsApp Status ✨', 'success');
-  }, 'image/png');
+  try {
+    const shareUrl = state.slug && !state.isDemo ? `${window.location.origin}/e/${state.slug}` : window.location.href;
+    const svgStr = renderQRSvg(shareUrl, { size: 170 });
+    const qrImg = new Image();
+    qrImg.onload = () => {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(445, 1555, 190, 190);
+      ctx.drawImage(qrImg, 455, 1565, 170, 170);
+      finalizeExport();
+    };
+    qrImg.onerror = finalizeExport;
+    qrImg.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgStr)}`;
+  } catch (_) {
+    finalizeExport();
+  }
 }
 
 function showOpeningRitual(site, onOpen) {
+  const ritualType = (site.custom && site.custom.openingRitual) || 'wax-seal';
+  const ritualCode = String((site.custom && site.custom.ritualCode) || '1402').toLowerCase();
+  const extraSlot = document.getElementById('ws-ritual-extra');
+  if (extraSlot) extraSlot.innerHTML = '';
+
   els.ritualEyebrow.textContent = t('ritualEyebrow');
   els.ritualTitle.textContent = site.recipientName || 'You';
   els.ritualFrom.textContent = t('ritualFrom', site.senderName || '');
-  els.ritualHint.textContent = t('ritualHint');
   els.ritualMeta.textContent = t('ritualMeta', state.chapters.length);
   const rInit = (site.recipientName || 'W').trim().charAt(0).toUpperCase();
   const sInit = (site.senderName || '').trim().charAt(0).toUpperCase();
-  els.sealMono.textContent = sInit ? `${sInit}+${rInit}` : rInit;
 
-  const CIRC = 339.29;
+  const RITUAL_COPY = {
+    'wax-seal':       { icon: sInit ? `${sInit}+${rInit}` : rInit, hint: 'Press & hold the wax seal (or tap) to open', cls: '' },
+    'ribbon-box':     { icon: '🎁', hint: 'Tap to untie the golden ribbon & lift the lid!', cls: 'is-ribbon' },
+    'keypad-lock':    { icon: '🔐', hint: 'Enter the secret code to unlock this story', cls: 'is-keypad' },
+    'mailbox':        { icon: '📬', hint: 'Tap the mailbox to slide out your letter', cls: 'is-mailbox' },
+    'knock-door':     { icon: '🚪', hint: 'Knock 3 times on the door! (0 / 3)', cls: 'is-door' },
+    'cinema-curtain': { icon: '🎭', hint: 'Tap to raise the red velvet curtains!', cls: 'is-curtain' },
+  };
+  const cfg = RITUAL_COPY[ritualType] || RITUAL_COPY['wax-seal'];
+  els.sealMono.textContent = cfg.icon;
+  els.ritualHint.textContent = cfg.hint;
+  els.sealBtn.className = `ws-seal-btn ${cfg.cls}`;
+  els.sealBtn.hidden = ritualType === 'keypad-lock';
+
+  let opened = false;
   let raf = 0;
   let startTs = 0;
-  let opened = false;
+  let knocks = 0;
+  const CIRC = 339.29;
   const HOLD_MS = 650;
 
   const finish = () => {
@@ -885,12 +923,13 @@ function showOpeningRitual(site, onOpen) {
     opened = true;
     cancelAnimationFrame(raf);
     els.sealProg.style.strokeDashoffset = '0';
-    // Auto-start ambient music safely on the user's real gesture!
-    const mood = site.musicMood || 'romantic';
-    if (mood !== 'none' && !state.musicActive) {
+    // Auto-start studio soundtrack or custom uploaded MP3 cleanly on real user gesture!
+    const mood = site.musicMood || 'romantic-piano';
+    const customUrl = (site.custom && site.custom.bgMusicUrl) || '';
+    if ((customUrl || mood !== 'none') && !state.musicActive) {
       try {
         FX.setMuted(false);
-        Ambient.startAmbient(mood);
+        Ambient.startAmbient(mood, customUrl);
         state.musicActive = true;
         els.soundIco.textContent = '🔊';
         els.soundTxt.textContent = t('musicOn');
@@ -898,41 +937,56 @@ function showOpeningRitual(site, onOpen) {
     }
     FX.playChime('fanfare');
     FX.vibrate(24);
-    FX.burstConfetti({ count: 65 });
+    FX.burstConfetti({ count: 70 });
     onOpen();
   };
 
-  const holdStart = (e) => {
-    if (opened) return;
-    if (e.type === 'pointerdown') e.preventDefault();
-    startTs = performance.now();
-    els.sealBtn.classList.add('is-holding');
-    const tick = (now) => {
-      const p = Math.min(1, (now - startTs) / HOLD_MS);
-      els.sealProg.style.strokeDashoffset = String(CIRC * (1 - p));
-      if (p >= 1) finish();
-      else raf = requestAnimationFrame(tick);
+  if (ritualType === 'keypad-lock' && extraSlot) {
+    extraSlot.innerHTML = `<form id="rt-kp-form" style="display:grid;gap:10px;width:100%;max-width:240px;margin:8px auto 0"><input id="rt-kp-inp" class="pin-input" maxlength="6" placeholder="••••" autocomplete="off" /><small style="opacity:0.75">Hint: ${ritualCode} (tap Unlock)</small><button type="submit" class="shell-btn shell-btn--primary">Unlock Story 🔓</button></form>`;
+    extraSlot.querySelector('#rt-kp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = extraSlot.querySelector('#rt-kp-inp').value.trim().toLowerCase();
+      if (v === ritualCode) finish();
+      else UI.toast(`Try code: ${ritualCode}`, 'warning');
+    });
+  } else if (ritualType === 'knock-door') {
+    els.sealBtn.onpointerdown = null;
+    els.sealBtn.onpointerup = null;
+    els.sealBtn.onclick = () => {
+      knocks += 1;
+      FX.playChime('pop');
+      FX.vibrate(30);
+      els.sealBtn.animate([{ transform: 'scale(1)' }, { transform: 'scale(0.88)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 180 });
+      els.ritualHint.textContent = knocks < 3 ? `Knock! Tap again (${knocks} / 3)` : 'Come in! Opening… ✨';
+      if (knocks >= 3) setTimeout(finish, 240);
     };
-    raf = requestAnimationFrame(tick);
-  };
-
-  const holdEnd = () => {
-    if (opened) return;
-    cancelAnimationFrame(raf);
-    els.sealBtn.classList.remove('is-holding');
-    // Allow quick tap fallback too so impatient mobile users open effortlessly
-    const heldMs = startTs ? performance.now() - startTs : 0;
-    if (heldMs > 0 && heldMs < HOLD_MS) {
-      finish();
-    } else {
-      els.sealProg.style.strokeDashoffset = String(CIRC);
-    }
-  };
-
-  els.sealBtn.onpointerdown = holdStart;
-  els.sealBtn.onpointerup = holdEnd;
-  els.sealBtn.onpointerleave = () => { if (!opened) { cancelAnimationFrame(raf); els.sealBtn.classList.remove('is-holding'); els.sealProg.style.strokeDashoffset = String(CIRC); } };
-  els.sealBtn.onclick = () => finish();
+  } else {
+    const holdStart = (e) => {
+      if (opened) return;
+      if (e.type === 'pointerdown') e.preventDefault();
+      startTs = performance.now();
+      els.sealBtn.classList.add('is-holding');
+      const tick = (now) => {
+        const p = Math.min(1, (now - startTs) / HOLD_MS);
+        els.sealProg.style.strokeDashoffset = String(CIRC * (1 - p));
+        if (p >= 1) finish();
+        else raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    const holdEnd = () => {
+      if (opened) return;
+      cancelAnimationFrame(raf);
+      els.sealBtn.classList.remove('is-holding');
+      const heldMs = startTs ? performance.now() - startTs : 0;
+      if (heldMs > 0 && heldMs < HOLD_MS) finish();
+      else els.sealProg.style.strokeDashoffset = String(CIRC);
+    };
+    els.sealBtn.onpointerdown = holdStart;
+    els.sealBtn.onpointerup = holdEnd;
+    els.sealBtn.onpointerleave = () => { if (!opened) { cancelAnimationFrame(raf); els.sealBtn.classList.remove('is-holding'); els.sealProg.style.strokeDashoffset = String(CIRC); } };
+    els.sealBtn.onclick = () => finish();
+  }
 
   setShellScreen('ritual');
 }
@@ -970,7 +1024,7 @@ async function load() {
 
     let site;
     if (route.isDemo) {
-      const mod = await import('/assets/js/pages/demo.js?v=5.0');
+      const mod = await import('/assets/js/pages/demo.js?v=7.0');
       const savedLang = localStorage.getItem('wishsite-lang') === 'hi' ? 'hi' : 'en';
       site = normalizeSite(mod.getDemoSite(route.demoTemplate, savedLang), route.id);
     } else if (route.isPreview) {

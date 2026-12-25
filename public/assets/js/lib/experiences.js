@@ -4,7 +4,7 @@
  * Replaces raw single-template names with emotionally packaged journeys!
  */
 
-import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=5.0';
+import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=7.0';
 
 const RAW_EXPERIENCES = [
   // === 🎆 FEATURED: NEW YEAR 2027 ===
@@ -315,7 +315,7 @@ const RAW_EXPERIENCES = [
     occasions: ['just-because', 'get-well', 'miss-you', 'milestones'],
     primaryTemplate: 'jar-of-firsts',
     cover: '/assets/images/templates/digital-bouquet.webp',
-    musicMood: 'lofi-chill',
+    musicMood: 'candlelight-guitar',
     palette: 'emerald-dream',
     title: { en: 'Little Reminder I Love You', hi: 'प्यार भरा छोटा-सा सरप्राइज़' },
     tagline: {
@@ -324,6 +324,119 @@ const RAW_EXPERIENCES = [
     },
     bestFor: { en: 'Random Tuesday smiles & quick pick-me-ups', hi: 'चेहरे पर तुरंत मुस्कान लाने के लिए' },
     chapters: ['jar-of-firsts', 'digital-bouquet', 'memory-lane', 'letter'],
+  },
+  // === 🪔 INDIAN CULTURE, WEDDING, MAGAZINE & OPEN-WHEN (v7) ===
+  {
+    id: 'diwali-royal-courtyard',
+    badge: '🪔 DIWALI SPECIAL',
+    occasions: ['festivals', 'new-year', 'thank-you'],
+    primaryTemplate: 'diwali-diyas',
+    cover: '/assets/images/templates/balloon-release.webp',
+    musicMood: 'festive-dhol',
+    palette: 'midnight-gold',
+    title: { en: 'Diwali Courtyard, Diyas & Lanterns', hi: 'दीपावली आँगन, दीये और लालटेन' },
+    tagline: {
+      en: 'Light 7 clay diyas on a rangoli courtyard, release sky lanterns, tarot blessings, wish wall & festive note.',
+      hi: 'रंगोली पर 7 दीये जलाएँ, आकाश लालटेन छोड़ें, आशीर्वाद कार्ड और पारिवारिक विश वॉल।',
+    },
+    bestFor: { en: 'Best for Family, Clients & Festive Greetings', hi: 'परिवार, दोस्तों और त्योहारों के लिए' },
+    chapters: ['diwali-diyas', 'balloon-release', 'fortune-card', 'mystery-box', 'guestbook', 'letter'],
+  },
+  {
+    id: 'karwa-chauth-eternal',
+    badge: '🌙 KARWA CHAUTH',
+    occasions: ['festivals', 'anniversary', 'valentines'],
+    primaryTemplate: 'karwa-chauth-moon',
+    cover: '/assets/images/templates/celestial-moon.webp',
+    musicMood: 'sitar-ambient',
+    palette: 'royal-rose',
+    title: { en: 'Karwa Chauth: Moon, Chalni & Promises', hi: 'करवा चौथ: चाँद, छलनी और वचन' },
+    tagline: {
+      en: 'Raise the golden chalni, light 3 sacred promise diyas, open "Open When…" letters & museum of us.',
+      hi: 'सुनहरी छलनी से चाँद देखें, 3 वचनों के दीये जलाएँ और दिल के लिफ़ाफ़े खोलें।',
+    },
+    bestFor: { en: 'Best for Husband, Wife & Partners', hi: 'पति-पत्नी और जीवनसाथी के लिए' },
+    chapters: ['karwa-chauth-moon', 'celestial-moon', 'open-when', 'digital-bouquet', 'museum-of-us', 'letter'],
+  },
+  {
+    id: 'rakhi-shagun-pack',
+    badge: '🎀 RAKHI SPECIAL',
+    occasions: ['siblings', 'festivals'],
+    primaryTemplate: 'rakhi-bond',
+    cover: '/assets/images/templates/mystery-box.webp',
+    musicMood: 'celebratory-pop',
+    palette: 'sunset-peach',
+    title: { en: 'Rakhi Knot, Roast & Shagun Pack', hi: 'राखी, मस्ती और शगुन कूपन' },
+    tagline: {
+      en: 'Tie the golden Rakhi thread, unlock a playful Shagun coupon, roast review & sibling memories.',
+      hi: 'सुनहरी राखी बाँधें, शगुन कूपन खोलें, मज़ेदार रोस्ट और भाई-बहन की यादें।',
+    },
+    bestFor: { en: 'Best for Brothers & Sisters', hi: 'भाई और बहन के लिए' },
+    chapters: ['rakhi-bond', 'roast', 'friendship-contract', 'memory-lane', 'letter'],
+  },
+  {
+    id: 'shaadi-royal-edition',
+    badge: '💒 ROYAL SHAADI',
+    occasions: ['wedding', 'anniversary'],
+    primaryTemplate: 'shaadi-invite',
+    cover: '/assets/images/templates/letter.webp',
+    musicMood: 'shehnai-wedding',
+    palette: 'midnight-gold',
+    title: { en: 'Royal Wedding, Haldi & Sangeet Invite', hi: 'शाही शादी, हल्दी और संगीत आमंत्रण' },
+    tagline: {
+      en: 'Multi-event invite with WhatsApp RSVP, Our Edition Magazine, 3D museum, moon phase & family guestbook.',
+      hi: 'WhatsApp RSVP, डिजिटल मैगज़ीन, 3D म्यूज़ियम, चाँद और फ़ैमिली विश वॉल।',
+    },
+    bestFor: { en: 'Best for Weddings, Engagements & Roka', hi: 'शादी, सगाई और रोका के लिए' },
+    chapters: ['shaadi-invite', 'our-edition', 'celestial-moon', 'museum-of-us', 'diwali-diyas', 'memory-lane', 'guestbook', 'letter'],
+  },
+  {
+    id: 'holi-gulal-pack',
+    badge: '🎨 HOLI SPECIAL',
+    occasions: ['festivals', 'friendship'],
+    primaryTemplate: 'holi-splash',
+    cover: '/assets/images/templates/pop-balloons.webp',
+    musicMood: 'festive-dhol',
+    palette: 'sunset-peach',
+    title: { en: 'Holi Gulal Splash & Memories', hi: 'होली गुलाल रंग और यादें' },
+    tagline: {
+      en: 'Interactive gulal color bursts, pop balloons, polaroid memories & joyful festive note.',
+      hi: 'गुलाल उड़ाएँ, गुब्बारे फोड़ें, पोलारॉइड यादें और रंगीन शुभकामना संदेश।',
+    },
+    bestFor: { en: 'Best for Friends, Family & Squads', hi: 'दोस्तों और परिवार के लिए' },
+    chapters: ['holi-splash', 'pop-balloons', 'memory-lane', 'letter'],
+  },
+  {
+    id: 'our-edition-collector',
+    badge: '📰 MAGAZINE',
+    occasions: ['anniversary', 'valentines', 'birthday', 'farewell'],
+    primaryTemplate: 'our-edition',
+    cover: '/assets/images/templates/museum-of-us.webp',
+    musicMood: 'dreamy-orchestral',
+    palette: 'royal-rose',
+    title: { en: 'Our Edition: Collector’s Magazine & Vault', hi: 'हमारा कलेक्टर मैगज़ीन और वॉल्ट' },
+    tagline: {
+      en: 'Vogue-style flipbook magazine, Museum After Dark flashlight tour, Open When letters, LoveFlix & bouquet.',
+      hi: 'स्टाइलिश मैगज़ीन, फ़्लैशलाइट म्यूज़ियम, ओपन-व्हेन लिफ़ाफ़े, लवफ़्लिक्स और गुलदस्ता।',
+    },
+    bestFor: { en: 'Luxury editorial gift for your favorite person', hi: 'सबसे ख़ास इंसान के लिए लक्ज़री तोहफ़ा' },
+    chapters: ['our-edition', 'museum-of-us', 'open-when', 'loveflix', 'digital-bouquet', 'celestial-moon', 'letter'],
+  },
+  {
+    id: 'open-when-care-box',
+    badge: '✉️ OPEN WHEN',
+    occasions: ['miss-you', 'valentines', 'mothers-day', 'fathers-day', 'get-well', 'just-because'],
+    primaryTemplate: 'open-when',
+    cover: '/assets/images/templates/rain-apology.webp',
+    musicMood: 'bansuri-flute',
+    palette: 'lavender-sky',
+    title: { en: 'Open When… Letters Care Box', hi: 'जब याद आए… दिल के लिफ़ाफ़े' },
+    tagline: {
+      en: '4 sealed mood envelopes, blooming flowers, glowing reasons, polaroid jar & personal letter.',
+      hi: '4 सीलबंद लिफ़ाफ़े, गुलदस्ता, प्यार की वजहें, यादों का जार और आपका खत।',
+    },
+    bestFor: { en: 'Best for Long Distance, Parents & Healing Days', hi: 'लॉन्ग डिस्टेंस, माँ-पापा और अपनों के लिए' },
+    chapters: ['open-when', 'digital-bouquet', 'reasons-why', 'jar-of-firsts', 'letter'],
   },
 ];
 

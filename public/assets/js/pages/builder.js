@@ -4,13 +4,13 @@
  * Color Palettes, Background Music selector, Passcode lock, per-photo captions & all 24 templates.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=5.0';
-import * as UI from '/assets/js/core/ui.js?v=5.0';
-import * as Storage from '/assets/js/core/storage.js?v=5.0';
-import { generateWish } from '/assets/js/core/wish-ai.js?v=5.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=5.0';
-import { compressImage, validateFile } from '/assets/js/photo/compress.js?v=5.0';
-import { cropImage } from '/assets/js/photo/crop.js?v=5.0';
+import I18n from '/assets/js/core/i18n.js?v=7.0';
+import * as UI from '/assets/js/core/ui.js?v=7.0';
+import * as Storage from '/assets/js/core/storage.js?v=7.0';
+import { generateWish } from '/assets/js/core/wish-ai.js?v=7.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=7.0';
+import { compressImage, validateFile } from '/assets/js/photo/compress.js?v=7.0';
+import { cropImage } from '/assets/js/photo/crop.js?v=7.0';
 import {
   TEMPLATES,
   RELATIONSHIPS,
@@ -22,15 +22,15 @@ import {
   getPriceByChapterCount,
   getRecommendedMusicForOccasion,
   formatPrice,
-} from '/assets/js/lib/registry.js?v=5.0';
-import { getExperienceById } from '/assets/js/lib/experiences.js?v=5.0';
+} from '/assets/js/lib/registry.js?v=7.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=7.0';
 import {
   MAX_STORY_CHAPTERS,
   getDefaultStoryline,
   getRandomCuratedStory,
   sanitizeStoryChapters,
-} from '/assets/js/lib/storylines.js?v=5.0';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=5.0';
+} from '/assets/js/lib/storylines.js?v=7.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=7.0';
 
 const LOCAL_KEY_PREFIX = 'builder:v2:';
 
@@ -102,9 +102,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   wireNavigation();
   wireInputs();
   wireVoiceRecorder();
+  wireV7Controls();
   wirePhotos();
   updatePhotoUI();
   updateSummary();
+  updateLivePhonePreview();
 });
 
 function parseUrlParams() {
@@ -547,9 +549,9 @@ function wireInputs() {
         Ambient.stopAmbient();
         previewMusicBtn.textContent = '▶ Preview';
       } else {
-        Ambient.previewAmbient(m, 5500);
+        Ambient.previewAmbient(m, (state.custom && state.custom.bgMusicUrl) || '', 6000);
         previewMusicBtn.textContent = '■ Playing…';
-        setTimeout(() => { previewMusicBtn.textContent = '▶ Preview'; }, 5600);
+        setTimeout(() => { previewMusicBtn.textContent = '▶ Preview'; }, 6100);
       }
     });
   }
@@ -745,6 +747,144 @@ function wireStorylineComposer() {
   }
 }
 
+function wireV7Controls() {
+  const ritualSel = document.getElementById('input-ritual');
+  const ritualCode = document.getElementById('input-ritual-code');
+  const vanityInp = document.getElementById('input-vanity');
+  const vanityBtn = document.getElementById('btn-check-vanity');
+  const vanityStatus = document.getElementById('vanity-status');
+  const emailInp = document.getElementById('input-notify-email');
+  const songInp = document.getElementById('input-bg-song');
+  const songClear = document.getElementById('btn-bg-song-clear');
+  const songStatus = document.getElementById('bg-song-status');
+
+  if (ritualSel) {
+    ritualSel.value = state.custom.openingRitual || 'wax-seal';
+    if (ritualCode) {
+      ritualCode.hidden = ritualSel.value !== 'keypad-lock';
+      ritualCode.value = state.custom.ritualCode || '';
+    }
+    ritualSel.addEventListener('change', () => {
+      state.custom.openingRitual = ritualSel.value;
+      if (ritualCode) ritualCode.hidden = ritualSel.value !== 'keypad-lock';
+      saveState();
+      updateLivePhonePreview();
+    });
+  }
+  if (ritualCode) {
+    ritualCode.addEventListener('input', () => {
+      state.custom.ritualCode = ritualCode.value.trim();
+      saveState();
+    });
+  }
+  if (vanityInp) {
+    vanityInp.value = state.custom.customSlug || '';
+    vanityInp.addEventListener('input', () => {
+      state.custom.customSlug = vanityInp.value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+      saveState();
+    });
+  }
+  if (vanityBtn && vanityInp && vanityStatus) {
+    vanityBtn.addEventListener('click', async () => {
+      const slug = vanityInp.value.trim();
+      if (!slug) { vanityStatus.textContent = 'Enter a short name like for-ananya-2027 first.'; return; }
+      vanityStatus.textContent = 'Checking availability…';
+      try {
+        const res = await fetch(`/api/slug-check?slug=${encodeURIComponent(slug)}`);
+        const json = await res.json();
+        vanityStatus.textContent = json.reason || (json.available ? 'Available!' : 'Taken');
+        if (json.available && json.normalized) {
+          vanityInp.value = json.normalized;
+          state.custom.customSlug = json.normalized;
+          saveState();
+        }
+      } catch (_) {
+        vanityStatus.textContent = 'Could not check right now.';
+      }
+    });
+  }
+  if (emailInp) {
+    emailInp.value = state.custom.notifyEmail || '';
+    emailInp.addEventListener('input', () => {
+      if (emailInp.value.trim()) state.custom.notifyEmail = emailInp.value.trim();
+      else delete state.custom.notifyEmail;
+      saveState();
+    });
+  }
+  if (songInp) {
+    if (state.custom.bgMusicUrl) {
+      songClear.hidden = false;
+      songStatus.textContent = 'Custom song attached ✅';
+    }
+    songInp.addEventListener('change', async () => {
+      const f = songInp.files && songInp.files[0];
+      if (!f) return;
+      if (f.size > 5 * 1024 * 1024) {
+        UI.toast('Song must be under 5 MB', 'warning');
+        return;
+      }
+      songStatus.textContent = 'Uploading song…';
+      try {
+        const fd = new FormData();
+        fd.append('file', f, f.name || 'song.mp3');
+        const res = await fetch('/api/audio', { method: 'POST', body: fd });
+        const json = await res.json();
+        if (!res.ok || !json.url) throw new Error(json.error || 'Upload failed');
+        state.custom.bgMusicUrl = json.url;
+        songClear.hidden = false;
+        songStatus.textContent = `Custom song saved: ${f.name.slice(0, 24)} ✅`;
+        saveState(true);
+      } catch (err) {
+        songStatus.textContent = err.message || 'Upload failed';
+        UI.toast(songStatus.textContent, 'error');
+      }
+    });
+  }
+  if (songClear) {
+    songClear.addEventListener('click', () => {
+      delete state.custom.bgMusicUrl;
+      songClear.hidden = true;
+      songStatus.textContent = 'Removed — using studio soundtrack.';
+      saveState(true);
+    });
+  }
+}
+
+function updateLivePhonePreview() {
+  const screen = document.getElementById('bp-screen');
+  if (!screen) return;
+  const ritualIcons = { 'wax-seal': '💌', 'ribbon-box': '🎁', 'keypad-lock': '🔐', 'mailbox': '📬', 'knock-door': '🚪', 'cinema-curtain': '🎭' };
+  const rType = (state.custom && state.custom.openingRitual) || 'wax-seal';
+  const rEl = document.getElementById('bp-ritual');
+  if (rEl) rEl.textContent = ritualIcons[rType] || '💌';
+
+  const nameEl = document.getElementById('bp-name');
+  if (nameEl) nameEl.textContent = state.title || state.name || 'Their Name';
+  const msgEl = document.getElementById('bp-msg');
+  if (msgEl) msgEl.textContent = state.message ? state.message.slice(0, 140) : 'Start typing your message and watch this live phone update instantly…';
+  const fromEl = document.getElementById('bp-from');
+  if (fromEl) fromEl.textContent = state.senderName ? `— ${state.senderName}` : '';
+
+  const chs = (state.custom && Array.isArray(state.custom.storyChapters) && state.custom.storyChapters) || [state.template];
+  const emojis = chs.slice(0, 5).map((id) => (getTemplateById(id) || {}).emoji || '✨').join(' → ');
+  const trailEl = document.getElementById('bp-trail');
+  if (trailEl) trailEl.textContent = `📖 ${chs.length} Ch: ${emojis}`;
+
+  const palBgs = {
+    default: 'linear-gradient(160deg,#1b0e2e,#4c0519)',
+    'royal-rose': 'linear-gradient(160deg,#4c0519,#9f1239)',
+    'midnight-gold': 'linear-gradient(160deg,#09090b,#312e81)',
+    'emerald-dream': 'linear-gradient(160deg,#022c22,#065f46)',
+    'sunset-peach': 'linear-gradient(160deg,#7c2d12,#be123c)',
+    'lavender-sky': 'linear-gradient(160deg,#1e1b4b,#581c87)',
+  };
+  if (state.photos && state.photos[0] && state.photos[0].url) {
+    screen.style.backgroundImage = `url('${state.photos[0].url}')`;
+  } else {
+    screen.style.backgroundImage = palBgs[state.palette] || palBgs.default;
+  }
+}
+
 function updateSummary() {
   const box = document.getElementById('builder-summary');
   if (!box) return;
@@ -759,6 +899,7 @@ function updateSummary() {
   const p = document.createElement('p');
   p.textContent = `${c.summaryFree} • ${state.photos.length}/${maxPhotos} photos`;
   box.appendChild(st); box.appendChild(p);
+  updateLivePhonePreview();
 }
 
 async function uploadPhotoToR2(blob) {

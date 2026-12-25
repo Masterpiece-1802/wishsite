@@ -94,11 +94,31 @@ export function render(stage, site, api) {
   counter.textContent = c.remaining(left);
   const buttons = [];
 
+  function fireCupidArrow(tx, ty) {
+    if (fx.prefersReduced()) return;
+    const sx = window.innerWidth / 2;
+    const sy = window.innerHeight - 60;
+    const dx = tx - sx;
+    const dy = ty - sy;
+    const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
+    const arrow = document.createElement('div');
+    arrow.textContent = '➵';
+    arrow.style.cssText = `position:fixed;left:${sx}px;top:${sy}px;font-size:2rem;color:#d97706;pointer-events:none;z-index:120;transform:translate(-50%,-50%) rotate(${ang}deg);text-shadow:0 0 12px rgba(251,191,36,0.9);transition:transform 0.24s ease-out,left 0.24s ease-out,top 0.24s ease-out,opacity 0.14s ease 0.2s;`;
+    document.body.appendChild(arrow);
+    requestAnimationFrame(() => {
+      arrow.style.left = `${tx}px`;
+      arrow.style.top = `${ty}px`;
+      arrow.style.opacity = '0';
+    });
+    setTimeout(() => arrow.remove(), 380);
+  }
+
   function popBalloon(idx, btn) {
     if (!btn || btn.dataset.popped === '1') return;
     btn.dataset.popped = '1';
     const rect = btn.getBoundingClientRect();
     const [col] = PALETTE[idx % PALETTE.length];
+    fireCupidArrow(rect.left + rect.width / 2, rect.top + rect.height / 2);
     fx.burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, col, 26);
     fx.playChime('pop');
     fx.vibrate(15);

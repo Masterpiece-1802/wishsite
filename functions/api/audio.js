@@ -1,17 +1,19 @@
 /**
- * Step 24 — functions/api/audio.js
- * POST /api/audio — Uploads short voice notes (<= 3 MB) to R2 as flat aud_<uuid>.<ext>.
+ * WishSite v7 — functions/api/audio.js
+ * POST /api/audio — Uploads short voice notes OR custom MP3/M4A songs (<= 5 MB) to R2 as flat aud_<uuid>.<ext>.
  */
 
 import { jsonResponse } from '../../lib/server.js';
 
-const MAX_BYTES = 3 * 1024 * 1024;
+const MAX_BYTES = 5 * 1024 * 1024;
 const MIME_TO_EXT = {
   'audio/webm': 'webm',
   'audio/ogg': 'ogg',
   'audio/mp4': 'm4a',
   'audio/x-m4a': 'm4a',
+  'audio/aac': 'm4a',
   'audio/mpeg': 'mp3',
+  'audio/mp3': 'mp3',
   'audio/wav': 'wav',
 };
 
@@ -28,11 +30,12 @@ export async function onRequestPost(context) {
       return jsonResponse({ error: 'Voice note is empty' }, 400);
     }
     if (file.size > MAX_BYTES) {
-      return jsonResponse({ error: 'Voice note must be under 3 MB' }, 413);
+      return jsonResponse({ error: 'Audio file must be under 5 MB' }, 413);
     }
 
     const mime = String(file.type || '').split(';')[0].trim().toLowerCase();
-    const ext = MIME_TO_EXT[mime] || 'webm';
+    const fname = String(file.name || '').toLowerCase();
+    const ext = MIME_TO_EXT[mime] || (fname.endsWith('.mp3') ? 'mp3' : fname.endsWith('.m4a') ? 'm4a' : fname.endsWith('.wav') ? 'wav' : 'webm');
     const key = `aud_${crypto.randomUUID()}.${ext}`;
 
     await env.wishsite_photos.put(key, file.stream(), {

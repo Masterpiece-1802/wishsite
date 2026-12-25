@@ -1,0 +1,20 @@
+.hs-root {
+  min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 3.5rem) 1rem 4rem; text-align: center;
+  color: #1f1224; background: linear-gradient(160deg, #fff1f2 0%, #fef9c3 48%, #e0f2fe 100%);
+}
+.hs-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #db2777; font-weight: 800; margin: 0 0 0.5rem; }
+.hs-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(2rem, 8vw, 3.1rem); margin: 0 0 0.5rem; }
+.hs-sub { margin: 0 auto 1.2rem; color: #5b3b54; font-weight: 600; }
+.hs-canvas-wrap {
+  position: relative; max-width: 34rem; margin: 0 auto 2rem; border-radius: 24px; overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.9); box-shadow: 0 22px 48px rgba(157, 23, 77, 0.18);
+}
+#hs-canvas { width: 100%; height: auto; display: block; touch-action: manipulation; cursor: crosshair; }
+.hs-hint-badge {
+  position: absolute; bottom: 12px; right: 12px; padding: 5px 12px; border-radius: 999px;
+  background: rgba(27, 14, 36, 0.85); color: #fde68a; font-size: 0.76rem; font-weight: 800;
+}
+.hs-reveal { max-width: 34rem; margin: 0 auto; }
+.hs-card { background: #fff; border-radius: 22px; padding: clamp(1.4rem, 5vw, 2.2rem); text-align: left; box-shadow: 0 18px 40px rgba(27, 14, 36, 0.1); }
+.hs-msg { white-space: pre-line; font-family: 'Fraunces', Georgia, serif; font-size: 1.06rem; line-height: 1.8; margin: 0; }
+.hs-from { text-align: right; color: #db2777; font-weight: 800; margin: 1.1rem 0 0; }

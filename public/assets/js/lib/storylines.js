@@ -4,7 +4,7 @@
  * a 3-to-4 chapter experience ("Next →") instead of a single one-off page.
  */
 
-import { TEMPLATES, getTemplateById } from '/assets/js/lib/registry.js?v=5.0';
+import { TEMPLATES, getTemplateById } from '/assets/js/lib/registry.js?v=7.0';
 
 // Best-paced default arcs: Opening Hook → Interactive Moment → Memory/Reveal → Keepsake Finale
 export const OCCASION_ARCS = {

@@ -257,6 +257,10 @@ body[data-shell-theme="light"] .ws-story-dot {
 .ws-seal-btn:active .ws-seal-core,
 .ws-seal-btn.is-holding .ws-seal-core { transform: scale(0.92); }
 .ws-seal-mono { font-family: 'Fraunces', Georgia, serif; font-size: 2rem; font-weight: 700; color: #fff4dc; }
+.ws-seal-btn.is-ribbon .ws-seal-core { background: linear-gradient(135deg, #f59e0b, #b45309); }
+.ws-seal-btn.is-mailbox .ws-seal-core { background: linear-gradient(135deg, #0284c7, #1e3a8a); }
+.ws-seal-btn.is-door .ws-seal-core { background: linear-gradient(135deg, #78350f, #451a03); }
+.ws-seal-btn.is-curtain .ws-seal-core { background: linear-gradient(135deg, #dc2626, #450a0a); }
 .ws-ritual__hint { margin: 4px 0 0; font-size: 0.84rem; font-weight: 700; color: rgba(255, 244, 220, 0.85); }
 .ws-ritual__meta { margin: 0; font-size: 0.72rem; letter-spacing: 0.08em; color: rgba(255, 224, 178, 0.72); text-transform: uppercase; }
 
