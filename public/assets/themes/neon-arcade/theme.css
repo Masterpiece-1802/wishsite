@@ -1,0 +1,36 @@
+/**
+ * Step 24 — public/assets/themes/neon-arcade/theme.css
+ * Neon Love Arcade — vibrant cyberpunk magenta & cyan glow.
+ */
+
+.na-root {
+  min-height: 100dvh;
+  background: radial-gradient(circle at 20% 15%, rgba(34,211,238,0.18), transparent 45%), radial-gradient(circle at 80% 80%, rgba(232,121,249,0.22), transparent 50%), #09031f;
+  color: #f0f9ff; padding: calc(env(safe-area-inset-top, 0px) + 3rem) 1rem 3.5rem; text-align: center;
+}
+.na-kicker { margin: 0 0 0.4rem; font-family: ui-monospace, monospace; font-size: 0.78rem; color: #22d3ee; letter-spacing: 0.14em; }
+.na-title { margin: 0 0 1.5rem; font-size: clamp(2rem, 8.5vw, 3rem); text-shadow: 0 0 28px rgba(232, 121, 249, 0.7); }
+.na-meter-box {
+  max-width: 26rem; margin: 0 auto 1.5rem; padding: 1.35rem;
+  border-radius: 20px; background: rgba(255,255,255,0.05);
+  border: 1.5px solid #e879f9; box-shadow: 0 0 24px rgba(232,121,249,0.22);
+}
+.na-meter-lbl { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-weight: 800; margin-bottom: 8px; color: #f0abfc; }
+.na-meter { height: 18px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin-bottom: 14px; }
+.na-meter span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #22d3ee, #e879f9, #facc15); transition: width 0.25s ease; }
+.na-btn {
+  width: 100%; min-height: 48px; border-radius: 999px; border: 0;
+  background: linear-gradient(90deg, #22d3ee, #e879f9); color: #09031f;
+  font-weight: 900; letter-spacing: 0.05em; cursor: pointer;
+}
+.na-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; max-width: 26rem; margin: 0 auto 1.75rem; }
+.na-stat { padding: 12px; border-radius: 14px; border: 1px solid rgba(34,211,238,0.4); background: rgba(34,211,238,0.08); }
+.na-stat span { display: block; font-size: 0.7rem; opacity: 0.75; }
+.na-stat strong { font-size: 1.25rem; color: #22d3ee; font-family: ui-monospace, monospace; }
+.na-card {
+  max-width: 34rem; margin: 0 auto; background: rgba(255,255,255,0.06);
+  border: 1.5px solid #22d3ee; border-radius: 22px; padding: clamp(1.35rem, 5vw, 2rem);
+  text-align: left; box-shadow: 0 0 32px rgba(34,211,238,0.2);
+}
+.na-message { margin: 0; white-space: pre-line; font-size: 1.06rem; line-height: 1.75; }
+.na-from { margin: 1.2rem 0 0; text-align: right; color: #e879f9; font-weight: 800; font-family: ui-monospace, monospace; }

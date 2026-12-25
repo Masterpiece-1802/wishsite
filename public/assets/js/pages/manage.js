@@ -244,6 +244,39 @@ async function loadData() {
     siteData = json.site;
     photos = Array.isArray(siteData.photos) ? siteData.photos.map((p) => ({ ...p })) : [];
     guestbookEntries = Array.isArray(json.guestbookEntries) ? json.guestbookEntries : [];
+    const replies = Array.isArray(json.replies) ? json.replies : [];
+
+    const rCount = document.getElementById('mg-replies-count');
+    if (rCount) rCount.textContent = String(replies.length);
+    const openMeta = document.getElementById('mg-opened-meta');
+    if (openMeta && siteData.firstOpenedAt) {
+      const f = new Date(siteData.firstOpenedAt).toLocaleString('en-IN');
+      const l = siteData.lastOpenedAt ? new Date(siteData.lastOpenedAt).toLocaleString('en-IN') : f;
+      openMeta.textContent = `👀 First opened: ${f} • Last opened: ${l}`;
+    }
+    const rCard = document.getElementById('mg-replies-card');
+    const rList = document.getElementById('mg-replies-list');
+    if (rCard && rList) {
+      rList.innerHTML = '';
+      if (replies.length > 0) {
+        rCard.hidden = false;
+        replies.forEach((rep) => {
+          const item = document.createElement('div');
+          item.className = 'mg-gb-item';
+          const info = document.createElement('div');
+          const strong = document.createElement('strong');
+          strong.textContent = `${rep.reaction || '❤️'} ${rep.name || 'Recipient'}`;
+          const p = document.createElement('p');
+          p.textContent = rep.message || 'Sent a heart reaction!';
+          info.appendChild(strong);
+          info.appendChild(p);
+          item.appendChild(info);
+          rList.appendChild(item);
+        });
+      } else {
+        rCard.hidden = true;
+      }
+    }
 
     const tpl = getTemplateById(siteData.template);
     const liveUrl = `${window.location.origin}/e/${encodeURIComponent(siteData.slug)}`;

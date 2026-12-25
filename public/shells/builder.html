@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
   <head>
-    <!-- Step 23 — public/shells/builder.html — Clean static shell for /create/:occasion/:template -->
+    <!-- Step 24 — public/shells/builder.html — Advanced WishSite v2 Builder -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Build Your Wish — WishSite</title>
@@ -15,6 +15,33 @@
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/shared.css" />
     <link rel="stylesheet" href="/assets/css/builder.css" />
+    <style>
+      .ai-composer {
+        background: linear-gradient(135deg, #fff5fa, #fff8eb);
+        border: 1px solid var(--brand-200);
+        border-radius: 16px;
+        padding: 14px;
+        margin-bottom: 16px;
+      }
+      .ai-composer__title { font-size: 0.85rem; font-weight: 800; color: var(--brand-700); margin: 0 0 8px; }
+      .ai-tones { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .palette-chip {
+        display: flex; align-items: center; gap: 7px; padding: 8px 10px;
+        border-radius: 12px; border: 1.5px solid var(--ink-200); background: #fff;
+        font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      }
+      .palette-chip.is-active { border-color: var(--brand-600); background: var(--brand-50); }
+      .palette-dot { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; }
+      .voice-box {
+        background: var(--ink-50); border: 1.5px dashed var(--ink-300);
+        border-radius: 14px; padding: 14px; display: grid; gap: 10px;
+      }
+      .voice-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #dc2626; display: inline-block; animation: rec-blink 1s infinite; }
+      @keyframes rec-blink { 50% { opacity: 0.25; } }
+      .extras-divider { border: 0; border-top: 1px dashed var(--ink-200); margin: 20px 0; }
+    </style>
   </head>
   <body class="builder-body">
     <a class="skip-link" href="#main">Skip to builder</a>
@@ -38,7 +65,6 @@
 
     <main id="main" class="builder-main">
       <div class="container builder-container">
-        <!-- Selected Template Summary Pill -->
         <div class="tpl-banner" id="tpl-banner">
           <span class="tpl-banner__emoji" id="tpl-emoji" aria-hidden="true">✨</span>
           <div class="tpl-banner__info">
@@ -48,16 +74,13 @@
           <a href="/create" id="tpl-change" class="tpl-banner__change">Change</a>
         </div>
 
-        <!-- Step Indicators -->
         <div class="builder-progress-wrap" aria-live="polite">
-          <div class="builder-progress">
-            <div class="builder-progress-bar" id="progress-bar"></div>
-          </div>
+          <div class="builder-progress"><div class="builder-progress-bar" id="progress-bar"></div></div>
           <div class="builder-step-labels" id="step-labels">
             <button type="button" class="step-pill is-active" data-jump="1">1. Details</button>
             <button type="button" class="step-pill" data-jump="2">2. Message</button>
             <button type="button" class="step-pill" data-jump="3">3. Photos</button>
-            <button type="button" class="step-pill" data-jump="4">4. Extras</button>
+            <button type="button" class="step-pill" data-jump="4">4. Magic</button>
           </div>
         </div>
 
@@ -68,16 +91,7 @@
 
             <div class="form-group">
               <label class="form-label" for="input-name" data-i18n="create.builder.nameLabel">Their name *</label>
-              <input
-                type="text"
-                id="input-name"
-                class="form-input"
-                maxlength="80"
-                placeholder="e.g. Mummy, Rahul, Priya"
-                data-i18n-attr="placeholder:create.builder.namePlaceholder"
-                autocomplete="off"
-                required
-              />
+              <input type="text" id="input-name" class="form-input" maxlength="80" placeholder="e.g. Mummy, Rahul, Priya" autocomplete="off" required />
               <div class="suggestion-chips" id="name-suggestions">
                 <button type="button" class="chip" data-val="Priya">Priya</button>
                 <button type="button" class="chip" data-val="Aarav">Aarav</button>
@@ -88,26 +102,12 @@
 
             <div class="form-group">
               <label class="form-label" for="input-sender" id="label-sender">Your name (optional)</label>
-              <input
-                type="text"
-                id="input-sender"
-                class="form-input"
-                maxlength="80"
-                placeholder="e.g. From Ananya"
-                autocomplete="off"
-              />
+              <input type="text" id="input-sender" class="form-input" maxlength="80" placeholder="e.g. Ananya" autocomplete="off" />
             </div>
 
             <div class="form-group">
               <label class="form-label" for="input-title" id="label-title">Custom headline (optional)</label>
-              <input
-                type="text"
-                id="input-title"
-                class="form-input"
-                maxlength="120"
-                placeholder="e.g. Happy 25th Birthday, Aarav!"
-                autocomplete="off"
-              />
+              <input type="text" id="input-title" class="form-input" maxlength="120" placeholder="e.g. Happy 25th Birthday, Aarav!" autocomplete="off" />
             </div>
 
             <div class="form-group">
@@ -115,31 +115,41 @@
               <select id="input-relationship" class="form-select"></select>
             </div>
 
-            <button type="button" class="btn btn-primary btn-full mt-4" data-next="2" data-i18n="common.next">
-              Next →
-            </button>
+            <button type="button" class="btn btn-primary btn-full mt-4" data-next="2" data-i18n="common.next">Next →</button>
           </section>
 
-          <!-- STEP 2: Message -->
+          <!-- STEP 2: Smart Wish Message + Voice Note -->
           <section class="builder-step" id="step-2">
             <h1 class="builder-title" data-i18n="create.builder.messageLabel">Your message</h1>
 
+            <div class="ai-composer">
+              <p class="ai-composer__title" id="ai-title">✨ Smart Wish Generator (Free)</p>
+              <div class="ai-tones" id="ai-tones">
+                <button type="button" class="chip" data-tone="heartfelt">💖 Heartfelt</button>
+                <button type="button" class="chip" data-tone="romantic">🌹 Romantic</button>
+                <button type="button" class="chip" data-tone="funny">😂 Funny</button>
+                <button type="button" class="chip" data-tone="poetic">🌙 Poetic</button>
+                <button type="button" class="chip" data-tone="short">⚡ Short</button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-ai-gen">Write a wish for me ✨</button>
+            </div>
+
             <div class="form-group">
-              <textarea
-                id="input-message"
-                class="form-textarea"
-                rows="7"
-                maxlength="3500"
-                placeholder="Write from the heart..."
-                data-i18n-attr="placeholder:create.builder.messagePlaceholder"
-                required
-              ></textarea>
+              <textarea id="input-message" class="form-textarea" rows="7" maxlength="3500" placeholder="Write from the heart..." required></textarea>
               <p class="form-hint" id="char-count" style="text-align:right">0 / 3500</p>
             </div>
 
-            <div class="suggestions-block">
-              <p class="form-hint" data-i18n="create.builder.messageSuggestionsLabel">Need inspiration? Tap a suggestion.</p>
-              <div class="suggestion-chips" id="message-suggestions"></div>
+            <div class="form-group">
+              <label class="form-label" id="voice-lbl">🎙️ Add a Voice Note (optional, up to 30s)</label>
+              <div class="voice-box">
+                <div class="voice-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-rec-start">● Record Voice Note</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-rec-stop" hidden><span class="rec-dot"></span> Stop & Save</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-rec-clear" hidden>Remove</button>
+                </div>
+                <p class="form-hint" id="voice-status" style="margin:0">Tap record to speak directly from your phone or laptop mic.</p>
+                <audio id="voice-preview" controls hidden style="width:100%;height:38px"></audio>
+              </div>
             </div>
 
             <div class="builder-nav-buttons">
@@ -148,11 +158,11 @@
             </div>
           </section>
 
-          <!-- STEP 3: Photos -->
+          <!-- STEP 3: Photos & Captions -->
           <section class="builder-step" id="step-3">
             <h1 class="builder-title" data-i18n="create.builder.photosLabel">Add photos</h1>
             <p class="form-hint" id="photos-hint" style="margin-bottom:var(--sp-4)">
-              Photos are compressed automatically in your browser. Add captions below each photo!
+              Automatically compressed & croppable. Add captions below!
             </p>
 
             <div class="photo-grid" id="photo-grid">
@@ -162,9 +172,7 @@
                 <span data-i18n="create.builder.addPhoto">Add photo</span>
               </label>
             </div>
-            <p class="form-hint" id="photo-count" style="margin-top:var(--sp-2)">0 of 5 photos</p>
-
-            <!-- Per-photo captions list -->
+            <p class="form-hint" id="photo-count" style="margin-top:var(--sp-2)">0 photos</p>
             <div class="captions-list" id="captions-list" hidden></div>
 
             <div class="builder-nav-buttons">
@@ -173,28 +181,41 @@
             </div>
           </section>
 
-          <!-- STEP 4: Template Extras & Reveal Date -->
+          <!-- STEP 4: Magic Extras (Template Fields, Music, Palette, Passcode, Reveal Date) -->
           <section class="builder-step" id="step-4">
-            <h1 class="builder-title" id="extras-title">Final touches</h1>
+            <h1 class="builder-title" id="extras-title">Final magic touches</h1>
 
-            <!-- Template-specific dynamic fields injected by builder.js -->
             <div id="custom-fields-container"></div>
 
+            <hr class="extras-divider" />
+
             <div class="form-group">
-              <label class="form-label" for="input-reveal" data-i18n="create.builder.revealDateLabel">Reveal on a specific date (optional)</label>
+              <label class="form-label" id="palette-lbl">🎨 Color mood</label>
+              <div class="palette-grid" id="palette-grid"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-music" id="music-lbl">🎵 Background melody</label>
+              <select id="input-music" class="form-select"></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-pin" id="pin-lbl">🔒 Secret 4-digit Passcode (optional)</label>
+              <input type="text" id="input-pin" class="form-input" maxlength="8" placeholder="Leave blank for open link, or e.g. 1402" autocomplete="off" />
+              <input type="text" id="input-pin-hint" class="form-input" maxlength="80" placeholder="Optional hint (e.g. Our anniversary date DDMM)" style="margin-top:8px" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-reveal" data-i18n="create.builder.revealDateLabel">⏳ Reveal on a specific date (optional)</label>
               <input type="date" id="input-reveal" class="form-input" />
-              <p class="form-hint" data-i18n="create.builder.revealDateHint">
-                Hide the wish behind a countdown until a special day.
-              </p>
+              <p class="form-hint" data-i18n="create.builder.revealDateHint">Hide the wish behind a countdown until a special moment.</p>
             </div>
 
             <div class="builder-summary" id="builder-summary"></div>
 
             <div class="builder-nav-buttons">
               <button type="button" class="btn btn-secondary" data-prev="3" data-i18n="common.back">Back</button>
-              <button type="submit" class="btn btn-primary" id="btn-preview" data-i18n="create.builder.previewButton">
-                Preview my wish ✨
-              </button>
+              <button type="submit" class="btn btn-primary" id="btn-preview" data-i18n="create.builder.previewButton">Preview free ✨</button>
             </div>
           </section>
         </form>

@@ -1,0 +1,50 @@
+/**
+ * Step 24 — public/assets/themes/runaway-proposal/theme.css
+ * Runaway "No" Proposal — dreamy blush rose aesthetic with bouncy viral buttons.
+ */
+
+.rp-root {
+  min-height: 100dvh;
+  background: radial-gradient(circle at 20% 10%, #ffe4ec, transparent 55%), linear-gradient(180deg, #fff1f5 0%, #fce7f3 60%, #fff8eb 100%);
+  color: #4a0e2e;
+  padding: calc(env(safe-area-inset-top, 0px) + 2.5rem) 1rem 3.5rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+}
+.rp-card {
+  width: min(100%, 30rem);
+  background: #fff; border-radius: 28px;
+  padding: clamp(1.5rem, 6vw, 2.4rem);
+  box-shadow: 0 22px 54px rgba(190, 24, 93, 0.16);
+  border: 1px solid rgba(225, 29, 107, 0.16);
+}
+.rp-hearts { font-size: 3.4rem; animation: rp-beat 1.2s ease-in-out infinite; }
+@keyframes rp-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+.rp-eyebrow { margin: 0.5rem 0 0.2rem; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #be185d; font-weight: 700; }
+.rp-name { margin: 0 0 0.5rem; font-size: clamp(1.9rem, 8vw, 2.6rem); }
+.rp-question { font-size: 1.2rem; font-weight: 700; color: #831843; margin: 0 0 0.6rem; }
+.rp-tease { min-height: 1.4em; font-size: 0.9rem; color: #db2777; font-weight: 700; margin: 0 0 1rem; }
+.rp-arena {
+  position: relative; min-height: 165px;
+  display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+}
+.rp-yes {
+  min-height: 50px; padding: 0.85rem 1.8rem; border-radius: 999px; border: 0;
+  background: linear-gradient(135deg, #e11d6b, #fb7185); color: #fff;
+  font-weight: 800; font-size: 1.05rem; cursor: pointer; z-index: 2;
+  box-shadow: 0 12px 28px rgba(225, 29, 107, 0.35); transition: transform 0.22s ease;
+}
+.rp-no {
+  min-height: 44px; padding: 0.65rem 1.35rem; border-radius: 999px;
+  border: 1.5px solid #cbd5e1; background: #f8fafc; color: #475569;
+  font-weight: 700; cursor: pointer; transition: left 0.15s ease, top 0.15s ease, transform 0.18s ease;
+}
+.rp-celebrate { max-width: 34rem; width: 100%; }
+.rp-yay-emoji { font-size: 3.6rem; margin-bottom: 0.5rem; }
+.rp-yay-title { font-size: clamp(1.75rem, 7vw, 2.5rem); color: #be185d; margin: 0 0 1.25rem; }
+.rp-letter {
+  background: #fff; border-radius: 24px; padding: clamp(1.4rem, 5vw, 2.1rem);
+  text-align: left; box-shadow: 0 18px 42px rgba(190, 24, 93, 0.14);
+}
+.rp-message { margin: 0; white-space: pre-line; font-size: 1.06rem; line-height: 1.75; }
+.rp-from { margin: 1.2rem 0 0; text-align: right; color: #be185d; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .rp-hearts { animation: none; } }

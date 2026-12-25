@@ -1,7 +1,7 @@
 -- =========================================================
--- Step 23 — schema.sql
--- Complete D1 database schema for fresh WishSite databases.
--- For existing databases, run migrations/002 and migrations/003.
+-- Step 24 — schema.sql
+-- Complete D1 schema for fresh WishSite (Rupraj) databases.
+-- For existing databases, run migrations/002, 003, and 004.
 -- =========================================================
 PRAGMA foreign_keys = ON;
 
@@ -17,19 +17,20 @@ CREATE TABLE IF NOT EXISTS drafts (
 CREATE INDEX IF NOT EXISTS idx_drafts_updated_at ON drafts(updated_at);
 
 CREATE TABLE IF NOT EXISTS sites (
-  id           TEXT PRIMARY KEY,
-  slug         TEXT UNIQUE NOT NULL,
-  occasion     TEXT NOT NULL,
-  template     TEXT NOT NULL,
-  payload      TEXT NOT NULL DEFAULT '{}',
-  manage_token TEXT,
-  views        INTEGER NOT NULL DEFAULT 0,
-  created_at   TEXT NOT NULL
+  id              TEXT PRIMARY KEY,
+  slug            TEXT UNIQUE NOT NULL,
+  occasion        TEXT NOT NULL,
+  template        TEXT NOT NULL,
+  payload         TEXT NOT NULL DEFAULT '{}',
+  manage_token    TEXT,
+  views           INTEGER NOT NULL DEFAULT 0,
+  first_opened_at TEXT,
+  last_opened_at  TEXT,
+  created_at      TEXT NOT NULL
 );
 
-CREATE INDEX IF NOT EXISTS idx_sites_slug         ON sites(slug);
-CREATE UNIQUE INDEX IF NOT EXISTS idx_sites_manage_token
-  ON sites(manage_token);
+CREATE INDEX IF NOT EXISTS idx_sites_slug ON sites(slug);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_sites_manage_token ON sites(manage_token);
 
 CREATE TABLE IF NOT EXISTS guestbook_entries (
   id         TEXT PRIMARY KEY,
@@ -42,6 +43,18 @@ CREATE TABLE IF NOT EXISTS guestbook_entries (
 
 CREATE INDEX IF NOT EXISTS idx_guestbook_slug_created
   ON guestbook_entries(slug, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS site_replies (
+  id         TEXT PRIMARY KEY,
+  slug       TEXT NOT NULL,
+  name       TEXT NOT NULL DEFAULT '',
+  reaction   TEXT NOT NULL DEFAULT '❤️',
+  message    TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_site_replies_slug
+  ON site_replies(slug, created_at DESC);
 
 CREATE TABLE IF NOT EXISTS payments (
   order_id    TEXT PRIMARY KEY,

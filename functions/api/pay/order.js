@@ -1,6 +1,7 @@
 /**
- * Step 23 — functions/api/pay/order.js
- * POST /api/pay/order — Creates a Razorpay order using server-authoritative template price.
+ * Step 24 — functions/api/pay/order.js
+ * POST /api/pay/order — Creates Razorpay order (works identically with rzp_test_ AND rzp_live_ keys)
+ * with server-authoritative pricing and optional promo code discounts.
  */
 
 import {
@@ -15,6 +16,7 @@ export async function onRequestPost(context) {
   try {
     const body = await request.json();
     const draftId = String((body && body.draftId) || '').trim();
+    const promoCode = String((body && body.promoCode) || '').trim();
     if (!draftId) {
       return jsonResponse({ error: 'Missing draftId' }, 400);
     }
@@ -22,7 +24,7 @@ export async function onRequestPost(context) {
     if (!isRazorpayConfigured(env)) {
       return jsonResponse(
         {
-          error: 'Online payments are being activated soon. Please try again shortly.',
+          error: 'Razorpay credentials are not set yet. Check Cloudflare Variables & Secrets.',
           code: 'payments_not_configured',
         },
         503
@@ -36,7 +38,7 @@ export async function onRequestPost(context) {
       return jsonResponse({ error: 'Draft not found' }, 404);
     }
 
-    const pricing = getTemplatePricing(draft.template);
+    const pricing = getTemplatePricing(draft.template, promoCode);
     const keyId = String(env.RAZORPAY_KEY_ID).trim();
     const keySecret = String(env.RAZORPAY_KEY_SECRET).trim();
     const authString = btoa(`${keyId}:${keySecret}`);
@@ -56,6 +58,7 @@ export async function onRequestPost(context) {
           template: draft.template,
           occasion: draft.occasion,
           tier: pricing.tier,
+          promo: pricing.appliedPromo || '',
         },
       }),
     });
@@ -74,13 +77,16 @@ export async function onRequestPost(context) {
         .bind(data.id, draft.id, data.amount, now)
         .run();
     } catch (_) {
-      /* payments table optional until migration 003 runs */
+      /* payments table optional */
     }
 
     return jsonResponse({
       success: true,
       orderId: data.id,
       amount: data.amount,
+      baseAmount: pricing.baseAmount,
+      discountPct: pricing.discountPct,
+      appliedPromo: pricing.appliedPromo,
       currency: 'INR',
       keyId,
       tier: pricing.tier,

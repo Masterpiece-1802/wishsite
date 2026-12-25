@@ -1,6 +1,6 @@
 /**
- * Step 23 — public/assets/js/pages/demo.js
- * Bilingual offline demo datasets for ALL 12 WishSite templates (/e/demo and /e/demo-<id>).
+ * Step 24 — public/assets/js/pages/demo.js
+ * Bilingual offline demo datasets for ALL 24 WishSite interactive templates.
  */
 
 import { getTemplateById } from '/assets/js/lib/registry.js';
@@ -13,12 +13,9 @@ export function svgPhoto({ emoji, from, to, label, year = '' }) {
     : '';
   const svg = [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">',
-    '<defs>',
-    '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">',
-    `<stop offset="0%" stop-color="${from}"/>`,
-    `<stop offset="100%" stop-color="${to}"/>`,
-    '</linearGradient>',
-    '</defs>',
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">',
+    `<stop offset="0%" stop-color="${from}"/><stop offset="100%" stop-color="${to}"/>`,
+    '</linearGradient></defs>',
     '<rect width="800" height="1000" fill="url(#g)"/>',
     '<circle cx="650" cy="180" r="160" fill="rgba(255,255,255,0.16)"/>',
     '<circle cx="150" cy="830" r="190" fill="rgba(255,255,255,0.12)"/>',
@@ -49,116 +46,162 @@ const DEMO_PHOTOS = {
 
 export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
   const tpl = getTemplateById(templateId) || getTemplateById('blow-candle');
-  const isHi = lang === 'hi';
+  const hi = lang === 'hi';
 
   const base = {
     slug: `demo-${tpl.id}`,
     occasion: tpl.occasion[0] || 'birthday',
     template: tpl.id,
-    language: isHi ? 'hi' : 'en',
-    recipientName: isHi ? 'आरव' : 'Aarav',
-    senderName: isHi ? 'प्रिया' : 'Priya',
+    language: hi ? 'hi' : 'en',
+    palette: 'default',
+    musicMood: 'romantic',
+    recipientName: hi ? 'आरव' : 'Aarav',
+    senderName: hi ? 'प्रिया' : 'Priya',
     candleCount: 5,
     revealDate: '',
-    photos: DEMO_PHOTOS[isHi ? 'hi' : 'en'],
-    title: isHi ? 'जन्मदिन मुबारक, आरव!' : 'Happy Birthday, Aarav!',
-    message: isHi
+    photos: DEMO_PHOTOS[hi ? 'hi' : 'en'],
+    title: hi ? 'जन्मदिन मुबारक, आरव!' : 'Happy Birthday, Aarav!',
+    message: hi
       ? 'तुम्हारी हँसी हर कमरे को रोशन कर देती है।\n\nये सारे साल, वो बेवजह की हँसी, देर रात की चाय और हर मुश्किल में साथ खड़े रहने का शुक्रिया।\n\nयह आने वाला साल तुम्हारी हर ख़ुशी लेकर आए। तुम सच में सबसे ख़ास हो!'
       : 'Ten years of you — ten years of terrible jokes, stolen fries, midnight chai, and that laugh that makes everyone else join in.\n\nThank you for showing up every single time, without fail. May this year bring you everything you have been quietly wishing for.\n\nHere is to a hundred more adventures together.',
     custom: {},
   };
 
-  if (tpl.id === 'roast') {
-    base.title = isHi ? 'सालाना परफॉर्मेंस रिव्यू' : 'Annual Human Review';
+  if (tpl.id === 'runaway-proposal') {
+    base.title = hi ? 'सुनो आरव…' : 'Hey Aarav…';
     base.custom = {
-      lines: isHi
+      question: hi ? 'क्या तुम हमेशा मेरे साथ रहोगे? 💍' : 'Will you be my Valentine forever? 💘',
+      yesText: hi ? 'हाँ, बिल्कुल! ❤️' : 'Yes, forever! ❤️',
+      noText: hi ? 'नहीं' : 'No',
+    };
+  } else if (tpl.id === 'digital-bouquet') {
+    base.title = hi ? 'तुम्हारे नाम एक गुलदस्ता' : 'A Bouquet Just For You';
+    base.custom = {
+      lines: hi
+        ? ['तुम्हारी हँसी सबसे खूबसूरत फूल है', 'हर मुश्किल में साथ रहने का शुक्रिया', 'मेरा सबसे प्यारा सुकून हो तुम', 'आज भी और हमेशा तुम्हारा साथ', 'तुम सच में सबसे ख़ास हो!']
+        : ['Your laugh is my favorite melody', 'Thank you for every warm hug', 'You make hard days feel lighter', 'Proud of who you are becoming', 'Here is to blooming together!'],
+    };
+  } else if (tpl.id === 'reasons-why') {
+    base.title = hi ? 'तुम क्यों ख़ास हो' : 'Reasons You Are Magic';
+    base.custom = {
+      lines: hi
+        ? ['तुम्हारी मासूम मुस्कान', 'बेवजह की मस्ती और हँसी', 'हमेशा दूसरों के बारे में सोचना', 'रात 2 बजे भी कॉल उठा लेना', 'वो छोटी-छोटी केयरिंग आदतें', 'मेरा सबसे बड़ा सहारा होना']
+        : ['Your contagious 2 AM laugh', 'How you remember the tiny details', 'The calm you bring into chaos', 'Your dangerously good taste in chai', 'Always hyping me up fearlessly', 'Simply being 100% yourself'],
+    };
+  } else if (tpl.id === 'rain-apology') {
+    base.title = hi ? 'मुझे दिल से माफ़ कर दो' : "I'm Truly Sorry";
+    base.message = hi
+      ? 'मेरी गलती थी और मुझे इस बात का दिल से अफ़सोस है। तुम्हारी मुस्कान मेरे लिए दुनिया की हर बहस से बड़ी है। चलो फिर से सब ठीक करें? 🥺'
+      : 'I messed up and I truly hate that I hurt you. Your smile means infinitely more to me than pride or being right ever could.\n\nWhenever you are ready, I am right here with your favorite coffee and a huge hug. 🥺';
+  } else if (tpl.id === 'loveflix') {
+    base.title = hi ? 'हम दोनों: द सीरीज़' : 'THE TWO OF US';
+    base.custom = {
+      showTitle: hi ? 'हम दोनों: सीज़न 1' : 'OUR STORY • SEASON 1',
+      subtitle: hi ? '99% मैच • रोमांस • कॉमेडी • हमेशा' : '99% Match • 2026 • Romantic Comedy • Forever',
+    };
+  } else if (tpl.id === 'celestial-moon') {
+    base.title = hi ? 'उस रात का चाँद' : 'The Moon That Night';
+    base.custom = {
+      specialDate: '2022-02-14',
+      subtitle: hi ? 'जब हमारी कहानी शुरू हुई' : 'Since the day our stars aligned',
+    };
+  } else if (tpl.id === 'museum-of-us') {
+    base.title = hi ? 'हमारा 3D म्यूज़ियम' : 'The Museum of Us';
+    base.custom = {
+      subtitle: hi ? 'प्यार और यादों की विशेष प्रदर्शनी' : 'Private Exhibition • Curated with Love',
+    };
+  } else if (tpl.id === 'photo-jigsaw') {
+    base.title = hi ? 'हमारी याद सुलझाओ' : 'Unlock Our Memory';
+  } else if (tpl.id === 'friendship-contract') {
+    base.title = hi ? 'पक्की दोस्ती का कॉन्ट्रैक्ट' : 'Official Bond Contract';
+    base.custom = {
+      lines: hi
+        ? ['फ़्राइज़ और मैगी हमेशा शेयर करेंगे', 'गुस्सा 10 मिनट से ज़्यादा नहीं रहेगा', 'हर साल एक ट्रिप पक्का करेंगे', 'बुरे दिनों में बिना पूछे साथ खड़े रहेंगे']
+        : ['Never steal the last slice without asking', 'Reply to voice notes within 24 hours', 'One unforgettable trip together every year', 'Always cheer loudest for each other’s wins'],
+    };
+  } else if (tpl.id === 'our-wrapped') {
+    base.title = hi ? 'हमारा साल: रैप्ड' : 'OUR STORY WRAPPED';
+    base.custom = {
+      stats: hi
         ? [
-            'समय पर पहुँचने का रिकॉर्ड: साल में पूरे 1 बार।',
-            'फ़ोन साइलेंट पर रखकर 47 मिस कॉल मिस करना: 10/10।',
-            '"5 मिनट में निकल रहा हूँ" का मतलब: अभी नहाया भी नहीं है।',
-            'पर दिल सोने का है — इसके बिना ज़िंदगी बिल्कुल बोरिंग होती।',
+            { label: 'साथ बिताए दिन', score: '1,095+' },
+            { label: 'मस्ती और हँसी', score: '∞' },
+            { label: 'अंदरूनी जोक्स', score: '427' },
+            { label: 'टॉप वाइब', score: 'Soulmates ✨' },
           ]
         : [
-            'On-time arrival streak: 1 out of 365 days. Historic.',
-            'Text reply SLA: 3–5 business days (unless gossip is involved).',
-            '"Leaving in 5 mins" actually means "just unlocked the bathroom".',
-            'Actual value as a human being: priceless. We would never trade you.',
+            { label: 'Days Knowing You', score: '1,095+' },
+            { label: 'Shared Laughs', score: '∞' },
+            { label: 'Inside Jokes', score: '427' },
+            { label: 'Top Vibe', score: '100% Magic ✨' },
           ],
-      stats: isHi
-        ? [
-            { label: 'वफ़ादारी', score: '10/10' },
-            { label: 'समय की पाबंदी', score: '2/10' },
-            { label: 'ड्रामा लेवल', score: '9.5/10' },
-          ]
-        : [
-            { label: 'Loyalty', score: '10/10' },
-            { label: 'Punctuality', score: '2/10' },
-            { label: 'Main Character Energy', score: '9.8/10' },
-          ],
+    };
+  } else if (tpl.id === 'jar-of-firsts') {
+    base.title = hi ? 'यादों का जादुई जार' : 'Our Jar of Moments';
+    base.custom = {
+      lines: hi
+        ? ['पहली बारिश वाली चाय ☕', 'सबसे लंबी फ़ोन कॉल 📞', 'बेस्ट वेकेशन फोटो 🌊', 'वो आधी रात वाला मज़ाक 😂']
+        : ['First rainy-day chai together ☕', 'Our 4-hour midnight call 📞', 'That unforgettable sunset road trip 🌊', 'Laughing until our cheeks hurt 😂'],
+    };
+  } else if (tpl.id === 'neon-arcade') {
+    base.title = hi ? 'लेवल अनलॉक!' : 'LEVEL UNLOCKED!';
+    base.custom = {
+      stats: hi
+        ? [{ label: 'प्यार मीटर', score: '999%' }, { label: 'दोस्ती', score: 'MAX' }]
+        : [{ label: 'LOVE METER', score: '999%' }, { label: 'VIBE SCORE', score: 'S+ TIER' }],
+    };
+  } else if (tpl.id === 'roast') {
+    base.title = hi ? 'सालाना परफॉर्मेंस रिव्यू' : 'Annual Human Review';
+    base.custom = {
+      lines: hi
+        ? ['समय पर पहुँचने का रिकॉर्ड: साल में 1 बार।', 'फ़ोन साइलेंट पर रखकर 47 कॉल मिस करना: 10/10।', '"5 मिनट में निकल रहा हूँ" मतलब अभी तैयार भी नहीं हुए।', 'पर दिल सोने का है — इसके बिना मज़ा अधूरा है।']
+        : ['On-time streak: 1 out of 365 days. Historic.', 'Text reply SLA: 3–5 business days.', '"Leaving in 5 mins" actually means just woke up.', 'Actual value as a human: completely priceless.'],
+      stats: hi
+        ? [{ label: 'वफ़ादारी', score: '10/10' }, { label: 'पाबंदी', score: '2/10' }, { label: 'ड्रामा', score: '9.5/10' }]
+        : [{ label: 'Loyalty', score: '10/10' }, { label: 'Punctuality', score: '2/10' }, { label: 'Drama', score: '9.8/10' }],
     };
   } else if (tpl.id === 'fortune-card') {
-    base.title = isHi ? 'आपके नाम के 3 भाग्य कार्ड' : 'Three Fortunes for Your Year';
+    base.title = hi ? 'आपके 3 भाग्य कार्ड' : 'Three Fortunes for Your Year';
     base.custom = {
-      lines: isHi
-        ? [
-            'इस साल एक अचानक सफ़र आपका सबसे अच्छा फैसला बनेगा।',
-            'जिन सपनों के लिए आप चुपचाप मेहनत कर रहे हैं, वे पूरे होंगे।',
-            'आपकी हँसी और ऊर्जा हमेशा अपनों के लिए रोशनी बनेगी।',
-          ]
-        : [
-            'An unplanned journey this year becomes your favorite story.',
-            'Everything you have quietly worked toward finally blooms.',
-            'Unforgettable laughter finds you on the most ordinary Tuesdays.',
-          ],
+      lines: hi
+        ? ['एक अचानक सफ़र आपका सबसे अच्छा फैसला बनेगा।', 'जिन सपनों पर मेहनत कर रहे हैं, वे पूरे होंगे।', 'आपकी हँसी सबके लिए रोशनी बनेगी।']
+        : ['An unplanned journey becomes your favorite story.', 'Everything you quietly worked toward blooms.', 'Unforgettable laughter finds you every week.'],
     };
   } else if (tpl.id === 'puzzle-path') {
-    base.title = isHi ? 'गुप्त वॉल्ट खोलें' : 'Unlock the Secret Vault';
+    base.title = hi ? 'गुप्त वॉल्ट खोलें' : 'Unlock the Secret Vault';
     base.custom = {
-      riddleQuestion: isHi
-        ? 'हम दोनों की सबसे पसंदीदा देर रात वाली चीज़ क्या है?'
-        : 'What is our favorite 2 AM craving together?',
-      riddleAnswer: isHi ? 'chai' : 'chai',
-      riddleHint: isHi ? 'गरमा-गरम कप ☕ (लिखें: chai)' : 'A hot cup of comfort ☕ (type: chai)',
+      riddleQuestion: hi ? 'हम दोनों की पसंदीदा देर रात वाली चीज़?' : 'What is our favorite 2 AM craving together?',
+      riddleAnswer: 'chai',
+      riddleHint: hi ? 'गरमा-गरम कप ☕ (लिखें: chai)' : 'A hot cup of comfort ☕ (type: chai)',
     };
   } else if (tpl.id === 'letter') {
-    base.title = isHi ? 'तुम्हारे नाम एक खत' : 'A Letter for You';
-    base.custom = {
-      sealText: isHi ? 'प्यार' : 'LOVE',
-      closingLine: isHi ? 'हमेशा तुम्हारा अपना,' : 'Always in your corner,',
-    };
+    base.title = hi ? 'तुम्हारे नाम एक खत' : 'A Letter for You';
+    base.custom = { sealText: hi ? 'प्यार' : 'LOVE', closingLine: hi ? 'हमेशा तुम्हारा अपना,' : 'Always in your corner,' };
   } else if (tpl.id === 'pop-balloons') {
     base.custom = {
-      lines: isHi
-        ? ['तुम मेरी सबसे अच्छी याद हो', 'वो बारिश वाली शाम याद है?', 'तुम्हारी मुस्कान सबसे प्यारी है', 'हर पल शुक्रिया', 'हमेशा खुश रहो!']
+      lines: hi
+        ? ['सबसे प्यारी मुस्कान', 'वो बारिश वाली शाम', 'सच्ची दोस्ती की मिसाल', 'हर पल शुक्रिया', 'हमेशा खुश रहो!']
         : ['My favorite partner in crime', 'That rainy evening walk', 'Your unstoppable kindness', 'Infinite late-night laughs', 'Forever cheering for you!'],
     };
   } else if (tpl.id === 'mystery-box') {
-    base.title = isHi ? 'एक रहस्यमयी तोहफ़ा' : 'A Surprise Inside';
+    base.title = hi ? 'एक रहस्यमयी तोहफ़ा' : 'A Surprise Inside';
     base.custom = {
-      lines: isHi
-        ? ['सरप्राइज़ #1: आज की सारी ट्रीट मेरी तरफ़ से! 🍕', 'सरप्राइज़ #2: तुम्हारी सबसे प्यारी फोटो यादें नीचे हैं 📸', 'अंतिम सरप्राइज़: तुम्हारा ख़ास संदेश तैयार है 💝']
-        : ['Clue #1: Dinner & dessert are officially on me! 🍕', 'Clue #2: Five favorite memories unlocked below 📸', 'Grand Reveal: Your real wish is inside the box 💝'],
+      lines: hi
+        ? ['सरप्राइज़ #1: आज की ट्रीट मेरी तरफ़ से! 🍕', 'सरप्राइज़ #2: प्यारी फोटो यादें नीचे हैं 📸', 'अंतिम सरप्राइज़: तुम्हारा ख़ास संदेश तैयार है 💝']
+        : ['Clue #1: Dinner & dessert are on me! 🍕', 'Clue #2: Favorite memories unlocked below 📸', 'Grand Reveal: Your real wish is inside 💝'],
     };
   } else if (tpl.id === 'cinematic-trailer') {
-    base.title = isHi ? 'द आरव स्टोरी' : 'THE AARAV STORY';
+    base.title = hi ? 'द आरव स्टोरी' : 'THE AARAV STORY';
     base.custom = {
-      subtitle: isHi ? 'प्यार और यादों की एक ख़ास फ़िल्म' : 'A limited-edition celebration',
-      lines: isHi
-        ? ['हर हँसी से भरी शुरुआत', 'हर सफ़र की यादगार शाम', 'और सबसे खूबसूरत अध्याय अभी बाकी है']
-        : ['Every unforgettable laugh', 'Every wild detour we took', 'And the very best chapter begins now'],
+      lines: hi ? ['हर हँसी से भरी शुरुआत', 'हर सफ़र की यादगार शाम', 'सबसे खूबसूरत अध्याय अभी बाकी है'] : ['Every unforgettable laugh', 'Every wild detour we took', 'And the very best chapter begins now'],
     };
   } else if (tpl.id === 'countdown-reveal') {
-    base.title = isHi ? 'जश्न का काउंटडाउन' : 'The Big Moment';
-    base.custom = {
-      eventLabel: isHi ? 'आपका ख़ास पल' : 'YOUR SPECIAL MOMENT',
-    };
+    base.title = hi ? 'जश्न का काउंटडाउन' : 'The Big Moment';
+    base.custom = { eventLabel: hi ? 'आपका ख़ास पल' : 'YOUR SPECIAL MOMENT' };
   } else if (tpl.id === 'guestbook') {
-    base.title = isHi ? 'आरव की विश वॉल' : "Aarav's Wish Wall";
-    base.custom = {
-      subtitle: isHi ? 'नीचे अपनी शुभकामना लिखें और बोर्ड पर जोड़ें!' : 'Leave a wish below to pin it onto the wall forever!',
-    };
+    base.title = hi ? 'आरव की विश वॉल' : "Aarav's Wish Wall";
   } else if (tpl.id === 'balloon-release') {
-    base.title = isHi ? 'एक विश आकाश में छोड़ें' : 'Release a Wish Into the Sky';
+    base.title = hi ? 'एक विश आकाश में छोड़ें' : 'Release a Wish Into the Sky';
   }
 
   return base;

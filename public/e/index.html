@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Step 23 — public/e/index.html — Universal modular template shell -->
+    <!-- Step 24 — public/e/index.html — Universal shell for all 24 interactive templates -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
@@ -33,14 +33,9 @@
   <body>
     <a class="skip-link" href="#stage">Skip to celebration</a>
 
-    <noscript>
-      <p style="margin:20vh auto;max-width:30rem;padding:1.5rem;text-align:center;font-family:system-ui,sans-serif;">
-        This interactive wish needs JavaScript enabled. Please turn it on and reload.
-      </p>
-    </noscript>
-
-    <button type="button" class="ws-sound-btn" id="ws-sound-btn" aria-label="Mute sound" hidden>
-      🔊
+    <button type="button" class="ws-sound-btn" id="ws-sound-btn" aria-label="Toggle music & sound" hidden>
+      <span id="ws-sound-ico">🎵</span>
+      <span id="ws-sound-txt">Music</span>
     </button>
 
     <div id="app" data-state="loading">
@@ -57,9 +52,7 @@
         <div class="shell-card">
           <p class="shell-card__emoji" aria-hidden="true">🕯️</p>
           <h1 class="shell-card__title" id="err-title">This wish isn’t here</h1>
-          <p class="shell-card__body" id="err-body">
-            The link may be wrong, or this wish hasn’t been published yet.
-          </p>
+          <p class="shell-card__body" id="err-body">The link may be wrong, or this wish hasn’t been published yet.</p>
           <div class="shell-actions">
             <button class="shell-btn shell-btn--primary" id="btn-retry" type="button">Try again</button>
             <a class="shell-btn shell-btn--ghost" id="btn-demo" href="/e/demo-blow-candle">See a demo</a>
@@ -68,37 +61,78 @@
         </div>
       </section>
 
-      <!-- 3. REVEAL-DATE GATE -->
+      <!-- 3. PASSCODE LOCK SCREEN -->
+      <section class="shell-screen" data-shell-screen="passcode" hidden aria-labelledby="pin-title">
+        <div class="shell-card">
+          <p class="shell-card__emoji" aria-hidden="true">🔒</p>
+          <h1 class="shell-card__title" id="pin-title">Private Wish</h1>
+          <p class="shell-card__body" id="pin-body">Enter the secret passcode to unlock your surprise.</p>
+          <form id="pin-form">
+            <input type="password" inputmode="text" id="pin-input" class="pin-input" maxlength="8" placeholder="••••" autocomplete="off" required />
+            <div class="shell-actions">
+              <button type="submit" class="shell-btn shell-btn--primary" id="pin-submit">Unlock ✨</button>
+            </div>
+            <p id="pin-err" style="color:#fda4af;font-size:0.86rem;margin:10px 0 0;min-height:1.2em"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. REVEAL-DATE GATE -->
       <section class="shell-screen" data-shell-screen="gate" hidden aria-labelledby="gate-title">
         <div class="shell-card">
           <p class="shell-card__emoji" aria-hidden="true">⏳</p>
           <h1 class="shell-card__title" id="gate-title">A surprise is waiting…</h1>
-          <p class="shell-card__body" id="gate-body">
-            This wish unlocks on a special day. Come back when the timer hits zero!
-          </p>
-          <div class="gate-timer" id="gate-timer" aria-live="polite">
+          <p class="shell-card__body" id="gate-body">This wish unlocks when the timer hits zero!</p>
+          <div class="gate-timer" aria-live="polite">
             <div class="gate-unit"><span class="gate-num" id="g-days">0</span><span class="gate-label" id="gl-days">Days</span></div>
             <div class="gate-unit"><span class="gate-num" id="g-hours">00</span><span class="gate-label" id="gl-hours">Hrs</span></div>
             <div class="gate-unit"><span class="gate-num" id="g-mins">00</span><span class="gate-label" id="gl-mins">Min</span></div>
             <div class="gate-unit"><span class="gate-num" id="g-secs">00</span><span class="gate-label" id="gl-secs">Sec</span></div>
           </div>
           <div class="shell-actions">
-            <button type="button" class="shell-btn shell-btn--primary" id="btn-gate-skip" hidden>
-              Preview anyway
-            </button>
+            <button type="button" class="shell-btn shell-btn--primary" id="btn-gate-skip" hidden>Preview anyway</button>
             <a class="shell-btn shell-btn--ghost" href="/">Made with WishSite ✨</a>
           </div>
         </div>
       </section>
 
-      <!-- 4. ACTIVE TEMPLATE STAGE -->
+      <!-- 5. ACTIVE TEMPLATE STAGE -->
       <main id="stage" data-shell-screen="stage" hidden></main>
 
-      <!-- Viral Footer (hidden in preview mode) -->
+      <!-- Optional Voice Note Player (rendered under stage when sender recorded one) -->
+      <div class="ws-voice-wrap" id="ws-voice-wrap" hidden>
+        <div class="ws-voice-card">
+          <strong id="ws-voice-label">🎙️ A voice note for you</strong>
+          <audio id="ws-voice-audio" controls preload="metadata"></audio>
+        </div>
+      </div>
+
+      <!-- Recipient Reaction & Reply Card (live sites only) -->
+      <div class="ws-reply-wrap" id="ws-reply-wrap" hidden>
+        <div class="ws-reply-card">
+          <h3 id="ws-reply-title">How did this make you feel?</h3>
+          <p id="ws-reply-sub">Send a reaction or short reply straight to their Manage dashboard!</p>
+          <div class="ws-reactions" id="ws-reactions">
+            <button type="button" class="ws-rx-btn is-active" data-rx="❤️">❤️</button>
+            <button type="button" class="ws-rx-btn" data-rx="🥹">🥹</button>
+            <button type="button" class="ws-rx-btn" data-rx="😭">😭</button>
+            <button type="button" class="ws-rx-btn" data-rx="🥰">🥰</button>
+            <button type="button" class="ws-rx-btn" data-rx="😂">😂</button>
+            <button type="button" class="ws-rx-btn" data-rx="🎉">🎉</button>
+          </div>
+          <form id="ws-reply-form">
+            <input type="text" id="ws-reply-name" class="ws-reply-input" maxlength="48" placeholder="Your name (optional)" />
+            <textarea id="ws-reply-msg" class="ws-reply-input" rows="2" maxlength="400" placeholder="Write a sweet reply back…"></textarea>
+            <input type="text" id="ws-reply-hp" style="display:none" tabindex="-1" autocomplete="off" />
+            <button type="submit" class="shell-btn shell-btn--primary" id="ws-reply-btn" style="width:100%">Send reaction 💝</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Viral Footer -->
       <div class="ws-viral-wrap" id="ws-viral-wrap" hidden>
-        <a class="ws-viral-link" id="ws-viral-link" href="/">
-          ✨ Made with WishSite — create yours from ₹49
-        </a>
+        <a class="ws-viral-link" id="ws-viral-link" href="/">✨ Create your own wish site from ₹49</a>
+        <a class="ws-viral-credit" href="https://rupraj.co.in" target="_blank" rel="noopener">Developed by Rupraj</a>
       </div>
     </div>
 

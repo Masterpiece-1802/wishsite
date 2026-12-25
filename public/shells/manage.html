@@ -183,16 +183,27 @@
         </div>
 
         <!-- Stats -->
-        <div class="mg-stats">
+        <div class="mg-stats" style="grid-template-columns:repeat(3,1fr)">
           <div class="mg-stat">
             <strong id="mg-views">0</strong>
-            <span id="mg-views-label">Total views</span>
+            <span id="mg-views-label">Views</span>
           </div>
           <div class="mg-stat">
             <strong id="mg-photos-count">0</strong>
             <span id="mg-photos-label">Photos</span>
           </div>
+          <div class="mg-stat">
+            <strong id="mg-replies-count">0</strong>
+            <span>Replies</span>
+          </div>
         </div>
+        <p id="mg-opened-meta" style="text-align:center;font-size:0.82rem;color:var(--ink-500);margin:-8px 0 18px"></p>
+
+        <!-- Recipient Replies & Reactions -->
+        <section class="mg-card" id="mg-replies-card" hidden>
+          <h2>💖 Recipient Reactions & Replies</h2>
+          <div id="mg-replies-list"></div>
+        </section>
 
         <!-- Share & Live URL -->
         <section class="mg-card">
@@ -266,7 +277,7 @@
 
     <footer class="site-footer" role="contentinfo">
       <div class="container footer-inner">
-        <p class="footer-copy">© <span id="footer-year"></span> WishSite · Operated by Rupiah</p>
+        <p class="footer-copy">© <span id="footer-year"></span> WishSite · Developed by <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></p>
         <nav class="footer-nav" aria-label="Footer">
           <a href="/about">About</a>
           <a href="/contact">Contact</a>

@@ -1,0 +1,46 @@
+/**
+ * Step 24 — public/assets/themes/loveflix/theme.css
+ * LoveFlix Original — iconic crimson/obsidian cinema streaming UI.
+ */
+
+.lf-root { min-height: 100dvh; background: #09090b; color: #f4f4f5; padding-bottom: 3rem; }
+.lf-nav {
+  display: flex; align-items: center; gap: 10px;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) 18px 10px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.85), transparent);
+}
+.lf-logo { font-weight: 900; font-size: 1.35rem; letter-spacing: 0.08em; color: #e50914; }
+.lf-badge { font-size: 0.65rem; font-weight: 800; padding: 3px 7px; border-radius: 4px; background: #e50914; color: #fff; letter-spacing: 0.08em; }
+.lf-hero {
+  min-height: 24rem; background-size: cover; background-position: center;
+  display: flex; align-items: flex-end; padding: 2.5rem 1.25rem 1.75rem;
+  background-color: #1c0a0d;
+}
+.lf-hero-inner { max-width: 36rem; text-align: left; }
+.lf-tag { margin: 0 0 0.45rem; font-size: 0.78rem; font-weight: 800; color: #4ade80; letter-spacing: 0.04em; }
+.lf-title { margin: 0 0 0.6rem; font-size: clamp(2rem, 9vw, 3.2rem); font-weight: 900; line-height: 1.05; text-transform: uppercase; }
+.lf-desc { margin: 0 0 1.2rem; opacity: 0.85; line-height: 1.5; font-size: 0.95rem; }
+.lf-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.lf-play {
+  min-height: 46px; padding: 0 1.5rem; border-radius: 6px; border: 0;
+  background: #fff; color: #09090b; font-weight: 800; cursor: pointer;
+}
+.lf-list {
+  min-height: 46px; padding: 0 1.35rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.14); color: #fff; font-weight: 700; cursor: pointer;
+}
+.lf-row-sec { padding: 1.25rem 1.25rem 0; max-width: 56rem; margin: 0 auto; text-align: left; }
+.lf-row-sec h2 { margin: 0 0 0.85rem; font-size: 1.15rem; }
+.lf-episodes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.lf-ep { background: #18181b; border: 1px solid #27272a; border-radius: 10px; overflow: hidden; padding: 0; text-align: left; cursor: pointer; color: #fff; }
+.lf-ep-thumb { position: relative; aspect-ratio: 16/10; background: #27272a; display: grid; place-items: center; font-size: 2rem; }
+.lf-ep-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.lf-ep-num { position: absolute; bottom: 6px; left: 6px; font-size: 0.65rem; font-weight: 800; background: rgba(0,0,0,0.75); padding: 2px 7px; border-radius: 4px; }
+.lf-ep-title { display: block; padding: 9px 10px; font-size: 0.86rem; }
+.lf-modal-inline {
+  max-width: 38rem; margin: 2rem 1rem 0; margin-inline: auto;
+  background: #18181b; border: 1px solid rgba(229, 9, 20, 0.35); border-radius: 16px;
+  padding: clamp(1.35rem, 5vw, 2rem); text-align: left;
+}
+.lf-message { margin: 0.6rem 0 0; white-space: pre-line; font-size: 1.05rem; line-height: 1.75; }
+.lf-from { margin: 1.1rem 0 0; text-align: right; color: #f87171; font-weight: 800; }

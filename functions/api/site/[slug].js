@@ -1,9 +1,9 @@
 /**
- * Step 23 — functions/api/site/[slug].js
- * GET /api/site/:slug — Returns public site data (never exposes manage_token) & increments view count.
+ * Step 24 — functions/api/site/[slug].js
+ * GET /api/site/:slug — Public site API with open tracking (views, first/last opened) & passcode masking.
  */
 
-import { jsonResponse, parseSitePayload } from '../../../lib/server.js';
+import { jsonResponse, parseSitePayload, stripPrivatePayloadFields } from '../../../lib/server.js';
 
 export async function onRequestGet(context) {
   const { env, params } = context;
@@ -17,24 +17,46 @@ export async function onRequestGet(context) {
     const site = await env.DB.prepare('SELECT * FROM sites WHERE slug = ?1')
       .bind(slug)
       .first();
-
     if (!site) {
       return jsonResponse({ error: 'Not found' }, 404);
     }
 
-    // Increment view counter asynchronously so response stays snappy
-    const bumpViews = env.DB.prepare('UPDATE sites SET views = COALESCE(views, 0) + 1 WHERE id = ?1')
-      .bind(site.id)
+    const now = new Date().toISOString();
+    const bump = env.DB.prepare(
+      `UPDATE sites SET views = COALESCE(views, 0) + 1,
+        first_opened_at = COALESCE(first_opened_at, ?1),
+        last_opened_at = ?1 WHERE id = ?2`
+    )
+      .bind(now, site.id)
       .run()
-      .catch(() => {});
+      .catch(() =>
+        env.DB.prepare('UPDATE sites SET views = COALESCE(views, 0) + 1 WHERE id = ?1')
+          .bind(site.id)
+          .run()
+          .catch(() => {})
+      );
 
-    if (typeof context.waitUntil === 'function') {
-      context.waitUntil(bumpViews);
-    } else {
-      await bumpViews;
-    }
+    if (typeof context.waitUntil === 'function') context.waitUntil(bump);
+    else await bump;
 
-    const payloadData = parseSitePayload(site.payload);
+    const payload = parseSitePayload(site.payload);
+    const hasPasscode = Boolean(payload.passcodeHash);
+
+    // When a wish is passcode-protected, redact private text/photos/audio until unlocked
+    const publicPayload = hasPasscode
+      ? {
+          recipientName: payload.recipientName || 'Friend',
+          occasion: site.occasion,
+          template: site.template,
+          language: payload.language === 'hi' ? 'hi' : 'en',
+          palette: payload.palette || 'default',
+          hasPasscode: true,
+          locked: true,
+          custom: { passcodeHint: (payload.custom && payload.custom.passcodeHint) || '' },
+          photos: [],
+          message: '',
+        }
+      : stripPrivatePayloadFields(payload);
 
     return jsonResponse({
       site: {
@@ -43,7 +65,7 @@ export async function onRequestGet(context) {
         template: site.template,
         createdAt: site.created_at,
         views: (Number(site.views) || 0) + 1,
-        ...payloadData,
+        ...publicPayload,
       },
     });
   } catch (err) {

@@ -1,6 +1,6 @@
 /**
- * Step 23 — functions/api/drafts.js
- * POST /api/drafts — Create or update a wish draft in D1 with sanitized payload.
+ * Step 24 — functions/api/drafts.js
+ * POST /api/drafts — Create or update wish draft in D1 with passcode hashing, voice note & palette.
  */
 
 import {
@@ -8,6 +8,8 @@ import {
   getTemplatePricing,
   validateOccasionAndTemplate,
   sanitizePayload,
+  parseSitePayload,
+  stripPrivatePayloadFields,
 } from '../../lib/server.js';
 
 export async function onRequestPost(context) {
@@ -22,24 +24,22 @@ export async function onRequestPost(context) {
     }
 
     const valid = validateOccasionAndTemplate(occasion, template);
-    if (!valid.ok) {
-      return jsonResponse({ error: valid.error }, 400);
-    }
+    if (!valid.ok) return jsonResponse({ error: valid.error }, 400);
 
     const pricing = getTemplatePricing(valid.template);
-    const cleanData = sanitizePayload(data, pricing.maxPhotos);
-    const payloadString = JSON.stringify(cleanData);
     const now = new Date().toISOString();
 
     if (draftId && typeof draftId === 'string' && /^[a-zA-Z0-9_-]{6,80}$/.test(draftId)) {
-      const existing = await env.DB.prepare('SELECT id FROM drafts WHERE id = ?1')
+      const existing = await env.DB.prepare('SELECT id, payload FROM drafts WHERE id = ?1')
         .bind(draftId)
         .first();
       if (existing) {
+        const oldPayload = parseSitePayload(existing.payload);
+        const cleanData = await sanitizePayload(data, pricing.maxPhotos, oldPayload.passcodeHash || '');
         await env.DB.prepare(
           'UPDATE drafts SET occasion = ?1, template = ?2, payload = ?3, updated_at = ?4 WHERE id = ?5'
         )
-          .bind(valid.occasion, valid.template, payloadString, now, draftId)
+          .bind(valid.occasion, valid.template, JSON.stringify(cleanData), now, draftId)
           .run();
 
         return jsonResponse({
@@ -48,10 +48,12 @@ export async function onRequestPost(context) {
           price: pricing.amount,
           tier: pricing.tier,
           maxPhotos: pricing.maxPhotos,
+          data: stripPrivatePayloadFields(cleanData),
         });
       }
     }
 
+    const cleanData = await sanitizePayload(data, pricing.maxPhotos, '');
     const newId =
       typeof crypto.randomUUID === 'function'
         ? crypto.randomUUID()
@@ -60,7 +62,7 @@ export async function onRequestPost(context) {
     await env.DB.prepare(
       'INSERT INTO drafts (id, occasion, template, payload, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?5)'
     )
-      .bind(newId, valid.occasion, valid.template, payloadString, now)
+      .bind(newId, valid.occasion, valid.template, JSON.stringify(cleanData), now)
       .run();
 
     return jsonResponse({
@@ -69,6 +71,7 @@ export async function onRequestPost(context) {
       price: pricing.amount,
       tier: pricing.tier,
       maxPhotos: pricing.maxPhotos,
+      data: stripPrivatePayloadFields(cleanData),
     });
   } catch (err) {
     console.error('Draft save error:', err);

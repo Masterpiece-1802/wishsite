@@ -1,0 +1,41 @@
+/**
+ * Step 24 — public/assets/themes/photo-jigsaw/theme.css
+ * Photo Jigsaw Puzzle — crisp midnight plum tile puzzle board.
+ */
+
+.pj-root {
+  min-height: 100dvh;
+  background: linear-gradient(180deg, #1e1b4b 0%, #4c1d95 55%, #831843 100%);
+  color: #fff8ee;
+  padding: calc(env(safe-area-inset-top, 0px) + 2.75rem) 1rem 3.5rem;
+  text-align: center;
+}
+.pj-eyebrow { margin: 0 0 0.35rem; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: #fde68a; font-weight: 700; }
+.pj-title { margin: 0 0 0.35rem; font-size: clamp(1.9rem, 8vw, 2.7rem); }
+.pj-moves { margin: 0 0 1.25rem; font-weight: 700; opacity: 0.85; }
+
+.pj-board {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+  width: min(92vw, 21rem); aspect-ratio: 1; margin: 0 auto 1.25rem;
+  padding: 6px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+}
+.pj-tile {
+  border: 2px solid transparent; border-radius: 8px;
+  background-size: 300% 300%; background-repeat: no-repeat;
+  cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.pj-tile.is-selected { border-color: #fde68a; transform: scale(0.93); box-shadow: 0 0 16px rgba(253, 230, 138, 0.75); }
+
+.pj-btn { min-height: 46px; padding: 0.7rem 1.45rem; border-radius: 999px; font-weight: 700; cursor: pointer; }
+.pj-btn--ghost { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); color: #fff; }
+.pj-win { margin-top: 2rem; }
+.pj-win-lbl { font-weight: 800; color: #fde68a; font-size: 1.15rem; margin: 0 0 1rem; }
+.pj-card {
+  max-width: 34rem; margin: 0 auto; background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(253,230,138,0.28); border-radius: 24px;
+  padding: clamp(1.35rem, 5vw, 2rem); text-align: left; backdrop-filter: blur(10px);
+}
+.pj-message { margin: 0; white-space: pre-line; font-size: 1.06rem; line-height: 1.75; }
+.pj-from { margin: 1.2rem 0 0; text-align: right; color: #fde68a; font-weight: 700; }

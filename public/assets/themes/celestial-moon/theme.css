@@ -1,0 +1,39 @@
+/**
+ * Step 24 — public/assets/themes/celestial-moon/theme.css
+ * Celestial Moon & Clock — deep starlight indigo & glowing silver moonlight.
+ */
+
+.cm-root {
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% 18%, rgba(254, 243, 199, 0.14), transparent 45%), linear-gradient(180deg, #020617 0%, #0f172a 55%, #1e1b4b 100%);
+  color: #f8fafc;
+  padding: calc(env(safe-area-inset-top, 0px) + 3rem) 1rem 3.5rem;
+  text-align: center;
+}
+.cm-eyebrow { margin: 0 0 0.4rem; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: #fde68a; }
+.cm-title { margin: 0 0 1.4rem; font-size: clamp(2rem, 8.5vw, 3rem); }
+.cm-moon { display: flex; justify-content: center; margin-bottom: 0.65rem; }
+.cm-moon-label { margin: 0; font-weight: 700; color: #fef3c7; }
+.cm-date { margin: 0.2rem 0 1.5rem; font-size: 0.85rem; opacity: 0.65; letter-spacing: 0.12em; }
+
+.cm-clock {
+  display: grid; grid-template-columns: repeat(4, minmax(64px, 1fr));
+  gap: 0.6rem; max-width: 24rem; margin: 0 auto 2rem;
+}
+.cm-unit {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(254, 243, 199, 0.25);
+  border-radius: 16px; padding: 0.85rem 0.3rem;
+}
+.cm-unit strong { display: block; font-size: clamp(1.35rem, 6vw, 1.9rem); color: #fef3c7; }
+.cm-unit small { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; }
+
+.cm-card {
+  max-width: 34rem; margin: 0 auto;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(254, 243, 199, 0.22);
+  border-radius: 24px; padding: clamp(1.4rem, 5vw, 2.2rem);
+  text-align: left; backdrop-filter: blur(10px);
+}
+.cm-message { margin: 0; white-space: pre-line; font-size: 1.06rem; line-height: 1.75; }
+.cm-from { margin: 1.2rem 0 0; text-align: right; color: #fde68a; font-weight: 700; }
