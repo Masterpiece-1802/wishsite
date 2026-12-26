@@ -807,7 +807,8 @@ function injectPreviewBanner(site, tpl) {
         modal: {
           ondismiss: () => {
             btnPay.disabled = false;
-            btnPay.textContent = t('payBtn', priceLabel);
+            syncPromoPrice();
+            UI.toast(state.lang === 'hi' ? 'पेमेंट रद्द किया गया। आप कभी भी फिर कोशिश कर सकते हैं।' : 'Payment cancelled. You can retry anytime.', 'info');
           },
         },
         handler: async (response) => {
@@ -824,20 +825,20 @@ function injectPreviewBanner(site, tpl) {
           } catch (vErr) {
             UI.toast(vErr.message || 'Verification failed', 'error');
             btnPay.disabled = false;
-            btnPay.textContent = t('payBtn', priceLabel);
+            syncPromoPrice();
           }
         },
       });
       rzp.on('payment.failed', (resp) => {
         UI.toast((resp && resp.error && resp.error.description) || 'Payment failed', 'error');
         btnPay.disabled = false;
-        btnPay.textContent = t('payBtn', priceLabel);
+        syncPromoPrice();
       });
       rzp.open();
     } catch (err) {
       UI.toast(err.message || 'Checkout unavailable', 'warning');
       btnPay.disabled = false;
-      btnPay.textContent = t('payBtn', priceLabel);
+      syncPromoPrice();
     }
   });
 }

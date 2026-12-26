@@ -48,6 +48,9 @@ export async function onRequestPost(context) {
       ? payloadData.custom.storyChapters.length
       : 0;
     const pricing = getTemplatePricing(draft.template, promoCode, chCount);
+    if (!Number.isInteger(pricing.amount) || pricing.amount < 100) {
+      return jsonResponse({ error: 'Order amount must be at least 100 paise (₹1).' }, 400);
+    }
     const keyId = String(env.RAZORPAY_KEY_ID).trim();
     const keySecret = String(env.RAZORPAY_KEY_SECRET).trim();
     const authString = btoa(`${keyId}:${keySecret}`);
@@ -72,9 +75,13 @@ export async function onRequestPost(context) {
       }),
     });
 
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      throw new Error((data.error && data.error.description) || 'Razorpay order error');
+      const desc = (data.error && data.error.description) || 'Razorpay order error';
+      if (res.status === 401) {
+        return jsonResponse({ error: 'Razorpay authentication failed. Verify RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET.', code: 'razorpay_auth_failed' }, 401);
+      }
+      return jsonResponse({ error: desc, code: 'razorpay_order_failed' }, 500);
     }
 
     const now = new Date().toISOString();
