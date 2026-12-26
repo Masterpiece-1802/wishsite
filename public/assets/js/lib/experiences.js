@@ -32,7 +32,7 @@ const RAW_EXPERIENCES = [
     occasions: ['new-year', 'friendship', 'anniversary'],
     primaryTemplate: 'our-wrapped',
     cover: '/assets/images/templates/our-wrapped.webp',
-    musicMood: 'friendship-upbeat',
+    musicMood: 'celebratory-pop',
     palette: 'lavender-sky',
     title: { en: 'Our 2026 Wrapped — Year in Review', hi: 'हमारा 2026 रैप्ड — यादों का सफ़र' },
     tagline: {
@@ -49,7 +49,7 @@ const RAW_EXPERIENCES = [
     occasions: ['new-year', 'festivals', 'thank-you'],
     primaryTemplate: 'balloon-release',
     cover: '/assets/images/templates/balloon-release.webp',
-    musicMood: 'festive-glow',
+    musicMood: 'newyear-countdown',
     palette: 'midnight-gold',
     title: { en: 'Sky Lanterns & 2027 Blessings', hi: 'आकाश लालटेन और 2027 दुआएँ' },
     tagline: {
@@ -99,7 +99,7 @@ const RAW_EXPERIENCES = [
     occasions: ['birthday', 'friendship', 'siblings'],
     primaryTemplate: 'roast',
     cover: '/assets/images/templates/roast.webp',
-    musicMood: 'friendship-upbeat',
+    musicMood: 'celebratory-pop',
     palette: 'sunset-peach',
     title: { en: 'The Roast, Contract & Cake Edition', hi: 'रोस्ट, कॉन्ट्रैक्ट और केक जश्न' },
     tagline: {
@@ -117,7 +117,7 @@ const RAW_EXPERIENCES = [
     occasions: ['anniversary', 'wedding', 'valentines'],
     primaryTemplate: 'museum-of-us',
     cover: '/assets/images/templates/museum-of-us.webp',
-    musicMood: 'romantic-piano',
+    musicMood: 'dreamy-orchestral',
     palette: 'midnight-gold',
     title: { en: 'Our Love Story: Complete 10-Chapter Museum', hi: 'हमारी प्रेम कहानी: 10-अध्याय म्यूज़ियम' },
     tagline: {
@@ -133,7 +133,7 @@ const RAW_EXPERIENCES = [
     occasions: ['anniversary', 'valentines', 'just-because'],
     primaryTemplate: 'loveflix',
     cover: '/assets/images/templates/loveflix.webp',
-    musicMood: 'romantic-piano',
+    musicMood: 'violin-serenade',
     palette: 'royal-rose',
     title: { en: 'LoveFlix Premiere Night: Our Series', hi: 'लवफ़्लिक्स प्रीमियर नाइट: हमारी सीरीज़' },
     tagline: {
@@ -165,7 +165,7 @@ const RAW_EXPERIENCES = [
     occasions: ['valentines', 'just-because', 'thank-you'],
     primaryTemplate: 'digital-bouquet',
     cover: '/assets/images/templates/digital-bouquet.webp',
-    musicMood: 'romantic-piano',
+    musicMood: 'candlelight-guitar',
     palette: 'royal-rose',
     title: { en: 'Blooms & Hidden Love Notes', hi: 'गुलदस्ता और छिपे प्यार भरे नोट्स' },
     tagline: {
@@ -249,7 +249,7 @@ const RAW_EXPERIENCES = [
     occasions: ['graduation', 'thank-you', 'teachers-day'],
     primaryTemplate: 'our-wrapped',
     cover: '/assets/images/templates/guestbook.webp',
-    musicMood: 'birthday-sparkle',
+    musicMood: 'celebratory-pop',
     palette: 'midnight-gold',
     title: { en: 'So Proud of You — Milestone Story', hi: 'आप पर गर्व है — कामयाबी की कहानी' },
     tagline: {
@@ -299,7 +299,7 @@ const RAW_EXPERIENCES = [
     occasions: ['festivals', 'wedding'],
     primaryTemplate: 'balloon-release',
     cover: '/assets/images/templates/festival-lights.webp',
-    musicMood: 'festive-glow',
+    musicMood: 'temple-bells',
     palette: 'midnight-gold',
     title: { en: 'Festival of Lights & Blessings', hi: 'रोशनी और खुशियों का त्योहार' },
     tagline: {
@@ -509,7 +509,7 @@ const RAW_EXPERIENCES = [
     occasions: ['valentines', 'proposal', 'anniversary'],
     primaryTemplate: 'valentines-week',
     cover: '/assets/images/templates/valentines-week.webp',
-    musicMood: 'romantic-piano',
+    musicMood: 'violin-serenade',
     palette: 'royal-rose',
     title: { en: "Valentine's Week: All 7 Days + Finale", hi: 'वैलेंटाइन वीक: 8 प्यार भरे लिफ़ाफ़े' },
     tagline: {

@@ -4,6 +4,7 @@
  */
 
 import { getTemplateById } from '/assets/js/lib/registry.js?v=12.0';
+import { getTrackForTemplate } from '/assets/js/core/ambient.js?v=12.0';
 
 export function svgPhoto({ emoji, from, to, label, year = '' }) {
   const safeLabel = String(label || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -54,7 +55,7 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
     template: tpl.id,
     language: hi ? 'hi' : 'en',
     palette: 'default',
-    musicMood: 'romantic',
+    musicMood: getTrackForTemplate(tpl.id, 'romantic-piano'),
     recipientName: hi ? 'आरव' : 'Aarav',
     senderName: hi ? 'प्रिया' : 'Priya',
     candleCount: 5,

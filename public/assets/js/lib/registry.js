@@ -7,9 +7,9 @@
 export const OCCASIONS = [
   { id: 'new-year',    emoji: '🎆', order: 1,  featured: true, label: { en: 'New Year 2027',       hi: 'नया साल 2027' },     music: 'newyear-countdown' },
   { id: 'birthday',    emoji: '🎂', order: 2,  label: { en: 'Birthday',              hi: 'जन्मदिन' },          music: 'birthday-sparkle' },
-  { id: 'anniversary', emoji: '💍', order: 3,  label: { en: 'Anniversary',           hi: 'सालगिरह' },           music: 'romantic-piano' },
+  { id: 'anniversary', emoji: '💍', order: 3,  label: { en: 'Anniversary',           hi: 'सालगिरह' },           music: 'dreamy-orchestral' },
   { id: 'proposal',    emoji: '💘', order: 4,  label: { en: 'Proposal / Ask',        hi: 'प्रपोज़ल' },          music: 'romantic-piano' },
-  { id: 'valentines',  emoji: '❤️', order: 5,  label: { en: "Valentine's Day",       hi: 'वैलेंटाइन डे' },      music: 'romantic-piano' },
+  { id: 'valentines',  emoji: '❤️', order: 5,  label: { en: "Valentine's Day",       hi: 'वैलेंटाइन डे' },      music: 'violin-serenade' },
   { id: 'sorry',       emoji: '🥺', order: 6,  label: { en: 'Sorry / Apology',       hi: 'माफ़ी' },             music: 'apology-rain' },
   { id: 'friendship',  emoji: '🤝', order: 7,  label: { en: 'Best Friend',           hi: 'बेस्ट फ्रेंड' },      music: 'friendship-upbeat' },
   { id: 'wedding',     emoji: '💒', order: 8,  label: { en: 'Wedding & Engagement',  hi: 'शादी व सगाई' },      music: 'shehnai-wedding' },
@@ -20,7 +20,7 @@ export const OCCASIONS = [
   { id: 'graduation',  emoji: '🎓', order: 13, label: { en: 'Graduation & Success',  hi: 'सफलता व ग्रेजुएशन' }, music: 'celebratory-pop' },
   { id: 'farewell',    emoji: '👋', order: 14, label: { en: 'Farewell / Goodbye',    hi: 'विदाई' },             music: 'farewell-warm' },
   { id: 'thank-you',   emoji: '🙏', order: 15, label: { en: 'Thank You',             hi: 'शुक्रिया' },           music: 'bansuri-flute' },
-  { id: 'get-well',    emoji: '🌻', order: 16, label: { en: 'Get Well Soon',         hi: 'जल्द ठीक हों' },      music: 'bansuri-flute' },
+  { id: 'get-well',    emoji: '🌻', order: 16, label: { en: 'Get Well Soon',         hi: 'जल्द ठीक हों' },      music: 'candlelight-guitar' },
   { id: 'festivals',   emoji: '🪔', order: 17, label: { en: 'Festivals / Diwali',    hi: 'त्योहार / दिवाली' },  music: 'festive-dhol' },
   { id: 'milestones',  emoji: '🧸', order: 18, label: { en: 'Baby & Kids',           hi: 'बच्चों के पल' },      music: 'nostalgic-musicbox' },
   { id: 'teachers-day',emoji: '📚', order: 19, label: { en: "Teacher's Day",         hi: 'शिक्षक दिवस' },       music: 'temple-bells' },
@@ -58,6 +58,7 @@ export const PALETTES = [
 ];
 
 export const MUSIC_MOODS = [
+  { id: 'auto',               label: { en: '✨ Auto-Match Per Chapter (Recommended)', hi: '✨ हर अध्याय के हिसाब से धुन (सर्वश्रेष्ठ)' } },
   { id: 'newyear-countdown',  label: { en: '🎆 New Year Midnight Shimmer',  hi: '🎆 नया साल मिडनाइट धुन' } },
   { id: 'birthday-sparkle',   label: { en: '🎂 Birthday Music Box Sparkle', hi: '🎂 जन्मदिन म्यूज़िक बॉक्स' } },
   { id: 'romantic-piano',     label: { en: '🎹 Acoustic Romantic Piano',    hi: '🎹 रोमांटिक पियानो' } },

@@ -402,7 +402,7 @@ async function hydrateInitialDraft() {
         state.revealDate = d.revealDate || '';
         state.candleCount = Number.parseInt(d.candleCount, 10) || 5;
         state.palette = d.palette || 'default';
-        state.musicMood = d.musicMood || 'romantic';
+        state.musicMood = d.musicMood || getRecommendedMusicForOccasion(state.occasion);
         state.hasPasscode = Boolean(d.hasPasscode);
         state.custom = d.custom && typeof d.custom === 'object' ? d.custom : {};
         state.photos = (Array.isArray(d.photos) ? d.photos : []).map((p, i) => ({
@@ -441,7 +441,7 @@ function applyStateToInputs() {
   document.getElementById('input-relationship').value = state.relationship || '';
   document.getElementById('input-message').value = state.message || '';
   document.getElementById('input-reveal').value = state.revealDate || '';
-  document.getElementById('input-music').value = state.musicMood || 'romantic';
+  document.getElementById('input-music').value = state.musicMood || getRecommendedMusicForOccasion(state.occasion);
   document.getElementById('input-pin-hint').value = state.custom.passcodeHint || '';
   document.getElementById('char-count').textContent = `${(state.message || '').length} / 3500`;
   if (state.custom.voiceNoteUrl) {

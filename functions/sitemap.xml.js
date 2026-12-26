@@ -6,7 +6,14 @@
 import { OCCASIONS, TEMPLATES } from '../public/assets/js/lib/registry.js';
 import { escapeXml } from '../lib/server.js';
 
-export async function onRequestGet() {
+export async function onRequest(context) {
+  const method = context.request.method.toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD') {
+    return new Response('Method Not Allowed', {
+      status: 405,
+      headers: { Allow: 'GET, HEAD', 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
   const base = 'https://wishsite.in';
   const today = new Date().toISOString().slice(0, 10);
 
@@ -55,10 +62,12 @@ ${urls
   .join('\n')}
 </urlset>`;
 
-  return new Response(body, {
+  const byteLen = new TextEncoder().encode(body).byteLength;
+  return new Response(method === 'HEAD' ? null : body, {
     status: 200,
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
+      'Content-Length': String(byteLen),
       'Cache-Control': 'public, max-age=3600',
     },
   });

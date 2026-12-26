@@ -236,14 +236,16 @@ function bindShellUI() {
   });
 
   els.soundBtn.addEventListener('click', () => {
-    const mood = (state.site && state.site.musicMood) || 'romantic-piano';
+    const curTplId = state.currentChapterId || (state.site && state.site.template) || 'blow-candle';
+    const rawMood = (state.site && state.site.musicMood) || 'auto';
     const customUrl = (state.site && state.site.custom && state.site.custom.bgMusicUrl) || '';
+    const activeMood = (state.isDemo || rawMood === 'auto') ? Ambient.getTrackForTemplate(curTplId, rawMood) : rawMood;
     if (!state.musicActive) {
       FX.setMuted(false);
-      if (customUrl || mood !== 'none') Ambient.startAmbient(mood, customUrl);
+      if (customUrl || rawMood !== 'none') Ambient.startAmbient(activeMood, customUrl, curTplId);
       state.musicActive = true;
       els.soundIco.textContent = '🔊';
-      els.soundTxt.textContent = t('musicOn');
+      els.soundTxt.textContent = customUrl ? t('musicOn') : Ambient.getTrackLabel(activeMood, state.lang);
     } else {
       Ambient.stopAmbient();
       FX.setMuted(true);
@@ -345,7 +347,7 @@ function normalizeSite(raw, fallbackId) {
     template: s.template || 'blow-candle',
     language: s.language === 'hi' ? 'hi' : 'en',
     palette: s.palette || 'default',
-    musicMood: s.musicMood || 'romantic',
+    musicMood: s.musicMood || 'auto',
     recipientName: s.recipientName || s.name || (s.language === 'hi' ? 'दोस्त' : 'Friend'),
     senderName: s.senderName || '',
     title: s.title || '',
@@ -626,6 +628,17 @@ async function mountChapter(site, templateId, isFinale) {
   void els.stage.offsetWidth;
   els.stage.classList.add('ws-chapter-enter');
   els.soundBtn.hidden = false;
+
+  // Smoothly crossfade to the chapter's theme-matched soundtrack in auto/demo mode
+  if (state.musicActive) {
+    const rawMood = site.musicMood || 'auto';
+    const customUrl = (site.custom && site.custom.bgMusicUrl) || '';
+    if (!customUrl && (state.isDemo || rawMood === 'auto')) {
+      const chTrack = Ambient.getTrackForTemplate(tpl.id, rawMood);
+      Ambient.startAmbient(chTrack, '', tpl.id);
+      els.soundTxt.textContent = Ambient.getTrackLabel(chTrack, state.lang);
+    }
+  }
 
   // Voice Note & Reply box appear on the Finale chapter — ALWAYS pause audio when leaving finale!
   const hasVoice = Boolean(site.custom && site.custom.voiceNoteUrl);
@@ -1048,16 +1061,18 @@ function showOpeningRitual(site, onOpen) {
     opened = true;
     cancelAnimationFrame(raf);
     els.sealProg.style.strokeDashoffset = '0';
-    // Auto-start studio soundtrack or custom uploaded MP3 cleanly on real user gesture!
-    const mood = site.musicMood || 'romantic-piano';
+    // Auto-start studio soundtrack (theme-matched per chapter on auto/demo) or custom uploaded MP3!
+    const firstId = state.chapters[0] || site.template || 'blow-candle';
+    const rawMood = site.musicMood || 'auto';
     const customUrl = (site.custom && site.custom.bgMusicUrl) || '';
-    if ((customUrl || mood !== 'none') && !state.musicActive) {
+    const activeMood = (state.isDemo || rawMood === 'auto') ? Ambient.getTrackForTemplate(firstId, rawMood) : rawMood;
+    if ((customUrl || rawMood !== 'none') && !state.musicActive) {
       try {
         FX.setMuted(false);
-        Ambient.startAmbient(mood, customUrl);
+        Ambient.startAmbient(activeMood, customUrl, firstId);
         state.musicActive = true;
         els.soundIco.textContent = '🔊';
-        els.soundTxt.textContent = t('musicOn');
+        els.soundTxt.textContent = customUrl ? t('musicOn') : Ambient.getTrackLabel(activeMood, state.lang);
       } catch (_) {}
     }
     FX.playChime('fanfare');
