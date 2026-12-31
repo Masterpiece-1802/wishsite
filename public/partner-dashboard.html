@@ -13,11 +13,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://wishsite.in/og-default.jpg" />
     <meta name="theme-color" content="#0a0612" />
-    <link rel="manifest" href="/manifest.webmanifest?v=15.0" />
-    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=15.0" />
-    <link rel="stylesheet" href="/assets/css/fonts.css?v=15.0" />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=15.0" />
-    <link rel="stylesheet" href="/assets/css/home-v3.css?v=15.0" />
+    <link rel="manifest" href="/manifest.webmanifest?v=16.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=16.0" />
+    <link rel="stylesheet" href="/assets/css/fonts.css?v=16.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=16.0" />
+    <link rel="stylesheet" href="/assets/css/home-v3.css?v=16.0" />
     <style>
       .pd-wrap { padding: 108px 0 96px; min-height: 78vh; }
       .pd-login { max-width: 440px; margin: 20px auto; background: #fffdf9; border: 1px solid rgba(27,14,36,0.12); border-radius: 24px; padding: 28px; box-shadow: 0 18px 44px rgba(27,14,36,0.08); }
@@ -70,8 +70,36 @@
             <button type="submit" class="ws-btn ws-btn--gold ws-btn--full" id="pd-login-btn">Sign In to Balance Tracker →</button>
             <p class="pd-msg" id="pd-login-msg" aria-live="polite"></p>
           </form>
-          <p style="text-align:center;font-size:0.82rem;color:#6b5778;margin:14px 0 0">
+          <p style="text-align:center;font-size:0.84rem;margin:8px 0 0">
+            <button type="button" id="pd-show-forgot" style="background:none;border:0;color:#9f1239;font-weight:700;cursor:pointer;text-decoration:underline;font:inherit">Forgot PIN? Reset it here</button>
+          </p>
+          <p style="text-align:center;font-size:0.82rem;color:#6b5778;margin:12px 0 0">
             Not a partner yet? <a href="/partners" style="color:#9f1239;font-weight:700">Apply free (Earn 20%) →</a>
+          </p>
+        </section>
+
+        <!-- Forgot / Reset PIN Card -->
+        <section class="pd-login" id="pd-forgot-box" hidden>
+          <h2>Reset Partner PIN</h2>
+          <p style="font-size:0.85rem;color:#6b5778;margin:0 0 14px">Request a 6-digit reset code sent to your registered email (valid 15 minutes).</p>
+          <form id="pd-forgot-form">
+            <div class="pd-field"><label for="fp-code">Partner Code</label><input id="fp-code" class="pd-inp" required maxlength="24" placeholder="SWEETCAKE" style="text-transform:uppercase" /></div>
+            <div class="pd-field"><label for="fp-email">Registered Email</label><input id="fp-email" type="email" class="pd-inp" required maxlength="120" placeholder="you@example.com" /></div>
+            <button type="submit" class="ws-btn ws-btn--outline ws-btn--full" id="fp-send-btn">Send 6-Digit Reset Code</button>
+            <p class="pd-msg" id="fp-msg" aria-live="polite"></p>
+          </form>
+          <hr style="border:0;border-top:1px solid rgba(27,14,36,0.1);margin:16px 0" />
+          <form id="pd-reset-form">
+            <div class="pd-field"><label for="rp-reset-code">6-Digit Reset Code</label><input id="rp-reset-code" class="pd-inp" required maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="123456" /></div>
+            <div class="pd-field"><label for="rp-new-pin">New Dashboard PIN (4–8 letters/digits)</label><input id="rp-new-pin" type="password" class="pd-inp" required minlength="4" maxlength="8" placeholder="New PIN" autocomplete="new-password" /></div>
+            <button type="submit" class="ws-btn ws-btn--gold ws-btn--full" id="rp-save-btn">Save New PIN &amp; Sign In →</button>
+            <p class="pd-msg" id="rp-msg" aria-live="polite"></p>
+          </form>
+          <p style="text-align:center;font-size:0.78rem;color:#6b5778;margin:12px 0 0;line-height:1.5">
+            No email after 2 minutes? Write to <a href="mailto:ruprajtech@gmail.com" style="color:#9f1239;font-weight:700">ruprajtech@gmail.com</a> with your Partner Code for manual reset.
+          </p>
+          <p style="text-align:center;font-size:0.82rem;margin:10px 0 0">
+            <button type="button" id="pd-back-login" style="background:none;border:0;color:#4c3658;font-weight:700;cursor:pointer;font:inherit">← Back to Sign In</button>
           </p>
         </section>
 
@@ -149,9 +177,9 @@
       </div>
     </main>
     <footer class="ws-footer"></footer>
-    <script type="module" src="/assets/js/core/nav.js?v=15.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=16.0"></script>
     <script type="module">
-      import { renderDesignerQRSvg, downloadStyledQRPng } from '/assets/js/core/designer-qr.js?v=15.0';
+      import { renderDesignerQRSvg, downloadStyledQRPng } from '/assets/js/core/designer-qr.js?v=16.0';
 
       const inr = (paise) => `₹${(Number(paise || 0) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -159,11 +187,94 @@
 
       function showLogin(msg = '') {
         document.getElementById('pd-dash').hidden = true;
+        document.getElementById('pd-forgot-box').hidden = true;
         document.getElementById('pd-login-box').hidden = false;
         const m = document.getElementById('pd-login-msg');
         m.style.color = '#b91c1c';
         m.textContent = msg;
       }
+
+      function showForgot() {
+        document.getElementById('pd-dash').hidden = true;
+        document.getElementById('pd-login-box').hidden = true;
+        document.getElementById('pd-forgot-box').hidden = false;
+        const c = document.getElementById('pd-code').value.trim();
+        const em = document.getElementById('pd-email').value.trim();
+        if (c && !document.getElementById('fp-code').value) document.getElementById('fp-code').value = c;
+        if (em && !document.getElementById('fp-email').value) document.getElementById('fp-email').value = em;
+      }
+
+      document.getElementById('pd-show-forgot').addEventListener('click', showForgot);
+      document.getElementById('pd-back-login').addEventListener('click', () => showLogin(''));
+
+      document.getElementById('pd-forgot-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('fp-send-btn');
+        const msg = document.getElementById('fp-msg');
+        btn.disabled = true;
+        msg.style.color = '#4c3658';
+        msg.textContent = 'Sending reset code…';
+        try {
+          const res = await fetch('/api/partners/forgot-pin', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              code: document.getElementById('fp-code').value.trim(),
+              email: document.getElementById('fp-email').value.trim(),
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Could not send reset code');
+          msg.style.color = '#166534';
+          msg.textContent = data.message || 'Check your email for the 6-digit reset code.';
+        } catch (err) {
+          msg.style.color = '#b91c1c';
+          msg.textContent = err.message || 'Could not send reset code';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('pd-reset-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('rp-save-btn');
+        const msg = document.getElementById('rp-msg');
+        const code = document.getElementById('fp-code').value.trim() || document.getElementById('pd-code').value.trim();
+        const email = document.getElementById('fp-email').value.trim() || document.getElementById('pd-email').value.trim();
+        if (!code || !email) {
+          msg.style.color = '#b91c1c';
+          msg.textContent = 'Please enter your Partner Code and Registered Email above first.';
+          return;
+        }
+        btn.disabled = true;
+        msg.style.color = '#4c3658';
+        msg.textContent = 'Updating PIN…';
+        try {
+          const res = await fetch('/api/partners/reset-pin', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              code,
+              email,
+              resetCode: document.getElementById('rp-reset-code').value.trim(),
+              newPin: document.getElementById('rp-new-pin').value.trim(),
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) throw new Error(data.error || 'Reset failed');
+          msg.style.color = '#166534';
+          msg.textContent = '✅ PIN updated! Signing you in…';
+          e.target.reset();
+          if (data.signedIn) await loadMe();
+          else showLogin('PIN updated! Please sign in with your new PIN.');
+        } catch (err) {
+          msg.style.color = '#b91c1c';
+          msg.textContent = err.message || 'Could not reset PIN';
+        } finally {
+          btn.disabled = false;
+        }
+      });
 
       async function loadMe() {
         const res = await fetch('/api/partners/me', { credentials: 'same-origin' });
@@ -275,7 +386,14 @@
         }
       });
 
-      loadMe();
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get('reset') && qs.get('code')) {
+        document.getElementById('fp-code').value = qs.get('code').toUpperCase();
+        document.getElementById('rp-reset-code').value = qs.get('reset');
+        showForgot();
+      } else {
+        loadMe();
+      }
     </script>
   </body>
 </html>

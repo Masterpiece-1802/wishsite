@@ -3,8 +3,8 @@
  * Bilingual offline demo datasets for ALL 37 WishSite interactive templates.
  */
 
-import { getTemplateById } from '/assets/js/lib/registry.js?v=15.0';
-import { getTrackForTemplate } from '/assets/js/core/ambient.js?v=15.0';
+import { getTemplateById } from '/assets/js/lib/registry.js?v=16.0';
+import { getTrackForTemplate } from '/assets/js/core/ambient.js?v=16.0';
 
 export function svgPhoto({ emoji, from, to, label, year = '' }) {
   const safeLabel = String(label || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');

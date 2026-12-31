@@ -88,7 +88,7 @@ function detectLang() {
  * @param {string} lang
  * @returns {Promise<object>}
  */
-const LOCALE_CACHE_PREFIX = 'wishsite-locale-v15:';
+const LOCALE_CACHE_PREFIX = 'wishsite-locale-v16:';
 
 async function fetchDict(lang) {
   if (dictCache.has(lang)) return dictCache.get(lang);
@@ -104,7 +104,7 @@ async function fetchDict(lang) {
     }
   } catch (_) {}
 
-  const res = await fetch(`${LOCALES_BASE}/${lang}.json?v=15.0`, {
+  const res = await fetch(`${LOCALES_BASE}/${lang}.json?v=16.0`, {
     headers: { Accept: 'application/json' },
   });
 
@@ -326,14 +326,14 @@ export function init(options = {}) {
  * @param {string} lang
  * @returns {Promise<string>} the language actually applied
  */
-export async function setLang(lang) {
+export async function setLang(lang, options = {}) {
   const next = normalizeLang(lang);
   if (!next) {
     console.warn(`[i18n] Unsupported language: "${lang}"`);
     return currentLang;
   }
 
-  const changed = next !== currentLang;
+  const changed = next !== currentLang || Boolean(options && options.force);
 
   try {
     dict = await fetchDict(next);

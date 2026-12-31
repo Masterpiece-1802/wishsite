@@ -194,6 +194,37 @@ export const REGIONAL_COPY = {
 };
 
 const KEY = 'wishsite-regional-lang';
+const htmlSnap = new WeakMap();
+const phSnap = new WeakMap();
+
+function snapHtml(el) {
+  if (el && !htmlSnap.has(el)) htmlSnap.set(el, el.innerHTML);
+}
+function snapPh(el) {
+  if (el && !phSnap.has(el)) phSnap.set(el, el.placeholder || '');
+}
+
+const TOUCHED_SELECTORS = [
+  '.ws-nav__links a', '.ws-nav-cta', '.ws-footer__cta strong', '.ws-footer__cta a.ws-btn',
+  '.ws-footer__lang-lbl', '.ws-footer__brand p', '.hv-badges .ws-eyebrow', '#live-counter',
+  '.hv-hero h1', '.hv-hero__sub', '#hero-start-btn', '.hv-actions a',
+  '#occasions .ws-eyebrow', '#occasions .hv-head h2', '#experiences .ws-eyebrow',
+  '#experiences .hv-head h2', '.hv-pill', '#features .hv-head h2', '#compare .hv-head h2',
+  '#pricing .hv-head h2', '#faq .hv-head h2', '.hv-cta h2', '.hv-cta a',
+];
+
+export function restoreRegionalOverlay() {
+  for (const sel of TOUCHED_SELECTORS) {
+    document.querySelectorAll(sel).forEach((el) => {
+      if (htmlSnap.has(el)) el.innerHTML = htmlSnap.get(el);
+    });
+  }
+  ['hero-name-inp', 'tplSearch'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el && phSnap.has(el)) el.placeholder = phSnap.get(el);
+  });
+  document.documentElement.dir = 'ltr';
+}
 
 export function getRegionalPack(code) {
   return REGIONAL_LANGS.find((l) => l.code === code) || REGIONAL_LANGS[0];
@@ -229,11 +260,11 @@ export function applyRegionalOverlay(code) {
   document.documentElement.lang = pack.code;
   document.documentElement.dir = pack.dir;
 
-  const setText = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
-  const setHtml = (sel, html) => { const el = document.querySelector(sel); if (el) el.innerHTML = html; };
+  const setText = (sel, txt) => { const el = document.querySelector(sel); if (el) { snapHtml(el); el.textContent = txt; } };
+  const setHtml = (sel, html) => { const el = document.querySelector(sel); if (el) { snapHtml(el); el.innerHTML = html; } };
   const setAll = (sel, arr) => {
     const els = document.querySelectorAll(sel);
-    arr.forEach((txt, i) => { if (els[i]) els[i].textContent = txt; });
+    arr.forEach((txt, i) => { if (els[i]) { snapHtml(els[i]); els[i].textContent = txt; } });
   };
 
   // Nav & Footer (works on ALL pages!)
@@ -244,6 +275,7 @@ export function applyRegionalOverlay(code) {
   setText('.ws-footer__lang-lbl', c.regionLbl);
   const fBrandP = document.querySelector('.ws-footer__brand p');
   if (fBrandP) {
+    snapHtml(fBrandP);
     fBrandP.innerHTML = `${c.footerTag}<a href="https://rupraj.co.in" target="_blank" rel="noopener" class="rupraj-link">Rupraj (rupraj.co.in)</a>.`;
   }
 
@@ -253,17 +285,17 @@ export function applyRegionalOverlay(code) {
   setHtml('.hv-hero h1', c.h1);
   setHtml('.hv-hero__sub', c.sub);
   const inp = document.getElementById('hero-name-inp');
-  if (inp) inp.placeholder = c.namePh;
+  if (inp) { snapPh(inp); inp.placeholder = c.namePh; }
   setText('#hero-start-btn', c.heroCta);
   const acts = document.querySelectorAll('.hv-actions a');
-  if (acts[0]) acts[0].textContent = c.heroBtn1;
-  if (acts[1]) acts[1].textContent = c.heroBtn2;
+  if (acts[0]) { snapHtml(acts[0]); acts[0].textContent = c.heroBtn1; }
+  if (acts[1]) { snapHtml(acts[1]); acts[1].textContent = c.heroBtn2; }
   setText('#occasions .ws-eyebrow', c.occEyebrow);
   setHtml('#occasions .hv-head h2', c.occH2);
   setText('#experiences .ws-eyebrow', c.expEyebrow);
   setHtml('#experiences .hv-head h2', c.expH2);
   const sInp = document.getElementById('tplSearch');
-  if (sInp) sInp.placeholder = c.searchPh;
+  if (sInp) { snapPh(sInp); sInp.placeholder = c.searchPh; }
   setAll('.hv-pill', c.pills);
   setHtml('#features .hv-head h2', c.featH2);
   setHtml('#compare .hv-head h2', c.cmpH2);

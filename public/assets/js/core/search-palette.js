@@ -3,9 +3,9 @@
  * Cmd+K / Ctrl+K / "/" instant search palette across all 37 chapters, 32 stories,
  * 20 occasions, free tools, guides & quick actions (EN + HI + Hinglish keywords).
  */
-import { OCCASIONS, TEMPLATES, formatPrice } from '/assets/js/lib/registry.js?v=15.0';
-import { EXPERIENCES } from '/assets/js/lib/experiences.js?v=15.0';
-import { trackEvent } from '/assets/js/core/analytics.js?v=15.0';
+import { OCCASIONS, TEMPLATES, formatPrice } from '/assets/js/lib/registry.js?v=16.0';
+import { EXPERIENCES } from '/assets/js/lib/experiences.js?v=16.0';
+import { trackEvent } from '/assets/js/core/analytics.js?v=16.0';
 
 const HINGLISH_SYNONYMS = {
   janamdin: 'birthday',

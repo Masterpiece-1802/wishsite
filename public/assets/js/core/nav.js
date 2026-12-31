@@ -4,13 +4,13 @@
  * My Wishes vault link, 30-day partner referral attribution, offline SW & visitor counter.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=15.0';
-import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=15.0';
-import { initSearchPalette, openSearchPalette } from '/assets/js/core/search-palette.js?v=15.0';
-import { initScrollUtilities } from '/assets/js/core/scroll-rail.js?v=15.0';
-import { recordVisitOncePerSession, trackEvent } from '/assets/js/core/analytics.js?v=15.0';
-import { REGIONAL_LANGS, getActiveRegionalCode, setRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=15.0';
-import { getMyWishes } from '/assets/js/core/my-wishes.js?v=15.0';
+import I18n from '/assets/js/core/i18n.js?v=16.0';
+import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=16.0';
+import { initSearchPalette, openSearchPalette } from '/assets/js/core/search-palette.js?v=16.0';
+import { initScrollUtilities } from '/assets/js/core/scroll-rail.js?v=16.0';
+import { recordVisitOncePerSession, trackEvent } from '/assets/js/core/analytics.js?v=16.0';
+import { REGIONAL_LANGS, getActiveRegionalCode, setRegionalCode, applyRegionalOverlay, restoreRegionalOverlay } from '/assets/js/core/regional-langs.js?v=16.0';
+import { getMyWishes } from '/assets/js/core/my-wishes.js?v=16.0';
 
 let chromeEventsBound = false;
 
@@ -63,7 +63,7 @@ function renderNav() {
   host.innerHTML = `
     <div class="ws-nav__inner">
       <a href="/" class="ws-brand" aria-label="WishSite home">
-        <img src="/assets/images/wishsite-mark.svg?v=15.0" alt="WishSite" width="34" height="34" />
+        <img src="/assets/images/wishsite-mark.svg?v=16.0" alt="WishSite" width="34" height="34" />
         <span class="ws-brand-text">WishSite</span>
       </a>
       <nav class="ws-nav__links" aria-label="Primary navigation">
@@ -135,16 +135,24 @@ function renderNav() {
       const code = opt.dataset.langPick;
       closeLang();
       if (!code) return;
+      const prevReg = getActiveRegionalCode();
       setRegionalCode(code);
       if (code === 'en' || code === 'hi') {
-        if (I18n.getLang() !== code) await I18n.setLang(code);
-        else { renderNav(); renderFooter(); renderBottomTabBar(); }
-      } else {
-        if (I18n.getLang() !== 'hi') await I18n.setLang('hi');
-        applyRegionalOverlay(code);
+        const needsRestore = prevReg && prevReg !== 'en' && prevReg !== 'hi';
+        if (needsRestore) restoreRegionalOverlay();
+        await I18n.setLang(code, { force: needsRestore || code !== I18n.getLang() });
+        // Always ensure html[lang] and dir match the chosen language after all listeners settle
+        setRegionalCode(code);
         renderNav();
         renderFooter();
         renderBottomTabBar();
+      } else {
+        await I18n.setLang('hi', { force: false });
+        setRegionalCode(code);
+        renderNav();
+        renderFooter();
+        renderBottomTabBar();
+        applyRegionalOverlay(code);
       }
       trackEvent('lang_switch', code);
     });
@@ -260,7 +268,7 @@ function renderFooter() {
       <div class="ws-footer__grid">
         <div class="ws-footer__brand">
           <a href="/" class="ws-brand" aria-label="WishSite home">
-            <img src="/assets/images/wishsite-mark.svg?v=15.0" alt="WishSite" width="36" height="36" />
+            <img src="/assets/images/wishsite-mark.svg?v=16.0" alt="WishSite" width="36" height="36" />
             <span class="ws-brand-text">WishSite</span>
           </a>
           <p>${hi
@@ -338,12 +346,22 @@ function renderFooter() {
   footer.querySelectorAll('[data-reg]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const code = btn.dataset.reg;
+      const prevReg = getActiveRegionalCode();
       setRegionalCode(code);
       if (code === 'en' || code === 'hi') {
-        if (I18n.getLang() !== code) await I18n.setLang(code);
-        else { renderNav(); renderFooter(); }
+        const needsRestore = prevReg && prevReg !== 'en' && prevReg !== 'hi';
+        if (needsRestore) restoreRegionalOverlay();
+        await I18n.setLang(code, { force: needsRestore || code !== I18n.getLang() });
+        setRegionalCode(code);
+        renderNav();
+        renderFooter();
+        renderBottomTabBar();
       } else {
-        if (I18n.getLang() !== 'hi') await I18n.setLang('hi');
+        await I18n.setLang('hi', { force: false });
+        setRegionalCode(code);
+        renderNav();
+        renderFooter();
+        renderBottomTabBar();
         applyRegionalOverlay(code);
       }
       trackEvent('lang_switch', code);
