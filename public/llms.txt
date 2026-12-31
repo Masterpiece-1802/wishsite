@@ -1,6 +1,6 @@
 # WishSite
 
-> Interactive multi-chapter celebration website builder crafted in India by [Rupraj](https://rupraj.co.in). Create personalized 4-to-10-chapter stories with photos, voice notes, 16 original royalty-free tracks, regional languages, Designer QR cards, 10s 9:16 Share Reels, and offline `.zip` keepsakes — free preview, one-time INR payment ₹49–₹199, permanent links forever.
+> Interactive multi-chapter celebration website builder crafted in India by [Rupraj](https://rupraj.co.in). Create personalized 4-to-10-chapter stories with photos, voice notes, 16 original royalty-free tracks, 8 languages (incl. Urdu RTL), Designer QR cards, 10s 9:16 Share Reels, and offline `.zip` keepsakes — free preview, one-time INR payment ₹49–₹199 with optional Keep Forever (+₹149).
 
 ## Key Facts
 - Website: [WishSite India](https://wishsite.in)
@@ -16,15 +16,17 @@
 - 8 tactile opening rituals (Monogram Wax Seal, Ribbon Gift Box, Silk Ribbon Pull, Tear-Strip Ticket, Secret Keypad Lock, Mailbox Envelope, Knock-3-Times Door, Cinema Curtain Rise)
 - 16 original, non-copyrighted, royalty-free stereo AAC soundtracks with per-chapter auto-matching crossfade + custom MP3/M4A upload + 30s voice notes
 - Languages: Full English & Hindi + regional quick-packs (Marathi, Gujarati, Bengali, Punjabi, Tamil, Urdu RTL)
-- Keepsake Toolkit: 4 Designer QR card themes, high-res A5 printable gift-card PNG (1480×2100), zero-cost client-side 10s 9:16 Share Video Reel (MP4/WebM/PNG), and standalone offline `.zip` keepsake backup
+- Keepsake Toolkit: 4 Designer QR card themes, high-res A5 printable gift-card PNG (1480×2100), free 10s 9:16 Share Video Reel (MP4/WebM/PNG), and standalone offline `.zip` keepsake backup
 - Private Owner Dashboard (`/manage/:token`): View count, open timestamps, per-chapter dwell-time analytics, reactions/replies, guestbook moderation, post-publish editing & delete
 - Privacy-first: Unlisted random slugs with `noindex, nofollow` on private user wishes by default
 
-## Pricing (One-Time INR, Zero Subscriptions, Permanent Links)
-- Mini (1–4 chapters): ₹49
-- Signature (5–6 chapters): ₹99
-- Deluxe (7–8 chapters): ₹149
-- Grand (9–10 chapters): ₹199
+## Pricing (One-Time INR, Zero Subscriptions, Optional Keep Forever)
+- Mini (1–4 chapters): ₹49 (live 30 days)
+- Signature (5–6 chapters): ₹99 (live 6 months)
+- Deluxe (7–8 chapters): ₹149 (live 1 year)
+- Grand (9–10 chapters): ₹199 (live 2 years)
+- Optional Add-On: Keep Forever Archive (+₹149 one-time)
+- Public promo codes capped at 10% OFF; verified Partner links grant an exclusive 15% OFF (+20% partner commission)
 
 ## Free Tools (No Signup)
 - [Free Celebration Tools Hub](https://wishsite.in/tools)

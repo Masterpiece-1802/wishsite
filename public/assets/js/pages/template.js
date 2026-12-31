@@ -4,9 +4,9 @@
  * of /create/:occasion, with an expandable 37-scene custom-build section below.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=13.0';
-import * as UI from '/assets/js/core/ui.js?v=13.0';
-import { initCardTilt } from '/assets/js/core/motion.js?v=13.0';
+import I18n from '/assets/js/core/i18n.js?v=14.0';
+import * as UI from '/assets/js/core/ui.js?v=14.0';
+import { initCardTilt } from '/assets/js/core/motion.js?v=14.0';
 import {
   TEMPLATES,
   MUSIC_MOODS,
@@ -14,10 +14,10 @@ import {
   getTemplateById,
   getRecommendedMusicForOccasion,
   formatPrice,
-} from '/assets/js/lib/registry.js?v=13.0';
-import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=13.0';
-import { renderCardMedia } from '/assets/js/lib/card-previews.js?v=13.0';
-import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=13.0';
+} from '/assets/js/lib/registry.js?v=14.0';
+import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=14.0';
+import { renderCardMedia } from '/assets/js/lib/card-previews.js?v=14.0';
+import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=14.0';
 
 const esc = (v) =>
   String(v == null ? '' : v)

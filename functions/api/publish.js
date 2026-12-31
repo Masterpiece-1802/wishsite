@@ -7,6 +7,8 @@ import {
   jsonResponse,
   getPublicBaseUrl,
   isDevBypassEnabled,
+  parseSitePayload,
+  getHostingMeta,
   publishDraft,
 } from '../../lib/server.js';
 
@@ -36,7 +38,13 @@ export async function onRequestPost(context) {
     }
 
     const baseUrl = getPublicBaseUrl(request, env);
-    const result = await publishDraft(env, draft, baseUrl, null);
+    const keepForever = Boolean(body && body.keepForever);
+    const dPayload = parseSitePayload(draft.payload);
+    const chCount = dPayload.custom && Array.isArray(dPayload.custom.storyChapters)
+      ? dPayload.custom.storyChapters.length
+      : 4;
+    const hosting = getHostingMeta(chCount, keepForever);
+    const result = await publishDraft(env, draft, baseUrl, { keepForever, hosting });
     return jsonResponse(result);
   } catch (err) {
     console.error('Publish error:', err);

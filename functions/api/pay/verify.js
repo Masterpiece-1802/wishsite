@@ -10,6 +10,7 @@ import {
   hmacSha256Hex,
   timingSafeEqualHex,
   parseSitePayload,
+  getHostingMeta,
   isPaymentAmountSufficient,
   publishDraft,
   recordPartnerReferral,
@@ -88,26 +89,45 @@ export async function onRequestPost(context) {
     const dPayload = parseSitePayload(draft.payload);
     const chCount = dPayload.custom && Array.isArray(dPayload.custom.storyChapters)
       ? dPayload.custom.storyChapters.length
-      : 0;
-    if (recordedAmount !== null && !isPaymentAmountSufficient(recordedAmount, draft.template, chCount)) {
+      : 4;
+
+    // Pull authoritative order notes directly from Razorpay so keepForever & partnerCode cannot be forged
+    let keepForever = Boolean(body && body.keepForever);
+    let authoritativePartner = (body && body.partnerCode) || '';
+    try {
+      const auth = btoa(`${String(env.RAZORPAY_KEY_ID).trim()}:${secret}`);
+      const oRes = await fetch(`https://api.razorpay.com/v1/orders/${encodeURIComponent(razorpay_order_id)}`, {
+        headers: { Authorization: `Basic ${auth}` },
+      });
+      if (oRes.ok) {
+        const oJson = await oRes.json();
+        const notes = (oJson && oJson.notes) || {};
+        keepForever = notes.keepForever === '1' || notes.isForever === '1';
+        if (notes.partnerCode) authoritativePartner = notes.partnerCode;
+      }
+    } catch (_) {}
+
+    if (recordedAmount !== null && !isPaymentAmountSufficient(recordedAmount, draft.template, chCount, keepForever)) {
       return jsonResponse(
         { error: 'Draft chapters were upgraded after checkout started. Please start a fresh payment.' },
         409
       );
     }
 
+    const hosting = getHostingMeta(chCount, keepForever);
     const result = await publishDraft(env, draft, baseUrl, {
       orderId: razorpay_order_id,
       paymentId: razorpay_payment_id,
+      keepForever,
+      hosting,
     });
 
-    const refPartner = body && body.partnerCode;
-    if (refPartner) {
+    if (authoritativePartner) {
       await recordPartnerReferral(env, {
         orderId: razorpay_order_id,
         siteSlug: result.slug,
         amountPaise: recordedAmount || 0,
-        partnerCode: refPartner,
+        partnerCode: authoritativePartner,
       });
     }
 

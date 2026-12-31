@@ -1,17 +1,18 @@
 /**
- * WishSite v12 — public/assets/js/pages/theme.js
+ * WishSite v14 — public/assets/js/pages/theme.js
  * Multi-Chapter Storyline Engine Shell for all 37 interactive templates.
- * Handles curated story sequences ("Chapter 1 → 2 → 3 → Finale"), dynamic theme favicons/logos,
- * passcode locks, reveal-date countdowns, uninterrupted ambient music, voice notes & replies.
+ * Handles curated story sequences, dynamic theme favicons/logos, Keep Forever add-on,
+ * 30-day Partner referral attribution, My Wishes vault saving & expired state handling.
  */
 
-import * as UI from '/assets/js/core/ui.js?v=13.0';
-import * as FX from '/assets/js/core/fx.js?v=13.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=13.0';
-import { TEMPLATES, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=13.0';
-import { getExperienceById } from '/assets/js/lib/experiences.js?v=13.0';
-import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=13.0';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=13.0';
+import * as UI from '/assets/js/core/ui.js?v=14.0';
+import * as FX from '/assets/js/core/fx.js?v=14.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=14.0';
+import { TEMPLATES, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=14.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=14.0';
+import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=14.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=14.0';
+import { savePublishedWish } from '/assets/js/core/my-wishes.js?v=14.0';
 
 const SHELL_I18N = {
   en: {
@@ -39,7 +40,7 @@ const SHELL_I18N = {
     replySent: 'Reaction sent! They will love reading this 💖',
     musicPlay: 'Music',
     musicOn: 'Playing',
-    previewBanner: 'Free Preview • Multi-Chapter Story • Keep permanently',
+    previewBanner: 'Free Preview • Multi-Chapter Story',
     promoPh: 'Promo code (e.g. WISH10)',
     payBtn: (price) => `Publish Story for ${price}`,
     paying: 'Opening checkout…',
@@ -87,7 +88,7 @@ const SHELL_I18N = {
     replySent: 'आपका जवाब भेज दिया गया! 💖',
     musicPlay: 'संगीत',
     musicOn: 'चल रहा है',
-    previewBanner: 'मुफ़्त प्रीव्यू • मल्टी-चैप्टर स्टोरी • हमेशा के लिए लिंक',
+    previewBanner: 'मुफ़्त प्रीव्यू • मल्टी-चैप्टर स्टोरी',
     promoPh: 'प्रोमो कोड (जैसे WISH10)',
     payBtn: (price) => `${price} में स्टोरी पब्लिश करें`,
     paying: 'पेमेंट खुल रहा है…',
@@ -363,7 +364,7 @@ function normalizeSite(raw, fallbackId) {
 
 function loadThemeCss(cssPath) {
   return new Promise((resolve) => {
-    const versioned = `${cssPath}?v=13.0`;
+    const versioned = `${cssPath}?v=14.0`;
     const link = document.getElementById('ws-theme-css');
     if (link && link.getAttribute('href') === versioned) return resolve();
     const next = document.createElement('link');
@@ -710,7 +711,7 @@ async function mountChapter(site, templateId, isFinale) {
     if (state.chapterIndex > 0) {
       chapterSite.title = '';
     }
-    const mod = await import(`${tpl.module}?v=13.0`);
+    const mod = await import(`${tpl.module}?v=14.0`);
     const api = {
       lang: state.lang,
       isPreview: state.isPreview,
@@ -742,7 +743,46 @@ async function mountChapter(site, templateId, isFinale) {
   if (state.isDemo) injectDemoBar(site);
 }
 
+function getActivePartnerCode() {
+  try {
+    const raw = localStorage.getItem('wishsite:partnerRef');
+    if (!raw) return '';
+    if (raw.startsWith('{')) {
+      const obj = JSON.parse(raw);
+      const age = Date.now() - Number(obj.savedAt || 0);
+      if (!obj.code || age > 30 * 86400000) {
+        localStorage.removeItem('wishsite:partnerRef');
+        return '';
+      }
+      return String(obj.code).trim().toUpperCase();
+    }
+    return raw.trim().toUpperCase();
+  } catch (_) {
+    return '';
+  }
+}
+
+function getIncludedDurationLabel(chCount, hi) {
+  if (chCount <= 4) return hi ? '30 दिन लाइव' : 'Live 30 days';
+  if (chCount <= 6) return hi ? '6 महीने लाइव' : 'Live 6 months';
+  if (chCount <= 8) return hi ? '1 साल लाइव' : 'Live 1 year';
+  return hi ? '2 साल लाइव' : 'Live 2 years';
+}
+
 function redirectAfterPublish(data) {
+  if (data && data.slug && state.site) {
+    savePublishedWish({
+      slug: data.slug,
+      manageToken: data.manageToken || '',
+      recipientName: state.site.recipientName || '',
+      title: state.site.title || '',
+      occasion: state.site.occasion || '',
+      template: state.site.template || '',
+      isForever: Boolean(data.isForever),
+      hostingLabel: data.hostingLabel || '',
+      expiresAt: data.expiresAt || '',
+    });
+  }
   if (data && data.thanksUrl) {
     try {
       const target = new URL(data.thanksUrl, window.location.origin);
@@ -757,12 +797,21 @@ function redirectAfterPublish(data) {
 function injectPreviewBanner(site, tpl) {
   document.querySelector('.ws-preview-banner')?.remove();
   const payCfg = state.paymentConfig || {};
+  const hi = state.lang === 'hi';
+  const chCount = state.chapters.length || 4;
+  const durLabel = getIncludedDurationLabel(chCount, hi);
   const priceLabel = payCfg.priceFormatted || site.priceFormatted || formatPrice(tpl.price || 4900, state.lang);
+  const partnerCode = getActivePartnerCode();
 
   const banner = document.createElement('div');
   banner.className = 'ws-preview-banner';
   banner.innerHTML = `
-    <div class="ws-preview-banner__top">${t('previewBanner')} (${state.chapters.length} chapters)</div>
+    <div class="ws-preview-banner__top">${t('previewBanner')} (${chCount} ${hi ? 'अध्याय' : 'chapters'} · <span id="ws-host-lbl">${durLabel}</span>)</div>
+    <label style="display:flex;align-items:center;justify-content:center;gap:7px;font-size:0.78rem;color:#ffe39f;margin:4px 0 6px;cursor:pointer;font-weight:700">
+      <input type="checkbox" id="ws-keep-forever" style="width:15px;height:15px;accent-color:#f2c166" />
+      <span>${hi ? '♾️ Keep Forever (+₹149 एक बार) — हमेशा लाइव रखें' : '♾️ Keep Forever (+₹149 one-time) — never expires'}</span>
+    </label>
+    ${partnerCode ? `<div style="font-size:0.72rem;color:#bbf7d0;text-align:center;margin-bottom:4px;font-weight:700">🤝 ${hi ? `पार्टनर लिंक सक्रिय (${partnerCode}) — सत्यापित होने पर 15% ख़ास छूट!` : `Partner link active (${partnerCode}) — exclusive 15% OFF if verified`}</div>` : ''}
     <div class="ws-preview-banner__promo">
       <input type="text" id="ws-promo-inp" placeholder="${t('promoPh')}" maxlength="24" />
     </div>
@@ -781,10 +830,11 @@ function injectPreviewBanner(site, tpl) {
       mockBtn.disabled = true;
       mockBtn.textContent = 'Publishing…';
       try {
+        const keepForever = Boolean(banner.querySelector('#ws-keep-forever')?.checked);
         const res = await fetch('/api/publish', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ draftId: state.draftId }),
+          body: JSON.stringify({ draftId: state.draftId, keepForever }),
         });
         const data = await res.json();
         if (!res.ok || !data.success) throw new Error(data.error || 'Publish failed');
@@ -799,7 +849,7 @@ function injectPreviewBanner(site, tpl) {
   }
 
   document.body.appendChild(banner);
-  els.app.style.paddingBottom = payCfg.devBypassEnabled ? '205px' : '160px';
+  els.app.style.paddingBottom = payCfg.devBypassEnabled ? '245px' : '200px';
 
   // Auto-fill promo code won on the Spin & Win wheel!
   try {
@@ -810,39 +860,47 @@ function injectPreviewBanner(site, tpl) {
 
   const btnPay = banner.querySelector('#ws-pay-btn');
   const promoInpEl = banner.querySelector('#ws-promo-inp');
-  const PROMO_MAP = { WISH10: 10, WISH15: 15, WISH20: 20, LOVE27: 20, SANKRANTI: 15, NY2027: 20, RUPRAJ: 25, LOVE15: 15 };
+  const foreverCb = banner.querySelector('#ws-keep-forever');
+  const hostLbl = banner.querySelector('#ws-host-lbl');
+  const PROMO_MAP = { WISH5: 5, WISH10: 10, LOVE27: 10, SANKRANTI: 10, NY2027: 10, LOVE15: 10 };
   const baseAmtPaise = payCfg.amount || tpl.price || 4900;
-  const partnerCode = (() => { try { return localStorage.getItem('wishsite:partnerRef') || ''; } catch (_) { return ''; } })();
   if (site.occasion === 'valentines' && promoInpEl) {
-    promoInpEl.placeholder = state.lang === 'hi' ? 'प्रोमो कोड (जैसे LOVE27)' : 'Promo code (try LOVE27)';
+    promoInpEl.placeholder = hi ? 'प्रोमो कोड (जैसे LOVE27 — 10%)' : 'Promo code (try LOVE27 — 10%)';
   } else if (site.occasion === 'festivals' && promoInpEl) {
-    promoInpEl.placeholder = state.lang === 'hi' ? 'प्रोमो कोड (जैसे SANKRANTI)' : 'Promo code (try SANKRANTI)';
+    promoInpEl.placeholder = hi ? 'प्रोमो कोड (जैसे SANKRANTI — 10%)' : 'Promo code (try SANKRANTI — 10%)';
   }
   const syncPromoPrice = () => {
+    const keepForever = Boolean(foreverCb && foreverCb.checked);
+    const addon = keepForever ? 14900 : 0;
     const code = (promoInpEl && promoInpEl.value || '').trim().toUpperCase();
     const pct = PROMO_MAP[code] || 0;
-    const finalPaise = pct > 0 ? Math.max(1900, baseAmtPaise - Math.floor((baseAmtPaise * pct) / 100)) : baseAmtPaise;
+    const storyPaise = pct > 0 ? Math.max(1900, baseAmtPaise - Math.floor((baseAmtPaise * pct) / 100)) : baseAmtPaise;
+    const finalPaise = storyPaise + addon;
     const lbl = formatPrice(finalPaise, state.lang);
-    btnPay.textContent = pct > 0 ? `${t('payBtn', lbl)} (-${pct}%)` : t('payBtn', priceLabel);
+    if (hostLbl) hostLbl.textContent = keepForever ? (hi ? 'हमेशा के लिए' : 'Forever') : durLabel;
+    btnPay.textContent = pct > 0 ? `${t('payBtn', lbl)} (-${pct}%)` : t('payBtn', lbl);
   };
-  if (promoInpEl) {
-    promoInpEl.addEventListener('input', syncPromoPrice);
-    syncPromoPrice();
-  }
+  if (promoInpEl) promoInpEl.addEventListener('input', syncPromoPrice);
+  if (foreverCb) foreverCb.addEventListener('change', syncPromoPrice);
+  syncPromoPrice();
+
   btnPay.addEventListener('click', async () => {
     btnPay.disabled = true;
     btnPay.textContent = t('paying');
     const promoCode = banner.querySelector('#ws-promo-inp').value.trim();
+    const keepForever = Boolean(foreverCb && foreverCb.checked);
 
     try {
       const orderRes = await fetch('/api/pay/order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ draftId: state.draftId, promoCode, partnerCode }),
+        body: JSON.stringify({ draftId: state.draftId, promoCode, partnerCode, keepForever }),
       });
       const orderData = await orderRes.json();
       if (!orderRes.ok) throw new Error(orderData.error || 'Could not start checkout');
-      if (orderData.appliedPromo) {
+      if (orderData.partnerDiscountApplied) {
+        UI.toast(hi ? `पार्टनर ख़ास छूट (-${orderData.discountPct}%) लागू!` : `Exclusive Partner Discount (-${orderData.discountPct}%) applied!`, 'success');
+      } else if (orderData.appliedPromo) {
         UI.toast(`Promo ${orderData.appliedPromo} applied (-${orderData.discountPct}%)!`, 'success');
       }
       if (typeof window.Razorpay !== 'function') {
@@ -854,7 +912,7 @@ function injectPreviewBanner(site, tpl) {
         amount: orderData.amount,
         currency: orderData.currency || 'INR',
         name: 'WishSite',
-        description: `${tpl.name.en} (${state.chapters.length}-Chapter Story)`,
+        description: `${tpl.name.en} (${chCount}-Ch Story${keepForever ? ' + Forever' : ''})`,
         image: `${window.location.origin}/logo.png`,
         order_id: orderData.orderId,
         theme: { color: '#c8135b' },
@@ -862,7 +920,7 @@ function injectPreviewBanner(site, tpl) {
           ondismiss: () => {
             btnPay.disabled = false;
             syncPromoPrice();
-            UI.toast(state.lang === 'hi' ? 'पेमेंट रद्द किया गया। आप कभी भी फिर कोशिश कर सकते हैं।' : 'Payment cancelled. You can retry anytime.', 'info');
+            UI.toast(hi ? 'पेमेंट रद्द किया गया। आप कभी भी फिर कोशिश कर सकते हैं।' : 'Payment cancelled. You can retry anytime.', 'info');
           },
         },
         handler: async (response) => {
@@ -871,7 +929,7 @@ function injectPreviewBanner(site, tpl) {
             const vRes = await fetch('/api/pay/verify', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ ...response, draftId: state.draftId, partnerCode }),
+              body: JSON.stringify({ ...response, draftId: state.draftId, partnerCode, keepForever }),
             });
             const vData = await vRes.json();
             if (!vRes.ok || !vData.success) throw new Error(vData.error || 'Verification failed');
@@ -906,7 +964,7 @@ async function handleSaveShareVideo() {
   btn.disabled = true;
   btn.textContent = hi ? '⏳ लोड हो रहा है…' : '⏳ Loading…';
   try {
-    const { downloadStoryReelVideo } = await import('/assets/js/core/story-video.js?v=13.0');
+    const { downloadStoryReelVideo } = await import('/assets/js/core/story-video.js?v=14.0');
     const shareUrl = state.slug && !state.isDemo ? `${window.location.origin}/e/${state.slug}` : window.location.href;
     const res = await downloadStoryReelVideo({
       url: shareUrl,
@@ -933,7 +991,7 @@ async function handleSaveShareVideo() {
 }
 
 async function downloadKeepsakeCard() {
-  const { renderQRSvg } = await import('/assets/js/core/qr.js?v=13.0');
+  const { renderQRSvg } = await import('/assets/js/core/qr.js?v=14.0');
   const site = state.site;
   if (!site) return;
   const tpl = getTemplateById(site.template) || getTemplateById('blow-candle');
@@ -1089,7 +1147,7 @@ function showOpeningRitual(site, onOpen) {
   // PRELOAD Chapter 1 CSS + JS immediately while user views the Opening Ritual -> ZERO blank flash!
   if (firstTpl) {
     loadThemeCss(firstTpl.css);
-    import(`${firstTpl.module}?v=13.0`).catch(() => {});
+    import(`${firstTpl.module}?v=14.0`).catch(() => {});
   }
 
   let opened = false;
@@ -1233,7 +1291,7 @@ async function load() {
 
     let site;
     if (route.isDemo) {
-      const mod = await import('/assets/js/pages/demo.js?v=13.0');
+      const mod = await import('/assets/js/pages/demo.js?v=14.0');
       const savedLang = localStorage.getItem('wishsite-lang') === 'hi' ? 'hi' : 'en';
       const expId = new URLSearchParams(window.location.search).get('exp');
       const exp = expId ? getExperienceById(expId) : null;
@@ -1254,6 +1312,16 @@ async function load() {
       site = normalizeSite(json.draft, state.draftId);
     } else {
       const res = await fetch(`/api/site/${encodeURIComponent(state.slug)}`);
+      if (res.status === 410) {
+        const expData = await res.json().catch(() => ({}));
+        els.errTitle.textContent = state.lang === 'hi' ? 'इस लिंक की अवधि पूरी हो गई' : 'This WishSite link has ended';
+        els.errBody.textContent = expData.recipientName
+          ? `The hosting period for ${expData.recipientName}’s WishSite has ended. Want to create a fresh interactive story?`
+          : 'This WishSite hosting period has ended. You can create a new story anytime!';
+        els.btnRetry.hidden = true;
+        setShellScreen('error');
+        return;
+      }
       if (res.status === 404) throw new Error('not-found');
       if (!res.ok) throw new Error('http-' + res.status);
       const json = await res.json();

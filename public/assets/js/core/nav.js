@@ -1,15 +1,16 @@
 /**
- * WishSite v13 — public/assets/js/core/nav.js
- * Universal dark-velvet nav bar, Cmd+K search, mobile drawer, regional language picker,
- * offline SW registration, real D1 footer visitor counter & scroll utilities.
+ * WishSite v14 — public/assets/js/core/nav.js
+ * Universal dark-velvet nav bar, Cmd+K search, mobile drawer, authentic 8-language switcher,
+ * My Wishes vault link, 30-day partner referral attribution, offline SW & visitor counter.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=13.0';
-import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=13.0';
-import { initSearchPalette, openSearchPalette } from '/assets/js/core/search-palette.js?v=13.0';
-import { initScrollUtilities } from '/assets/js/core/scroll-rail.js?v=13.0';
-import { recordVisitOncePerSession, trackEvent } from '/assets/js/core/analytics.js?v=13.0';
-import { REGIONAL_LANGS, getActiveRegionalCode, applyRegionalDirection } from '/assets/js/core/regional-langs.js?v=13.0';
+import I18n from '/assets/js/core/i18n.js?v=14.0';
+import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=14.0';
+import { initSearchPalette, openSearchPalette } from '/assets/js/core/search-palette.js?v=14.0';
+import { initScrollUtilities } from '/assets/js/core/scroll-rail.js?v=14.0';
+import { recordVisitOncePerSession, trackEvent } from '/assets/js/core/analytics.js?v=14.0';
+import { REGIONAL_LANGS, getActiveRegionalCode, setRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=14.0';
+import { getMyWishes } from '/assets/js/core/my-wishes.js?v=14.0';
 
 const LINKS = [
   { href: '/', label: { en: 'Home', hi: 'होम' }, exact: true },
@@ -51,13 +52,14 @@ function renderNav() {
   const lang = activeLang();
   const createLabel = lang === 'hi' ? 'बनाएँ →' : 'Create →';
   const mobileCta = lang === 'hi' ? 'अपनी कहानी बनाएँ ✨' : 'Create a Story ✨';
+  const wishCount = getMyWishes().length;
 
   host.className = 'ws-nav';
   host.setAttribute('role', 'banner');
   host.innerHTML = `
     <div class="ws-nav__inner">
       <a href="/" class="ws-brand" aria-label="WishSite home">
-        <img src="/assets/images/wishsite-mark.svg?v=13.0" alt="WishSite" width="34" height="34" />
+        <img src="/assets/images/wishsite-mark.svg?v=14.0" alt="WishSite" width="34" height="34" />
         <span class="ws-brand-text">WishSite</span>
       </a>
       <nav class="ws-nav__links" aria-label="Primary navigation">
@@ -83,7 +85,8 @@ function renderNav() {
         </div>
         ${LINKS.map((l) => `<a href="${l.href}" class="ws-drawer__link${l.accent ? ' is-ny' : ''}${isActive(l.href, l.exact) ? ' is-current' : ''}">${l.href === '/' ? (lang === 'hi' ? '🏠 होम' : '🏠 Home') : l.label[lang]}</a>`).join('')}
         <div class="ws-drawer__sep"></div>
-        <a href="/partners" class="ws-drawer__sub">${lang === 'hi' ? '🤝 पार्टनर प्रोग्राम' : '🤝 Partner Program'}</a>
+        <a href="/my-wishes" class="ws-drawer__sub">${lang === 'hi' ? `💌 मेरे विशेज़${wishCount ? ` (${wishCount})` : ''}` : `💌 My Wishes${wishCount ? ` (${wishCount})` : ''}`}</a>
+        <a href="/partners" class="ws-drawer__sub">${lang === 'hi' ? '🤝 पार्टनर प्रोग्राम (20% कमाएँ)' : '🤝 Partner Program (Earn 20%)'}</a>
         <a href="/about" class="ws-drawer__sub">${lang === 'hi' ? 'हमारे बारे में' : 'About'}</a>
         <a href="/contact" class="ws-drawer__sub">${lang === 'hi' ? 'संपर्क करें' : 'Contact Support'}</a>
         <a href="/shipping" class="ws-drawer__sub">${lang === 'hi' ? 'डिलीवरी नीति' : 'Shipping & Delivery'}</a>
@@ -115,11 +118,18 @@ function renderNav() {
   drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
 
-  // Wire unified EN/HI toggle
+  // Wire unified EN/HI toggle (clears any regional override & restores LTR)
   host.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const next = btn.dataset.lang;
-      if (!next || next === I18n.getLang()) return;
+      if (!next) return;
+      setRegionalCode(next);
+      if (next === I18n.getLang()) {
+        renderNav();
+        renderFooter();
+        if (window.location.pathname === '/') window.location.reload();
+        return;
+      }
       await I18n.setLang(next);
     });
   });
@@ -165,14 +175,14 @@ function renderFooter() {
       <div class="ws-footer__cta">
         <div>
           <strong>${hi ? 'अगले ख़ास पल के लिए तैयार?' : 'Ready to craft their unforgettable link?'}</strong>
-          <span>${hi ? '32 मल्टी-चैप्टर कहानियाँ · मुफ़्त प्रीव्यू · ₹49 से स्थायी लिंक' : '32 multi-chapter stories · Free preview · Permanent link from ₹49'}</span>
+          <span>${hi ? '32 मल्टी-चैप्टर कहानियाँ · मुफ़्त प्रीव्यू · ₹49 से (Keep Forever विकल्प सहित)' : '32 multi-chapter stories · Free preview · From ₹49 (optional Keep Forever add-on)'}</span>
         </div>
         <a href="/create" class="ws-btn ws-btn--gold ws-btn--sm">${hi ? 'कहानी बनाएँ ✨' : 'Create a WishSite →'}</a>
       </div>` : ''}
       <div class="ws-footer__grid">
         <div class="ws-footer__brand">
           <a href="/" class="ws-brand" aria-label="WishSite home">
-            <img src="/assets/images/wishsite-mark.svg?v=13.0" alt="WishSite" width="36" height="36" />
+            <img src="/assets/images/wishsite-mark.svg?v=14.0" alt="WishSite" width="36" height="36" />
             <span class="ws-brand-text">WishSite</span>
           </a>
           <p>${hi
@@ -180,8 +190,8 @@ function renderFooter() {
             : 'A new way to celebrate with your important ones. Multi-chapter interactive celebration websites developed by '}<a href="https://rupraj.co.in" target="_blank" rel="noopener" class="rupraj-link">Rupraj (rupraj.co.in)</a>.</p>
           <div class="ws-footer__trust">
             <span class="ws-footer__chip">🔒 ${hi ? 'सुरक्षित Razorpay' : 'Razorpay Secured'}</span>
-            <span class="ws-footer__chip">♾️ ${hi ? 'स्थायी लिंक' : 'Permanent Links'}</span>
-            <span class="ws-footer__chip">🇮🇳 ${hi ? 'भारत में निर्मित' : 'Made in India'}</span>
+            <span class="ws-footer__chip">⚡ ${hi ? 'तुरंत डिजिटल डिलीवरी' : 'Instant Delivery'}</span>
+            <span class="ws-footer__chip">♾️ ${hi ? 'Keep Forever विकल्प' : 'Keep-Forever Add-On'}</span>
           </div>
         </div>
 
@@ -189,9 +199,10 @@ function renderFooter() {
           <h4>${hi ? 'एक्सप्लोर करें' : 'Explore'}</h4>
           <ul>
             <li><a href="/create">${hi ? 'नया विश बनाएँ' : 'Create a wish'}</a></li>
+            <li><a href="/my-wishes">${hi ? '💌 मेरे विशेज़' : '💌 My Wishes'}</a></li>
+            <li><a href="/partners">${hi ? '🤝 पार्टनर प्रोग्राम (20%)' : '🤝 Partner Program (20%)'}</a></li>
             <li><a href="/tools">${hi ? '🧰 मुफ़्त टूल्स' : '🧰 Free Tools'}</a></li>
             <li><a href="/guides">${hi ? '📖 विशेज़ गाइड' : '📖 Wishes Guides'}</a></li>
-            <li><a href="/#experiences">${hi ? '37 अध्याय · 32 कहानियाँ' : '37 Chapters · 32 Stories'}</a></li>
             <li><a href="/pricing">${hi ? 'कीमतें' : 'Pricing'}</a></li>
             <li><a href="/faq">${hi ? 'सवाल-जवाब' : 'FAQ'}</a></li>
           </ul>
@@ -248,9 +259,14 @@ function renderFooter() {
   footer.querySelectorAll('[data-reg]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const code = btn.dataset.reg;
-      applyRegionalDirection(code);
-      if (code === 'en' || code === 'hi') await I18n.setLang(code);
-      else await I18n.setLang('hi');
+      setRegionalCode(code);
+      if (code === 'en' || code === 'hi') {
+        if (I18n.getLang() !== code) await I18n.setLang(code);
+        else { renderNav(); renderFooter(); }
+      } else {
+        if (I18n.getLang() !== 'hi') await I18n.setLang('hi');
+        applyRegionalOverlay(code);
+      }
       trackEvent('lang_switch', code);
     });
   });
@@ -276,7 +292,8 @@ function capturePartnerRef() {
   try {
     const ref = new URLSearchParams(window.location.search).get('ref');
     if (ref && /^[a-zA-Z0-9_-]{3,24}$/.test(ref.trim())) {
-      localStorage.setItem('wishsite:partnerRef', ref.trim().toUpperCase());
+      const payload = JSON.stringify({ code: ref.trim().toUpperCase(), savedAt: Date.now() });
+      localStorage.setItem('wishsite:partnerRef', payload);
     }
   } catch (_) {}
 }
@@ -343,6 +360,11 @@ async function bootChrome() {
   initSearchPalette();
   initScrollUtilities();
   applySecondaryPageLang(activeLang());
+  const reg = getActiveRegionalCode();
+  if (reg && reg !== 'en' && reg !== 'hi') {
+    setRegionalCode(reg);
+    applyRegionalOverlay(reg);
+  }
   if (!isLiveWishRoute()) {
     trackEvent('page_view', window.location.pathname.slice(0, 40) || '/');
     hydrateVisitorCounter();
@@ -353,6 +375,11 @@ async function bootChrome() {
       renderFooter();
       renderSavedDraftBar();
       applySecondaryPageLang(activeLang());
+      const curReg = getActiveRegionalCode();
+      if (curReg && curReg !== 'en' && curReg !== 'hi') {
+        setRegionalCode(curReg);
+        applyRegionalOverlay(curReg);
+      }
     });
   }
 }

@@ -23,6 +23,7 @@ export async function onRequestPost(context) {
     const body = await request.json();
     const draftId = String((body && body.draftId) || '').trim();
     const promoCode = String((body && body.promoCode) || '').trim();
+    const keepForever = Boolean(body && body.keepForever);
     const partnerCode = normalizePartnerCode((body && body.partnerCode) || '');
     if (!draftId) {
       return jsonResponse({ error: 'Missing draftId' }, 400);
@@ -45,11 +46,22 @@ export async function onRequestPost(context) {
       return jsonResponse({ error: 'Draft not found' }, 404);
     }
 
+    // Only grant exclusive 15% Partner Discount when the partner code exists & is active
+    let partnerVerified = false;
+    if (partnerCode) {
+      try {
+        const pRow = await env.DB.prepare('SELECT code, active FROM partners WHERE code = ?1')
+          .bind(partnerCode)
+          .first();
+        partnerVerified = Boolean(pRow && Number(pRow.active) === 1);
+      } catch (_) {}
+    }
+
     const payloadData = parseSitePayload(draft.payload);
     const chCount = payloadData.custom && Array.isArray(payloadData.custom.storyChapters)
       ? payloadData.custom.storyChapters.length
       : 0;
-    const pricing = getTemplatePricing(draft.template, promoCode, chCount);
+    const pricing = getTemplatePricing(draft.template, promoCode, chCount, { keepForever, partnerVerified });
     if (!Number.isInteger(pricing.amount) || pricing.amount < 100) {
       return jsonResponse({ error: 'Order amount must be at least 100 paise (₹1).' }, 400);
     }
@@ -73,7 +85,10 @@ export async function onRequestPost(context) {
           occasion: draft.occasion,
           tier: pricing.tier,
           promo: pricing.appliedPromo || '',
-          partnerCode: partnerCode || '',
+          partnerCode: partnerVerified ? partnerCode : '',
+          keepForever: keepForever ? '1' : '0',
+          hostingDays: String(pricing.hosting.days),
+          isForever: pricing.isForever ? '1' : '0',
         },
       }),
     });
@@ -104,8 +119,13 @@ export async function onRequestPost(context) {
       orderId: data.id,
       amount: data.amount,
       baseAmount: pricing.baseAmount,
+      keepForeverPaise: pricing.keepForeverPaise,
+      keepForever,
       discountPct: pricing.discountPct,
       appliedPromo: pricing.appliedPromo,
+      partnerDiscountApplied: pricing.partnerDiscountApplied,
+      hostingLabel: pricing.hostingLabel,
+      isForever: pricing.isForever,
       currency: 'INR',
       keyId,
       tier: pricing.tier,

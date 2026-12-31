@@ -40,6 +40,22 @@ export async function onRequestGet(context) {
     else await bump;
 
     const payload = parseSitePayload(site.payload);
+    // Grandfathered sites have no expiresAt field and stay live permanently.
+    if (payload.expiresAt && !payload.isForever) {
+      const expMs = Date.parse(payload.expiresAt);
+      if (Number.isFinite(expMs) && expMs < Date.now()) {
+        return jsonResponse(
+          {
+            error: 'This WishSite hosting period has ended.',
+            expired: true,
+            slug: site.slug,
+            recipientName: payload.recipientName || '',
+            hostingLabel: payload.hostingLabel || '',
+          },
+          410
+        );
+      }
+    }
     const hasPasscode = Boolean(payload.passcodeHash);
     const isFirstOpen = !site.first_opened_at && (Number(site.views) || 0) === 0;
 

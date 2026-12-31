@@ -4,19 +4,19 @@
     "tagline": "A new way to celebrate with your important ones.",
     "home": {
       "title": "WishSite — Send an interactive wish they'll never forget",
-      "description": "Create a personalised, multi-page wish site in minutes. Blow-the-candle, pop-balloon, letters and puzzles for birthdays, anniversaries and festivals. Share a permanent link from ₹49."
+      "description": "Create a personalised, multi-page wish site in minutes. Blow-the-candle, pop-balloon, letters and puzzles for birthdays, anniversaries and festivals. Share a live link from ₹49."
     },
     "create": {
       "title": "Create your wish site — WishSite",
-      "description": "Pick an occasion, choose a template, add your words and photos. Preview free, pay once, share forever."
+      "description": "Pick an occasion, choose a template, add your words and photos. Preview free, pay once, optional Keep Forever (+₹149)."
     },
     "pricing": {
       "title": "Pricing — WishSite",
-      "description": "One-time pricing from ₹49. Pay once, share forever. No subscriptions, no hidden charges."
+      "description": "One-time pricing from ₹49. 30 days to 2 years hosting included, plus optional Keep Forever (+₹149)."
     },
     "faq": {
       "title": "FAQ — WishSite",
-      "description": "Answers to common questions about wish sites, payments, privacy and permanent links."
+      "description": "Answers to common questions about wish sites, payments, privacy, hosting durations and Keep Forever add-on."
     }
   },
   "nav": {
@@ -65,7 +65,7 @@
       "title": "Send a wish they'll never forget.",
       "titlePrefix": "Send a wish they'll",
       "titleAccent": "never forget.",
-      "subtitle": "Create a personalised, interactive celebration site in minutes. Share a permanent link. From ₹49.",
+      "subtitle": "Create a personalised, interactive celebration site in minutes. Share a live link from ₹49.",
       "ctaPrimary": "Create your wish site",
       "ctaSecondary": "See a live demo",
       "microcopy": "Free to preview · Pay only when you share",
@@ -91,7 +91,7 @@
       "step3Title": "Add your words & photos",
       "step3Text": "Type your message, drop in photos. We suggest wording if you're stuck.",
       "step4Title": "Pay once & share",
-      "step4Text": "Preview free. Pay from ₹49. Share a permanent link on WhatsApp, Instagram, anywhere."
+      "step4Text": "Preview free. Pay from ₹49. Share a live link on WhatsApp, Instagram, anywhere."
     },
     "showcase": {
       "eyebrow": "Preview",
@@ -105,7 +105,7 @@
       "subtitle": "Pay once. Share forever. No subscriptions.",
       "basicName": "Basic",
       "basicPrice": "₹49",
-      "basicDesc": "One template, up to 5 photos, permanent link.",
+      "basicDesc": "Up to 4 chapters, 5 photos, 30 days live.",
       "standardName": "Standard",
       "standardPrice": "₹99",
       "standardDesc": "One template, up to 10 photos, all sharing options.",
@@ -122,8 +122,8 @@
     },
     "trust": {
       "title": "Built to last",
-      "point1Title": "Permanent link",
-      "point1Text": "Your wish site lives forever. Share it today, open it next year.",
+      "point1Title": "Generous hosting + Keep Forever",
+      "point1Text": "Included 30 days to 2 years by plan — add Keep Forever (+₹149) to archive it permanently.",
       "point2Title": "Fast on any phone",
       "point2Text": "Compressed photos, mobile-first design. Loads in under 3 seconds on 4G.",
       "point3Title": "Private by default",
@@ -138,7 +138,7 @@
       "q2": "Can I use my own photos?",
       "q3": "Does the recipient need an app?",
       "q4": "What if I want a different template?",
-      "a1": "Pick any of 20 occasions and curated 4-to-10-chapter stories, add your message (or use our free Smart Wish Generator), voice note, occasion-matched music & photos, and preview free. Pay once ₹49–₹199 for a permanent link, QR code & payment receipt.",
+      "a1": "Pick any of 20 occasions and curated 4-to-10-chapter stories, add your message (or use our free Smart Wish Generator), voice note, occasion-matched music & photos, and preview free. Pay once ₹49–₹199 for your live link (30 days to 2 years, or Keep Forever +₹149), QR code & receipt.",
       "a2": "Yes. Add up to 5 photos on Basic, 10 on Standard, or 12 on Premium. Photos are cropped and compressed directly in your browser so pages load fast on mobile.",
       "a3": "No. Your wish site opens in any modern browser — WhatsApp, Instagram, or just tapping a link. Works on iPhone and Android.",
       "a4": "All 37 interactive chapters are live today — including Makar Sankranti Patang, Valentine's Week 7-Day Box, Family Chronicle Newspaper, Diwali Courtyard, Karwa Chauth Moon, Rakhi Bond, Shaadi Invite, Holi Splash, Our Edition Magazine, Open When Letters, LoveFlix, Museum After Dark, Celestial Moon Phase, Runaway 'No' Proposal, Blow-the-Candle with mic & more."
@@ -186,7 +186,7 @@
       "autoSaved": "Draft saved automatically"
     },
     "preview": {
-      "banner": "This is a preview. Pay to publish your permanent link.",
+      "banner": "This is a preview. Pay to publish your WishSite link.",
       "publishButton": "Publish for {price}",
       "editButton": "Keep editing"
     }
@@ -231,29 +231,29 @@
       "price": "₹49",
       "feature1": "1 template",
       "feature2": "Up to 5 photos",
-      "feature3": "Permanent link",
+      "feature3": "Live 30 days (+₹149 Keep Forever)",
       "feature4": "WhatsApp, Instagram, Facebook share",
-      "features": ["1 template", "Up to 5 photos", "Permanent link", "WhatsApp, Instagram, Facebook share"]
+      "features": ["1 template", "Up to 5 photos", "Live 30 days (+₹149 Keep Forever)", "WhatsApp, Instagram, Facebook share"]
     },
     "standard": {
       "name": "Standard",
       "price": "₹99",
       "feature1": "1 template",
       "feature2": "Up to 10 photos",
-      "feature3": "Permanent link",
+      "feature3": "Live 6 months (+₹149 Keep Forever)",
       "feature4": "All sharing options",
       "feature5": "QR code for printing",
-      "features": ["1 template", "Up to 10 photos", "Permanent link", "All sharing options", "QR code for printing"]
+      "features": ["1 template", "Up to 10 photos", "Live 6 months (+₹149 Keep Forever)", "All sharing options", "QR code for printing"]
     },
     "premium": {
       "name": "Premium",
       "price": "₹199",
       "feature1": "Premium storyline (Puzzle, Cinematic, Mystery Box)",
       "feature2": "Up to 10 photos",
-      "feature3": "Permanent link",
+      "feature3": "Live 2 years (+₹149 Keep Forever)",
       "feature4": "Reveal-date feature",
       "feature5": "Priority support",
-      "features": ["Premium storyline (Puzzle, Cinematic, Mystery Box)", "Up to 10 photos", "Permanent link", "Reveal-date feature", "Priority support"]
+      "features": ["Premium storyline (Puzzle, Cinematic, Mystery Box)", "Up to 10 photos", "Live 2 years (+₹149 Keep Forever)", "Reveal-date feature", "Priority support"]
     },
     "cta": "Choose {plan}"
   },

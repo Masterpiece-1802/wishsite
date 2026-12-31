@@ -1046,8 +1046,15 @@
 @media (min-width: 640px) { .hv-occ-all { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
 @media (min-width: 1024px) { .hv-occ-all { grid-template-columns: repeat(5, 1fr); } }
 .hv-occ.is-ny {
-  background: linear-gradient(145deg, #1b0e2e, #441638); color: #ffe39f;
-  border-color: rgba(242, 193, 102, 0.55); box-shadow: 0 14px 32px rgba(214, 22, 99, 0.28);
+  background: linear-gradient(145deg, #1f0e36, #5a1242);
+  color: #fff4dc;
+  border-color: rgba(242, 193, 102, 0.72);
+  box-shadow: 0 14px 32px rgba(214, 22, 99, 0.28);
+}
+.hv-occ.is-ny span.lbl { color: #fff4dc !important; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+.hv-occ.is-ny:hover {
+  border-color: #fde047;
+  box-shadow: 0 22px 44px rgba(214, 22, 99, 0.4);
 }
 .hv-pricing--4 {
   display: grid; grid-template-columns: 1fr; gap: 18px;

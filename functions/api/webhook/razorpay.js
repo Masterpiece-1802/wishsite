@@ -11,6 +11,7 @@ import {
   hmacSha256Hex,
   timingSafeEqualHex,
   parseSitePayload,
+  getHostingMeta,
   isPaymentAmountSufficient,
   publishDraft,
   sendResendAlert,
@@ -103,6 +104,10 @@ export async function onRequestPost(context) {
       (paymentEntity && paymentEntity.notes && paymentEntity.notes.partnerCode) ||
       (orderEntity && orderEntity.notes && orderEntity.notes.partnerCode) ||
       '';
+    const keepForeverFromNotes =
+      (paymentEntity && paymentEntity.notes && (paymentEntity.notes.keepForever === '1' || paymentEntity.notes.isForever === '1')) ||
+      (orderEntity && orderEntity.notes && (orderEntity.notes.keepForever === '1' || orderEntity.notes.isForever === '1')) ||
+      false;
 
     if (!orderId) return jsonResponse({ received: true, ignored: true });
 
@@ -129,14 +134,17 @@ export async function onRequestPost(context) {
     const dPayload = parseSitePayload(draft.payload);
     const chCount = dPayload.custom && Array.isArray(dPayload.custom.storyChapters)
       ? dPayload.custom.storyChapters.length
-      : 0;
-    if (recordedAmount !== null && !isPaymentAmountSufficient(recordedAmount, draft.template, chCount)) {
+      : 4;
+    if (recordedAmount !== null && !isPaymentAmountSufficient(recordedAmount, draft.template, chCount, Boolean(keepForeverFromNotes))) {
       return jsonResponse({ received: true, skipped: 'amount_mismatch' }, 200);
     }
 
+    const hosting = getHostingMeta(chCount, Boolean(keepForeverFromNotes));
     const result = await publishDraft(env, draft, getPublicBaseUrl(request, env), {
       orderId,
       paymentId,
+      keepForever: Boolean(keepForeverFromNotes),
+      hosting,
     });
 
     if (partnerCodeFromNotes) {

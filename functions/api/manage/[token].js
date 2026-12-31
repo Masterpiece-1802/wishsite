@@ -128,6 +128,10 @@ export async function onRequestPatch(context) {
       pricing.maxPhotos,
       existing.passcodeHash || ''
     );
+    // Preserve hosting duration metadata (never drop Keep Forever or expiry on edit!)
+    if (existing.isForever !== undefined) merged.isForever = Boolean(existing.isForever);
+    if (existing.hostingLabel) merged.hostingLabel = existing.hostingLabel;
+    if (existing.expiresAt) merged.expiresAt = existing.expiresAt;
 
     if (!merged.recipientName || !merged.message) {
       return jsonResponse({ error: 'Recipient name and message are required.' }, 400);

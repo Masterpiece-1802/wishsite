@@ -32,19 +32,42 @@ test('Chapter-based pricing & promo codes enforce INR tiers and ₹19 floor', ()
 
   const love = getTemplatePricing('valentines-week', 'LOVE27', 6);
   assert.equal(love.appliedPromo, 'LOVE27');
-  assert.equal(love.discountPct, 20);
-  assert.equal(love.amount, 7920);
+  assert.equal(love.discountPct, 10);
+  assert.equal(love.amount, 8910);
 
   const sank = getTemplatePricing('makar-sankranti', 'SANKRANTI', 4);
   assert.equal(sank.appliedPromo, 'SANKRANTI');
-  assert.equal(sank.discountPct, 15);
-  assert.equal(sank.amount, 4165);
+  assert.equal(sank.discountPct, 10);
+  assert.equal(sank.amount, 4410);
 
-  const nyLegacy = getTemplatePricing('countdown-reveal', 'NY2027', 10);
-  assert.equal(nyLegacy.discountPct, 20);
+  // Public promo capped at 10%; old 25% RUPRAJ code no longer grants public discount
+  const oldCode = getTemplatePricing('blow-candle', 'RUPRAJ', 4);
+  assert.equal(oldCode.discountPct, 0);
+  assert.equal(oldCode.amount, 4900);
 
-  assert.equal(isPaymentAmountSufficient(3675, 'blow-candle', 4), true);
+  // Verified partner referral beats public promos with exclusive 15% OFF
+  const partnerDeal = getTemplatePricing('blow-candle', 'LOVE27', 6, { partnerVerified: true });
+  assert.equal(partnerDeal.partnerDiscountApplied, true);
+  assert.equal(partnerDeal.discountPct, 15);
+  assert.equal(partnerDeal.amount, 8415);
+
+  // Keep Forever add-on (+₹149) adds 14900 paise on top of story price & marks isForever
+  const foreverDeal = getTemplatePricing('blow-candle', '', 4, { keepForever: true });
+  assert.equal(foreverDeal.isForever, true);
+  assert.equal(foreverDeal.keepForeverPaise, 14900);
+  assert.equal(foreverDeal.amount, 4900 + 14900);
+
+  // Hosting duration tiers
+  assert.equal(getTemplatePricing('blow-candle', '', 4).hostingLabel, '30 days');
+  assert.equal(getTemplatePricing('blow-candle', '', 6).hostingLabel, '6 months');
+  assert.equal(getTemplatePricing('blow-candle', '', 8).hostingLabel, '1 year');
+  assert.equal(getTemplatePricing('blow-candle', '', 10).hostingLabel, '2 years');
+
+  assert.equal(isPaymentAmountSufficient(4165, 'blow-candle', 4), true);
+  assert.equal(isPaymentAmountSufficient(3500, 'blow-candle', 4), false);
   assert.equal(isPaymentAmountSufficient(1000, 'museum-of-us', 10), false);
+  assert.equal(isPaymentAmountSufficient(19065, 'blow-candle', 4, true), true);
+  assert.equal(isPaymentAmountSufficient(4900, 'blow-candle', 4, true), false);
 });
 
 test('HMAC-SHA256 signature verification matches Node crypto and rejects tampering', async () => {

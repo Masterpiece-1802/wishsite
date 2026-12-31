@@ -18,16 +18,29 @@
     <meta name="twitter:description" content="Earn 20% commission for cake shops, florists & creators." />
     <meta name="twitter:image" content="https://wishsite.in/og-default.jpg" />
     <meta name="theme-color" content="#0a0612" />
-    <link rel="manifest" href="/manifest.webmanifest?v=13.0" />
-    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=13.0" />
-    <link rel="stylesheet" href="/assets/css/fonts.css?v=13.0" />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=13.0" />
-    <link rel="stylesheet" href="/assets/css/home-v3.css?v=13.0" />
+    <link rel="manifest" href="/manifest.webmanifest?v=14.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=14.0" />
+    <link rel="stylesheet" href="/assets/css/fonts.css?v=14.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=14.0" />
+    <link rel="stylesheet" href="/assets/css/home-v3.css?v=14.0" />
     <style>
       .pt-wrap { padding: 112px 0 88px; }
-      .pt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 26px; align-items: start; }
+      .pt-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 28px 0 24px; }
+      .pt-step { background: #140a23; color: #fff4e0; border: 1px solid rgba(242,193,102,0.28); border-radius: 20px; padding: 20px; }
+      .pt-step small { color: #f2c166; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.7rem; }
+      .pt-step h3 { font-family: var(--font-serif); margin: 6px 0 6px; font-size: 1.18rem; color: #fff9f0; }
+      .pt-step p { margin: 0; font-size: 0.88rem; line-height: 1.55; color: rgba(255,244,224,0.8); }
+      .pt-calc { background: linear-gradient(135deg,#1b0d30 0%,#401032 100%); color: #fff9f0; border: 1px solid rgba(242,193,102,0.36); border-radius: 24px; padding: 24px; margin-bottom: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; align-items: center; }
+      .pt-calc h2 { font-family: var(--font-serif); margin: 0 0 8px; color: #fff9f0; }
+      .pt-calc-row { display: grid; gap: 6px; margin-top: 12px; }
+      .pt-calc-row label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; color: #ffe39f; }
+      .pt-calc-row input[type="range"] { width: 100%; accent-color: #f2c166; cursor: pointer; }
+      .pt-calc-out { background: rgba(10,6,18,0.45); border: 1px solid rgba(242,193,102,0.28); border-radius: 18px; padding: 20px; text-align: center; }
+      .pt-calc-amt { font-family: var(--font-serif); font-size: clamp(2.1rem, 5vw, 3rem); font-weight: 800; color: #ffe39f; line-height: 1.1; }
+      .pt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 8px; align-items: start; }
       .pt-card { background: #fffdf9; border: 1px solid rgba(27,14,36,0.1); border-radius: 24px; padding: 26px; }
       .pt-card h2 { font-family: var(--font-serif); margin: 0 0 10px; color: #1b0e24; }
+      .pt-perk { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; background: #fff4df; border: 1px solid rgba(212,144,39,0.28); margin: 12px 0 16px; font-size: 0.88rem; color: #4e2a06; line-height: 1.5; }
       .pt-field { display: grid; gap: 5px; margin-bottom: 12px; }
       .pt-field label { font-size: 0.8rem; font-weight: 700; color: #4c3658; }
       .pt-inp { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid rgba(27,14,36,0.18); font: inherit; color: #1b0e24; background: #fff; }
@@ -41,20 +54,65 @@
         <div class="hv-head">
           <span class="ws-eyebrow ws-eyebrow--light">Cake Shops · Florists · Hampers · Creators</span>
           <h1>Partner with <em>WishSite</em> &amp; Earn 20%</h1>
-          <p>Slip a scannable WishSite QR card inside every cake box, bouquet, or hamper — delight customers and earn recurring INR payouts.</p>
+          <p>Place a printable WishSite QR card inside every cake box, bouquet, or hamper. Your customers get an exclusive <strong>15% discount</strong> (better than our website’s 10% offers!), and you earn <strong>20% commission</strong> on every order.</p>
         </div>
+
+        <div class="pt-steps">
+          <div class="pt-step">
+            <small>Step 01</small>
+            <h3>Pick your partner code</h3>
+            <p>Apply below in 30 seconds with your shop or page name (like <code>SWEETCAKE</code>). Zero fees, zero inventory.</p>
+          </div>
+          <div class="pt-step">
+            <small>Step 02</small>
+            <h3>Share your link or QR card</h3>
+            <p>Display your custom counter QR standee or share <code>wishsite.in/?ref=YOURCODE</code> in your WhatsApp &amp; Instagram bio.</p>
+          </div>
+          <div class="pt-step">
+            <small>Step 03</small>
+            <h3>Earn 20% paid via UPI</h3>
+            <p>Every order placed within 30 days of a scan is credited to your partner account automatically. Cash out via UPI at ₹200+.</p>
+          </div>
+        </div>
+
+        <section class="pt-calc" aria-label="Partner earnings calculator">
+          <div>
+            <span class="ws-eyebrow ws-eyebrow--dark" style="margin-bottom:8px;display:inline-flex">Interactive Earnings Estimator</span>
+            <h2>See how much you can earn</h2>
+            <p style="margin:0;color:rgba(255,244,224,0.78);font-size:0.9rem">Most active cake shops and florists convert 25–60 wishes every month during birthdays and festivals.</p>
+            <div class="pt-calc-row">
+              <label for="calc-orders"><span>Orders per month</span><span id="calc-orders-lbl">40 orders</span></label>
+              <input type="range" id="calc-orders" min="5" max="200" step="5" value="40" />
+            </div>
+            <div class="pt-calc-row">
+              <label for="calc-avg"><span>Average order value</span><span id="calc-avg-lbl">₹149 (Deluxe)</span></label>
+              <input type="range" id="calc-avg" min="49" max="199" step="50" value="149" />
+            </div>
+          </div>
+          <div class="pt-calc-out">
+            <small style="letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,244,224,0.7);font-weight:700">Estimated Monthly Earnings</small>
+            <div class="pt-calc-amt" id="calc-monthly">₹1,013</div>
+            <div style="font-size:0.86rem;color:#bbf7d0;margin-top:6px;font-weight:700" id="calc-yearly">≈ ₹12,158 / year (after 15% customer discount)</div>
+            <small style="display:block;margin-top:8px;font-size:0.75rem;color:rgba(255,244,224,0.62)">Plus customers get 15% OFF automatically — higher than our public 10% promos!</small>
+          </div>
+        </section>
+
         <div class="pt-grid">
           <article class="pt-card">
-            <h2>How It Works</h2>
+            <h2>Why customers love scanning your QR</h2>
+            <div class="pt-perk">
+              <span>🎁</span>
+              <div><strong>Exclusive 15% Partner Discount:</strong> Public codes and our homepage Spin Wheel top out at <strong>10% OFF</strong>. Only your QR link unlocks <strong>15% OFF</strong> automatically at checkout!</div>
+            </div>
             <ol style="line-height:1.9;color:#3c2a46;padding-left:18px;margin:0 0 14px">
-              <li>Apply below with your preferred code (e.g. <code>SWEETCAKE</code>).</li>
-              <li>Once approved, share <code>https://wishsite.in/?ref=SWEETCAKE</code> or display your printed QR card at your counter.</li>
-              <li>Every published WishSite earns you <strong>20% commission</strong> tracked automatically in D1.</li>
-              <li>Payouts via UPI anytime once balance crosses ₹200.</li>
+              <li>Apply with your preferred code (e.g. <code>SWEETCAKE</code>).</li>
+              <li>Receive your ready-to-print QR card &amp; referral link within 24 hours.</li>
+              <li>Earn <strong>20% commission</strong> on every wish ordered through your link (30-day tracking).</li>
+              <li>Receive fast UPI payouts whenever your balance reaches ₹200.</li>
             </ol>
             <div style="text-align:center;padding:16px;border-radius:16px;background:#12081f;color:#ffe39f">
               <div id="pt-qr-box" style="display:inline-block"></div>
-              <small style="display:block;margin-top:8px;opacity:0.8">Sample Partner Counter QR Card</small>
+              <small style="display:block;margin-top:8px;opacity:0.8">Sample Counter QR Card</small>
             </div>
           </article>
           <article class="pt-card">
@@ -82,10 +140,29 @@
       </div>
     </main>
     <footer class="ws-footer"></footer>
-    <script type="module" src="/assets/js/core/nav.js?v=13.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=14.0"></script>
     <script type="module">
-      import { renderDesignerQRSvg } from '/assets/js/core/designer-qr.js?v=13.0';
+      import { renderDesignerQRSvg } from '/assets/js/core/designer-qr.js?v=14.0';
       document.getElementById('pt-qr-box').innerHTML = renderDesignerQRSvg('https://wishsite.in/?ref=PARTNER', 'gold-foil', 150);
+
+      // Interactive Partner Earnings Calculator (reflects net price after 15% exclusive customer discount!)
+      const ordersInp = document.getElementById('calc-orders');
+      const avgInp = document.getElementById('calc-avg');
+      const tiers = { 49: 'Mini', 99: 'Signature', 149: 'Deluxe', 199: 'Grand' };
+      const updateCalc = () => {
+        const orders = Number(ordersInp.value) || 40;
+        const avg = Number(avgInp.value) || 149;
+        const net = avg * 0.85; // 15% exclusive customer discount
+        const monthly = Math.round(orders * net * 0.2);
+        const yearly = monthly * 12;
+        document.getElementById('calc-orders-lbl').textContent = `${orders} orders`;
+        document.getElementById('calc-avg-lbl').textContent = `₹${avg} (${tiers[avg] || 'Custom'})`;
+        document.getElementById('calc-monthly').textContent = `₹${monthly.toLocaleString('en-IN')}`;
+        document.getElementById('calc-yearly').textContent = `≈ ₹${yearly.toLocaleString('en-IN')} / year (after 15% customer discount)`;
+      };
+      ordersInp.addEventListener('input', updateCalc);
+      avgInp.addEventListener('input', updateCalc);
+      updateCalc();
       document.getElementById('pt-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const btn = document.getElementById('pt-submit');

@@ -1,19 +1,19 @@
 /**
- * WishSite v5 — public/assets/js/core/spin-wheel.js
- * Luxury 6-slice labeled SVG Lucky Wheel with brass rim bulbs, exact angle math,
- * celebratory confetti burst & auto-saving promo codes for checkout!
+ * WishSite v14 — public/assets/js/core/spin-wheel.js
+ * Luxury 6-slice labeled SVG Lucky Wheel capped at 10% OFF so public promos never
+ * undercut exclusive 15% Partner QR/referral links!
  */
 
-import UI from '/assets/js/core/ui.js?v=13.0';
-import * as FX from '/assets/js/core/fx.js?v=13.0';
+import UI from '/assets/js/core/ui.js?v=14.0';
+import * as FX from '/assets/js/core/fx.js?v=14.0';
 
 const SLICES = [
-  { label: '25% OFF', code: 'RUPRAJ', msg: '🎉 JACKPOT! 25% OFF any story!', color: '#be123c' },
-  { label: '10% OFF', code: 'WISH10', msg: '✨ Nice! 10% OFF unlocked!', color: '#3b0764' },
-  { label: 'LOVE 20%', code: 'LOVE27', msg: '💘 Seasonal Special: 20% OFF!', color: '#b45309' },
-  { label: '15% OFF', code: 'LOVE15', msg: '💝 Sweet! 15% OFF unlocked!', color: '#9d174d' },
-  { label: '20% OFF', code: 'WISH20', msg: '🌟 Awesome! 20% OFF unlocked!', color: '#1e1b4b' },
-  { label: '15% VIP', code: 'WISH15', msg: '🎁 Lucky! 15% VIP Discount!', color: '#065f46' },
+  { label: '10% OFF', code: 'WISH10', msg: '🎉 Awesome! 10% OFF any story!', color: '#be123c' },
+  { label: '5% OFF', code: 'WISH5', msg: '✨ Sweet! 5% OFF unlocked!', color: '#3b0764' },
+  { label: 'LOVE 10%', code: 'LOVE27', msg: '💘 Seasonal Special: 10% OFF!', color: '#b45309' },
+  { label: '5% OFF', code: 'WISH5', msg: '💝 Nice! 5% OFF unlocked!', color: '#9d174d' },
+  { label: 'FEST 10%', code: 'SANKRANTI', msg: '🪁 Festive Special: 10% OFF!', color: '#1e1b4b' },
+  { label: '10% VIP', code: 'LOVE15', msg: '🎁 Lucky! 10% OFF any story!', color: '#065f46' },
 ];
 
 function polar(cx, cy, r, angleDeg) {

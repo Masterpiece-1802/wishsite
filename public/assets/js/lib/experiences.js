@@ -4,7 +4,7 @@
  * Replaces raw single-template names with emotionally packaged journeys!
  */
 
-import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=13.0';
+import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=14.0';
 
 const RAW_EXPERIENCES = [
   // === 🎆 FEATURED: NEW YEAR 2027 ===
@@ -581,11 +581,11 @@ export function getSeasonalSpotlightExperiences() {
 export function getNextSeasonalEvent() {
   const now = Date.now();
   const events = [
-    { date: '2027-01-14T00:00:00+05:30', label: { en: 'Makar Sankranti 2027', hi: 'मकर संक्रांति 2027' }, promo: 'SANKRANTI', pct: '15%' },
-    { date: '2027-02-14T00:00:00+05:30', label: { en: "Valentine's Day 2027", hi: 'वैलेंटाइन डे 2027' }, promo: 'LOVE27', pct: '20%' },
-    { date: '2027-03-22T00:00:00+05:30', label: { en: 'Holi 2027', hi: 'होली 2027' }, promo: 'WISH20', pct: '20%' },
-    { date: '2027-10-29T00:00:00+05:30', label: { en: 'Diwali 2027', hi: 'दीपावली 2027' }, promo: 'WISH20', pct: '20%' },
-    { date: '2028-01-01T00:00:00+05:30', label: { en: 'New Year 2028', hi: 'नया साल 2028' }, promo: 'WISH20', pct: '20%' },
+    { date: '2027-01-14T00:00:00+05:30', label: { en: 'Makar Sankranti 2027', hi: 'मकर संक्रांति 2027' }, promo: 'SANKRANTI', pct: '10%' },
+    { date: '2027-02-14T00:00:00+05:30', label: { en: "Valentine's Day 2027", hi: 'वैलेंटाइन डे 2027' }, promo: 'LOVE27', pct: '10%' },
+    { date: '2027-03-22T00:00:00+05:30', label: { en: 'Holi 2027', hi: 'होली 2027' }, promo: 'WISH10', pct: '10%' },
+    { date: '2027-10-29T00:00:00+05:30', label: { en: 'Diwali 2027', hi: 'दीपावली 2027' }, promo: 'WISH10', pct: '10%' },
+    { date: '2028-01-01T00:00:00+05:30', label: { en: 'New Year 2028', hi: 'नया साल 2028' }, promo: 'WISH10', pct: '10%' },
   ];
   return events.find((ev) => new Date(ev.date).getTime() > now) || events[events.length - 1];
 }
