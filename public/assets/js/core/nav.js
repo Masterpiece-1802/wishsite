@@ -282,7 +282,7 @@ function renderFooter() {
         </div>
 
         <div class="ws-footer__col">
-          <h4>${hi ? 'एक्सप्लोर करें' : 'Explore'}</h4>
+          <h2>${hi ? 'एक्सप्लोर करें' : 'Explore'}</h2>
           <ul>
             <li><a href="/create">${hi ? 'नया विश बनाएँ' : 'Create a wish'}</a></li>
             <li><a href="/my-wishes">${hi ? '💌 मेरे विशेज़' : '💌 My Wishes'}</a></li>
@@ -296,7 +296,7 @@ function renderFooter() {
         </div>
 
         <div class="ws-footer__col">
-          <h4>${hi ? 'लोकप्रिय अवसर' : 'Occasions'}</h4>
+          <h2>${hi ? 'लोकप्रिय अवसर' : 'Occasions'}</h2>
           <ul>
             <li><a href="/create/birthday">${hi ? '🎂 जन्मदिन' : '🎂 Birthday'}</a></li>
             <li><a href="/create/anniversary">${hi ? '💑 सालगिरह' : '💑 Anniversary'}</a></li>
@@ -307,7 +307,7 @@ function renderFooter() {
         </div>
 
         <div class="ws-footer__col">
-          <h4>${hi ? 'कंपनी व सहायता' : 'Company'}</h4>
+          <h2>${hi ? 'कंपनी व सहायता' : 'Company'}</h2>
           <ul>
             <li><a href="/about">${hi ? 'हमारे बारे में' : 'About WishSite'}</a></li>
             <li><a href="/contact">${hi ? 'संपर्क व सहायता' : 'Contact support'}</a></li>
@@ -317,7 +317,7 @@ function renderFooter() {
         </div>
 
         <div class="ws-footer__col">
-          <h4>${hi ? 'नीतियाँ व क़ानूनी' : 'Policies & Legal'}</h4>
+          <h2>${hi ? 'नीतियाँ व क़ानूनी' : 'Policies & Legal'}</h2>
           <ul>
             <li><a href="/privacy">${hi ? 'गोपनीयता नीति' : 'Privacy Policy'}</a></li>
             <li><a href="/terms">${hi ? 'नियम व शर्तें' : 'Terms & Conditions'}</a></li>

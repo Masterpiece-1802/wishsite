@@ -600,7 +600,7 @@ ul, ol { list-style: none; }
   border: 1px solid rgba(255, 224, 178, 0.16);
   font-size: 0.72rem; font-weight: 700; color: rgba(255, 238, 204, 0.88);
 }
-.ws-footer__col h4 { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; font-weight: 800; }
+.ws-footer__col h2, .ws-footer__col h3, .ws-footer__col h4 { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; font-weight: 800; }
 .ws-footer__col ul { display: grid; gap: 10px; }
 .ws-footer__col a {
   display: inline-block; font-size: 0.89rem; color: rgba(255, 245, 232, 0.76);
