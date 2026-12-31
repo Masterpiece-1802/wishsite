@@ -10,11 +10,12 @@ import {
   parseSitePayload,
   isRazorpayConfigured,
   checkRateLimit,
+  normalizePartnerCode,
 } from '../../../lib/server.js';
 
 export async function onRequestPost(context) {
   const { request, env } = context;
-  if (!(await checkRateLimit(request, 'pay_order', 15, 60))) {
+  if (!(await checkRateLimit(request, 'pay_order', 15, 60, env))) {
     return jsonResponse({ error: 'Too many checkout attempts. Please wait a minute.' }, 429);
   }
 
@@ -22,6 +23,7 @@ export async function onRequestPost(context) {
     const body = await request.json();
     const draftId = String((body && body.draftId) || '').trim();
     const promoCode = String((body && body.promoCode) || '').trim();
+    const partnerCode = normalizePartnerCode((body && body.partnerCode) || '');
     if (!draftId) {
       return jsonResponse({ error: 'Missing draftId' }, 400);
     }
@@ -71,6 +73,7 @@ export async function onRequestPost(context) {
           occasion: draft.occasion,
           tier: pricing.tier,
           promo: pricing.appliedPromo || '',
+          partnerCode: partnerCode || '',
         },
       }),
     });

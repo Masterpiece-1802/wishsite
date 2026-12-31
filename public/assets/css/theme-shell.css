@@ -542,3 +542,27 @@ body[data-shell-theme="light"] .ws-viral-link {
   background: linear-gradient(135deg, #ffe7a8, #f2c166); color: #1b0f04; white-space: nowrap;
 }
 .ws-seal-btn.is-ticket { border-radius: 20px; border-style: dashed; }
+
+/* v13: Inline Demo Theme Switcher + Vertical Story Scroll Rail */
+.ws-demo-switch {
+  max-width: min(52vw, 240px); height: 32px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid rgba(242, 193, 102, 0.42); background: rgba(255, 255, 255, 0.08);
+  color: #ffe8b3; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ws-demo-switch option { background: #180c2c; color: #fff8ee; }
+.ws-story-rail {
+  position: fixed; right: 12px; top: 50%; transform: translateY(-50%);
+  z-index: 84; display: none; flex-direction: column; gap: 7px;
+  padding: 8px 5px; border-radius: 999px;
+  background: rgba(14, 7, 26, 0.56); border: 1px solid rgba(255, 224, 178, 0.22);
+  backdrop-filter: blur(8px);
+}
+@media (min-width: 900px) { .ws-story-rail { display: flex; } }
+.ws-rail-dot {
+  width: 9px; height: 9px; border-radius: 50%; padding: 0; border: 0;
+  background: rgba(255, 240, 220, 0.35); cursor: pointer; transition: all 0.2s ease;
+}
+.ws-rail-dot.is-active { background: #f2c166; transform: scale(1.45); }
+.ws-rail-dot.is-done { background: rgba(242, 193, 102, 0.7); }
+.ws-name-autofit { font-size: clamp(1.45rem, 6vw, 2.85rem); line-height: 1.15; overflow-wrap: anywhere; }

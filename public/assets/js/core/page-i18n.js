@@ -21,7 +21,7 @@ function applyRoute(path, hi) {
   if (path === '/pricing') {
     swapHtml(document.querySelector('.hv-head .ws-eyebrow'), 'अध्याय के अनुसार एकमुश्त कीमत', hi);
     swapHtml(document.querySelector('.hv-head h1'), 'ज़्यादा अध्याय। <em>बड़ी और ख़ास कहानी।</em>', hi);
-    swapHtml(document.querySelector('.hv-head p'), 'कोई सब्सक्रिप्शन नहीं, कोई एक्सपायरी नहीं। नए साल का कोड <strong>NY2027</strong> लगाएँ और <strong>20% छूट</strong> पाएँ — या होमपेज पर स्पिन व्हील घुमाएँ!', hi);
+    swapHtml(document.querySelector('.hv-head p'), 'कोई सब्सक्रिप्शन नहीं, कोई एक्सपायरी नहीं। कोड <strong>LOVE27</strong> से <strong>20% छूट</strong> (या <strong>SANKRANTI</strong> से 15% छूट) पाएँ — या होमपेज पर स्पिन व्हील घुमाएँ!', hi);
     swapList('.hv-price-card .ws-eyebrow', ['मिनी · 1–4 अध्याय', 'सिग्नेचर · 5–6 अध्याय', 'डिलक्स · 7–8 अध्याय', 'ग्रैंड · 9–10 अध्याय'], hi);
     swapHtml(document.querySelector('.hv-pop-pill'), '✦ सबसे लोकप्रिय', hi);
     swapList('.hv-price-card small', ['एक बार · स्थायी लिंक', 'एक बार · स्थायी लिंक', 'एक बार · स्थायी लिंक', 'एक बार · स्थायी लिंक'], hi);
@@ -53,7 +53,7 @@ function applyRoute(path, hi) {
       'कभी नहीं। 24 घंटे या 90 दिन बाद बंद होने वाली साइट्स के उलट, WishSite आपका लिंक बिना किसी सब्सक्रिप्शन के हमेशा लाइव रखता है।',
       'जी हाँ — 16 स्टीरियो स्टूडियो धुनों (प्लस 5 MB तक कस्टम MP3/M4A अपलोड) में से चुनें। हर अवसर अपने आप सही धुन चुन लेता है।',
       'जी हाँ! पेमेंट के तुरंत बाद एक निजी मैनेज लिंक मिलता है जहाँ आप व्यूज़, जवाब, किस अध्याय पर कितना समय बिताया (dwell time), संदेश, फ़ोटो व QR देख और बदल सकते हैं।',
-      'जी हाँ — चेकआउट पर <strong>NY2027</strong> (20% छूट) इस्तेमाल करें या होमपेज का लकी व्हील घुमाकर सरप्राइज़ छूट जीतें।',
+      'जी हाँ — चेकआउट पर <strong>LOVE27</strong> (20% छूट) या <strong>SANKRANTI</strong> (15% छूट) इस्तेमाल करें, या होमपेज का लकी व्हील घुमाकर सरप्राइज़ छूट जीतें।',
     ], hi);
     return;
   }

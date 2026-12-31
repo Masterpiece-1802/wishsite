@@ -3,13 +3,13 @@
  * POST /api/site/:slug/reply — Saves recipient reaction + sweet reply visible in sender Manage dashboard.
  */
 
-import { jsonResponse, getPublicBaseUrl, cleanText, parseSitePayload, sendResendAlert, escapeHtml, checkRateLimit } from '../../../../lib/server.js';
+import { jsonResponse, getPublicBaseUrl, cleanText, parseSitePayload, sendResendAlert, escapeHtml, checkRateLimit, verifyTurnstileToken } from '../../../../lib/server.js';
 
 const ALLOWED_REACTIONS = new Set(['❤️', '🥹', '😭', '😂', '🥰', '🎉', '🔥', '🤗']);
 
 export async function onRequestPost(context) {
   const { request, env, params } = context;
-  if (!(await checkRateLimit(request, 'reply', 10, 60))) {
+  if (!(await checkRateLimit(request, 'reply', 10, 60, env))) {
     return jsonResponse({ error: 'Too many replies. Please wait a moment.' }, 429);
   }
   const slug = String(params.slug || '').trim();
@@ -23,6 +23,10 @@ export async function onRequestPost(context) {
 
     const body = await request.json();
     if (body && body.website) return jsonResponse({ success: true });
+    const ip = request.headers.get('cf-connecting-ip') || '';
+    if (!(await verifyTurnstileToken(env, body && body.turnstileToken, ip))) {
+      return jsonResponse({ error: 'Security check failed. Please retry.' }, 403);
+    }
 
     const name = cleanText(body && body.name, 48);
     const message = cleanText(body && body.message, 400);

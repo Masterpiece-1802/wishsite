@@ -12,6 +12,7 @@ import {
   parseSitePayload,
   isPaymentAmountSufficient,
   publishDraft,
+  recordPartnerReferral,
 } from '../../../lib/server.js';
 
 export async function onRequestPost(context) {
@@ -99,6 +100,16 @@ export async function onRequestPost(context) {
       orderId: razorpay_order_id,
       paymentId: razorpay_payment_id,
     });
+
+    const refPartner = body && body.partnerCode;
+    if (refPartner) {
+      await recordPartnerReferral(env, {
+        orderId: razorpay_order_id,
+        siteSlug: result.slug,
+        amountPaise: recordedAmount || 0,
+        partnerCode: refPartner,
+      });
+    }
 
     return jsonResponse(result);
   } catch (err) {

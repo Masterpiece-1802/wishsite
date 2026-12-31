@@ -4,13 +4,13 @@
  * celebratory confetti burst & auto-saving promo codes for checkout!
  */
 
-import UI from '/assets/js/core/ui.js?v=12.0';
-import * as FX from '/assets/js/core/fx.js?v=12.0';
+import UI from '/assets/js/core/ui.js?v=13.0';
+import * as FX from '/assets/js/core/fx.js?v=13.0';
 
 const SLICES = [
   { label: '25% OFF', code: 'RUPRAJ', msg: '🎉 JACKPOT! 25% OFF any story!', color: '#be123c' },
   { label: '10% OFF', code: 'WISH10', msg: '✨ Nice! 10% OFF unlocked!', color: '#3b0764' },
-  { label: 'NY 20%',  code: 'NY2027', msg: '🎆 New Year Special: 20% OFF!', color: '#b45309' },
+  { label: 'LOVE 20%', code: 'LOVE27', msg: '💘 Seasonal Special: 20% OFF!', color: '#b45309' },
   { label: '15% OFF', code: 'LOVE15', msg: '💝 Sweet! 15% OFF unlocked!', color: '#9d174d' },
   { label: '20% OFF', code: 'WISH20', msg: '🌟 Awesome! 20% OFF unlocked!', color: '#1e1b4b' },
   { label: '15% VIP', code: 'WISH15', msg: '🎁 Lucky! 15% VIP Discount!', color: '#065f46' },

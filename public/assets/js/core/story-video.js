@@ -5,7 +5,7 @@
  * Gracefully falls back to crisp 9:16 PNG Story Card + QR when MediaRecorder is unsupported.
  */
 
-import { encodeQR } from '/assets/js/core/qr.js?v=12.0';
+import { encodeQR } from '/assets/js/core/qr.js?v=13.0';
 
 function pickMime() {
   if (typeof MediaRecorder === 'undefined') return '';

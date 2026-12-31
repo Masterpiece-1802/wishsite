@@ -3,10 +3,10 @@
  * Renders all 20 searchable occasions with live chapter counts & prices.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=12.0';
-import * as UI from '/assets/js/core/ui.js?v=12.0';
-import { OCCASIONS } from '/assets/js/lib/registry.js?v=12.0';
-import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=12.0';
+import I18n from '/assets/js/core/i18n.js?v=13.0';
+import * as UI from '/assets/js/core/ui.js?v=13.0';
+import { OCCASIONS } from '/assets/js/lib/registry.js?v=13.0';
+import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=13.0';
 
 let searchTerm = '';
 
@@ -46,13 +46,13 @@ function applyPageLang() {
   const nyStrong = document.querySelector('.cr-ny-banner strong');
   const nySpan = document.querySelector('.cr-ny-banner div span');
   const nyBtn = document.querySelector('.cr-ny-banner .ws-btn');
-  if (nyStrong) nyStrong.textContent = hi ? '🎆 नया साल 2027 फ़ीचर्ड कलेक्शन' : '🎆 New Year 2027 Featured Collection';
+  if (nyStrong) nyStrong.textContent = hi ? '🪁 मकर संक्रांति और 💘 वैलेंटाइन वीक 2027' : "🪁 Makar Sankranti & 💘 Valentine's Week 2027";
   if (nySpan) {
     nySpan.innerHTML = hi
-      ? 'मिडनाइट फ़ायरवर्क्स ग्रैंड (10 अध्याय), 2026 रैप्ड (7 अध्याय) और आकाश लालटेन (5 अध्याय) — <b>NY2027</b> कोड से 20% छूट!'
-      : 'Midnight Fireworks Grand (10 Chapters), 2026 Wrapped (7 Ch) &amp; Sky Lanterns (5 Ch) — use code <b>NY2027</b> for 20% OFF!';
+      ? 'पतंग उत्सव (4 अध्याय), वैलेंटाइन 7-दिन बॉक्स (6 अध्याय) और माँ-पापा अख़बार (5 अध्याय) — <b>LOVE27</b> कोड से 20% छूट!'
+      : "Patang Sky (4 Ch), Valentine's 7-Day Box (6 Ch) &amp; Parents Tribute Newspaper (5 Ch) — use code <b>LOVE27</b> for 20% OFF!";
   }
-  if (nyBtn) nyBtn.textContent = hi ? '2027 देखें →' : 'Explore 2027 →';
+  if (nyBtn) nyBtn.textContent = hi ? 'सीज़न देखें →' : 'Explore Seasonal →';
 }
 
 function renderOccasions() {

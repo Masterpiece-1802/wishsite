@@ -1,0 +1,47 @@
+# WishSite
+
+> Interactive multi-chapter celebration website builder crafted in India by [Rupraj](https://rupraj.co.in). Create personalized 4-to-10-chapter stories with photos, voice notes, 16 original royalty-free tracks, regional languages, Designer QR cards, 10s 9:16 Share Reels, and offline `.zip` keepsakes — free preview, one-time INR payment ₹49–₹199, permanent links forever.
+
+## Key Facts
+- Website: [WishSite India](https://wishsite.in)
+- Support Email: ruprajtech@gmail.com
+- Developer & Operator: [Rupraj](https://rupraj.co.in)
+- Payments: One-time INR via Razorpay (UPI, Cards, Netbanking) — zero subscriptions
+- Sitemap: [XML Sitemap](https://wishsite.in/sitemap.xml)
+- ARD Manifest: [/.well-known/ard.json](https://wishsite.in/.well-known/ard.json)
+
+## Core Features (v13)
+- 37 live interactive chapter templates across 32 curated multi-chapter stories and 20 occasions
+- Signature experiences: Makar Sankranti Patang Sky, Valentine's Week 7-Day Box, The Family Chronicle Newspaper, Blow-the-Candle (mic detection), LoveFlix Original, 3D Museum After Dark, Darkroom Develop & Signed Pact, Coupon Deck, Runaway "No" Proposal, Wipe the Rain Sorry, Royal Shaadi (6 regional skins), Diwali Courtyard, Karwa Chauth Moon & Chalni, Dussehra Victory, Holi Gulal Splash, Rakhi & Shagun, Our Edition Magazine, Open When Letters, Live Guestbook Wall, Secret Puzzle Vault, and more
+- 8 tactile opening rituals (Monogram Wax Seal, Ribbon Gift Box, Silk Ribbon Pull, Tear-Strip Ticket, Secret Keypad Lock, Mailbox Envelope, Knock-3-Times Door, Cinema Curtain Rise)
+- 16 original, non-copyrighted, royalty-free stereo AAC soundtracks with per-chapter auto-matching crossfade + custom MP3/M4A upload + 30s voice notes
+- Languages: Full English & Hindi + regional quick-packs (Marathi, Gujarati, Bengali, Punjabi, Tamil, Urdu RTL)
+- Keepsake Toolkit: 4 Designer QR card themes, high-res A5 printable gift-card PNG (1480×2100), zero-cost client-side 10s 9:16 Share Video Reel (MP4/WebM/PNG), and standalone offline `.zip` keepsake backup
+- Private Owner Dashboard (`/manage/:token`): View count, open timestamps, per-chapter dwell-time analytics, reactions/replies, guestbook moderation, post-publish editing & delete
+- Privacy-first: Unlisted random slugs with `noindex, nofollow` on private user wishes by default
+
+## Pricing (One-Time INR, Zero Subscriptions, Permanent Links)
+- Mini (1–4 chapters): ₹49
+- Signature (5–6 chapters): ₹99
+- Deluxe (7–8 chapters): ₹149
+- Grand (9–10 chapters): ₹199
+
+## Free Tools (No Signup)
+- [Free Celebration Tools Hub](https://wishsite.in/tools)
+- [Wish & Shayari Writer](https://wishsite.in/tools#wish-writer)
+- [Age & Days-Together Calculator + Share Card](https://wishsite.in/tools#days-calc)
+- [Event Countdown Story Card PNG Maker](https://wishsite.in/tools#countdown-card)
+- [Designer QR Code & A5 Card Maker](https://wishsite.in/tools#qr-maker)
+- [Monogram Crest Maker](https://wishsite.in/tools#monogram-maker)
+
+## Guides & Partner Program
+- [Wishes & Celebration Guides (12 Guides)](https://wishsite.in/guides)
+- [Partner & Affiliate Program (Cake Shops, Florists & Creators)](https://wishsite.in/partners)
+
+## Policies
+- [About WishSite](https://wishsite.in/about)
+- [Contact Support](https://wishsite.in/contact)
+- [Privacy Policy](https://wishsite.in/privacy)
+- [Terms & Conditions](https://wishsite.in/terms)
+- [Refund & Cancellation Policy](https://wishsite.in/refund)
+- [Shipping & Digital Delivery Policy](https://wishsite.in/shipping)

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- WishSite v13 — public/partners.html — Partner & Affiliate Program (Cake Shops, Florists & Creators) -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Partner &amp; Affiliate Program (Earn 20%) — WishSite</title>
+    <meta name="description" content="Partner with WishSite! Cake shops, florists, gift hampers, event planners & creators earn 20% commission on every interactive celebration website sold." />
+    <link rel="canonical" href="https://wishsite.in/partners" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WishSite" />
+    <meta property="og:title" content="Partner & Affiliate Program — WishSite" />
+    <meta property="og:description" content="Earn 20% commission by offering interactive WishSite QR cards alongside cakes, flowers & gifts." />
+    <meta property="og:url" content="https://wishsite.in/partners" />
+    <meta property="og:image" content="https://wishsite.in/og-default.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Partner Program — WishSite" />
+    <meta name="twitter:description" content="Earn 20% commission for cake shops, florists & creators." />
+    <meta name="twitter:image" content="https://wishsite.in/og-default.jpg" />
+    <meta name="theme-color" content="#0a0612" />
+    <link rel="manifest" href="/manifest.webmanifest?v=13.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=13.0" />
+    <link rel="stylesheet" href="/assets/css/fonts.css?v=13.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=13.0" />
+    <link rel="stylesheet" href="/assets/css/home-v3.css?v=13.0" />
+    <style>
+      .pt-wrap { padding: 112px 0 88px; }
+      .pt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 26px; align-items: start; }
+      .pt-card { background: #fffdf9; border: 1px solid rgba(27,14,36,0.1); border-radius: 24px; padding: 26px; }
+      .pt-card h2 { font-family: var(--font-serif); margin: 0 0 10px; color: #1b0e24; }
+      .pt-field { display: grid; gap: 5px; margin-bottom: 12px; }
+      .pt-field label { font-size: 0.8rem; font-weight: 700; color: #4c3658; }
+      .pt-inp { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid rgba(27,14,36,0.18); font: inherit; color: #1b0e24; background: #fff; }
+      .pt-msg { font-size: 0.9rem; font-weight: 700; margin-top: 10px; min-height: 1.4em; }
+    </style>
+  </head>
+  <body>
+    <header class="ws-nav" role="banner"></header>
+    <main class="pt-wrap">
+      <div class="ws-container">
+        <div class="hv-head">
+          <span class="ws-eyebrow ws-eyebrow--light">Cake Shops · Florists · Hampers · Creators</span>
+          <h1>Partner with <em>WishSite</em> &amp; Earn 20%</h1>
+          <p>Slip a scannable WishSite QR card inside every cake box, bouquet, or hamper — delight customers and earn recurring INR payouts.</p>
+        </div>
+        <div class="pt-grid">
+          <article class="pt-card">
+            <h2>How It Works</h2>
+            <ol style="line-height:1.9;color:#3c2a46;padding-left:18px;margin:0 0 14px">
+              <li>Apply below with your preferred code (e.g. <code>SWEETCAKE</code>).</li>
+              <li>Once approved, share <code>https://wishsite.in/?ref=SWEETCAKE</code> or display your printed QR card at your counter.</li>
+              <li>Every published WishSite earns you <strong>20% commission</strong> tracked automatically in D1.</li>
+              <li>Payouts via UPI anytime once balance crosses ₹200.</li>
+            </ol>
+            <div style="text-align:center;padding:16px;border-radius:16px;background:#12081f;color:#ffe39f">
+              <div id="pt-qr-box" style="display:inline-block"></div>
+              <small style="display:block;margin-top:8px;opacity:0.8">Sample Partner Counter QR Card</small>
+            </div>
+          </article>
+          <article class="pt-card">
+            <h2>Apply for a Partner Code</h2>
+            <form id="pt-form">
+              <div class="pt-field"><label for="pt-name">Shop / Creator Name *</label><input id="pt-name" class="pt-inp" required maxlength="80" placeholder="Sweet Crust Bakery" /></div>
+              <div class="pt-field"><label for="pt-type">Category</label>
+                <select id="pt-type" class="pt-inp">
+                  <option value="cake-shop">🎂 Cake Shop / Bakery</option>
+                  <option value="florist">💐 Florist</option>
+                  <option value="gift-hamper">🎁 Gift Hamper Studio</option>
+                  <option value="planner">💍 Event / Wedding Planner</option>
+                  <option value="creator">📸 Content Creator / Page</option>
+                </select>
+              </div>
+              <div class="pt-field"><label for="pt-email">Email *</label><input id="pt-email" type="email" class="pt-inp" required maxlength="120" placeholder="you@example.com" /></div>
+              <div class="pt-field"><label for="pt-phone">WhatsApp Number (optional)</label><input id="pt-phone" class="pt-inp" maxlength="20" placeholder="+91 98XXXXXX00" /></div>
+              <div class="pt-field"><label for="pt-code">Preferred Code *</label><input id="pt-code" class="pt-inp" required maxlength="20" placeholder="SWEETCAKE" style="text-transform:uppercase" /></div>
+              <input id="pt-hp" type="text" style="display:none" tabindex="-1" autocomplete="off" />
+              <button type="submit" class="ws-btn ws-btn--gold ws-btn--full" id="pt-submit">Submit Application →</button>
+              <p class="pt-msg" id="pt-msg" aria-live="polite"></p>
+            </form>
+          </article>
+        </div>
+      </div>
+    </main>
+    <footer class="ws-footer"></footer>
+    <script type="module" src="/assets/js/core/nav.js?v=13.0"></script>
+    <script type="module">
+      import { renderDesignerQRSvg } from '/assets/js/core/designer-qr.js?v=13.0';
+      document.getElementById('pt-qr-box').innerHTML = renderDesignerQRSvg('https://wishsite.in/?ref=PARTNER', 'gold-foil', 150);
+      document.getElementById('pt-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('pt-submit');
+        const msg = document.getElementById('pt-msg');
+        btn.disabled = true;
+        msg.textContent = 'Submitting…';
+        try {
+          const res = await fetch('/api/partners/apply', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: document.getElementById('pt-name').value.trim(),
+              businessType: document.getElementById('pt-type').value,
+              email: document.getElementById('pt-email').value.trim(),
+              phone: document.getElementById('pt-phone').value.trim(),
+              preferredCode: document.getElementById('pt-code').value.trim(),
+              website: document.getElementById('pt-hp').value,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Could not submit application');
+          msg.style.color = '#166534';
+          msg.textContent = `✅ Applied! Reserved code: ${data.code}. We'll confirm by email within 24 hrs.`;
+          e.target.reset();
+        } catch (err) {
+          msg.style.color = '#b91c1c';
+          msg.textContent = err.message || 'Error submitting application';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

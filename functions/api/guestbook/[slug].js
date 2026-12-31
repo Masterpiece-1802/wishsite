@@ -3,7 +3,7 @@
  * GET/POST/DELETE /api/guestbook/:slug — Live wish wall API for Guestbook template.
  */
 
-import { jsonResponse, cleanText, checkRateLimit, parseSitePayload, sha256Hex, timingSafeEqualHex } from '../../../lib/server.js';
+import { jsonResponse, cleanText, checkRateLimit, verifyTurnstileToken, parseSitePayload, sha256Hex, timingSafeEqualHex } from '../../../lib/server.js';
 
 const SLUG_RE = /^[a-zA-Z0-9_-]{1,64}$/;
 const ALLOWED_EMOJIS = new Set(['💝', '🎉', '🎂', '✨', '❤️', '🥳', '🌟', '🙏', '💐', '🎈', '🫶', '🔥']);
@@ -51,7 +51,7 @@ export async function onRequestGet(context) {
 
 export async function onRequestPost(context) {
   const { request, env, params } = context;
-  if (!(await checkRateLimit(request, 'guestbook', 12, 60))) {
+  if (!(await checkRateLimit(request, 'guestbook', 12, 60, env))) {
     return jsonResponse({ error: 'Too many wishes posted. Please wait a minute.' }, 429);
   }
   const slug = String(params.slug || '').trim();
@@ -69,9 +69,13 @@ export async function onRequestPost(context) {
     }
 
     const body = await request.json();
-    // Honeypot spam trap
+    // Honeypot spam trap + optional Cloudflare Turnstile verification
     if (body && body.website) {
       return jsonResponse({ success: true, ignored: true });
+    }
+    const ip = request.headers.get('cf-connecting-ip') || '';
+    if (!(await verifyTurnstileToken(env, body && body.turnstileToken, ip))) {
+      return jsonResponse({ error: 'Security check failed. Please retry.' }, 403);
     }
 
     const name = cleanText(body && body.name, 48);

@@ -64,7 +64,7 @@ export async function onRequest(context) {
       ogTitle: 'Someone made you a wish! ✨',
       description: 'Open this interactive celebration site made just for you.',
       url: `${baseUrl}/e/${encodeURIComponent(slug)}`,
-      image: `${baseUrl}/og-image.png`,
+      image: `${baseUrl}/og-default.jpg`,
       themeColor: '#160d2b',
       robots: isDemo ? 'index, follow' : 'noindex, nofollow',
     };
@@ -81,9 +81,11 @@ export async function onRequest(context) {
         });
       }
       const colors = getThemeColors(tpl.id, 'default');
+      const demoFile = tpl.id === 'karwa-chauth-moon' ? 'karwa-chauth' : tpl.id;
       meta.title = `${tpl.name.en} — Multi-Chapter Story Demo | WishSite`;
       meta.ogTitle = `${tpl.emoji} ${tpl.name.en} — Interactive Story Demo`;
       meta.description = tpl.description.en;
+      meta.image = `${baseUrl}/assets/images/templates/${demoFile}.webp`;
       meta.themeColor = colors.bg;
       meta.faviconUri = buildThemedFaviconDataUri(tpl.emoji, tpl.id, 'default');
     } else {
@@ -123,7 +125,7 @@ export async function onRequest(context) {
         ? firstPhoto.startsWith('http')
           ? firstPhoto
           : `${baseUrl}${firstPhoto.startsWith('/') ? '' : '/'}${firstPhoto}`
-        : `${baseUrl}/og-image.png`;
+        : `${baseUrl}/og-default.jpg`;
 
       const colors = getThemeColors(site.template, payload.palette || 'default');
       meta = {

@@ -4,9 +4,9 @@
  * of /create/:occasion, with an expandable 37-scene custom-build section below.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=12.0';
-import * as UI from '/assets/js/core/ui.js?v=12.0';
-import { initCardTilt } from '/assets/js/core/motion.js?v=12.0';
+import I18n from '/assets/js/core/i18n.js?v=13.0';
+import * as UI from '/assets/js/core/ui.js?v=13.0';
+import { initCardTilt } from '/assets/js/core/motion.js?v=13.0';
 import {
   TEMPLATES,
   MUSIC_MOODS,
@@ -14,9 +14,10 @@ import {
   getTemplateById,
   getRecommendedMusicForOccasion,
   formatPrice,
-} from '/assets/js/lib/registry.js?v=12.0';
-import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=12.0';
-import { renderCardMedia } from '/assets/js/lib/card-previews.js?v=12.0';
+} from '/assets/js/lib/registry.js?v=13.0';
+import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=13.0';
+import { renderCardMedia } from '/assets/js/lib/card-previews.js?v=13.0';
+import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=13.0';
 
 const esc = (v) =>
   String(v == null ? '' : v)
@@ -51,10 +52,12 @@ function experienceCardHtml(exp, occasionId, lang) {
   const emojis = exp.chapters.slice(0, 6).map((id) => (getTemplateById(id) || {}).emoji || '✨').join(' → ');
   const more = exp.chapters.length > 6 ? ` +${exp.chapters.length - 6}` : '';
 
+  const thumb = getThumbUrl(exp.cover);
+  const srcset = getCoverSrcSet(exp.cover);
   return `
     <article class="hv-card ws-tilt">
       <div class="hv-card__media">
-        <img src="${esc(exp.cover)}" alt="${title}" width="800" height="600" loading="lazy" decoding="async" />
+        <img src="${esc(thumb)}"${srcset ? ` srcset="${esc(srcset)}" sizes="(max-width: 639px) 50vw, 400px"` : ''} alt="${title}" width="480" height="360" loading="lazy" decoding="async" />
         <div class="hv-card__badges">
           <span class="hv-badge-hot">${esc(exp.badge || 'CURATED')}</span>
           <span class="hv-badge-tier">${exp.chapterCount} ${lang === 'hi' ? 'अध्याय' : 'Chapters'}</span>

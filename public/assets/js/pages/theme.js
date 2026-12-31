@@ -5,15 +5,13 @@
  * passcode locks, reveal-date countdowns, uninterrupted ambient music, voice notes & replies.
  */
 
-import * as UI from '/assets/js/core/ui.js?v=12.0';
-import * as FX from '/assets/js/core/fx.js?v=12.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=12.0';
-import { renderQRSvg } from '/assets/js/core/qr.js?v=12.0';
-import { downloadStoryReelVideo } from '/assets/js/core/story-video.js?v=12.0';
-import { getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=12.0';
-import { getExperienceById } from '/assets/js/lib/experiences.js?v=12.0';
-import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=12.0';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=12.0';
+import * as UI from '/assets/js/core/ui.js?v=13.0';
+import * as FX from '/assets/js/core/fx.js?v=13.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=13.0';
+import { TEMPLATES, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=13.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=13.0';
+import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=13.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=13.0';
 
 const SHELL_I18N = {
   en: {
@@ -365,7 +363,7 @@ function normalizeSite(raw, fallbackId) {
 
 function loadThemeCss(cssPath) {
   return new Promise((resolve) => {
-    const versioned = `${cssPath}?v=12.0`;
+    const versioned = `${cssPath}?v=13.0`;
     const link = document.getElementById('ws-theme-css');
     if (link && link.getAttribute('href') === versioned) return resolve();
     const next = document.createElement('link');
@@ -571,6 +569,32 @@ function flushChapterDwell(isExit = false) {
   } catch (_) {}
 }
 
+function renderStoryRail() {
+  let rail = document.getElementById('ws-story-rail');
+  if (state.chapters.length < 2) {
+    if (rail) rail.remove();
+    return;
+  }
+  if (!rail) {
+    rail = document.createElement('nav');
+    rail.id = 'ws-story-rail';
+    rail.className = 'ws-story-rail';
+    rail.setAttribute('aria-label', 'Story chapter rail');
+    document.body.appendChild(rail);
+  }
+  rail.innerHTML = '';
+  state.chapters.forEach((id, i) => {
+    const chTpl = getTemplateById(id);
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = `ws-rail-dot${i < state.chapterIndex ? ' is-done' : ''}${i === state.chapterIndex ? ' is-active' : ''}`;
+    dot.title = `${i + 1}. ${(chTpl && chTpl.name[state.lang]) || id}`;
+    dot.setAttribute('aria-label', dot.title);
+    dot.addEventListener('click', () => goToChapter(i));
+    rail.appendChild(dot);
+  });
+}
+
 function injectDemoBar(site) {
   if (!state.isDemo || document.getElementById('ws-demo-bar')) return;
   const bar = document.createElement('div');
@@ -578,11 +602,16 @@ function injectDemoBar(site) {
   bar.className = 'ws-demo-bar';
   const hi = state.lang === 'hi';
   const createHref = `/create/${encodeURIComponent(site.occasion || 'birthday')}/${encodeURIComponent(site.template || 'blow-candle')}`;
+  const opts = TEMPLATES.map((tpl) =>
+    `<option value="${tpl.id}"${tpl.id === site.template ? ' selected' : ''}>${tpl.emoji} ${tpl.name[hi ? 'hi' : 'en'] || tpl.name.en}</option>`
+  ).join('');
   bar.innerHTML = `
-    <a href="/" class="ws-demo-back">← ${hi ? 'वापस' : 'Back to WishSite'}</a>
-    <span class="ws-demo-tag">${hi ? 'इंटरैक्टिव डेमो' : 'Live Demo'}</span>
-    <a href="${createHref}" class="ws-demo-cta">${hi ? 'ऐसी कहानी बनाएँ →' : 'Make this for someone →'}</a>
+    <a href="/" class="ws-demo-back">← ${hi ? 'वापस' : 'WishSite'}</a>
+    <select class="ws-demo-switch" id="ws-demo-switch" aria-label="Switch live demo theme">${opts}</select>
+    <a href="${createHref}" class="ws-demo-cta">${hi ? 'बनाएँ →' : 'Make this →'}</a>
   `;
+  const sel = bar.querySelector('#ws-demo-switch');
+  if (sel) sel.addEventListener('change', () => { window.location.href = `/e/demo-${encodeURIComponent(sel.value)}`; });
   document.body.appendChild(bar);
   els.app.style.paddingBottom = '74px';
 }
@@ -664,7 +693,16 @@ async function mountChapter(site, templateId, isFinale) {
   els.viralWrap.hidden = state.isPreview || !isFinale;
 
   renderStoryChrome();
+  renderStoryRail();
   setShellScreen('stage');
+
+  // Cultural Pushpa Varsha (marigold & rose petal shower) on wedding / festival finales
+  const culturalSet = new Set(['shaadi-invite', 'diwali-diyas', 'dussehra-victory', 'karwa-chauth-moon', 'makar-sankranti', 'parents-tribune', 'valentines-week']);
+  if (isFinale && culturalSet.has(tpl.id) && !FX.prefersReduced()) {
+    setTimeout(() => {
+      FX.burstConfetti({ count: 42, colors: ['#f59e0b', '#fbbf24', '#fb7185', '#fef3c7', '#be123c'] });
+    }, 600);
+  }
 
   try {
     const chapterSite = { ...site, template: tpl.id };
@@ -672,7 +710,7 @@ async function mountChapter(site, templateId, isFinale) {
     if (state.chapterIndex > 0) {
       chapterSite.title = '';
     }
-    const mod = await import(`${tpl.module}?v=12.0`);
+    const mod = await import(`${tpl.module}?v=13.0`);
     const api = {
       lang: state.lang,
       isPreview: state.isPreview,
@@ -772,10 +810,13 @@ function injectPreviewBanner(site, tpl) {
 
   const btnPay = banner.querySelector('#ws-pay-btn');
   const promoInpEl = banner.querySelector('#ws-promo-inp');
-  const PROMO_MAP = { WISH10: 10, WISH15: 15, WISH20: 20, NY2027: 20, RUPRAJ: 25, LOVE15: 15 };
+  const PROMO_MAP = { WISH10: 10, WISH15: 15, WISH20: 20, LOVE27: 20, SANKRANTI: 15, NY2027: 20, RUPRAJ: 25, LOVE15: 15 };
   const baseAmtPaise = payCfg.amount || tpl.price || 4900;
-  if (site.occasion === 'new-year' && promoInpEl) {
-    promoInpEl.placeholder = state.lang === 'hi' ? 'प्रोमो कोड (जैसे NY2027)' : 'Promo code (try NY2027)';
+  const partnerCode = (() => { try { return localStorage.getItem('wishsite:partnerRef') || ''; } catch (_) { return ''; } })();
+  if (site.occasion === 'valentines' && promoInpEl) {
+    promoInpEl.placeholder = state.lang === 'hi' ? 'प्रोमो कोड (जैसे LOVE27)' : 'Promo code (try LOVE27)';
+  } else if (site.occasion === 'festivals' && promoInpEl) {
+    promoInpEl.placeholder = state.lang === 'hi' ? 'प्रोमो कोड (जैसे SANKRANTI)' : 'Promo code (try SANKRANTI)';
   }
   const syncPromoPrice = () => {
     const code = (promoInpEl && promoInpEl.value || '').trim().toUpperCase();
@@ -797,7 +838,7 @@ function injectPreviewBanner(site, tpl) {
       const orderRes = await fetch('/api/pay/order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ draftId: state.draftId, promoCode }),
+        body: JSON.stringify({ draftId: state.draftId, promoCode, partnerCode }),
       });
       const orderData = await orderRes.json();
       if (!orderRes.ok) throw new Error(orderData.error || 'Could not start checkout');
@@ -830,7 +871,7 @@ function injectPreviewBanner(site, tpl) {
             const vRes = await fetch('/api/pay/verify', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ ...response, draftId: state.draftId }),
+              body: JSON.stringify({ ...response, draftId: state.draftId, partnerCode }),
             });
             const vData = await vRes.json();
             if (!vRes.ok || !vData.success) throw new Error(vData.error || 'Verification failed');
@@ -856,41 +897,43 @@ function injectPreviewBanner(site, tpl) {
   });
 }
 
-function handleSaveShareVideo() {
+async function handleSaveShareVideo() {
   const site = state.site;
   if (!site || !els.saveVideoBtn) return;
   const tpl = getTemplateById(site.template) || getTemplateById('blow-candle');
   const btn = els.saveVideoBtn;
   const hi = state.lang === 'hi';
   btn.disabled = true;
-  const shareUrl = state.slug && !state.isDemo ? `${window.location.origin}/e/${state.slug}` : window.location.href;
-  downloadStoryReelVideo({
-    url: shareUrl,
-    recipientName: site.recipientName || (hi ? 'आप' : 'You'),
-    senderName: site.senderName || '',
-    message: site.message || '',
-    photoUrl: (state.photos[0] && state.photos[0].url) || '',
-    emoji: (tpl && tpl.emoji) || '✨',
-    chapterCount: state.chapters.length || 4,
-    lang: state.lang,
-    onProgress: (p) => {
-      btn.textContent = hi ? `⏳ वीडियो ${p}%` : `⏳ Reel ${p}%`;
-    },
-  }).then((res) => {
+  btn.textContent = hi ? '⏳ लोड हो रहा है…' : '⏳ Loading…';
+  try {
+    const { downloadStoryReelVideo } = await import('/assets/js/core/story-video.js?v=13.0');
+    const shareUrl = state.slug && !state.isDemo ? `${window.location.origin}/e/${state.slug}` : window.location.href;
+    const res = await downloadStoryReelVideo({
+      url: shareUrl,
+      recipientName: site.recipientName || (hi ? 'आप' : 'You'),
+      senderName: site.senderName || '',
+      message: site.message || '',
+      photoUrl: (state.photos[0] && state.photos[0].url) || '',
+      emoji: (tpl && tpl.emoji) || '✨',
+      chapterCount: state.chapters.length || 4,
+      lang: state.lang,
+      onProgress: (p) => { btn.textContent = hi ? `⏳ वीडियो ${p}%` : `⏳ Reel ${p}%`; },
+    });
     if (res && res.ok) {
       UI.toast(res.fallback
         ? (hi ? '9:16 स्टोरी कार्ड PNG सेव हुआ!' : '9:16 Story Card PNG saved!')
         : (hi ? `10s शेयर वीडियो (.${res.format}) डाउनलोड हुआ!` : `10s Share Video (.${res.format}) saved! ✨`), 'success');
     }
-  }).catch((err) => {
+  } catch (err) {
     UI.toast(err.message || 'Video generation failed', 'error');
-  }).finally(() => {
+  } finally {
     btn.disabled = false;
     btn.textContent = t('saveVideo');
-  });
+  }
 }
 
-function downloadKeepsakeCard() {
+async function downloadKeepsakeCard() {
+  const { renderQRSvg } = await import('/assets/js/core/qr.js?v=13.0');
   const site = state.site;
   if (!site) return;
   const tpl = getTemplateById(site.template) || getTemplateById('blow-candle');
@@ -1046,7 +1089,7 @@ function showOpeningRitual(site, onOpen) {
   // PRELOAD Chapter 1 CSS + JS immediately while user views the Opening Ritual -> ZERO blank flash!
   if (firstTpl) {
     loadThemeCss(firstTpl.css);
-    import(`${firstTpl.module}?v=12.0`).catch(() => {});
+    import(`${firstTpl.module}?v=13.0`).catch(() => {});
   }
 
   let opened = false;
@@ -1190,7 +1233,7 @@ async function load() {
 
     let site;
     if (route.isDemo) {
-      const mod = await import('/assets/js/pages/demo.js?v=12.0');
+      const mod = await import('/assets/js/pages/demo.js?v=13.0');
       const savedLang = localStorage.getItem('wishsite-lang') === 'hi' ? 'hi' : 'en';
       const expId = new URLSearchParams(window.location.search).get('exp');
       const exp = expId ? getExperienceById(expId) : null;

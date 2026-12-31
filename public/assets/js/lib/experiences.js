@@ -4,7 +4,7 @@
  * Replaces raw single-template names with emotionally packaged journeys!
  */
 
-import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=12.0';
+import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=13.0';
 
 const RAW_EXPERIENCES = [
   // === 🎆 FEATURED: NEW YEAR 2027 ===
@@ -562,6 +562,30 @@ export function getExperiencesForOccasion(occasionId) {
 }
 
 export function getFeaturedNewYearExperiences() {
-  // Strictly pure New Year 2027 stories — zero Diwali bleed!
   return EXPERIENCES.filter((e) => e.occasions[0] === 'new-year');
+}
+
+// Auto-rolling 2027 seasonal spotlight (NY 2027 is now in the regular catalog!)
+export function getSeasonalSpotlightExperiences() {
+  const now = Date.now();
+  const jan15 = new Date('2027-01-15T23:59:59+05:30').getTime();
+  const feb15 = new Date('2027-02-15T23:59:59+05:30').getTime();
+  const ids = now <= jan15
+    ? ['sankranti-patang-utsav', 'valentines-7-days', 'bday-midnight-vault']
+    : now <= feb15
+      ? ['valentines-7-days', 'proposal-forever', 'anniv-grand-museum']
+      : ['bday-midnight-vault', 'valentines-7-days', 'parents-frontpage-chronicle'];
+  return ids.map((id) => getExperienceById(id)).filter(Boolean);
+}
+
+export function getNextSeasonalEvent() {
+  const now = Date.now();
+  const events = [
+    { date: '2027-01-14T00:00:00+05:30', label: { en: 'Makar Sankranti 2027', hi: 'मकर संक्रांति 2027' }, promo: 'SANKRANTI', pct: '15%' },
+    { date: '2027-02-14T00:00:00+05:30', label: { en: "Valentine's Day 2027", hi: 'वैलेंटाइन डे 2027' }, promo: 'LOVE27', pct: '20%' },
+    { date: '2027-03-22T00:00:00+05:30', label: { en: 'Holi 2027', hi: 'होली 2027' }, promo: 'WISH20', pct: '20%' },
+    { date: '2027-10-29T00:00:00+05:30', label: { en: 'Diwali 2027', hi: 'दीपावली 2027' }, promo: 'WISH20', pct: '20%' },
+    { date: '2028-01-01T00:00:00+05:30', label: { en: 'New Year 2028', hi: 'नया साल 2028' }, promo: 'WISH20', pct: '20%' },
+  ];
+  return events.find((ev) => new Date(ev.date).getTime() > now) || events[events.length - 1];
 }

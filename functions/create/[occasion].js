@@ -26,6 +26,39 @@ export async function onRequest(context) {
     const desc = `Pick an interactive ${occasion.label.en} template on WishSite. Free preview, English & Hindi, permanent shareable link from ₹49.`;
     const canonical = `${baseUrl}/create/${occasion.id}`;
 
+    const OCC_COVERS = {
+      birthday: '/assets/images/templates/blow-candle.webp',
+      valentines: '/assets/images/templates/valentines-week.webp',
+      anniversary: '/assets/images/templates/museum-of-us.webp',
+      proposal: '/assets/images/templates/runaway-proposal.webp',
+      festivals: '/assets/images/templates/makar-sankranti.webp',
+      sorry: '/assets/images/templates/rain-apology.webp',
+      friendship: '/assets/images/templates/friendship-contract.webp',
+      wedding: '/assets/images/templates/shaadi-invite.webp',
+      'miss-you': '/assets/images/templates/celestial-moon.webp',
+      'mothers-day': '/assets/images/templates/parents-tribune.webp',
+      'fathers-day': '/assets/images/templates/parents-tribune.webp',
+      siblings: '/assets/images/templates/rakhi-bond.webp',
+      graduation: '/assets/images/templates/our-wrapped.webp',
+      farewell: '/assets/images/templates/memory-lane.webp',
+      'thank-you': '/assets/images/templates/digital-bouquet.webp',
+      'get-well': '/assets/images/templates/open-when.webp',
+      milestones: '/assets/images/templates/jar-of-firsts.webp',
+      'teachers-day': '/assets/images/templates/letter.webp',
+      'just-because': '/assets/images/templates/coupon-deck.webp',
+      'new-year': '/assets/images/templates/countdown-reveal.webp',
+    };
+    const ogImg = `${baseUrl}${OCC_COVERS[occasion.id] || '/og-default.jpg'}`;
+    const breadcrumb = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Create', item: `${baseUrl}/create` },
+        { '@type': 'ListItem', position: 3, name: occasion.label.en, item: canonical },
+      ],
+    });
+
     html = html
       .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`)
       .replace(
@@ -45,8 +78,16 @@ export async function onRequest(context) {
         `<meta property="og:description" content="${escapeHtml(desc)}" />`
       )
       .replace(
+        /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i,
+        `<meta property="og:image" content="${escapeHtml(ogImg)}" />`
+      )
+      .replace(
         /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
         `<meta property="og:url" content="${escapeHtml(canonical)}" />`
+      )
+      .replace(
+        /<script\s+type="application\/ld\+json"\s+id="breadcrumb-jsonld">[\s\S]*?<\/script>/i,
+        `<script type="application/ld+json" id="breadcrumb-jsonld">${breadcrumb}</script>`
       );
   }
 

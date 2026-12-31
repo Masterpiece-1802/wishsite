@@ -5,7 +5,7 @@
  * Zero external API calls.
  */
 
-import { encodeQR } from '/assets/js/core/qr.js?v=12.0';
+import { encodeQR } from '/assets/js/core/qr.js?v=13.0';
 
 export const QR_THEMES = [
   {
@@ -143,7 +143,7 @@ export function renderDesignerQRSvg(url, themeId = 'gold-foil', size = 210) {
     `<rect x="1" y="1" width="${full - 2}" height="${full + 30}" rx="20" fill="url(#qbg-${th.id})" stroke="${th.cardBorder}" stroke-width="2.5"/>` +
     `<rect x="${pad}" y="${pad}" width="${size}" height="${size}" rx="12" fill="${th.qrBg}"/>` +
     `<svg x="${pad}" y="${pad}" width="${size}" height="${size}" viewBox="0 0 ${total} ${total}"><g fill="${th.qrFg}">${rects.join('')}</g></svg>` +
-    `<text x="${full / 2}" y="${full + 13}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" letter-spacing="1.2" fill="${th.accent}">SCAN TO OPEN • WISHSITE.IN</text>` +
+    `<text x="${full / 2}" y="${full + 13}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="${Math.max(8, Math.min(11, (full * 0.048))).toFixed(1)}" font-weight="800" letter-spacing="0.8" fill="${th.accent}">SCAN TO OPEN • WISHSITE.IN</text>` +
     `</svg>`
   );
 }

@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Syntax, Integrity Tests & Functions Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dev dependencies
+        run: npm ci
+
+      - name: Syntax check all JS modules
+        run: |
+          for f in $(find public functions lib tests -name '*.js' | sort); do
+            node --check "$f"
+          done
+
+      - name: Run automated unit & SEO integrity tests
+        run: npm test
+
+      - name: Build Cloudflare Pages Functions
+        run: npx wrangler pages functions build --outdir /tmp/wishsite-fn-build

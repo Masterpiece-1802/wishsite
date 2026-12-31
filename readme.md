@@ -4,16 +4,27 @@
 
 Interactive, multi-chapter celebration website builder — developed and operated by **[Rupraj](https://rupraj.co.in)** (`ruprajtech@gmail.com`).
 
-Users pick an occasion, customize a **4-to-10-chapter interactive story** with photos, voice notes, theme-matched royalty-free music, and Hindi/English copy, preview for free, pay once (₹49–₹199 via Razorpay), and share a permanent link with designer QR cards, A5 printable gift cards, a 10-second 9:16 share reel video, and offline `.zip` keepsake backups.
+Users pick an occasion, customize a **4-to-10-chapter interactive story** with photos, voice notes, theme-matched royalty-free music, and bilingual/regional copy, preview for free, pay once (₹49–₹199 via Razorpay), and share a permanent link with Designer QR cards, A5 printable gift cards, a 10-second 9:16 Share Video Reel, and offline `.zip` keepsake backups.
 
-## Highlights (v12)
+## Highlights (v13 — 2027 Edition)
 
-- **37 live interactive chapter templates** across **32 curated multi-chapter stories** and **20 occasions** (New Year 2027, Birthday, Anniversary, Proposal, Valentine's Week 7-Day Box, Sorry Rain, Makar Sankranti, Diwali, Karwa Chauth, Dussehra, Holi, Rakhi, Royal Shaadi with 6 regional skins, The Family Chronicle, Darkroom Pact, Coupon Deck, LoveFlix, 3D Museum After Dark, Mic-Blow Cake, and more).
+- **37 live interactive chapter templates** across **32 curated multi-chapter stories** and **20 occasions** (auto-rolling 2027 Seasonal Spotlight: Makar Sankranti, Valentine's Week 7-Day Box, Holi, Diwali, Birthday, Anniversary, Proposal, Sorry Rain, Royal Shaadi with 6 regional skins, The Family Chronicle, Darkroom Pact, Coupon Deck, LoveFlix, 3D Museum After Dark, Mic-Blow Cake, and more — New Year stays in the regular catalog).
 - **16 original, royalty-free stereo AAC soundtracks** (`public/assets/audio/*.m4a`) with smooth crossfading, per-template auto-matching (`✨ Auto-Match Per Chapter`), plus custom MP3/M4A upload and 30-second voice notes.
-- **Full bilingual UI**: English (`en`) & Hindi (`hi`), with Hinglish + English writer's-block message chips.
-- **Share & Keepsake toolkit**: 4 Designer QR themes (Gold Foil, Velvet Rose, Minimal Print, Confetti), high-res A5 printable gift-card PNG (`1480×2100`), zero-cost client-side 10s 9:16 Share Video Reel (`MP4`/`WebM`/PNG fallback), and standalone offline `.zip` keepsake backup.
-- **Owner Manage dashboard (`/manage/:token`)**: View counts, first/last opened timestamps, per-chapter dwell-time insights, recipient reactions/replies, guestbook moderation, post-publish editing, and one-click delete.
-- **Privacy & security**: Unlisted random slugs with `noindex` on user wishes, server-hashed passcodes, constant-time Razorpay HMAC-SHA256 verification, strict upload MIME allowlists, HTTP `206` Range streaming, rate limiting, and hardened CSP headers.
+- **Full EN + HI + Regional Quick-Packs**: Full English (`en`) & Hindi (`hi`), plus Marathi (`mr`), Gujarati (`gu`), Bengali (`bn`), Punjabi (`pa`), Tamil (`ta`), and Urdu (`ur`, RTL) switcher.
+- **Discovery & Growth Suite**:
+  - **`Cmd+K` / `/` Instant Search Palette** with English, Hindi & Hinglish synonyms
+  - **5 Free Browser Tools (`/tools`)**: Wish & Shayari Writer, Days-Together Calculator, 9:16 Countdown Story PNG, Designer QR & A5 Card Maker, Monogram Crest Maker
+  - **12 SEO Wishes Guides (`/guides`)** with 1-tap copy & direct story links
+  - **Partner & Affiliate Program (`/partners`)** with `/?ref=CODE` D1 commission tracking
+  - **Favorites Shortlist (`♡` + shareable `?favs=` link)**, mobile 2-column cards, draggable fast-scroll thumb & Back-to-Top button
+- **Performance, PWA & AI Discovery**:
+  - `480w` responsive WebP card thumbnails (**-63.9% bytes**)
+  - Self-hosted WOFF2 core fonts (`public/fonts/`) + critical CSS shell
+  - Offline-ready read-only guest PWA Service Worker (`public/sw.js`)
+  - Long-lived immutable `_headers`, `og-default.jpg` (`65 KB`), `/llms.txt`, `/.well-known/ard.json`, AI-crawler-aware `robots.txt`, and `GET`/`HEAD` XML sitemap
+- **Enterprise-Grade Safety & CI**:
+  - Global atomic D1 rate limiter (`rate_limits`), Razorpay webhook `event_id` idempotency (`webhook_events`), optional Cloudflare Turnstile verification, atomic D1 `daily_analytics` & real footer `site_counters` visitor pill (`500+` auto-reveal)
+  - GitHub Actions CI (`.github/workflows/ci.yml`), Dependabot, `SECURITY.md`, and zero-dependency `node:test` suite (`npm test`)
 
 ## Tech Stack (Zero Build Step)
 
@@ -21,52 +32,46 @@ Users pick an occasion, customize a **4-to-10-chapter interactive story** with p
 - **Backend:** **Cloudflare Pages Functions** (`/functions/`)
 - **Database:** **Cloudflare D1** (SQLite, binding `DB`)
 - **Object Storage:** **Cloudflare R2** (binding `wishsite_photos`)
-- **Payments:** **Razorpay** Standard Web Checkout (`POST /api/pay/order`, `POST /api/pay/verify`)
+- **Payments:** **Razorpay** Standard Web Checkout + hardened Webhook
 
-## Local Development
+## Local Development & Verification
 
-1. Install Wrangler globally or use `npx`:
-   ```bash
-   npx wrangler --version
-   ```
-2. Create a local secrets file **`.dev.vars`** (gitignored — never commit):
-   ```env
-   RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxxx
-   RAZORPAY_KEY_SECRET=xxxxxxxxxxxxxxxxxxxxxxxx
-   ```
-3. Start the local server (D1 & R2 simulated locally):
-   ```bash
-   npx wrangler pages dev public --port 8788 --local
-   ```
-4. Open `http://localhost:8788`.
+```bash
+# Run automated unit & SEO integrity tests
+npm test
 
-## Production Deployment (Cloudflare Pages)
+# Start local Cloudflare Pages dev server (reads .dev.vars)
+npx wrangler pages dev public --port 8788 --local
+```
 
-- **Auto-deploy:** Pushing to `main` deploys automatically via Cloudflare Pages Git integration.
-- **Secrets (Production):** Configure in **Cloudflare Dashboard → Workers & Pages → `wishsite` → Settings → Variables and Secrets** (or via `npx wrangler pages secret put <KEY> --project-name=wishsite`):
-  - `RAZORPAY_KEY_ID` (swap `rzp_test_...` → `rzp_live_...` once KYC is approved)
-  - `RAZORPAY_KEY_SECRET` (encrypted **Secret**)
-- **D1 Migrations** (in `migrations/`):
-  - `002_add_manage_token.sql`
-  - `003_guestbook_and_payments.sql`
-  - `004_v2_features.sql`
-  - `005_chapter_dwell.sql`
+Create a gitignored `.dev.vars` locally:
+```env
+RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxxx
+RAZORPAY_KEY_SECRET=xxxxxxxxxxxxxxxxxxxxxxxx
+```
 
-## SEO & Indexing
+## D1 Migrations
 
-- Dynamic XML sitemap at `/sitemap.xml` ([`functions/sitemap.xml.js`](functions/sitemap.xml.js)) supporting both `GET` and `HEAD`.
-- Crawl rules at [`public/robots.txt`](public/robots.txt) (blocks `/api/`, `/preview/`, `/manage/`, `/thanks`, `/shells/`).
-- Canonical URLs, Open Graph / Twitter cards, and Schema.org JSON-LD (`Organization`, `WebSite`, `Service`, `FAQPage`) on public pages.
+Run pending migrations once on remote D1 (`wishsite-db`):
+```bash
+npx wrangler d1 execute wishsite-db --remote --file=./migrations/006_v13_tables.sql
+```
+
+Existing migrations: `002_add_manage_token.sql`, `003_guestbook_and_payments.sql`, `004_v2_features.sql`, `005_chapter_dwell.sql`, **`006_v13_tables.sql`**.
+
+## Optional Cloudflare Production Secrets
+
+- `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` (swap `rzp_test_...` → `rzp_live_...` once KYC clears)
+- `RAZORPAY_WEBHOOK_SECRET` (for `https://wishsite.in/api/webhook/razorpay`)
+- `TURNSTILE_SECRET_KEY` (optional anti-spam for Guestbook, Replies & Partner applications)
+- `RESEND_API_KEY` (optional email alerts)
+- `ADMIN_API_KEY` (protects `/api/analytics/summary` and `/api/cleanup`)
 
 ## Audio & Copyright Notice
 
 All 16 built-in `.m4a` background tracks under `public/assets/audio/` are original, non-copyrighted, royalty-free instrumental ambient loops with no commercial copyrighted recordings or third-party stems. Custom audio files uploaded by users remain the sole responsibility of the uploader.
 
-## Support
+## Security & License
 
-- **Developer / Operator:** [Rupraj](https://rupraj.co.in)
-- **Email:** `ruprajtech@gmail.com`
-
-## License
-
-Released under the [MIT License](LICENSE).
+Security reports: see [SECURITY.md](SECURITY.md) (`ruprajtech@gmail.com`).  
+Proprietary software — **All Rights Reserved**; see [LICENSE](LICENSE).

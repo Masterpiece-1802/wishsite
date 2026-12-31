@@ -1,20 +1,23 @@
 /**
- * WishSite v5 — public/assets/js/pages/home.js
- * Powers the live interactive hero phone (NY 2027, Birthday, Proposal, LoveFlix),
- * live New Year 2027 countdown spotlight, 20-occasion grid, purpose-built 4-to-10-chapter
- * Experiences gallery, casino-grade SVG Spin & Win wheel, and EN/HI bilingual toggle.
+ * WishSite v13 — public/assets/js/pages/home.js
+ * Live interactive hero phone (Sankranti, Valentine's Week, Birthday, LoveFlix),
+ * auto-rolling 2027 seasonal spotlight countdown, 20 occasions, 480w responsive cards,
+ * Favorites shortlist (♡ + share link), and full EN + HI sync.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=12.0';
-import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=12.0';
-import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=12.0';
-import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=12.0';
-import { EXPERIENCES, getFeaturedNewYearExperiences } from '/assets/js/lib/experiences.js?v=12.0';
+import I18n from '/assets/js/core/i18n.js?v=13.0';
+import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=13.0';
+import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=13.0';
+import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=13.0';
+import { EXPERIENCES, getSeasonalSpotlightExperiences, getNextSeasonalEvent } from '/assets/js/lib/experiences.js?v=13.0';
+import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=13.0';
+import { getFavorites, isFavorite, toggleFavorite, buildShortlistUrl } from '/assets/js/core/favorites.js?v=13.0';
+import { trackEvent } from '/assets/js/core/analytics.js?v=13.0';
 
 let activeTier = 'all';
 let searchQuery = '';
 let heroName = 'Ananya';
-let activePreview = 'ny2027';
+let activePreview = 'sankranti';
 let showAllMobile = false;
 
 const esc = (v) =>
@@ -37,26 +40,26 @@ function renderHeroPhone() {
   const tagSmall = document.querySelector('.hv-tag small');
   if (tagSmall) tagSmall.textContent = hi ? 'ख़ास तौर पर' : 'CRAFTED FOR';
   if (startBtn) {
-    startBtn.href = `/create/new-year?name=${encodeURIComponent(displayName)}`;
+    startBtn.href = `/create/valentines?name=${encodeURIComponent(displayName)}`;
     startBtn.textContent = hi
       ? `${displayName.slice(0, 12)} के लिए बनाएँ →`
       : `Build for ${displayName.slice(0, 12)} →`;
   }
 
   const bgMap = {
-    ny2027: '/assets/images/templates/countdown-reveal.webp',
+    sankranti: '/assets/images/templates/makar-sankranti.webp',
     candle: '/assets/images/templates/blow-candle.webp',
-    proposal: '/assets/images/templates/runaway-proposal.webp',
+    proposal: '/assets/images/templates/valentines-week.webp',
     loveflix: '/assets/images/templates/loveflix.webp',
   };
-  screen.style.backgroundImage = `url('${bgMap[activePreview] || bgMap.ny2027}')`;
+  screen.style.backgroundImage = `url('${bgMap[activePreview] || bgMap.sankranti}')`;
 
-  if (activePreview === 'ny2027') {
+  if (activePreview === 'sankranti') {
     screen.innerHTML = `
-      <span class="hv-mini-eyebrow">${hi ? '🎆 10-अध्यायों की नया साल कहानी' : '🎆 10-Chapter NY 2027 Story'}</span>
-      <div class="hv-mini-name">${hi ? `नया साल 2027 मुबारक, ${esc(displayName)}!` : `Happy New Year 2027, ${esc(displayName)}!`}</div>
-      <span class="hv-mini-script" style="color:#ffe39f">${hi ? 'आतिशबाज़ी • 2026 रैप्ड • लालटेन' : 'Fireworks • 2026 Wrapped • Lanterns'}</span>
-      <a href="/e/demo-countdown-reveal" class="hv-mini-btn">${hi ? '2027 डेमो देखें ↗' : 'Preview 2027 Story ↗'}</a>
+      <span class="hv-mini-eyebrow">${hi ? '🪁 मकर संक्रांति • 4 अध्याय' : '🪁 Makar Sankranti · 4 Chapters'}</span>
+      <div class="hv-mini-name">${hi ? `शुभ संक्रांति, ${esc(displayName)}!` : `Happy Sankranti, ${esc(displayName)}!`}</div>
+      <span class="hv-mini-script" style="color:#ffe39f">${hi ? 'पतंग • काई पो चे • तिल-गुड़' : 'Patang Sky • Fireworks • Til-Gul'}</span>
+      <a href="/e/demo-makar-sankranti" class="hv-mini-btn">${hi ? 'पतंग डेमो देखें ↗' : 'Fly Kite Demo ↗'}</a>
     `;
   } else if (activePreview === 'candle') {
     screen.innerHTML = `
@@ -106,15 +109,22 @@ function renderHeroPhone() {
   }
 }
 
-/* ---------- 2. LIVE NEW YEAR 2027 COUNTDOWN ---------- */
-function startNewYearCountdown() {
+/* ---------- 2. AUTO-ROLLING 2027 SEASONAL COUNTDOWN ---------- */
+function startSeasonalCountdown() {
   const dEl = document.getElementById('ny-d');
   const hEl = document.getElementById('ny-h');
   const mEl = document.getElementById('ny-m');
   const sEl = document.getElementById('ny-s');
   if (!dEl) return;
 
-  const target = new Date('2027-01-01T00:00:00+05:30').getTime();
+  const ev = getNextSeasonalEvent();
+  const target = new Date(ev.date).getTime();
+  const hi = I18n.getLang() === 'hi';
+  const eb = document.querySelector('.hv-ny-head .ws-eyebrow');
+  if (eb) eb.textContent = hi ? `✦ सीज़न स्पेशल · कोड ${ev.promo} पर ${ev.pct} छूट` : `✦ Upcoming Spotlight · Code ${ev.promo} for ${ev.pct} OFF`;
+  const hd = document.querySelector('.hv-ny-head h2');
+  if (hd) hd.innerHTML = hi ? `<em>${esc(ev.label.hi)}</em> को बनाएँ यादगार कहानी के साथ` : `Celebrate <em>${esc(ev.label.en)}</em> with a story they’ll keep`;
+
   const tick = () => {
     const diff = Math.max(0, target - Date.now());
     dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
@@ -123,10 +133,11 @@ function startNewYearCountdown() {
     sEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
   };
   tick();
-  setInterval(tick, 1000);
+  if (window._wsSeasonTimer) clearInterval(window._wsSeasonTimer);
+  window._wsSeasonTimer = setInterval(tick, 1000);
 }
 
-/* ---------- 3. EXPERIENCE CARD HTML (Purpose-built, 4–10 chapters) ---------- */
+/* ---------- 3. EXPERIENCE CARD HTML (480w Thumbs + Favorites Shortlist) ---------- */
 function expCardHtml(exp, lang) {
   const title = esc(pick(exp.title));
   const tagline = esc(pick(exp.tagline));
@@ -136,14 +147,18 @@ function expCardHtml(exp, lang) {
   const buildHref = `/create/${occ}/${encodeURIComponent(exp.primaryTemplate)}?exp=${encodeURIComponent(exp.id)}`;
   const emojis = exp.chapters.slice(0, 6).map((id) => (getTemplateById(id) || {}).emoji || '✨').join(' → ');
   const more = exp.chapters.length > 6 ? ` +${exp.chapters.length - 6}` : '';
+  const thumb = getThumbUrl(exp.cover);
+  const srcset = getCoverSrcSet(exp.cover);
+  const fav = isFavorite(exp.id);
 
   return `
-    <article class="hv-card ws-tilt">
+    <article class="hv-card ws-tilt" data-exp-id="${esc(exp.id)}">
       <div class="hv-card__media">
-        <img src="${esc(exp.cover)}" alt="${title}" width="800" height="600" loading="lazy" decoding="async" />
+        <img src="${esc(thumb)}"${srcset ? ` srcset="${esc(srcset)}" sizes="(max-width: 639px) 50vw, 400px"` : ''} alt="${title}" width="480" height="360" loading="lazy" decoding="async" />
+        <button type="button" class="ws-fav-btn${fav ? ' is-saved' : ''}" data-fav="${esc(exp.id)}" aria-label="${fav ? 'Remove from saved' : 'Save story'}" aria-pressed="${fav}">${fav ? '♥' : '♡'}</button>
         <div class="hv-card__badges">
           <span class="hv-badge-hot">${esc(exp.badge || 'CURATED')}</span>
-          <span class="hv-badge-tier">${exp.chapterCount} ${lang === 'hi' ? 'अध्याय' : 'Chapters'}</span>
+          <span class="hv-badge-tier">${exp.chapterCount} ${lang === 'hi' ? 'अध्याय' : 'Ch'}</span>
         </div>
       </div>
       <div class="hv-card__body">
@@ -163,11 +178,29 @@ function expCardHtml(exp, lang) {
   `;
 }
 
-function renderNewYearSpotlight() {
+function wireFavButtons(root) {
+  if (!root) return;
+  root.querySelectorAll('[data-fav]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = btn.dataset.fav;
+      const { added } = toggleFavorite(id);
+      btn.classList.toggle('is-saved', added);
+      btn.textContent = added ? '♥' : '♡';
+      btn.setAttribute('aria-pressed', String(added));
+      if (added) trackEvent('fav_add', id);
+      if (activeTier === 'saved') renderExperiences();
+    });
+  });
+}
+
+function renderSeasonalSpotlight() {
   const grid = document.getElementById('nyGrid');
   if (!grid) return;
   const lang = I18n.getLang();
-  grid.innerHTML = getFeaturedNewYearExperiences().map((e) => expCardHtml(e, lang)).join('');
+  grid.innerHTML = getSeasonalSpotlightExperiences().map((e) => expCardHtml(e, lang)).join('');
+  wireFavButtons(grid);
 }
 
 /* ---------- 4. ALL 20 OCCASIONS GRID ---------- */
@@ -191,16 +224,18 @@ function renderExperiences() {
   const lang = I18n.getLang();
   const q = searchQuery.trim().toLowerCase();
 
+  const favList = getFavorites();
   const filtered = EXPERIENCES.filter((e) => {
-    if (activeTier === 'new-year' && !e.occasions.includes('new-year')) return false;
-    else if (activeTier !== 'all' && activeTier !== 'new-year' && e.tier !== activeTier) return false;
+    if (activeTier === 'saved' && !favList.includes(e.id)) return false;
+    else if (activeTier === 'festivals' && !e.occasions.includes('festivals') && !e.occasions.includes('valentines')) return false;
+    else if (activeTier !== 'all' && activeTier !== 'saved' && activeTier !== 'festivals' && e.tier !== activeTier) return false;
     if (!q) return true;
     const hay = `${e.id} ${e.title.en} ${e.title.hi} ${e.tagline.en} ${e.bestFor.en} ${e.occasions.join(' ')} ${e.chapters.join(' ')}`.toLowerCase();
     return hay.includes(q);
   });
 
   if (filtered.length === 0) {
-    grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:42px 16px;opacity:0.78">No experiences match “${esc(searchQuery)}”. Try “new year”, “birthday”, “sorry”, “proposal”, or “parents”.</p>`;
+    grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:42px 16px;opacity:0.78">${activeTier === 'saved' ? 'No saved stories yet — tap ♡ on any card to shortlist & share!' : `No experiences match “${esc(searchQuery)}”. Try “sankranti”, “valentines”, “birthday”, “sorry”, or “parents”.`}</p>`;
     return;
   }
 
@@ -209,6 +244,21 @@ function renderExperiences() {
   const visible = shouldCap ? filtered.slice(0, 6) : filtered;
 
   grid.innerHTML = visible.map((e) => expCardHtml(e, lang)).join('');
+  wireFavButtons(grid);
+  if (activeTier === 'saved' && favList.length) {
+    const shareWrap = document.createElement('div');
+    shareWrap.style.cssText = 'grid-column:1/-1;text-align:center;margin-top:8px';
+    const sb = document.createElement('button');
+    sb.type = 'button';
+    sb.className = 'ws-btn ws-btn--gold ws-btn--sm';
+    sb.textContent = lang === 'hi' ? '🔗 सेव की गई लिस्ट शेयर करें' : '🔗 Copy Shortlist Link';
+    sb.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(buildShortlistUrl()); } catch (_) {}
+      sb.textContent = lang === 'hi' ? '✅ लिंक कॉपी हो गया!' : '✅ Shortlist Link Copied!';
+    });
+    shareWrap.appendChild(sb);
+    grid.appendChild(shareWrap);
+  }
   if (shouldCap) {
     const more = document.createElement('div');
     more.style.cssText = 'grid-column:1/-1;text-align:center;margin-top:8px';
@@ -284,8 +334,8 @@ function applyHomeLang() {
   };
   setText('.hv-personalize button', hi ? 'उनके लिए बनाएँ →' : 'Build for them →');
   setAll('.hv-ptab', hi
-    ? ['🎆 नया साल', '🎂 जन्मदिन', '💍 प्रपोज़ल', '📺 LoveFlix']
-    : ['🎆 NY 2027', '🎂 Birthday', '💍 Proposal', '📺 LoveFlix']);
+    ? ['🪁 संक्रांति', '🎂 जन्मदिन', '💘 वैलेंटाइन', '📺 LoveFlix']
+    : ['🪁 Sankranti', '🎂 Birthday', '💘 Valentine', '📺 LoveFlix']);
   setAll('.hv-strip-item strong', hi
     ? ['हमेशा के लिए स्थायी', 'आवाज़ व 16 स्टूडियो धुनें', 'पासकोड व काउंटडाउन', 'WhatsApp में शानदार कार्ड']
     : ['Permanent forever', 'Voice & music scored', 'Passcode & countdown', 'Opens inside WhatsApp']);
@@ -293,7 +343,6 @@ function applyHomeLang() {
     ? ['30 या 90 दिन बाद बंद नहीं होता', '30s वॉइस नोट + 16 धुनें + कस्टम MP3', 'PIN लॉक व मिडनाइट टाइमर', 'रिच प्रीव्यू कार्ड, ऐप नहीं चाहिए']
     : ['Never expires after 30 or 90 days', '30s voice notes + 16 studio tracks + custom MP3', 'PIN lock + midnight reveal timer', 'Rich preview card, zero app needed']);
   setAll('.hv-ny-unit small', hi ? ['दिन', 'घंटे', 'मिनट', 'सेकंड'] : ['Days', 'Hours', 'Mins', 'Secs']);
-  setText('.hv-ny-head .ws-eyebrow', hi ? '🎆 सीज़न स्पेशल · NY2027 कोड पर 20% छूट' : '🎆 Limited Season Spotlight · Code NY2027 for 20% OFF');
   setText('#occasions .ws-eyebrow', hi ? 'चरण 01 · अपना अवसर चुनें' : 'Step 01 · Pick Your Occasion');
   setText('#occasions .hv-head p', hi ? 'चुनें कि आप किसका जश्न मना रहे हैं और उसी रिश्ते के लिए बनी 4 से 10 अध्यायों की कहानी पाएँ।' : 'Choose who you’re celebrating and unlock curated 4-to-10-chapter journeys crafted for that exact bond.');
   setText('#experiences .ws-eyebrow', hi ? '✦ अवसर के अनुसार मल्टी-चैप्टर कहानियाँ' : '✦ Purpose-Built Multi-Chapter Journeys');
@@ -333,7 +382,7 @@ function applyHomeLang() {
     ? ['सिर्फ़ एक साधारण पेज', 'स्थिर पुराना आइकॉन', '1 से 10 टेम्पलेट', '30 दिन, 90 दिन या 1 साल', '₹149 – ₹499 / $4.99–$7.99', 'सिर्फ़ English', 'बहुत कम या एक्स्ट्रा चार्ज', 'शायद ही उपलब्ध', 'सीमित / बाहरी API']
     : ['Single one-off page', 'Generic static icon', '1 to 10 templates', '30 days, 90 days, or 1 year', '₹149 – ₹499 / $4.99–$7.99', 'Mostly English only', 'Rare or extra add-on', 'Rarely included', 'Limited / external API']);
   setText('#pricing .ws-eyebrow', hi ? 'अध्याय के अनुसार एक बार कीमत' : 'Chapter-Based One-Time Pricing');
-  setHtml('#pricing .hv-head p', hi ? 'कोई सब्सक्रिप्शन नहीं, कोई एक्सपायरी नहीं। <strong>NY2027</strong> कोड से <strong>20% छूट</strong> पाएँ — या नीचे स्पिन व्हील घुमाएँ!' : 'No subscriptions, no expiry. Use <strong>NY2027</strong> for <strong>20% OFF</strong> — or spin the gift wheel for a surprise bonus!');
+  setHtml('#pricing .hv-head p', hi ? 'कोई सब्सक्रिप्शन नहीं, कोई एक्सपायरी नहीं। <strong>LOVE27</strong> कोड से <strong>20% छूट</strong> पाएँ — या नीचे स्पिन व्हील घुमाएँ!' : 'No subscriptions, no expiry. Use <strong>LOVE27</strong> for <strong>20% OFF</strong> — or spin the gift wheel for a surprise bonus!');
   setAll('#pricing .hv-price-card .ws-eyebrow', hi ? ['मिनी · 1–4 अध्याय', 'सिग्नेचर · 5–6 अध्याय', 'डिलक्स · 7–8 अध्याय', 'ग्रैंड · 9–10 अध्याय'] : ['Mini · 1–4 Ch', 'Signature · 5–6 Ch', 'Deluxe · 7–8 Ch', 'Grand · 9–10 Ch']);
   setText('.hv-pop-pill', hi ? '✦ सबसे ख़ास' : '✦ Best Value');
   setAll('#pricing .hv-price-card a.ws-btn', hi ? ['मिनी शुरू करें (₹49)', 'सिग्नेचर शुरू करें (₹99)', 'डिलक्स शुरू करें (₹149)', 'ग्रैंड देखें (₹199)'] : ['Start Mini (₹49)', 'Start Signature (₹99)', 'Start Deluxe (₹149)', 'Browse Grand (₹199)']);
@@ -352,8 +401,8 @@ function applyHomeLang() {
         'Never. It opens instantaneously inside WhatsApp, Instagram, iOS Safari, and Android Chrome — in English or Hindi.',
       ]);
   setAll('.hv-pill', hi
-    ? ['सभी कहानियाँ', '🎆 नया साल 2027', '1–4 अध्याय · ₹49', '5–6 अध्याय · ₹99', '7–8 अध्याय · ₹149', '9–10 अध्याय · ₹199']
-    : ['All Stories', '🎆 NY 2027', '1–4 Ch · ₹49', '5–6 Ch · ₹99', '7–8 Ch · ₹149', '9–10 Ch · ₹199']);
+    ? ['सभी कहानियाँ', '♡ सेव की गई', '🪁 त्योहार / प्यार', '1–4 अध्याय · ₹49', '5–6 अध्याय · ₹99', '7–8 अध्याय · ₹149', '9–10 अध्याय · ₹199']
+    : ['All Stories', '♡ Saved', '🪁 Seasonal', '1–4 Ch · ₹49', '5–6 Ch · ₹99', '7–8 Ch · ₹149', '9–10 Ch · ₹199']);
   setText('.hv-swipe-hint', hi ? '← तुलना देखने के लिए स्वाइप करें →' : '← Swipe to compare →');
   setAll('#compare thead th', hi
     ? ['फ़ीचर', 'WishSite (wishsite.in)', 'अन्य गिफ़्ट साइट्स']
@@ -383,7 +432,7 @@ function applyHomeLang() {
   const tplInp = document.getElementById('tplSearch');
   if (tplInp) tplInp.placeholder = hi ? 'खोजें… (दिवाली, नया साल, जन्मदिन, माफ़ी, शादी)' : 'Search… (diwali, new year, birthday, sorry, wedding)';
   const acts = document.querySelectorAll('.hv-actions a');
-  if (acts[0]) acts[0].textContent = hi ? '🎆 नया साल 2027 कहानियाँ' : '🎆 New Year 2027 Stories';
+  if (acts[0]) acts[0].textContent = hi ? '🪁 संक्रांति व वैलेंटाइन कहानियाँ' : '💘 Seasonal 2027 Stories';
   if (acts[1]) acts[1].textContent = hi ? 'सभी कहानियाँ देखें' : 'Browse Experiences';
   setText('#spin-fab', hi ? '🎁 25% तक छूट' : '🎁 Win up to 25% OFF');
 }
@@ -427,8 +476,9 @@ function wireControls() {
   }, { passive: true });
   I18n.onChange(() => {
     applyHomeLang();
+    startSeasonalCountdown();
     renderHeroPhone();
-    renderNewYearSpotlight();
+    renderSeasonalSpotlight();
     renderOccasions();
     renderExperiences();
   });
@@ -436,11 +486,15 @@ function wireControls() {
 
 async function init() {
   await I18n.init();
+  if (new URLSearchParams(window.location.search).get('favs')) {
+    activeTier = 'saved';
+    document.querySelectorAll('.hv-pill').forEach((b) => b.classList.toggle('is-active', b.dataset.tier === 'saved'));
+  }
   applyHomeLang();
   initStardustCanvas('hero-stardust');
-  startNewYearCountdown();
+  startSeasonalCountdown();
   renderHeroPhone();
-  renderNewYearSpotlight();
+  renderSeasonalSpotlight();
   renderOccasions();
   renderExperiences();
   wireControls();

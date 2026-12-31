@@ -18,8 +18,11 @@ export async function onRequest(context) {
   const today = new Date().toISOString().slice(0, 10);
 
   const urls = [
-    { loc: `${base}/`, priority: '1.0', changefreq: 'weekly' },
+    { loc: `${base}/`, priority: '1.0', changefreq: 'daily' },
     { loc: `${base}/create`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${base}/tools`, priority: '0.85', changefreq: 'weekly' },
+    { loc: `${base}/guides`, priority: '0.85', changefreq: 'weekly' },
+    { loc: `${base}/partners`, priority: '0.7', changefreq: 'monthly' },
     { loc: `${base}/pricing`, priority: '0.8', changefreq: 'monthly' },
     { loc: `${base}/faq`, priority: '0.7', changefreq: 'monthly' },
     { loc: `${base}/about`, priority: '0.6', changefreq: 'monthly' },

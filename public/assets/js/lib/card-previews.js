@@ -1,7 +1,8 @@
 /**
- * WishSite v3 — public/assets/js/lib/card-previews.js
- * Shared cover photography map and bespoke miniature CSS preview scenes for all 37 templates.
+ * WishSite v13 — public/assets/js/lib/card-previews.js
+ * Shared cover photography map (480w responsive thumbs + 800w originals) for all 37 templates.
  */
+import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=13.0';
 
 const esc = (v) =>
   String(v == null ? '' : v)
@@ -79,7 +80,9 @@ export function buildMiniScene(tpl, escapedName) {
 export function renderCardMedia(tpl, escapedName) {
   const cover = COVER_IMAGES[tpl.id];
   if (cover) {
-    return `<img src="${cover}" alt="${escapedName}" loading="lazy" decoding="async" />`;
+    const thumb = getThumbUrl(cover);
+    const srcset = getCoverSrcSet(cover);
+    return `<img src="${thumb}"${srcset ? ` srcset="${srcset}" sizes="(max-width: 639px) 50vw, 400px"` : ''} alt="${escapedName}" width="480" height="360" loading="lazy" decoding="async" />`;
   }
   return buildMiniScene(tpl, escapedName);
 }

@@ -6,4 +6,71 @@ Disallow: /manage/
 Disallow: /thanks
 Disallow: /shells/
 
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /preview/
+Disallow: /manage/
+Disallow: /thanks
+Disallow: /shells/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /preview/
+Disallow: /manage/
+Disallow: /thanks
+Disallow: /shells/
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /preview/
+Disallow: /manage/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /preview/
+Disallow: /manage/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /preview/
+Disallow: /manage/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /preview/
+Disallow: /manage/
+
+User-agent: Gemini-Deep-Research
+Allow: /
+Disallow: /api/
+Disallow: /preview/
+Disallow: /manage/
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
 Sitemap: https://wishsite.in/sitemap.xml
