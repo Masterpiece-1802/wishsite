@@ -21,15 +21,15 @@ function applyRoute(path, hi) {
   if (path === '/pricing') {
     swapHtml(document.querySelector('.hv-head .ws-eyebrow'), 'अध्याय के अनुसार एकमुश्त कीमत', hi);
     swapHtml(document.querySelector('.hv-head h1'), 'ज़्यादा अध्याय। <em>बड़ी और ख़ास कहानी।</em>', hi);
-    swapHtml(document.querySelector('.hv-head p'), 'कोई सब्सक्रिप्शन नहीं। हर प्लान में उदार होस्टिंग शामिल है — या चेकआउट पर <strong>Keep Forever (+₹149)</strong> जोड़ें। कोड <strong>LOVE27</strong> या <strong>SANKRANTI</strong> से <strong>10% छूट</strong> (या पार्टनर लिंक से <strong>15% ख़ास छूट</strong>) पाएँ!', hi);
+    swapHtml(document.querySelector('.hv-head p'), 'कोई सब्सक्रिप्शन नहीं। हर प्लान में उदार होस्टिंग शामिल है — या चेकआउट पर <strong>Keep Forever (+₹199)</strong> जोड़ें। कोड <strong>LOVE27</strong> या <strong>SANKRANTI</strong> से <strong>10% छूट</strong> (या पार्टनर लिंक से <strong>15% ख़ास छूट</strong>) पाएँ!', hi);
     swapList('.hv-price-card .ws-eyebrow', ['मिनी · 1–4 अध्याय', 'सिग्नेचर · 5–6 अध्याय', 'डिलक्स · 7–8 अध्याय', 'ग्रैंड · 9–10 अध्याय'], hi);
     swapHtml(document.querySelector('.hv-pop-pill'), '✦ सबसे लोकप्रिय', hi);
     swapList('.hv-price-card small', ['एक बार · 30 दिन लाइव', 'एक बार · 6 महीने लाइव', 'एक बार · 1 साल लाइव', 'एक बार · 2 साल लाइव'], hi);
     swapList('.hv-price-card .hv-price-list', [
-      '<li>4 तक इंटरैक्टिव अध्याय</li><li>5 तक HD फ़ोटो व कैप्शन</li><li>पसंदीदा संगीत व वॉइस नोट</li><li>वैकल्पिक Keep Forever (+₹149)</li>',
-      '<li>5–6 क्रमबद्ध अध्याय</li><li>10 तक HD फ़ोटो व साल</li><li>ओपन ट्रैकिंग व जवाब</li><li>वैकल्पिक Keep Forever (+₹149)</li>',
-      '<li>7–8 समृद्ध अध्याय</li><li>12 तक HD फ़ोटो व टाइमलाइन</li><li>PIN लॉक व काउंटडाउन</li><li>वैकल्पिक Keep Forever (+₹149)</li>',
-      '<li>पूरा 9–10 अध्यायों का सफ़र</li><li>12 तक HD फ़ोटो व गेस्टबुक</li><li>16 स्टूडियो धुनें + कस्टम MP3</li><li>2 साल लाइव · +₹149 Keep Forever</li>',
+      '<li>4 तक इंटरैक्टिव अध्याय</li><li>5 तक HD फ़ोटो व कैप्शन</li><li>पसंदीदा संगीत व वॉइस नोट</li><li>वैकल्पिक Keep Forever (+₹199)</li>',
+      '<li>5–6 क्रमबद्ध अध्याय</li><li>10 तक HD फ़ोटो व साल</li><li>ओपन ट्रैकिंग व जवाब</li><li>वैकल्पिक Keep Forever (+₹199)</li>',
+      '<li>7–8 समृद्ध अध्याय</li><li>12 तक HD फ़ोटो व टाइमलाइन</li><li>PIN लॉक व काउंटडाउन</li><li>वैकल्पिक Keep Forever (+₹199)</li>',
+      '<li>पूरा 9–10 अध्यायों का सफ़र</li><li>12 तक HD फ़ोटो व गेस्टबुक</li><li>16 स्टूडियो धुनें + कस्टम MP3</li><li>2 साल लाइव · +₹199 Keep Forever</li>',
     ], hi);
     swapList('.hv-price-card a.ws-btn', ['मिनी शुरू करें (₹49)', 'सिग्नेचर शुरू करें (₹99)', 'डिलक्स शुरू करें (₹149)', 'ग्रैंड देखें (₹199)'], hi);
     return;
@@ -50,7 +50,7 @@ function applyRoute(path, hi) {
     swapList('.hv-faq details p', [
       '10 सेकंड में ख़त्म होने वाले एक पेज की जगह, हर WishSite <strong>4 से 10 इंटरैक्टिव अध्यायों</strong> की पूरी कहानी की तरह खुलता है — मोनोग्राम वैक्स-सील, संगीत और अंत में 9:16 स्टोरी कार्ड व जवाब फ़ॉर्म के साथ।',
       'आप कहानी की लंबाई के अनुसार सिर्फ़ एक बार भुगतान करते हैं: 1–4 अध्याय = <strong>₹49</strong>, 5–6 अध्याय = <strong>₹99</strong>, 7–8 अध्याय = <strong>₹149</strong>, और 9–10 अध्याय = <strong>₹199</strong>।',
-      'हर प्लान में उदार होस्टिंग शामिल है: मिनी (₹49) = <strong>30 दिन</strong>, सिग्नेचर (₹99) = <strong>6 महीने</strong>, डिलक्स (₹149) = <strong>1 साल</strong>, ग्रैंड (₹199) = <strong>2 साल</strong>। हमेशा सहेजने के लिए चेकआउट पर <strong>Keep Forever (+₹149)</strong> जोड़ें।',
+      'हर प्लान में उदार होस्टिंग शामिल है: मिनी (₹49) = <strong>30 दिन</strong>, सिग्नेचर (₹99) = <strong>6 महीने</strong>, डिलक्स (₹149) = <strong>1 साल</strong>, ग्रैंड (₹199) = <strong>2 साल</strong>। हमेशा सहेजने के लिए चेकआउट पर <strong>Keep Forever (+₹199)</strong> जोड़ें।',
       'जी हाँ — 16 स्टीरियो स्टूडियो धुनों (प्लस 5 MB तक कस्टम MP3/M4A अपलोड) में से चुनें। हर अवसर अपने आप सही धुन चुन लेता है।',
       'जी हाँ! पेमेंट के तुरंत बाद एक निजी मैनेज लिंक मिलता है जहाँ आप व्यूज़, जवाब, किस अध्याय पर कितना समय बिताया (dwell time), संदेश, फ़ोटो व QR देख और बदल सकते हैं।',
       'जी हाँ — चेकआउट पर <strong>LOVE27</strong>, <strong>SANKRANTI</strong> या <strong>WISH10</strong> से <strong>10% तक छूट</strong> पाएँ। पार्टनर दुकान या क्रिएटर QR लिंक से अपने-आप <strong>15% ख़ास छूट</strong> मिलती है!',
@@ -119,7 +119,7 @@ function applyRoute(path, hi) {
       <h2 style="font-size:1.2rem">3. निजी मैनेज लिंक</h2>
       <p>पब्लिश करने पर मिलने वाले निजी मैनेज लिंक को सुरक्षित रखें — जिसके पास यह लिंक होगा वह साइट एडिट या डिलीट कर सकता है।</p>
       <h2 style="font-size:1.2rem">4. होस्टिंग अवधि, उपलब्धता व क़ानून</h2>
-      <p>लिंक आपके चुने गए प्लान (मिनी: 30 दिन, सिग्नेचर: 6 महीने, डिलक्स: 1 साल, ग्रैंड: 2 साल) तक लाइव रहता है — या +₹149 Keep Forever जोड़ने पर हमेशा। ये नियम भारत के क़ानूनों के अधीन हैं।</p>
+      <p>लिंक आपके चुने गए प्लान (मिनी: 30 दिन, सिग्नेचर: 6 महीने, डिलक्स: 1 साल, ग्रैंड: 2 साल) तक लाइव रहता है — या +₹199 Keep Forever जोड़ने पर हमेशा। ये नियम भारत के क़ानूनों के अधीन हैं।</p>
       <p>सवालों के लिए: <a href="mailto:ruprajtech@gmail.com">ruprajtech@gmail.com</a>। संचालक: <a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a> (भारत)।</p>
       <p style="margin-top:8px"><a href="/shipping">शिपिंग व डिलीवरी</a> · <a href="/refund">रिफ़ंड नीति</a> · <a href="/privacy">गोपनीयता नीति</a> · <a href="/contact">संपर्क करें</a></p>
     `, hi);

@@ -5,14 +5,14 @@
  * 30-day Partner referral attribution, My Wishes vault saving & expired state handling.
  */
 
-import * as UI from '/assets/js/core/ui.js?v=16.0';
-import * as FX from '/assets/js/core/fx.js?v=16.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=16.0';
-import { TEMPLATES, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=16.0';
-import { getExperienceById } from '/assets/js/lib/experiences.js?v=16.0';
-import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=16.0';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=16.0';
-import { savePublishedWish } from '/assets/js/core/my-wishes.js?v=16.0';
+import * as UI from '/assets/js/core/ui.js?v=17.0';
+import * as FX from '/assets/js/core/fx.js?v=17.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=17.0';
+import { TEMPLATES, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=17.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=17.0';
+import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=17.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=17.0';
+import { savePublishedWish } from '/assets/js/core/my-wishes.js?v=17.0';
 
 const SHELL_I18N = {
   en: {
@@ -364,7 +364,7 @@ function normalizeSite(raw, fallbackId) {
 
 function loadThemeCss(cssPath) {
   return new Promise((resolve) => {
-    const versioned = `${cssPath}?v=16.0`;
+    const versioned = `${cssPath}?v=17.0`;
     const link = document.getElementById('ws-theme-css');
     if (link && link.getAttribute('href') === versioned) return resolve();
     const next = document.createElement('link');
@@ -711,7 +711,7 @@ async function mountChapter(site, templateId, isFinale) {
     if (state.chapterIndex > 0) {
       chapterSite.title = '';
     }
-    const mod = await import(`${tpl.module}?v=16.0`);
+    const mod = await import(`${tpl.module}?v=17.0`);
     const api = {
       lang: state.lang,
       isPreview: state.isPreview,
@@ -809,7 +809,7 @@ function injectPreviewBanner(site, tpl) {
     <div class="ws-preview-banner__top">${t('previewBanner')} (${chCount} ${hi ? 'अध्याय' : 'chapters'} · <span id="ws-host-lbl">${durLabel}</span>)</div>
     <label style="display:flex;align-items:center;justify-content:center;gap:7px;font-size:0.78rem;color:#ffe39f;margin:4px 0 6px;cursor:pointer;font-weight:700">
       <input type="checkbox" id="ws-keep-forever" style="width:15px;height:15px;accent-color:#f2c166" />
-      <span>${hi ? '♾️ Keep Forever (+₹149 एक बार) — हमेशा लाइव रखें' : '♾️ Keep Forever (+₹149 one-time) — never expires'}</span>
+      <span>${hi ? '♾️ Keep Forever (+₹199 एक बार · कोई कूपन लागू नहीं)' : '♾️ Keep Forever (+₹199 one-time · fixed, no discounts)'}</span>
     </label>
     ${partnerCode ? `<div style="font-size:0.72rem;color:#bbf7d0;text-align:center;margin-bottom:4px;font-weight:700">🤝 ${hi ? `पार्टनर लिंक सक्रिय (${partnerCode}) — सत्यापित होने पर 15% ख़ास छूट!` : `Partner link active (${partnerCode}) — exclusive 15% OFF if verified`}</div>` : ''}
     <div class="ws-preview-banner__promo">
@@ -871,7 +871,7 @@ function injectPreviewBanner(site, tpl) {
   }
   const syncPromoPrice = () => {
     const keepForever = Boolean(foreverCb && foreverCb.checked);
-    const addon = keepForever ? 14900 : 0;
+    const addon = keepForever ? 19900 : 0;
     const code = (promoInpEl && promoInpEl.value || '').trim().toUpperCase();
     const pct = PROMO_MAP[code] || 0;
     const storyPaise = pct > 0 ? Math.max(1900, baseAmtPaise - Math.floor((baseAmtPaise * pct) / 100)) : baseAmtPaise;
@@ -964,7 +964,7 @@ async function handleSaveShareVideo() {
   btn.disabled = true;
   btn.textContent = hi ? '⏳ लोड हो रहा है…' : '⏳ Loading…';
   try {
-    const { downloadStoryReelVideo } = await import('/assets/js/core/story-video.js?v=16.0');
+    const { downloadStoryReelVideo } = await import('/assets/js/core/story-video.js?v=17.0');
     const shareUrl = state.slug && !state.isDemo ? `${window.location.origin}/e/${state.slug}` : window.location.href;
     const res = await downloadStoryReelVideo({
       url: shareUrl,
@@ -991,7 +991,7 @@ async function handleSaveShareVideo() {
 }
 
 async function downloadKeepsakeCard() {
-  const { renderQRSvg } = await import('/assets/js/core/qr.js?v=16.0');
+  const { renderQRSvg } = await import('/assets/js/core/qr.js?v=17.0');
   const site = state.site;
   if (!site) return;
   const tpl = getTemplateById(site.template) || getTemplateById('blow-candle');
@@ -1147,7 +1147,7 @@ function showOpeningRitual(site, onOpen) {
   // PRELOAD Chapter 1 CSS + JS immediately while user views the Opening Ritual -> ZERO blank flash!
   if (firstTpl) {
     loadThemeCss(firstTpl.css);
-    import(`${firstTpl.module}?v=16.0`).catch(() => {});
+    import(`${firstTpl.module}?v=17.0`).catch(() => {});
   }
 
   let opened = false;
@@ -1291,7 +1291,7 @@ async function load() {
 
     let site;
     if (route.isDemo) {
-      const mod = await import('/assets/js/pages/demo.js?v=16.0');
+      const mod = await import('/assets/js/pages/demo.js?v=17.0');
       const savedLang = localStorage.getItem('wishsite-lang') === 'hi' ? 'hi' : 'en';
       const expId = new URLSearchParams(window.location.search).get('exp');
       const exp = expId ? getExperienceById(expId) : null;

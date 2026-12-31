@@ -4,8 +4,8 @@
  * undercut exclusive 15% Partner QR/referral links!
  */
 
-import UI from '/assets/js/core/ui.js?v=16.0';
-import * as FX from '/assets/js/core/fx.js?v=16.0';
+import UI from '/assets/js/core/ui.js?v=17.0';
+import * as FX from '/assets/js/core/fx.js?v=17.0';
 
 const SLICES = [
   { label: '10% OFF', code: 'WISH10', msg: '🎉 Awesome! 10% OFF any story!', color: '#be123c' },

@@ -51,11 +51,15 @@ test('Chapter-based pricing & promo codes enforce INR tiers and ₹19 floor', ()
   assert.equal(partnerDeal.discountPct, 15);
   assert.equal(partnerDeal.amount, 8415);
 
-  // Keep Forever add-on (+₹149) adds 14900 paise on top of story price & marks isForever
-  const foreverDeal = getTemplatePricing('blow-candle', '', 4, { keepForever: true });
+  // Keep Forever add-on (+₹199 fixed) adds 19900 paise with NO promo or partner discounts on the add-on
+  const foreverDeal = getTemplatePricing('blow-candle', 'LOVE27', 4, { keepForever: true });
   assert.equal(foreverDeal.isForever, true);
-  assert.equal(foreverDeal.keepForeverPaise, 14900);
-  assert.equal(foreverDeal.amount, 4900 + 14900);
+  assert.equal(foreverDeal.keepForeverPaise, 19900);
+  assert.equal(foreverDeal.amount, 4410 + 19900);
+
+  const foreverPartner = getTemplatePricing('blow-candle', '', 4, { keepForever: true, partnerVerified: true });
+  assert.equal(foreverPartner.keepForeverPaise, 19900);
+  assert.equal(foreverPartner.amount, 4165 + 19900);
 
   // Hosting duration tiers
   assert.equal(getTemplatePricing('blow-candle', '', 4).hostingLabel, '30 days');
@@ -66,7 +70,8 @@ test('Chapter-based pricing & promo codes enforce INR tiers and ₹19 floor', ()
   assert.equal(isPaymentAmountSufficient(4165, 'blow-candle', 4), true);
   assert.equal(isPaymentAmountSufficient(3500, 'blow-candle', 4), false);
   assert.equal(isPaymentAmountSufficient(1000, 'museum-of-us', 10), false);
-  assert.equal(isPaymentAmountSufficient(19065, 'blow-candle', 4, true), true);
+  assert.equal(isPaymentAmountSufficient(4165 + 19900, 'blow-candle', 4, true), true);
+  assert.equal(isPaymentAmountSufficient(4165 + 14900, 'blow-candle', 4, true), false);
   assert.equal(isPaymentAmountSufficient(4900, 'blow-candle', 4, true), false);
 });
 

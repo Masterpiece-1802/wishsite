@@ -5,15 +5,15 @@
  * Favorites shortlist (♡ + share link), Partner Program spotlight & 8-language sync.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=16.0';
-import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=16.0';
-import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=16.0';
-import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=16.0';
-import { EXPERIENCES, getSeasonalSpotlightExperiences, getNextSeasonalEvent } from '/assets/js/lib/experiences.js?v=16.0';
-import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=16.0';
-import { getFavorites, isFavorite, toggleFavorite, buildShortlistUrl } from '/assets/js/core/favorites.js?v=16.0';
-import { trackEvent } from '/assets/js/core/analytics.js?v=16.0';
-import { getActiveRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=16.0';
+import I18n from '/assets/js/core/i18n.js?v=17.0';
+import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=17.0';
+import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=17.0';
+import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=17.0';
+import { EXPERIENCES, getSeasonalSpotlightExperiences, getNextSeasonalEvent } from '/assets/js/lib/experiences.js?v=17.0';
+import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=17.0';
+import { getFavorites, isFavorite, toggleFavorite, buildShortlistUrl } from '/assets/js/core/favorites.js?v=17.0';
+import { trackEvent } from '/assets/js/core/analytics.js?v=17.0';
+import { getActiveRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=17.0';
 
 let activeTier = 'all';
 let searchQuery = '';
@@ -294,7 +294,7 @@ function applyHomeLang() {
     ? 'सिर्फ़ मैसेज नहीं।<br />एक <em>यादगार पल</em> भेजें जो दिल छू ले।'
     : 'Don’t send a text.<br />Send a <em>moment</em> they’ll replay again.');
   setHtml('.hv-hero__sub', hi
-    ? '<strong>अवसर और रिश्ते</strong> के हिसाब से सजी 4 से 10 इंटरैक्टिव अध्यायों की कहानियाँ — ख़ास संगीत, वॉइस नोट और वैक्स-सील ओपनिंग के साथ। मुफ़्त प्रीव्यू। ₹49–₹199 (Keep Forever +₹149 विकल्प सहित)।'
+    ? '<strong>अवसर और रिश्ते</strong> के हिसाब से सजी 4 से 10 इंटरैक्टिव अध्यायों की कहानियाँ — ख़ास संगीत, वॉइस नोट और वैक्स-सील ओपनिंग के साथ। मुफ़्त प्रीव्यू। ₹49–₹199 (Keep Forever +₹199 विकल्प सहित)।'
     : 'Handcrafted multi-chapter stories tailored by <strong>occasion &amp; relationship</strong> — 4 to 10 interactive chapters per link with occasion-matched music, voice notes &amp; wax-seal opening. Free preview. ₹49–₹199 one-time.');
   setHtml('.hv-ny-head h2', hi
     ? '<em>2027</em> का स्वागत ऐसी कहानी से करें जो हमेशा याद रहे'
@@ -331,7 +331,7 @@ function applyHomeLang() {
     ? 'उनका दिल <em>एक पल को थम</em> जाएगा।'
     : 'Make their heart <em>stop scrolling.</em>');
   setText('.hv-cta p', hi
-    ? '32 मल्टी-चैप्टर कहानियाँ (37 लाइव इंटरैक्टिव अध्याय)। 2 मिनट में मुफ़्त प्रीव्यू। एक बार भुगतान ₹49–₹199 — और +₹149 में हमेशा के लिए रखें।'
+    ? '32 मल्टी-चैप्टर कहानियाँ (37 लाइव इंटरैक्टिव अध्याय)। 2 मिनट में मुफ़्त प्रीव्यू। एक बार भुगतान ₹49–₹199 — और +₹199 में हमेशा के लिए रखें।'
     : '32 multi-chapter stories (37 live interactive chapters). Free preview in 2 minutes. One-time ₹49–₹199 — add Keep Forever anytime.');
   setText('.hv-cta a', hi ? 'अभी WishSite बनाएँ →' : 'Create a WishSite now →');
 
@@ -347,8 +347,8 @@ function applyHomeLang() {
     ? ['2 साल तक या हमेशा के लिए', 'आवाज़ व 16 स्टूडियो धुनें', 'पासकोड व काउंटडाउन', 'WhatsApp में शानदार कार्ड']
     : ['30 Days to 2 Years (+ Forever)', 'Voice & music scored', 'Passcode & countdown', 'Opens inside WhatsApp']);
   setAll('.hv-strip-item span', hi
-    ? ['प्लान के हिसाब से वैधता · +₹149 Keep Forever', '30s वॉइस नोट + 16 धुनें + कस्टम MP3', 'PIN लॉक व मिडनाइट टाइमर', 'रिच प्रीव्यू कार्ड, ऐप नहीं चाहिए']
-    : ['Generous hosting + ₹149 Keep Forever add-on', '30s voice notes + 16 studio tracks + custom MP3', 'PIN lock + midnight reveal timer', 'Rich preview card, zero app needed']);
+    ? ['प्लान के हिसाब से वैधता · +₹199 Keep Forever', '30s वॉइस नोट + 16 धुनें + कस्टम MP3', 'PIN लॉक व मिडनाइट टाइमर', 'रिच प्रीव्यू कार्ड, ऐप नहीं चाहिए']
+    : ['Generous hosting + ₹199 Keep Forever add-on', '30s voice notes + 16 studio tracks + custom MP3', 'PIN lock + midnight reveal timer', 'Rich preview card, zero app needed']);
   setAll('.hv-ny-unit small', hi ? ['दिन', 'घंटे', 'मिनट', 'सेकंड'] : ['Days', 'Hours', 'Mins', 'Secs']);
   setText('#occasions .ws-eyebrow', hi ? 'चरण 01 · अपना अवसर चुनें' : 'Step 01 · Pick Your Occasion');
   setText('#occasions .hv-head p', hi ? 'चुनें कि आप किसका जश्न मना रहे हैं और उसी रिश्ते के लिए बनी 4 से 10 अध्यायों की कहानी पाएँ।' : 'Choose who you’re celebrating and unlock curated 4-to-10-chapter journeys crafted for that exact bond.');
@@ -383,13 +383,13 @@ function applyHomeLang() {
     ? ['कहानी का अनुभव', 'डायनामिक टैब लोगो व फ़ेविकॉन', 'लाइव इंटरैक्टिव अध्याय', 'लिंक की वैधता', 'शुरुआती कीमत', 'हिंदी + English भाषा', 'वॉइस नोट व संगीत', 'ओपन व ड्वेल-टाइम एनालिटिक्स', 'PIN लॉक + काउंटडाउन + QR']
     : ['Storyline Experience', 'Dynamic Tab Logo & Favicon', 'Live Interactive Chapters', 'Link Lifespan', 'Starting Price', 'Full English + Hindi', 'Voice Note + Built-in Music', 'Open & Dwell-Time Analytics', 'PIN Lock + Countdown + Offline QR']);
   setAll('#compare tbody tr td:nth-child(2)', hi
-    ? ['4–10 अध्यायों का इंटरैक्टिव सफ़र', '✓ हर अध्याय पर बदलता आइकॉन', '37 अध्याय · 32 कहानियाँ', '30 दिन से 2 साल (+₹149 हमेशा)', '₹49 एक बार (+ प्रोमो कोड)', '✓ 8 भारतीय भाषाएँ + RTL', '✓ सभी 37 अध्यायों में मुफ़्त', '✓ मैनेज लिंक में शामिल', '✓ सब मुफ़्त शामिल']
-    : ['4–10 Chapter interactive journey', '✓ Changes per chapter & theme', '37 chapters · 32 stories', '30 Days–2 Yrs (+₹149 Forever)', '₹49 one-time (+ promo codes)', '✓ 8 Languages incl. Urdu RTL', '✓ Free on all 37 chapters', '✓ Built into Manage link', '✓ All included free']);
+    ? ['4–10 अध्यायों का इंटरैक्टिव सफ़र', '✓ हर अध्याय पर बदलता आइकॉन', '37 अध्याय · 32 कहानियाँ', '30 दिन से 2 साल (+₹199 हमेशा)', '₹49 एक बार (+ प्रोमो कोड)', '✓ 8 भारतीय भाषाएँ + RTL', '✓ सभी 37 अध्यायों में मुफ़्त', '✓ मैनेज लिंक में शामिल', '✓ सब मुफ़्त शामिल']
+    : ['4–10 Chapter interactive journey', '✓ Changes per chapter & theme', '37 chapters · 32 stories', '30 Days–2 Yrs (+₹199 Forever)', '₹49 one-time (+ promo codes)', '✓ 8 Languages incl. Urdu RTL', '✓ Free on all 37 chapters', '✓ Built into Manage link', '✓ All included free']);
   setAll('#compare tbody tr td:nth-child(3)', hi
     ? ['सिर्फ़ एक साधारण पेज', 'स्थिर पुराना आइकॉन', '1 से 10 टेम्पलेट', '24 घंटे – 30 दिन', '₹149 – ₹499 / $4.99–$7.99', 'सिर्फ़ English', 'बहुत कम या एक्स्ट्रा चार्ज', 'शायद ही उपलब्ध', 'सीमित / बाहरी टूल']
     : ['Single one-off page', 'Generic static icon', '1 to 10 templates', '24 hrs – 30 days', '₹149 – ₹499 / $4.99–$7.99', 'Mostly English only', 'Rare or extra add-on', 'Rarely included', 'Limited / external tools']);
   setText('#pricing .ws-eyebrow', hi ? 'अध्याय के अनुसार एक बार कीमत' : 'Chapter-Based One-Time Pricing');
-  setHtml('#pricing .hv-head p', hi ? 'कोई सब्सक्रिप्शन नहीं। हर प्लान में उदार होस्टिंग शामिल है — और <strong>+₹149 Keep Forever</strong> विकल्प से हमेशा सहेजें। <strong>LOVE27</strong> से <strong>10% छूट</strong> पाएँ (या पार्टनर लिंक से <strong>15% ख़ास छूट</strong>)!' : 'No subscriptions. Generous hosting is included with every plan — or tick <strong>Keep Forever (+₹149)</strong> at checkout. Use <strong>LOVE27</strong> for <strong>10% OFF</strong> (or <strong>15% OFF</strong> via Partner links)!');
+  setHtml('#pricing .hv-head p', hi ? 'कोई सब्सक्रिप्शन नहीं। हर प्लान में उदार होस्टिंग शामिल है — और <strong>+₹199 Keep Forever</strong> विकल्प से हमेशा सहेजें। <strong>LOVE27</strong> से <strong>10% छूट</strong> पाएँ (या पार्टनर लिंक से <strong>15% ख़ास छूट</strong>)!' : 'No subscriptions. Generous hosting is included with every plan — or tick <strong>Keep Forever (+₹199)</strong> at checkout. Use <strong>LOVE27</strong> for <strong>10% OFF</strong> (or <strong>15% OFF</strong> via Partner links)!');
   setAll('#pricing .hv-price-card .ws-eyebrow', hi ? ['मिनी · 1–4 अध्याय', 'सिग्नेचर · 5–6 अध्याय', 'डिलक्स · 7–8 अध्याय', 'ग्रैंड · 9–10 अध्याय'] : ['Mini · 1–4 Ch', 'Signature · 5–6 Ch', 'Deluxe · 7–8 Ch', 'Grand · 9–10 Ch']);
   setText('.hv-pop-pill', hi ? '✦ सबसे ख़ास' : '✦ Best Value');
   setAll('#pricing .hv-price-card a.ws-btn', hi ? ['मिनी शुरू करें (₹49)', 'सिग्नेचर शुरू करें (₹99)', 'डिलक्स शुरू करें (₹149)', 'ग्रैंड देखें (₹199)'] : ['Start Mini (₹49)', 'Start Signature (₹99)', 'Start Deluxe (₹149)', 'Browse Grand (₹199)']);
@@ -397,13 +397,13 @@ function applyHomeLang() {
   setAll('#faq details p', hi
     ? [
         'लगभग 2 मिनट। अवसर व कहानी चुनें, नाम लिखें (या स्मार्ट विश राइटर दबाएँ), फ़ोटो व वॉइस नोट जोड़ें और भुगतान से पहले मुफ़्त प्रीव्यू देखें।',
-        'हर प्लान में उदार होस्टिंग शामिल है: मिनी (₹49) = 30 दिन, सिग्नेचर (₹99) = 6 महीने, डिलक्स (₹149) = 1 साल, ग्रैंड (₹199) = 2 साल। और किसी भी प्लान में +₹149 जोड़कर उसे हमेशा के लिए सुरक्षित रख सकते हैं।',
+        'हर प्लान में उदार होस्टिंग शामिल है: मिनी (₹49) = 30 दिन, सिग्नेचर (₹99) = 6 महीने, डिलक्स (₹149) = 1 साल, ग्रैंड (₹199) = 2 साल। और किसी भी प्लान में +₹199 जोड़कर उसे हमेशा के लिए सुरक्षित रख सकते हैं।',
         'जी हाँ। पेमेंट के तुरंत बाद एक निजी मैनेज लिंक मिलता है जहाँ आप संदेश, कैप्शन, फ़ोटो, ओपन टाइम और अध्याय ड्वेल-टाइम देख व बदल सकते हैं।',
         'बिल्कुल नहीं। यह WhatsApp, Instagram, Safari और Chrome में तुरंत खुलता है।',
       ]
     : [
         'About 2 minutes. Pick any occasion & story, type your name (or tap the free Smart Wish Generator), drop in photos, optionally record a 30s voice note, and preview everything free before paying.',
-        'Every plan includes generous hosting: Mini (₹49) = 30 days, Signature (₹99) = 6 months, Deluxe (₹149) = 1 year, and Grand (₹199) = 2 years. Want it archived permanently? Tick Keep Forever (+₹149 one-time) at checkout.',
+        'Every plan includes generous hosting: Mini (₹49) = 30 days, Signature (₹99) = 6 months, Deluxe (₹149) = 1 year, and Grand (₹199) = 2 years. Want it archived permanently? Tick Keep Forever (+₹199 one-time) at checkout.',
         'Yes. Right after payment you get a private bookmarkable Manage link where you can edit text, update captions, remove photos, view visit timestamps, read recipient replies, or moderate Guestbook wishes.',
         'Never. It opens instantaneously inside WhatsApp, Instagram, iOS Safari, and Android Chrome — in English, Hindi & regional languages.',
       ]);
@@ -422,16 +422,16 @@ function applyHomeLang() {
     : ['One-time · Live 30 days', 'One-time · Live 6 months', 'One-time · Live 1 year', 'One-time · Live 2 years']);
   setAll('#pricing .hv-price-list li', hi
     ? [
-        '4 तक इंटरैक्टिव अध्याय', '5 तक HD फ़ोटो व कैप्शन', 'पसंदीदा संगीत व वॉइस नोट', 'वैकल्पिक Keep Forever (+₹149)',
-        '5–6 क्रमबद्ध अध्याय (प्रपोज़ल, माफ़ी, दोस्ती…)', '10 तक HD फ़ोटो व वर्ष टैग', 'ओपन ट्रैकिंग व रिएक्शन जवाब', 'वैकल्पिक Keep Forever (+₹149)',
-        '7–8 समृद्ध अध्याय (रैप्ड, लवफ़्लिक्स, विदाई…)', '12 तक HD फ़ोटो व टाइमलाइन', 'PIN लॉक व मिडनाइट टाइमर', 'वैकल्पिक Keep Forever (+₹149)',
-        'पूरे 9–10 अध्याय (NY 2027 ग्रैंड, म्यूज़ियम, बर्थडे वॉल्ट)', '12 तक HD फ़ोटो व गेस्टबुक', '16 स्टूडियो धुनें + अपनी MP3', '2 साल लाइव · +₹149 में हमेशा के लिए',
+        '4 तक इंटरैक्टिव अध्याय', '5 तक HD फ़ोटो व कैप्शन', 'पसंदीदा संगीत व वॉइस नोट', 'वैकल्पिक Keep Forever (+₹199)',
+        '5–6 क्रमबद्ध अध्याय (प्रपोज़ल, माफ़ी, दोस्ती…)', '10 तक HD फ़ोटो व वर्ष टैग', 'ओपन ट्रैकिंग व रिएक्शन जवाब', 'वैकल्पिक Keep Forever (+₹199)',
+        '7–8 समृद्ध अध्याय (रैप्ड, लवफ़्लिक्स, विदाई…)', '12 तक HD फ़ोटो व टाइमलाइन', 'PIN लॉक व मिडनाइट टाइमर', 'वैकल्पिक Keep Forever (+₹199)',
+        'पूरे 9–10 अध्याय (NY 2027 ग्रैंड, म्यूज़ियम, बर्थडे वॉल्ट)', '12 तक HD फ़ोटो व गेस्टबुक', '16 स्टूडियो धुनें + अपनी MP3', '2 साल लाइव · +₹199 में हमेशा के लिए',
       ]
     : [
-        'Up to 4 interactive chapters', 'Up to 5 HD photos + captions', 'Personalized music & voice note', 'Optional Keep Forever (+₹149)',
-        '5–6 sequenced chapters (Proposal, Sorry, Bestie…)', 'Up to 10 HD photos + years', 'Open tracking + replies', 'Optional Keep Forever (+₹149)',
-        '7–8 rich chapters (2026 Wrapped, LoveFlix, Farewell…)', 'Up to 12 HD photos + timeline', 'PIN lock + midnight reveal timer', 'Optional Keep Forever (+₹149)',
-        'Full 9–10 chapter epic (NY 2027 Grand, Museum, Birthday Vault)', 'Up to 12 HD photos + guestbook', '16 studio soundtracks + custom MP3', 'Live 2 years · +₹149 Keep Forever',
+        'Up to 4 interactive chapters', 'Up to 5 HD photos + captions', 'Personalized music & voice note', 'Optional Keep Forever (+₹199)',
+        '5–6 sequenced chapters (Proposal, Sorry, Bestie…)', 'Up to 10 HD photos + years', 'Open tracking + replies', 'Optional Keep Forever (+₹199)',
+        '7–8 rich chapters (2026 Wrapped, LoveFlix, Farewell…)', 'Up to 12 HD photos + timeline', 'PIN lock + midnight reveal timer', 'Optional Keep Forever (+₹199)',
+        'Full 9–10 chapter epic (NY 2027 Grand, Museum, Birthday Vault)', 'Up to 12 HD photos + guestbook', '16 studio soundtracks + custom MP3', 'Live 2 years · +₹199 Keep Forever',
       ]);
 
   const heroInp = document.getElementById('hero-name-inp');

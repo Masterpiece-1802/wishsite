@@ -1,6 +1,6 @@
 # WishSite
 
-> Interactive multi-chapter celebration website builder crafted in India by [Rupraj](https://rupraj.co.in). Create personalized 4-to-10-chapter stories with photos, voice notes, 16 original royalty-free tracks, 8 languages (incl. Urdu RTL), Designer QR cards, 10s 9:16 Share Reels, and offline `.zip` keepsakes — free preview, one-time INR payment ₹49–₹199 with optional Keep Forever (+₹149).
+> Interactive multi-chapter celebration website builder crafted in India by [Rupraj](https://rupraj.co.in). Create personalized 4-to-10-chapter stories with photos, voice notes, 16 original royalty-free tracks, 8 languages (incl. Urdu RTL), Designer QR cards, 10s 9:16 Share Reels, and offline `.zip` keepsakes — free preview, one-time INR payment ₹49–₹199 with optional Keep Forever (+₹199).
 
 ## Key Facts
 - Website: [WishSite India](https://wishsite.in)
@@ -25,7 +25,7 @@
 - Signature (5–6 chapters): ₹99 (live 6 months)
 - Deluxe (7–8 chapters): ₹149 (live 1 year)
 - Grand (9–10 chapters): ₹199 (live 2 years)
-- Optional Add-On: Keep Forever Archive (+₹149 one-time)
+- Optional Add-On: Keep Forever Archive (+₹199 one-time)
 - Public promo codes capped at 10% OFF; verified Partner links grant an exclusive 15% OFF (+20% partner commission)
 
 ## Free Tools (No Signup)
