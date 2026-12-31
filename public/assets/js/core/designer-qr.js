@@ -5,7 +5,7 @@
  * Zero external API calls.
  */
 
-import { encodeQR } from '/assets/js/core/qr.js?v=14.0';
+import { encodeQR } from '/assets/js/core/qr.js?v=15.0';
 
 export const QR_THEMES = [
   {

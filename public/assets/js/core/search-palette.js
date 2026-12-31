@@ -3,9 +3,9 @@
  * Cmd+K / Ctrl+K / "/" instant search palette across all 37 chapters, 32 stories,
  * 20 occasions, free tools, guides & quick actions (EN + HI + Hinglish keywords).
  */
-import { OCCASIONS, TEMPLATES, formatPrice } from '/assets/js/lib/registry.js?v=14.0';
-import { EXPERIENCES } from '/assets/js/lib/experiences.js?v=14.0';
-import { trackEvent } from '/assets/js/core/analytics.js?v=14.0';
+import { OCCASIONS, TEMPLATES, formatPrice } from '/assets/js/lib/registry.js?v=15.0';
+import { EXPERIENCES } from '/assets/js/lib/experiences.js?v=15.0';
+import { trackEvent } from '/assets/js/core/analytics.js?v=15.0';
 
 const HINGLISH_SYNONYMS = {
   janamdin: 'birthday',
@@ -54,6 +54,7 @@ const QUICK_LINKS = [
   { group: 'Tools & Guides', emoji: '🧰', title: 'Free Celebration Tools (5 Tools)', sub: 'Wish writer, countdown PNG, QR maker, monogram', href: '/tools', kw: 'tools free qr monogram countdown calculator' },
   { group: 'Tools & Guides', emoji: '📖', title: 'Wishes & Celebration Guides', sub: '12 copy-ready English, Hindi & Hinglish guides', href: '/guides', kw: 'guides wishes shayari messages quotes' },
   { group: 'Tools & Guides', emoji: '🤝', title: 'Partner & Affiliate Program', sub: 'Earn 20% for cake shops, florists & creators', href: '/partners', kw: 'partner affiliate cake shop florist earn' },
+  { group: 'Tools & Guides', emoji: '📊', title: 'Partner Balance Login', sub: 'Check live referral earnings & request UPI payout', href: '/partner-dashboard', kw: 'partner dashboard balance login payout upi' },
   { group: 'Tools & Guides', emoji: '💌', title: 'My Published Wishes', sub: 'Reopen your live links, receipts & Manage pages', href: '/my-wishes', kw: 'my wishes published saved receipt manage link' },
   { group: 'Tools & Guides', emoji: '💎', title: 'Pricing (₹49–₹199 One-Time)', sub: '30 days to 2 years + optional Keep Forever', href: '/pricing', kw: 'pricing cost money plans forever' },
   { group: 'Tools & Guides', emoji: '❓', title: 'FAQ & Support', sub: 'How it works, privacy & audio license', href: '/faq', kw: 'faq help support question' },

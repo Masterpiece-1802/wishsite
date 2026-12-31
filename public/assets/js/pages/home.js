@@ -5,15 +5,15 @@
  * Favorites shortlist (♡ + share link), Partner Program spotlight & 8-language sync.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=14.0';
-import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=14.0';
-import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=14.0';
-import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=14.0';
-import { EXPERIENCES, getSeasonalSpotlightExperiences, getNextSeasonalEvent } from '/assets/js/lib/experiences.js?v=14.0';
-import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=14.0';
-import { getFavorites, isFavorite, toggleFavorite, buildShortlistUrl } from '/assets/js/core/favorites.js?v=14.0';
-import { trackEvent } from '/assets/js/core/analytics.js?v=14.0';
-import { getActiveRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=14.0';
+import I18n from '/assets/js/core/i18n.js?v=15.0';
+import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=15.0';
+import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=15.0';
+import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=15.0';
+import { EXPERIENCES, getSeasonalSpotlightExperiences, getNextSeasonalEvent } from '/assets/js/lib/experiences.js?v=15.0';
+import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=15.0';
+import { getFavorites, isFavorite, toggleFavorite, buildShortlistUrl } from '/assets/js/core/favorites.js?v=15.0';
+import { trackEvent } from '/assets/js/core/analytics.js?v=15.0';
+import { getActiveRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=15.0';
 
 let activeTier = 'all';
 let searchQuery = '';

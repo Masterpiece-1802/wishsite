@@ -5,14 +5,14 @@
  * 30-day Partner referral attribution, My Wishes vault saving & expired state handling.
  */
 
-import * as UI from '/assets/js/core/ui.js?v=14.0';
-import * as FX from '/assets/js/core/fx.js?v=14.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=14.0';
-import { TEMPLATES, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=14.0';
-import { getExperienceById } from '/assets/js/lib/experiences.js?v=14.0';
-import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=14.0';
-import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=14.0';
-import { savePublishedWish } from '/assets/js/core/my-wishes.js?v=14.0';
+import * as UI from '/assets/js/core/ui.js?v=15.0';
+import * as FX from '/assets/js/core/fx.js?v=15.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=15.0';
+import { TEMPLATES, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=15.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=15.0';
+import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=15.0';
+import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=15.0';
+import { savePublishedWish } from '/assets/js/core/my-wishes.js?v=15.0';
 
 const SHELL_I18N = {
   en: {
@@ -364,7 +364,7 @@ function normalizeSite(raw, fallbackId) {
 
 function loadThemeCss(cssPath) {
   return new Promise((resolve) => {
-    const versioned = `${cssPath}?v=14.0`;
+    const versioned = `${cssPath}?v=15.0`;
     const link = document.getElementById('ws-theme-css');
     if (link && link.getAttribute('href') === versioned) return resolve();
     const next = document.createElement('link');
@@ -711,7 +711,7 @@ async function mountChapter(site, templateId, isFinale) {
     if (state.chapterIndex > 0) {
       chapterSite.title = '';
     }
-    const mod = await import(`${tpl.module}?v=14.0`);
+    const mod = await import(`${tpl.module}?v=15.0`);
     const api = {
       lang: state.lang,
       isPreview: state.isPreview,
@@ -964,7 +964,7 @@ async function handleSaveShareVideo() {
   btn.disabled = true;
   btn.textContent = hi ? '⏳ लोड हो रहा है…' : '⏳ Loading…';
   try {
-    const { downloadStoryReelVideo } = await import('/assets/js/core/story-video.js?v=14.0');
+    const { downloadStoryReelVideo } = await import('/assets/js/core/story-video.js?v=15.0');
     const shareUrl = state.slug && !state.isDemo ? `${window.location.origin}/e/${state.slug}` : window.location.href;
     const res = await downloadStoryReelVideo({
       url: shareUrl,
@@ -991,7 +991,7 @@ async function handleSaveShareVideo() {
 }
 
 async function downloadKeepsakeCard() {
-  const { renderQRSvg } = await import('/assets/js/core/qr.js?v=14.0');
+  const { renderQRSvg } = await import('/assets/js/core/qr.js?v=15.0');
   const site = state.site;
   if (!site) return;
   const tpl = getTemplateById(site.template) || getTemplateById('blow-candle');
@@ -1147,7 +1147,7 @@ function showOpeningRitual(site, onOpen) {
   // PRELOAD Chapter 1 CSS + JS immediately while user views the Opening Ritual -> ZERO blank flash!
   if (firstTpl) {
     loadThemeCss(firstTpl.css);
-    import(`${firstTpl.module}?v=14.0`).catch(() => {});
+    import(`${firstTpl.module}?v=15.0`).catch(() => {});
   }
 
   let opened = false;
@@ -1291,7 +1291,7 @@ async function load() {
 
     let site;
     if (route.isDemo) {
-      const mod = await import('/assets/js/pages/demo.js?v=14.0');
+      const mod = await import('/assets/js/pages/demo.js?v=15.0');
       const savedLang = localStorage.getItem('wishsite-lang') === 'hi' ? 'hi' : 'en';
       const expId = new URLSearchParams(window.location.search).get('exp');
       const exp = expId ? getExperienceById(expId) : null;

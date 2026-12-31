@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- WishSite v15 — public/partner-dashboard.html — Live Partner Balance Tracker & Payout Portal -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Partner Dashboard — Live Balance Tracker | WishSite</title>
+    <meta name="description" content="Sign in to track your WishSite partner referrals, live earnings balance, printable QR standee, and UPI payouts." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://wishsite.in/partner-dashboard" />
+    <meta property="og:title" content="Partner Dashboard — WishSite" />
+    <meta property="og:image" content="https://wishsite.in/og-default.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://wishsite.in/og-default.jpg" />
+    <meta name="theme-color" content="#0a0612" />
+    <link rel="manifest" href="/manifest.webmanifest?v=15.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=15.0" />
+    <link rel="stylesheet" href="/assets/css/fonts.css?v=15.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=15.0" />
+    <link rel="stylesheet" href="/assets/css/home-v3.css?v=15.0" />
+    <style>
+      .pd-wrap { padding: 108px 0 96px; min-height: 78vh; }
+      .pd-login { max-width: 440px; margin: 20px auto; background: #fffdf9; border: 1px solid rgba(27,14,36,0.12); border-radius: 24px; padding: 28px; box-shadow: 0 18px 44px rgba(27,14,36,0.08); }
+      .pd-login h2 { font-family: var(--font-serif); margin: 0 0 6px; color: #1b0e24; }
+      .pd-field { display: grid; gap: 5px; margin-bottom: 12px; }
+      .pd-field label { font-size: 0.8rem; font-weight: 700; color: #4c3658; }
+      .pd-inp { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid rgba(27,14,36,0.2); font: inherit; color: #1b0e24; background: #fff; }
+      .pd-msg { font-size: 0.88rem; font-weight: 700; margin-top: 10px; min-height: 1.3em; }
+      .pd-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+      .pd-status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
+      .pd-status.is-active { background: #dcfce7; color: #166534; }
+      .pd-status.is-pending { background: #fef3c7; color: #92400e; }
+      .pd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 20px; }
+      .pd-stat { background: #140a23; color: #fff8ee; border: 1px solid rgba(242,193,102,0.3); border-radius: 20px; padding: 18px; }
+      .pd-stat small { color: rgba(255,244,224,0.7); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+      .pd-stat strong { display: block; font-family: var(--font-serif); font-size: 1.9rem; color: #ffe39f; margin-top: 4px; }
+      .pd-stat.is-avail { background: linear-gradient(135deg,#2a0e3f,#6b1448); border-color: #f2c166; }
+      .pd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 20px; align-items: start; }
+      .pd-card { background: #fffdf9; border: 1px solid rgba(27,14,36,0.1); border-radius: 22px; padding: 22px; }
+      .pd-card h2 { font-family: var(--font-serif); margin: 0 0 10px; font-size: 1.28rem; color: #1b0e24; }
+      .pd-prog { height: 10px; border-radius: 999px; background: rgba(27,14,36,0.1); overflow: hidden; margin: 10px 0 8px; }
+      .pd-prog > div { height: 100%; background: linear-gradient(90deg,#c8135b,#f2c166); border-radius: 999px; transition: width 0.3s ease; }
+      .pd-url-row { display: flex; gap: 8px; margin: 10px 0 14px; }
+      .pd-table-wrap { overflow-x: auto; }
+      .pd-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+      .pd-table th, .pd-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(27,14,36,0.08); }
+      .pd-table th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #6b5778; }
+      .pd-pill-ok { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+      .pd-pill-wait { background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    </style>
+  </head>
+  <body>
+    <header class="ws-nav" role="banner"></header>
+    <main class="pd-wrap">
+      <div class="ws-container">
+        <div class="hv-head">
+          <span class="ws-eyebrow ws-eyebrow--light">WishSite Partner Portal</span>
+          <h1>Live Balance &amp; <em>Referrals</em></h1>
+          <p>Check orders placed through your QR card, download your standee, and withdraw earnings via UPI at ₹200+.</p>
+        </div>
+
+        <!-- Sign-In Card -->
+        <section class="pd-login" id="pd-login-box" hidden>
+          <h2>Partner Sign In</h2>
+          <p style="font-size:0.86rem;color:#6b5778;margin:0 0 16px">Enter the code, email &amp; 4–8 character PIN you picked when applying.</p>
+          <form id="pd-login-form">
+            <div class="pd-field"><label for="pd-code">Partner Code</label><input id="pd-code" class="pd-inp" required maxlength="24" placeholder="SWEETCAKE" style="text-transform:uppercase" /></div>
+            <div class="pd-field"><label for="pd-email">Registered Email</label><input id="pd-email" type="email" class="pd-inp" required maxlength="120" placeholder="you@example.com" /></div>
+            <div class="pd-field"><label for="pd-pin">Dashboard PIN</label><input id="pd-pin" type="password" class="pd-inp" required maxlength="8" placeholder="••••" autocomplete="current-password" /></div>
+            <button type="submit" class="ws-btn ws-btn--gold ws-btn--full" id="pd-login-btn">Sign In to Balance Tracker →</button>
+            <p class="pd-msg" id="pd-login-msg" aria-live="polite"></p>
+          </form>
+          <p style="text-align:center;font-size:0.82rem;color:#6b5778;margin:14px 0 0">
+            Not a partner yet? <a href="/partners" style="color:#9f1239;font-weight:700">Apply free (Earn 20%) →</a>
+          </p>
+        </section>
+
+        <!-- Authenticated Live Dashboard -->
+        <section id="pd-dash" hidden>
+          <div class="pd-top">
+            <div>
+              <h2 id="pd-name" style="font-family:var(--font-serif);margin:0 0 4px;font-size:1.6rem;color:#1b0e24">Partner</h2>
+              <span class="pd-status" id="pd-status">Checking…</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="ws-btn ws-btn--outline ws-btn--sm" id="pd-refresh">↻ Refresh</button>
+              <button type="button" class="ws-btn ws-btn--outline ws-btn--sm" id="pd-logout">Sign Out</button>
+            </div>
+          </div>
+
+          <div class="pd-stats">
+            <div class="pd-stat is-avail"><small>Available Balance</small><strong id="pd-avail">₹0.00</strong></div>
+            <div class="pd-stat"><small>Total Earned</small><strong id="pd-earned">₹0.00</strong></div>
+            <div class="pd-stat"><small>Paid Out</small><strong id="pd-paid">₹0.00</strong></div>
+            <div class="pd-stat"><small>Total Orders</small><strong id="pd-orders">0</strong></div>
+          </div>
+
+          <div class="pd-grid">
+            <article class="pd-card">
+              <h2>Your Referral Link &amp; Counter QR</h2>
+              <p style="font-size:0.86rem;color:#6b5778;margin:0">Customers using your link automatically unlock an exclusive <strong>15% OFF</strong> (better than our 10% public promos!).</p>
+              <div class="pd-url-row">
+                <input id="pd-ref-url" class="pd-inp" readonly aria-label="Your referral link" />
+                <button type="button" class="ws-btn ws-btn--gold ws-btn--sm" id="pd-copy">Copy</button>
+              </div>
+              <div style="text-align:center;background:#12081f;border-radius:16px;padding:16px">
+                <div id="pd-qr-box" style="display:inline-block"></div>
+              </div>
+              <button type="button" class="ws-btn ws-btn--outline ws-btn--full" id="pd-dl-qr" style="margin-top:12px">⬇️ Download Counter QR PNG</button>
+            </article>
+
+            <article class="pd-card">
+              <h2>UPI Payout Request</h2>
+              <p id="pd-min-lbl" style="font-size:0.86rem;color:#6b5778;margin:0">Reach ₹200 available balance to request an instant UPI withdrawal.</p>
+              <div class="pd-prog"><div id="pd-prog-bar" style="width:0%"></div></div>
+              <small id="pd-prog-txt" style="display:block;font-weight:700;color:#4c3658;margin-bottom:14px">₹0 / ₹200 toward payout</small>
+              <form id="pd-payout-form">
+                <div class="pd-field">
+                  <label for="pd-upi">UPI ID for Payout</label>
+                  <input id="pd-upi" class="pd-inp" required maxlength="80" placeholder="yourshop@okaxis" />
+                </div>
+                <button type="submit" class="ws-btn ws-btn--gold ws-btn--full" id="pd-payout-btn">Request Full Payout →</button>
+                <p class="pd-msg" id="pd-payout-msg" aria-live="polite"></p>
+              </form>
+            </article>
+          </div>
+
+          <div class="pd-grid">
+            <article class="pd-card">
+              <h2>Recent Referral Orders</h2>
+              <div class="pd-table-wrap">
+                <table class="pd-table">
+                  <thead><tr><th>Date</th><th>Order</th><th>Your Commission</th></tr></thead>
+                  <tbody id="pd-ref-rows"><tr><td colspan="3" style="color:#6b5778">No orders yet. Share your QR card to start earning!</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="pd-card">
+              <h2>Payout History</h2>
+              <div class="pd-table-wrap">
+                <table class="pd-table">
+                  <thead><tr><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+                  <tbody id="pd-pay-rows"><tr><td colspan="3" style="color:#6b5778">No payout requests yet.</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="ws-footer"></footer>
+    <script type="module" src="/assets/js/core/nav.js?v=15.0"></script>
+    <script type="module">
+      import { renderDesignerQRSvg, downloadStyledQRPng } from '/assets/js/core/designer-qr.js?v=15.0';
+
+      const inr = (paise) => `₹${(Number(paise || 0) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      let currentPartner = null;
+
+      function showLogin(msg = '') {
+        document.getElementById('pd-dash').hidden = true;
+        document.getElementById('pd-login-box').hidden = false;
+        const m = document.getElementById('pd-login-msg');
+        m.style.color = '#b91c1c';
+        m.textContent = msg;
+      }
+
+      async function loadMe() {
+        const res = await fetch('/api/partners/me', { credentials: 'same-origin' });
+        if (!res.ok) { showLogin(); return; }
+        const data = await res.json();
+        if (!data.success || !data.partner) { showLogin(); return; }
+        const p = data.partner;
+        currentPartner = p;
+        document.getElementById('pd-login-box').hidden = true;
+        document.getElementById('pd-dash').hidden = false;
+        document.getElementById('pd-name').textContent = `${p.name} (${p.code})`;
+        const st = document.getElementById('pd-status');
+        st.className = `pd-status ${p.active ? 'is-active' : 'is-pending'}`;
+        st.textContent = p.active
+          ? `✅ Active · ${p.commissionPct}% Commission · 15% Buyer Discount Live`
+          : '⏳ Pending Approval (usually within 24 hrs)';
+        document.getElementById('pd-avail').textContent = inr(p.availablePaise);
+        document.getElementById('pd-earned').textContent = inr(p.totalEarnedPaise);
+        document.getElementById('pd-paid').textContent = inr(p.paidOutPaise);
+        document.getElementById('pd-orders').textContent = String(p.totalOrders);
+        document.getElementById('pd-ref-url').value = p.referralUrl;
+        document.getElementById('pd-qr-box').innerHTML = renderDesignerQRSvg(p.referralUrl, 'gold-foil', 156);
+        document.getElementById('pd-upi').value = p.upiId || '';
+
+        const pct = Math.min(100, Math.round((p.availablePaise / p.minPayoutPaise) * 100));
+        document.getElementById('pd-prog-bar').style.width = `${pct}%`;
+        document.getElementById('pd-prog-txt').textContent = p.availablePaise >= p.minPayoutPaise
+          ? `Ready to withdraw ${inr(p.availablePaise)}!`
+          : `${inr(p.availablePaise)} / ₹200 minimum payout (${pct}%)`;
+        document.getElementById('pd-payout-btn').disabled = !p.active || p.availablePaise < p.minPayoutPaise;
+
+        const rBody = document.getElementById('pd-ref-rows');
+        rBody.innerHTML = data.referrals.length
+          ? data.referrals.map((r) => `<tr><td>${esc(new Date(r.created_at).toLocaleDateString('en-IN'))}</td><td>${inr(r.amount_paise)}</td><td style="color:#166534;font-weight:800">+${inr(r.commission_paise)}</td></tr>`).join('')
+          : '<tr><td colspan="3" style="color:#6b5778">No orders yet. Share your QR card to start earning!</td></tr>';
+
+        const pBody = document.getElementById('pd-pay-rows');
+        pBody.innerHTML = data.payouts.length
+          ? data.payouts.map((x) => `<tr><td>${esc(new Date(x.created_at).toLocaleDateString('en-IN'))}</td><td>${inr(x.amount_paise)}</td><td><span class="${x.status === 'paid' ? 'pd-pill-ok' : 'pd-pill-wait'}">${esc(x.status.toUpperCase())}</span></td></tr>`).join('')
+          : '<tr><td colspan="3" style="color:#6b5778">No payout requests yet.</td></tr>';
+      }
+
+      document.getElementById('pd-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('pd-login-btn');
+        const msg = document.getElementById('pd-login-msg');
+        btn.disabled = true;
+        msg.textContent = 'Signing in…';
+        try {
+          const res = await fetch('/api/partners/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              code: document.getElementById('pd-code').value.trim(),
+              email: document.getElementById('pd-email').value.trim(),
+              pin: document.getElementById('pd-pin').value.trim(),
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) throw new Error(data.error || 'Sign-in failed');
+          await loadMe();
+        } catch (err) {
+          msg.style.color = '#b91c1c';
+          msg.textContent = err.message || 'Could not sign in';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('pd-logout').addEventListener('click', async () => {
+        await fetch('/api/partners/logout', { method: 'POST', credentials: 'same-origin' });
+        showLogin('');
+      });
+      document.getElementById('pd-refresh').addEventListener('click', loadMe);
+      document.getElementById('pd-copy').addEventListener('click', async () => {
+        if (!currentPartner) return;
+        try { await navigator.clipboard.writeText(currentPartner.referralUrl); } catch (_) {}
+        const b = document.getElementById('pd-copy');
+        b.textContent = 'Copied ✓';
+        setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+      });
+      document.getElementById('pd-dl-qr').addEventListener('click', () => {
+        if (!currentPartner) return;
+        downloadStyledQRPng(currentPartner.referralUrl, { themeId: 'gold-foil', filename: `wishsite-partner-${currentPartner.code}.png` });
+      });
+      document.getElementById('pd-payout-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('pd-payout-msg');
+        const btn = document.getElementById('pd-payout-btn');
+        btn.disabled = true;
+        msg.textContent = 'Submitting payout request…';
+        try {
+          const res = await fetch('/api/partners/payout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ upiId: document.getElementById('pd-upi').value.trim() }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) throw new Error(data.error || 'Request failed');
+          msg.style.color = '#166534';
+          msg.textContent = `✅ Requested ${inr(data.amountPaise)}! Paid via UPI within 24–48 hrs.`;
+          await loadMe();
+        } catch (err) {
+          msg.style.color = '#b91c1c';
+          msg.textContent = err.message || 'Could not request payout';
+          btn.disabled = false;
+        }
+      });
+
+      loadMe();
+    </script>
+  </body>
+</html>

@@ -17,12 +17,15 @@
     <meta name="twitter:title" content="Partner Program — WishSite" />
     <meta name="twitter:description" content="Earn 20% commission for cake shops, florists & creators." />
     <meta name="twitter:image" content="https://wishsite.in/og-default.jpg" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebPage","name":"Partner & Affiliate Program — WishSite","url":"https://wishsite.in/partners","description":"Partner with WishSite! Cake shops, florists, gift hampers, event planners & creators earn 20% commission and give buyers 15% OFF.","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wishsite.in/"},{"@type":"ListItem","position":2,"name":"Partner Program","item":"https://wishsite.in/partners"}]}}
+    </script>
     <meta name="theme-color" content="#0a0612" />
-    <link rel="manifest" href="/manifest.webmanifest?v=14.0" />
-    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=14.0" />
-    <link rel="stylesheet" href="/assets/css/fonts.css?v=14.0" />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=14.0" />
-    <link rel="stylesheet" href="/assets/css/home-v3.css?v=14.0" />
+    <link rel="manifest" href="/manifest.webmanifest?v=15.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=15.0" />
+    <link rel="stylesheet" href="/assets/css/fonts.css?v=15.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=15.0" />
+    <link rel="stylesheet" href="/assets/css/home-v3.css?v=15.0" />
     <style>
       .pt-wrap { padding: 112px 0 88px; }
       .pt-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 28px 0 24px; }
@@ -55,6 +58,9 @@
           <span class="ws-eyebrow ws-eyebrow--light">Cake Shops · Florists · Hampers · Creators</span>
           <h1>Partner with <em>WishSite</em> &amp; Earn 20%</h1>
           <p>Place a printable WishSite QR card inside every cake box, bouquet, or hamper. Your customers get an exclusive <strong>15% discount</strong> (better than our website’s 10% offers!), and you earn <strong>20% commission</strong> on every order.</p>
+          <div style="margin-top:16px">
+            <a href="/partner-dashboard" class="ws-btn ws-btn--outline ws-btn--sm">📊 Already a Partner? Check Live Balance →</a>
+          </div>
         </div>
 
         <div class="pt-steps">
@@ -131,6 +137,8 @@
               <div class="pt-field"><label for="pt-email">Email *</label><input id="pt-email" type="email" class="pt-inp" required maxlength="120" placeholder="you@example.com" /></div>
               <div class="pt-field"><label for="pt-phone">WhatsApp Number (optional)</label><input id="pt-phone" class="pt-inp" maxlength="20" placeholder="+91 98XXXXXX00" /></div>
               <div class="pt-field"><label for="pt-code">Preferred Code *</label><input id="pt-code" class="pt-inp" required maxlength="20" placeholder="SWEETCAKE" style="text-transform:uppercase" /></div>
+              <div class="pt-field"><label for="pt-pin">Dashboard PIN (4–8 digits/letters) *</label><input id="pt-pin" type="password" class="pt-inp" required minlength="4" maxlength="8" placeholder="Create a PIN to track live earnings" autocomplete="new-password" /></div>
+              <div class="pt-field"><label for="pt-upi">UPI ID for Payouts (optional)</label><input id="pt-upi" class="pt-inp" maxlength="80" placeholder="yourshop@okaxis" /></div>
               <input id="pt-hp" type="text" style="display:none" tabindex="-1" autocomplete="off" />
               <button type="submit" class="ws-btn ws-btn--gold ws-btn--full" id="pt-submit">Submit Application →</button>
               <p class="pt-msg" id="pt-msg" aria-live="polite"></p>
@@ -140,9 +148,9 @@
       </div>
     </main>
     <footer class="ws-footer"></footer>
-    <script type="module" src="/assets/js/core/nav.js?v=14.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=15.0"></script>
     <script type="module">
-      import { renderDesignerQRSvg } from '/assets/js/core/designer-qr.js?v=14.0';
+      import { renderDesignerQRSvg } from '/assets/js/core/designer-qr.js?v=15.0';
       document.getElementById('pt-qr-box').innerHTML = renderDesignerQRSvg('https://wishsite.in/?ref=PARTNER', 'gold-foil', 150);
 
       // Interactive Partner Earnings Calculator (reflects net price after 15% exclusive customer discount!)
@@ -179,13 +187,15 @@
               email: document.getElementById('pt-email').value.trim(),
               phone: document.getElementById('pt-phone').value.trim(),
               preferredCode: document.getElementById('pt-code').value.trim(),
+              pin: document.getElementById('pt-pin').value.trim(),
+              upiId: document.getElementById('pt-upi').value.trim(),
               website: document.getElementById('pt-hp').value,
             }),
           });
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || 'Could not submit application');
           msg.style.color = '#166534';
-          msg.textContent = `✅ Applied! Reserved code: ${data.code}. We'll confirm by email within 24 hrs.`;
+          msg.textContent = `✅ Applied! Code: ${data.code}. Save your PIN — once approved (within 24 hrs), track your live balance at /partner-dashboard.`;
           e.target.reset();
         } catch (err) {
           msg.style.color = '#b91c1c';

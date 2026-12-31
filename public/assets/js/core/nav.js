@@ -4,13 +4,15 @@
  * My Wishes vault link, 30-day partner referral attribution, offline SW & visitor counter.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=14.0';
-import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=14.0';
-import { initSearchPalette, openSearchPalette } from '/assets/js/core/search-palette.js?v=14.0';
-import { initScrollUtilities } from '/assets/js/core/scroll-rail.js?v=14.0';
-import { recordVisitOncePerSession, trackEvent } from '/assets/js/core/analytics.js?v=14.0';
-import { REGIONAL_LANGS, getActiveRegionalCode, setRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=14.0';
-import { getMyWishes } from '/assets/js/core/my-wishes.js?v=14.0';
+import I18n from '/assets/js/core/i18n.js?v=15.0';
+import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=15.0';
+import { initSearchPalette, openSearchPalette } from '/assets/js/core/search-palette.js?v=15.0';
+import { initScrollUtilities } from '/assets/js/core/scroll-rail.js?v=15.0';
+import { recordVisitOncePerSession, trackEvent } from '/assets/js/core/analytics.js?v=15.0';
+import { REGIONAL_LANGS, getActiveRegionalCode, setRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=15.0';
+import { getMyWishes } from '/assets/js/core/my-wishes.js?v=15.0';
+
+let chromeEventsBound = false;
 
 const LINKS = [
   { href: '/', label: { en: 'Home', hi: 'होम' }, exact: true },
@@ -50,8 +52,10 @@ function renderNav() {
   if (!host || isLiveWishRoute()) return;
 
   const lang = activeLang();
-  const createLabel = lang === 'hi' ? 'बनाएँ →' : 'Create →';
-  const mobileCta = lang === 'hi' ? 'अपनी कहानी बनाएँ ✨' : 'Create a Story ✨';
+  const hi = lang === 'hi';
+  const curReg = getActiveRegionalCode();
+  const activePack = REGIONAL_LANGS.find((l) => l.code === curReg) || REGIONAL_LANGS[0];
+  const createLabel = hi ? 'बनाएँ →' : 'Create →';
   const wishCount = getMyWishes().length;
 
   host.className = 'ws-nav';
@@ -59,7 +63,7 @@ function renderNav() {
   host.innerHTML = `
     <div class="ws-nav__inner">
       <a href="/" class="ws-brand" aria-label="WishSite home">
-        <img src="/assets/images/wishsite-mark.svg?v=14.0" alt="WishSite" width="34" height="34" />
+        <img src="/assets/images/wishsite-mark.svg?v=15.0" alt="WishSite" width="34" height="34" />
         <span class="ws-brand-text">WishSite</span>
       </a>
       <nav class="ws-nav__links" aria-label="Primary navigation">
@@ -67,30 +71,45 @@ function renderNav() {
       </nav>
       <div class="ws-nav__right">
         <button type="button" class="ws-nav-search" id="ws-nav-search-btn" aria-label="Search (Cmd+K)" title="Search (⌘K)">🔍</button>
-        <div class="ws-lang-pill" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="${lang === 'en'}">EN</button>
-          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="${lang === 'hi'}">हिं</button>
+        <div class="ws-lang-dd" id="ws-lang-dd">
+          <button type="button" class="ws-lang-trigger" id="ws-lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="ws-lang-menu">
+            <span aria-hidden="true">🌐</span>
+            <span>${activePack.native}</span>
+            <span aria-hidden="true" style="font-size:0.62rem;opacity:0.78">▾</span>
+          </button>
+          <div class="ws-lang-menu" id="ws-lang-menu" role="menu" hidden>
+            ${REGIONAL_LANGS.map((rl) => `
+              <button type="button" role="menuitem" class="ws-lang-opt${activePack.code === rl.code ? ' is-active' : ''}" data-lang-pick="${rl.code}">
+                <span>${rl.native}</span>
+                <small>${rl.label}</small>
+              </button>
+            `).join('')}
+          </div>
         </div>
         <a href="/create" class="ws-btn ws-btn--gold ws-btn--sm ws-nav-cta">${createLabel}</a>
-        <button type="button" class="ws-burger" id="ws-burger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="ws-mobile-drawer">
-          <span></span><span></span><span></span>
-        </button>
       </div>
     </div>
     <div class="ws-drawer" id="ws-mobile-drawer" hidden>
-      <nav class="ws-drawer__panel" aria-label="Mobile navigation">
+      <nav class="ws-drawer__panel" aria-label="More navigation">
         <div class="ws-drawer__head">
-          <span>${lang === 'hi' ? 'मेनू' : 'Menu'}</span>
-          <button type="button" class="ws-drawer__close" id="ws-drawer-close" aria-label="${lang === 'hi' ? 'मेनू बंद करें' : 'Close menu'}">✕</button>
+          <span>${hi ? 'सभी पेज व विकल्प' : 'Explore WishSite'}</span>
+          <button type="button" class="ws-drawer__close" id="ws-drawer-close" aria-label="${hi ? 'बंद करें' : 'Close menu'}">✕</button>
         </div>
-        ${LINKS.map((l) => `<a href="${l.href}" class="ws-drawer__link${l.accent ? ' is-ny' : ''}${isActive(l.href, l.exact) ? ' is-current' : ''}">${l.href === '/' ? (lang === 'hi' ? '🏠 होम' : '🏠 Home') : l.label[lang]}</a>`).join('')}
+        <div class="ws-drawer__grid">
+          <a href="/tools" class="ws-drawer__link${isActive('/tools') ? ' is-current' : ''}">🧰 ${hi ? 'मुफ़्त टूल्स' : 'Tools'}</a>
+          <a href="/guides" class="ws-drawer__link${isActive('/guides') ? ' is-current' : ''}">📖 ${hi ? 'गाइड' : 'Guides'}</a>
+          <a href="/pricing" class="ws-drawer__link${isActive('/pricing') ? ' is-current' : ''}">💎 ${hi ? 'कीमतें' : 'Pricing'}</a>
+          <a href="/faq" class="ws-drawer__link${isActive('/faq') ? ' is-current' : ''}">❓ ${hi ? 'सवाल' : 'FAQ'}</a>
+        </div>
         <div class="ws-drawer__sep"></div>
-        <a href="/my-wishes" class="ws-drawer__sub">${lang === 'hi' ? `💌 मेरे विशेज़${wishCount ? ` (${wishCount})` : ''}` : `💌 My Wishes${wishCount ? ` (${wishCount})` : ''}`}</a>
-        <a href="/partners" class="ws-drawer__sub">${lang === 'hi' ? '🤝 पार्टनर प्रोग्राम (20% कमाएँ)' : '🤝 Partner Program (Earn 20%)'}</a>
-        <a href="/about" class="ws-drawer__sub">${lang === 'hi' ? 'हमारे बारे में' : 'About'}</a>
-        <a href="/contact" class="ws-drawer__sub">${lang === 'hi' ? 'संपर्क करें' : 'Contact Support'}</a>
-        <a href="/shipping" class="ws-drawer__sub">${lang === 'hi' ? 'डिलीवरी नीति' : 'Shipping & Delivery'}</a>
-        <a href="/create" class="ws-btn ws-btn--rose ws-btn--full" style="margin-top:10px">${mobileCta}</a>
+        <a href="/partners" class="ws-drawer__sub">🤝 ${hi ? 'पार्टनर प्रोग्राम (20% कमाएँ)' : 'Partner Program (Earn 20%)'}</a>
+        <a href="/partner-dashboard" class="ws-drawer__sub">📊 ${hi ? 'पार्टनर बैलेंस लॉगिन' : 'Partner Login & Balance'}</a>
+        <a href="/my-wishes" class="ws-drawer__sub">💌 ${hi ? `मेरे विशेज़${wishCount ? ` (${wishCount})` : ''}` : `My Published Wishes${wishCount ? ` (${wishCount})` : ''}`}</a>
+        <div class="ws-drawer__sep"></div>
+        <a href="/about" class="ws-drawer__sub">${hi ? 'हमारे बारे में' : 'About WishSite'}</a>
+        <a href="/contact" class="ws-drawer__sub">${hi ? 'संपर्क व सहायता' : 'Contact Support'}</a>
+        <a href="/shipping" class="ws-drawer__sub">${hi ? 'डिलीवरी व रिफ़ंड नीति' : 'Shipping & Delivery'}</a>
+        <a href="/privacy" class="ws-drawer__sub">${hi ? 'गोपनीयता व शर्तें' : 'Privacy & Terms'}</a>
       </nav>
     </div>
   `;
@@ -98,41 +117,100 @@ function renderNav() {
   const sBtn = host.querySelector('#ws-nav-search-btn');
   if (sBtn) sBtn.addEventListener('click', openSearchPalette);
 
-  // Wire mobile drawer toggle
-  const burger = host.querySelector('#ws-burger-btn');
+  // Wire 8-Language Globe Dropdown right in the top Navbar!
+  const langBtn = host.querySelector('#ws-lang-btn');
+  const langMenu = host.querySelector('#ws-lang-menu');
+  const closeLang = () => {
+    langMenu.hidden = true;
+    langBtn.setAttribute('aria-expanded', 'false');
+  };
+  langBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = langMenu.hidden;
+    langMenu.hidden = !open;
+    langBtn.setAttribute('aria-expanded', String(open));
+  });
+  langMenu.querySelectorAll('[data-lang-pick]').forEach((opt) => {
+    opt.addEventListener('click', async () => {
+      const code = opt.dataset.langPick;
+      closeLang();
+      if (!code) return;
+      setRegionalCode(code);
+      if (code === 'en' || code === 'hi') {
+        if (I18n.getLang() !== code) await I18n.setLang(code);
+        else { renderNav(); renderFooter(); renderBottomTabBar(); }
+      } else {
+        if (I18n.getLang() !== 'hi') await I18n.setLang('hi');
+        applyRegionalOverlay(code);
+        renderNav();
+        renderFooter();
+        renderBottomTabBar();
+      }
+      trackEvent('lang_switch', code);
+    });
+  });
+  if (!chromeEventsBound) {
+    chromeEventsBound = true;
+    document.addEventListener('click', (e) => {
+      const m = document.getElementById('ws-lang-menu');
+      const dd = document.getElementById('ws-lang-dd');
+      const b = document.getElementById('ws-lang-btn');
+      if (m && !m.hidden && dd && !dd.contains(e.target)) {
+        m.hidden = true;
+        if (b) b.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const d = document.getElementById('ws-mobile-drawer');
+      const mt = document.getElementById('ws-tab-more');
+      if (d && !d.hidden) { d.hidden = true; if (mt) mt.setAttribute('aria-expanded', 'false'); }
+      const m = document.getElementById('ws-lang-menu');
+      const b = document.getElementById('ws-lang-btn');
+      if (m && !m.hidden) { m.hidden = true; if (b) b.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
+  // Wire More Bottom Sheet
   const drawer = host.querySelector('#ws-mobile-drawer');
   const closeDrawer = () => {
     drawer.hidden = true;
-    burger.setAttribute('aria-expanded', 'false');
-    burger.classList.remove('is-open');
+    const moreTab = document.getElementById('ws-tab-more');
+    if (moreTab) moreTab.setAttribute('aria-expanded', 'false');
   };
-  burger.addEventListener('click', () => {
-    const open = drawer.hidden;
-    drawer.hidden = !open;
-    burger.setAttribute('aria-expanded', String(open));
-    burger.classList.toggle('is-open', open);
-  });
   drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
   const closeBtn = drawer.querySelector('#ws-drawer-close');
   if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
   drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
+}
 
-  // Wire unified EN/HI toggle (clears any regional override & restores LTR)
-  host.querySelectorAll('.lang-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const next = btn.dataset.lang;
-      if (!next) return;
-      setRegionalCode(next);
-      if (next === I18n.getLang()) {
-        renderNav();
-        renderFooter();
-        if (window.location.pathname === '/') window.location.reload();
-        return;
-      }
-      await I18n.setLang(next);
-    });
+function renderBottomTabBar() {
+  document.getElementById('ws-tabbar')?.remove();
+  if (isLiveWishRoute() || isBuilderRoute()) return;
+
+  const lang = activeLang();
+  const hi = lang === 'hi';
+  const wishCount = getMyWishes().length;
+  const bar = document.createElement('nav');
+  bar.id = 'ws-tabbar';
+  bar.className = 'ws-tabbar';
+  bar.setAttribute('aria-label', hi ? 'मोबाइल नेविगेशन' : 'Mobile navigation');
+  bar.innerHTML = `
+    <a href="/" class="ws-tab${isActive('/', true) ? ' is-active' : ''}"><span class="ico" aria-hidden="true">🏠</span><span>${hi ? 'होम' : 'Home'}</span></a>
+    <a href="/create" class="ws-tab${isActive('/create') ? ' is-active' : ''}"><span class="ico" aria-hidden="true">🎉</span><span>${hi ? 'अवसर' : 'Occasions'}</span></a>
+    <a href="/create" class="ws-tab ws-tab--create"><span class="ico" aria-hidden="true">✨</span><span>${hi ? 'बनाएँ' : 'Create'}</span></a>
+    <a href="/my-wishes" class="ws-tab${isActive('/my-wishes') ? ' is-active' : ''}"><span class="ico" aria-hidden="true">💌</span><span>${hi ? 'विशेज़' : 'Wishes'}</span>${wishCount ? `<span class="ws-tab-badge">${wishCount > 9 ? '9+' : wishCount}</span>` : ''}</a>
+    <button type="button" class="ws-tab" id="ws-tab-more" aria-expanded="false" aria-controls="ws-mobile-drawer"><span class="ico" aria-hidden="true">⋯</span><span>${hi ? 'और' : 'More'}</span></button>
+  `;
+  const moreBtn = bar.querySelector('#ws-tab-more');
+  moreBtn.addEventListener('click', () => {
+    const drawer = document.getElementById('ws-mobile-drawer');
+    if (!drawer) return;
+    const open = drawer.hidden;
+    drawer.hidden = !open;
+    moreBtn.setAttribute('aria-expanded', String(open));
   });
+  document.body.appendChild(bar);
 }
 
 function renderFooter() {
@@ -182,7 +260,7 @@ function renderFooter() {
       <div class="ws-footer__grid">
         <div class="ws-footer__brand">
           <a href="/" class="ws-brand" aria-label="WishSite home">
-            <img src="/assets/images/wishsite-mark.svg?v=14.0" alt="WishSite" width="36" height="36" />
+            <img src="/assets/images/wishsite-mark.svg?v=15.0" alt="WishSite" width="36" height="36" />
             <span class="ws-brand-text">WishSite</span>
           </a>
           <p>${hi
@@ -201,6 +279,7 @@ function renderFooter() {
             <li><a href="/create">${hi ? 'नया विश बनाएँ' : 'Create a wish'}</a></li>
             <li><a href="/my-wishes">${hi ? '💌 मेरे विशेज़' : '💌 My Wishes'}</a></li>
             <li><a href="/partners">${hi ? '🤝 पार्टनर प्रोग्राम (20%)' : '🤝 Partner Program (20%)'}</a></li>
+            <li><a href="/partner-dashboard">${hi ? '📊 पार्टनर बैलेंस लॉगिन' : '📊 Partner Balance Login'}</a></li>
             <li><a href="/tools">${hi ? '🧰 मुफ़्त टूल्स' : '🧰 Free Tools'}</a></li>
             <li><a href="/guides">${hi ? '📖 विशेज़ गाइड' : '📖 Wishes Guides'}</a></li>
             <li><a href="/pricing">${hi ? 'कीमतें' : 'Pricing'}</a></li>
@@ -355,6 +434,7 @@ async function bootChrome() {
   capturePartnerRef();
   registerServiceWorker();
   renderNav();
+  renderBottomTabBar();
   renderFooter();
   renderSavedDraftBar();
   initSearchPalette();
@@ -372,6 +452,7 @@ async function bootChrome() {
   if (I18n && typeof I18n.onChange === 'function') {
     I18n.onChange(() => {
       renderNav();
+      renderBottomTabBar();
       renderFooter();
       renderSavedDraftBar();
       applySecondaryPageLang(activeLang());
