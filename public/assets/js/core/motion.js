@@ -51,26 +51,29 @@ export function initStardustCanvas(canvasId) {
   let h = 0;
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = canvas.offsetWidth || window.innerWidth;
-    h = canvas.offsetHeight || window.innerHeight;
+    w = window.innerWidth;
+    h = Math.min(window.innerHeight, 920);
     canvas.width = Math.floor(w * dpr);
     canvas.height = Math.floor(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
-  resize();
-  window.addEventListener('resize', resize);
-
-  const dots = Array.from({ length: 42 }, () => ({
-    x: Math.random() * w,
-    y: Math.random() * h,
-    r: 1 + Math.random() * 2.2,
-    vy: -0.16 - Math.random() * 0.34,
-    vx: (Math.random() - 0.5) * 0.16,
-    a: 0.25 + Math.random() * 0.55,
-    hue: Math.random() < 0.7 ? '255, 224, 150' : '255, 160, 200',
-  }));
-
   let raf = 0;
+  let dots = [];
+  const start = () => {
+    resize();
+    dots = Array.from({ length: 42 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 1 + Math.random() * 2.2,
+      vy: -0.16 - Math.random() * 0.34,
+      vx: (Math.random() - 0.5) * 0.16,
+      a: 0.25 + Math.random() * 0.55,
+      hue: Math.random() < 0.7 ? '255, 224, 150' : '255, 160, 200',
+    }));
+    loop();
+  };
+  window.addEventListener('resize', resize, { passive: true });
+
   const loop = () => {
     ctx.clearRect(0, 0, w, h);
     dots.forEach((d) => {
@@ -86,7 +89,7 @@ export function initStardustCanvas(canvasId) {
     });
     raf = requestAnimationFrame(loop);
   };
-  loop();
+  raf = requestAnimationFrame(start);
   return () => {
     cancelAnimationFrame(raf);
     window.removeEventListener('resize', resize);

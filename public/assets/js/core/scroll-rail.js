@@ -96,7 +96,16 @@ export function initScrollUtilities() {
   thumb.addEventListener('pointerup', endDrag);
   thumb.addEventListener('pointercancel', endDrag);
 
-  window.addEventListener('scroll', syncThumb, { passive: true });
-  window.addEventListener('resize', syncThumb, { passive: true });
-  syncThumb();
+  let scrollRaf = 0;
+  const scheduleSync = () => {
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = 0;
+      syncThumb();
+    });
+  };
+  window.addEventListener('scroll', scheduleSync, { passive: true });
+  window.addEventListener('resize', scheduleSync, { passive: true });
+  // Defer initial geometric read out of critical paint frame to avoid forced reflow
+  requestAnimationFrame(() => requestAnimationFrame(syncThumb));
 }

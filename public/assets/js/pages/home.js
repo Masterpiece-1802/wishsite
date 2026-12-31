@@ -5,15 +5,15 @@
  * Favorites shortlist (♡ + share link), Partner Program spotlight & 8-language sync.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=17.0';
-import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=17.0';
-import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=17.0';
-import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=17.0';
-import { EXPERIENCES, getSeasonalSpotlightExperiences, getNextSeasonalEvent } from '/assets/js/lib/experiences.js?v=17.0';
-import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=17.0';
-import { getFavorites, isFavorite, toggleFavorite, buildShortlistUrl } from '/assets/js/core/favorites.js?v=17.0';
-import { trackEvent } from '/assets/js/core/analytics.js?v=17.0';
-import { getActiveRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=17.0';
+import I18n from '/assets/js/core/i18n.js?v=18.0';
+import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=18.0';
+import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=18.0';
+import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=18.0';
+import { EXPERIENCES, getSeasonalSpotlightExperiences, getNextSeasonalEvent } from '/assets/js/lib/experiences.js?v=18.0';
+import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=18.0';
+import { getFavorites, isFavorite, toggleFavorite, buildShortlistUrl } from '/assets/js/core/favorites.js?v=18.0';
+import { trackEvent } from '/assets/js/core/analytics.js?v=18.0';
+import { getActiveRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=18.0';
 
 let activeTier = 'all';
 let searchQuery = '';
@@ -48,10 +48,10 @@ function renderHeroPhone() {
   }
 
   const bgMap = {
-    sankranti: '/assets/images/templates/makar-sankranti.webp',
-    candle: '/assets/images/templates/blow-candle.webp',
-    proposal: '/assets/images/templates/valentines-week.webp',
-    loveflix: '/assets/images/templates/loveflix.webp',
+    sankranti: '/assets/images/templates/thumbs/makar-sankranti.webp',
+    candle: '/assets/images/templates/thumbs/blow-candle.webp',
+    proposal: '/assets/images/templates/thumbs/valentines-week.webp',
+    loveflix: '/assets/images/templates/thumbs/loveflix.webp',
   };
   screen.style.backgroundImage = `url('${bgMap[activePreview] || bgMap.sankranti}')`;
 
@@ -458,7 +458,11 @@ function wireControls() {
   document.querySelectorAll('.hv-ptab').forEach((tab) => {
     tab.addEventListener('click', () => {
       activePreview = tab.dataset.preview || 'ny2027';
-      document.querySelectorAll('.hv-ptab').forEach((t) => t.classList.toggle('is-active', t === tab));
+      document.querySelectorAll('.hv-ptab').forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
       renderHeroPhone();
     });
   });
@@ -475,8 +479,13 @@ function wireControls() {
   }
   const spinWrap = document.getElementById('spin-fab-wrap');
   if (spinWrap) {
+    let fabRaf = 0;
     const syncFab = () => {
-      spinWrap.classList.toggle('is-scroll-ready', window.scrollY > 140);
+      if (fabRaf) return;
+      fabRaf = requestAnimationFrame(() => {
+        fabRaf = 0;
+        spinWrap.classList.toggle('is-scroll-ready', window.scrollY > 140);
+      });
     };
     syncFab();
     window.addEventListener('scroll', syncFab, { passive: true });

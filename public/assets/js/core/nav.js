@@ -4,13 +4,13 @@
  * My Wishes vault link, 30-day partner referral attribution, offline SW & visitor counter.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=17.0';
-import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=17.0';
-import { initSearchPalette, openSearchPalette } from '/assets/js/core/search-palette.js?v=17.0';
-import { initScrollUtilities } from '/assets/js/core/scroll-rail.js?v=17.0';
-import { recordVisitOncePerSession, trackEvent } from '/assets/js/core/analytics.js?v=17.0';
-import { REGIONAL_LANGS, getActiveRegionalCode, setRegionalCode, applyRegionalOverlay, restoreRegionalOverlay } from '/assets/js/core/regional-langs.js?v=17.0';
-import { getMyWishes } from '/assets/js/core/my-wishes.js?v=17.0';
+import I18n from '/assets/js/core/i18n.js?v=18.0';
+import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=18.0';
+import { initSearchPalette, openSearchPalette } from '/assets/js/core/search-palette.js?v=18.0';
+import { initScrollUtilities } from '/assets/js/core/scroll-rail.js?v=18.0';
+import { recordVisitOncePerSession, trackEvent } from '/assets/js/core/analytics.js?v=18.0';
+import { REGIONAL_LANGS, getActiveRegionalCode, setRegionalCode, applyRegionalOverlay, restoreRegionalOverlay } from '/assets/js/core/regional-langs.js?v=18.0';
+import { getMyWishes } from '/assets/js/core/my-wishes.js?v=18.0';
 
 let chromeEventsBound = false;
 
@@ -63,7 +63,7 @@ function renderNav() {
   host.innerHTML = `
     <div class="ws-nav__inner">
       <a href="/" class="ws-brand" aria-label="WishSite home">
-        <img src="/assets/images/wishsite-mark.svg?v=17.0" alt="WishSite" width="34" height="34" />
+        <img src="/assets/images/wishsite-mark.svg?v=18.0" alt="WishSite" width="34" height="34" />
         <span class="ws-brand-text">WishSite</span>
       </a>
       <nav class="ws-nav__links" aria-label="Primary navigation">
@@ -268,7 +268,7 @@ function renderFooter() {
       <div class="ws-footer__grid">
         <div class="ws-footer__brand">
           <a href="/" class="ws-brand" aria-label="WishSite home">
-            <img src="/assets/images/wishsite-mark.svg?v=17.0" alt="WishSite" width="36" height="36" />
+            <img src="/assets/images/wishsite-mark.svg?v=18.0" alt="WishSite" width="36" height="36" />
             <span class="ws-brand-text">WishSite</span>
           </a>
           <p>${hi
@@ -464,8 +464,12 @@ async function bootChrome() {
     applyRegionalOverlay(reg);
   }
   if (!isLiveWishRoute()) {
-    trackEvent('page_view', window.location.pathname.slice(0, 40) || '/');
-    hydrateVisitorCounter();
+    const runAnalytics = () => {
+      trackEvent('page_view', window.location.pathname.slice(0, 40) || '/');
+      hydrateVisitorCounter();
+    };
+    if ('requestIdleCallback' in window) window.requestIdleCallback(runAnalytics, { timeout: 2000 });
+    else setTimeout(runAnalytics, 1200);
   }
   if (I18n && typeof I18n.onChange === 'function') {
     I18n.onChange(() => {

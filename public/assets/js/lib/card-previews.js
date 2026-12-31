@@ -2,7 +2,7 @@
  * WishSite v13 — public/assets/js/lib/card-previews.js
  * Shared cover photography map (480w responsive thumbs + 800w originals) for all 37 templates.
  */
-import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=17.0';
+import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=18.0';
 
 const esc = (v) =>
   String(v == null ? '' : v)

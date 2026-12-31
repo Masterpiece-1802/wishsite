@@ -125,7 +125,7 @@ export function startAmbient(mood = 'romantic-piano', customUrl = '', templateId
     return;
   }
 
-  const src = isCustom ? customUrl.trim() : `/assets/audio/${key}.m4a?v=17.0`;
+  const src = isCustom ? customUrl.trim() : `/assets/audio/${key}.m4a?v=18.0`;
   // Avoid restarting the same track abruptly when changing chapters with matching music
   if (playing && audioEl && currentSrc === src && !audioEl.paused) {
     currentMood = key;

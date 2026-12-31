@@ -4,13 +4,13 @@
  * view stats, share/QR download, edit message/photos, moderate guestbook, or delete site.
  */
 
-import I18n from '/assets/js/core/i18n.js?v=17.0';
-import * as UI from '/assets/js/core/ui.js?v=17.0';
-import { QR_THEMES, renderDesignerQRSvg, downloadStyledQRPng, downloadA5GiftCardPng } from '/assets/js/core/designer-qr.js?v=17.0';
-import { downloadStoryReelVideo } from '/assets/js/core/story-video.js?v=17.0';
-import { downloadKeepsakeBackup } from '/assets/js/core/keepsake-zip.js?v=17.0';
-import { getTemplateById, PALETTES, MUSIC_MOODS } from '/assets/js/lib/registry.js?v=17.0';
-import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=17.0';
+import I18n from '/assets/js/core/i18n.js?v=18.0';
+import * as UI from '/assets/js/core/ui.js?v=18.0';
+import { QR_THEMES, renderDesignerQRSvg, downloadStyledQRPng, downloadA5GiftCardPng } from '/assets/js/core/designer-qr.js?v=18.0';
+import { downloadStoryReelVideo } from '/assets/js/core/story-video.js?v=18.0';
+import { downloadKeepsakeBackup } from '/assets/js/core/keepsake-zip.js?v=18.0';
+import { getTemplateById, PALETTES, MUSIC_MOODS } from '/assets/js/lib/registry.js?v=18.0';
+import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=18.0';
 
 const COPY = {
   en: {

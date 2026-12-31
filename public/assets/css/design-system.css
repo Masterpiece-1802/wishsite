@@ -34,7 +34,7 @@
   --grad-royal:    linear-gradient(135deg, #d61663 0%, #f2a93b 100%);
 
   /* Typography */
-  --font-serif:  'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-serif:  'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
   --font-sans:   'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-script: 'Caveat', cursive;
 
