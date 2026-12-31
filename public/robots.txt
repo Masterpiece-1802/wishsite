@@ -4,6 +4,8 @@ Disallow: /api/
 Disallow: /preview/
 Disallow: /manage/
 Disallow: /thanks
+Disallow: /my-wishes
+Disallow: /partner-dashboard
 Disallow: /shells/
 
 User-agent: Googlebot
@@ -12,6 +14,8 @@ Disallow: /api/
 Disallow: /preview/
 Disallow: /manage/
 Disallow: /thanks
+Disallow: /my-wishes
+Disallow: /partner-dashboard
 Disallow: /shells/
 
 User-agent: Bingbot
@@ -20,6 +24,8 @@ Disallow: /api/
 Disallow: /preview/
 Disallow: /manage/
 Disallow: /thanks
+Disallow: /my-wishes
+Disallow: /partner-dashboard
 Disallow: /shells/
 
 User-agent: WhatsApp
@@ -33,30 +39,40 @@ Allow: /
 Disallow: /api/
 Disallow: /preview/
 Disallow: /manage/
+Disallow: /my-wishes
+Disallow: /partner-dashboard
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /api/
 Disallow: /preview/
 Disallow: /manage/
+Disallow: /my-wishes
+Disallow: /partner-dashboard
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
 Disallow: /preview/
 Disallow: /manage/
+Disallow: /my-wishes
+Disallow: /partner-dashboard
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
 Disallow: /preview/
 Disallow: /manage/
+Disallow: /my-wishes
+Disallow: /partner-dashboard
 
 User-agent: Gemini-Deep-Research
 Allow: /
 Disallow: /api/
 Disallow: /preview/
 Disallow: /manage/
+Disallow: /my-wishes
+Disallow: /partner-dashboard
 
 User-agent: GPTBot
 Disallow: /
