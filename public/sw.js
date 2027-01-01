@@ -1,6 +1,6 @@
 /* WishSite v18 — Offline-Ready Read-Only PWA Service Worker */
-const STATIC_CACHE = 'ws-static-v18.1';
-const PAGE_CACHE = 'ws-pages-v18.1';
+const STATIC_CACHE = 'ws-static-v19.2';
+const PAGE_CACHE = 'ws-pages-v19.2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
