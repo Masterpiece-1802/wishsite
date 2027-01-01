@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- WishSite v19 — public/admin.html — Private Admin Console (Partner Approvals, Field Registration, Standee PDF & UPI Payouts) -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>WishSite Admin — Partner Console</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0a0612" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/wishsite-mark.svg?v=18.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=18.0" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=18.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=18.0" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=18.0" />
+    <link rel="icon" href="/favicon.ico?v=18.0" />
+    <link rel="stylesheet" href="/assets/css/fonts.css?v=18.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=18.1" />
+    <style>
+      body { background: #0f081a; color: #fff8ee; font-family: var(--font-sans); min-height: 100vh; }
+      .ad-wrap { max-width: 1080px; margin: 0 auto; padding: 28px 16px 80px; }
+      .ad-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+      .ad-head h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 4vw, 2.2rem); margin: 0; color: #fff9f0; }
+      .ad-head h1 em { color: #f2c166; font-style: italic; }
+      .ad-card { background: #190e2b; border: 1px solid rgba(242,193,102,0.28); border-radius: 20px; padding: 22px; margin-bottom: 18px; }
+      .ad-login { max-width: 440px; margin: 48px auto; }
+      .ad-field { display: grid; gap: 5px; margin-bottom: 12px; }
+      .ad-field label { font-size: 0.78rem; font-weight: 700; color: #ffe39f; }
+      .ad-inp { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid rgba(255,224,178,0.24); background: #11081f; color: #fff8ee; font: inherit; }
+      .ad-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+      .ad-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+      .ad-stat { background: #140a23; border: 1px solid rgba(242,193,102,0.26); border-radius: 16px; padding: 14px 16px; }
+      .ad-stat small { display: block; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,244,224,0.68); font-weight: 700; }
+      .ad-stat strong { display: block; font-family: var(--font-serif); font-size: 1.65rem; color: #ffe39f; margin-top: 2px; }
+      .ad-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      .ad-tab { border: 1px solid rgba(242,193,102,0.3); background: transparent; color: #ffe8bd; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+      .ad-tab.is-active { background: #f2c166; color: #1b0e24; border-color: #f2c166; }
+      .ad-list { display: grid; gap: 12px; }
+      .ad-row { background: #140a23; border: 1px solid rgba(255,224,178,0.18); border-radius: 18px; padding: 16px; display: grid; gap: 10px; }
+      .ad-row__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+      .ad-row__title { font-family: var(--font-serif); font-size: 1.18rem; color: #fff9f0; margin: 0; }
+      .ad-row__meta { font-size: 0.82rem; color: rgba(255,240,214,0.76); line-height: 1.5; }
+      .ad-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+      .ad-pill.ok { background: rgba(22,163,74,0.2); color: #86efac; border: 1px solid rgba(74,222,128,0.38); }
+      .ad-pill.wait { background: rgba(245,158,11,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.4); }
+      .ad-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .ad-btn { border: 1px solid rgba(242,193,102,0.36); background: rgba(255,255,255,0.06); color: #fff8ee; padding: 8px 12px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+      .ad-btn:hover { background: rgba(242,193,102,0.16); }
+      .ad-btn--gold { background: var(--grad-gold); color: #1b0e24; border: 0; }
+      .ad-btn--ok { background: #15803d; color: #fff; border: 0; }
+      .ad-btn--danger { border-color: rgba(248,113,113,0.4); color: #fca5a5; }
+      .ad-msg { font-size: 0.86rem; font-weight: 700; min-height: 1.3em; margin-top: 8px; }
+      .ad-success-kit { background: rgba(22,163,74,0.12); border: 1px solid rgba(74,222,128,0.42); border-radius: 16px; padding: 16px; margin-top: 14px; }
+      .ad-pin-box { display: inline-block; padding: 4px 12px; border-radius: 8px; background: #0d0618; border: 1px dashed #f2c166; font-family: monospace; font-size: 1.15rem; font-weight: 800; color: #ffe39f; letter-spacing: 0.14em; }
+    </style>
+  </head>
+  <body>
+    <main class="ad-wrap">
+      <div class="ad-head">
+        <div>
+          <a href="/" style="color:#f2c166;font-size:0.78rem;font-weight:800;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase">← WishSite Home</a>
+          <h1>Partner <em>Admin Console</em></h1>
+        </div>
+        <div class="ad-actions" id="ad-top-actions" hidden>
+          <button type="button" class="ad-btn ad-btn--gold" id="ad-toggle-new">+ Register Shop</button>
+          <button type="button" class="ad-btn" id="ad-refresh">↻ Refresh</button>
+          <button type="button" class="ad-btn ad-btn--danger" id="ad-logout">Lock</button>
+        </div>
+      </div>
+
+      <!-- Passkey Unlock -->
+      <section class="ad-card ad-login" id="ad-login-card">
+        <h2 style="font-family:var(--font-serif);margin:0 0 6px;color:#fff9f0">Admin Unlock</h2>
+        <p style="font-size:0.86rem;color:rgba(255,240,214,0.72);margin:0 0 16px">Enter your Cloudflare <code>ADMIN_API_KEY</code>. It stays only in this browser tab (never stored on disk).</p>
+        <form id="ad-login-form">
+          <div class="ad-field">
+            <label for="ad-key">Admin Passkey</label>
+            <input id="ad-key" type="password" class="ad-inp" required placeholder="Paste ADMIN_API_KEY" autocomplete="current-password" />
+          </div>
+          <button type="submit" class="ad-btn ad-btn--gold" style="width:100%;justify-content:center;padding:12px" id="ad-unlock-btn">Unlock Console →</button>
+          <p class="ad-msg" id="ad-login-msg" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Authenticated Console -->
+      <section id="ad-main" hidden>
+        <div class="ad-stats">
+          <div class="ad-stat"><small>Pending Approvals</small><strong id="st-pending">0</strong></div>
+          <div class="ad-stat"><small>Active Partners</small><strong id="st-active">0</strong></div>
+          <div class="ad-stat"><small>Pending Payouts</small><strong id="st-payouts">₹0</strong></div>
+          <div class="ad-stat"><small>Total Commission</small><strong id="st-earned">₹0</strong></div>
+        </div>
+
+        <!-- Manual In-Person Shop Registration -->
+        <section class="ad-card" id="ad-new-card" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+            <h2 style="font-family:var(--font-serif);margin:0;color:#ffe39f;font-size:1.3rem">+ Register Gift Shop / Partner Manually</h2>
+            <button type="button" class="ad-btn" id="ad-close-new">Close ✕</button>
+          </div>
+          <p style="font-size:0.84rem;color:rgba(255,240,214,0.75);margin:0 0 14px">Use this while visiting a shop in person. It activates their code instantly, auto-generates a 6-digit PIN, and lets you download printable Standee PDFs right away.</p>
+          <form id="ad-create-form">
+            <div class="ad-grid-2">
+              <div class="ad-field"><label for="nc-name">Shop / Creator Name *</label><input id="nc-name" class="ad-inp" required maxlength="80" placeholder="Sweet Crust Bakery" /></div>
+              <div class="ad-field"><label for="nc-code">Partner Code *</label><input id="nc-code" class="ad-inp" required maxlength="20" placeholder="SWEETCAKE" style="text-transform:uppercase" /></div>
+              <div class="ad-field"><label for="nc-type">Category</label>
+                <select id="nc-type" class="ad-inp">
+                  <option value="gift-hamper">🎁 Gift Hamper / Gift Shop</option>
+                  <option value="cake-shop">🎂 Cake Shop / Bakery</option>
+                  <option value="florist">💐 Florist</option>
+                  <option value="planner">💍 Event / Wedding Planner</option>
+                  <option value="creator">📸 Content Creator / Page</option>
+                  <option value="other">✨ Other</option>
+                </select>
+              </div>
+              <div class="ad-field"><label for="nc-phone">WhatsApp Number (optional)</label><input id="nc-phone" class="ad-inp" maxlength="20" placeholder="+9198XXXXXX00" /></div>
+              <div class="ad-field"><label for="nc-email">Email (optional — needed for Forgot PIN)</label><input id="nc-email" type="email" class="ad-inp" maxlength="120" placeholder="shop@example.com" /></div>
+              <div class="ad-field"><label for="nc-upi">UPI ID (optional)</label><input id="nc-upi" class="ad-inp" maxlength="80" placeholder="shop@okaxis" /></div>
+              <div class="ad-field"><label for="nc-pin">Custom PIN (blank = auto 6-digit)</label><input id="nc-pin" class="ad-inp" maxlength="8" placeholder="Leave blank to auto-generate" /></div>
+              <div class="ad-field"><label for="nc-pct">Commission %</label><input id="nc-pct" type="number" class="ad-inp" min="5" max="50" value="20" /></div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;color:#bbf7d0;font-weight:700;margin:6px 0 14px;cursor:pointer">
+              <input type="checkbox" id="nc-active" checked style="width:16px;height:16px;accent-color:#4ade80" />
+              <span>Activate immediately (15% buyer discount &amp; QR work right now)</span>
+            </label>
+            <button type="submit" class="ad-btn ad-btn--gold" id="nc-submit" style="padding:11px 18px;font-size:0.9rem">Create Shop &amp; Generate QR Kit →</button>
+            <p class="ad-msg" id="nc-msg" aria-live="polite"></p>
+          </form>
+          <div id="ad-created-kit" class="ad-success-kit" hidden></div>
+        </section>
+
+        <!-- Filter Tabs -->
+        <div class="ad-tabs" role="tablist" aria-label="Filter view">
+          <button type="button" class="ad-tab is-active" data-tab="all">All Partners</button>
+          <button type="button" class="ad-tab" data-tab="pending">⏳ Pending</button>
+          <button type="button" class="ad-tab" data-tab="active">✅ Active</button>
+          <button type="button" class="ad-tab" data-tab="payouts">💸 Payout Requests</button>
+        </div>
+
+        <p class="ad-msg" id="ad-toast" aria-live="polite"></p>
+        <div class="ad-list" id="ad-list"></div>
+      </section>
+    </main>
+
+    <script type="module">
+      import { downloadStyledQRPng } from '/assets/js/core/designer-qr.js?v=18.0';
+      import { downloadPartnerStandeePdf, downloadPartnerStickersSheetPdf } from '/assets/js/core/partner-standee-pdf.js?v=19.0';
+
+      const KEY_STORE = 'ws_admin_key_session';
+      const inr = (p) => `₹${(Number(p || 0) / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+      const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      let adminKey = sessionStorage.getItem(KEY_STORE) || '';
+      let state = { partners: [], payouts: [], tab: 'all' };
+
+      function refUrl(code) {
+        return `https://wishsite.in/?ref=${encodeURIComponent(code)}`;
+      }
+
+      function buildWelcomeMessage(p, pin = '') {
+        const lines = [
+          `Namaste ${p.name}! 🎉`,
+          `Welcome to the *WishSite Partner Program*!`,
+          ``,
+          `🎁 *Your customers get:* 15% OFF automatically (higher than our 10% website promos)`,
+          `💰 *You earn:* ${p.commission_pct || 20}% commission on every wish ordered (paid via UPI at ₹200+)`,
+          ``,
+          `🔑 *Partner Code:* ${p.code}`,
+          `🔗 *Your Referral Link:* ${refUrl(p.code)}`,
+          `📊 *Live Balance Dashboard:* https://wishsite.in/partner-dashboard`,
+          p.email ? `📧 *Login Email:* ${p.email}` : null,
+          pin ? `🔒 *Dashboard PIN:* ${pin}` : null,
+          ``,
+          `Keep your printed QR standee at the counter or slip the box card inside orders — every scan counts for 30 days!`,
+        ].filter((l) => l !== null);
+        return lines.join('\n').replace(/\n{3,}/g, '\n\n');
+      }
+
+      function toast(text, isErr = false) {
+        const el = document.getElementById('ad-toast');
+        el.style.color = isErr ? '#fca5a5' : '#86efac';
+        el.textContent = text;
+        if (text) setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 5000);
+      }
+
+      async function api(body) {
+        const res = await fetch('/api/partners/admin', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${adminKey}`,
+          },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        return data;
+      }
+
+      async function refresh() {
+        const data = await api({ action: 'list' });
+        state.partners = data.partners || [];
+        state.payouts = data.payouts || [];
+
+        const pendingPartners = state.partners.filter((p) => Number(p.active) !== 1).length;
+        const activePartners = state.partners.filter((p) => Number(p.active) === 1).length;
+        const pendingPayoutPaise = state.payouts
+          .filter((x) => x.status === 'pending')
+          .reduce((a, b) => a + (Number(b.amount_paise) || 0), 0);
+        const totalEarnedPaise = state.partners.reduce((a, b) => a + (Number(b.total_earned_paise) || 0), 0);
+
+        document.getElementById('st-pending').textContent = String(pendingPartners);
+        document.getElementById('st-active').textContent = String(activePartners);
+        document.getElementById('st-payouts').textContent = inr(pendingPayoutPaise);
+        document.getElementById('st-earned').textContent = inr(totalEarnedPaise);
+
+        document.getElementById('ad-login-card').hidden = true;
+        document.getElementById('ad-main').hidden = false;
+        document.getElementById('ad-top-actions').hidden = false;
+        renderList();
+      }
+
+      function renderList() {
+        const box = document.getElementById('ad-list');
+        if (state.tab === 'payouts') {
+          if (!state.payouts.length) {
+            box.innerHTML = '<div class="ad-card" style="color:rgba(255,240,214,0.7)">No payout requests yet.</div>';
+            return;
+          }
+          box.innerHTML = state.payouts.map((x) => {
+            const p = state.partners.find((row) => row.code === x.partner_code);
+            const amtRupees = (Number(x.amount_paise || 0) / 100).toFixed(2);
+            const upiLink = `upi://pay?pa=${encodeURIComponent(x.upi_id)}&pn=${encodeURIComponent(p ? p.name : x.partner_code)}&am=${amtRupees}&cu=INR&tn=${encodeURIComponent(`WishSite Payout ${x.partner_code}`)}`;
+            const isPaid = x.status === 'paid';
+            return `
+              <div class="ad-row">
+                <div class="ad-row__top">
+                  <div>
+                    <h3 class="ad-row__title">${esc(x.partner_code)} — ${inr(x.amount_paise)}</h3>
+                    <div class="ad-row__meta">UPI: <code>${esc(x.upi_id)}</code> · Requested ${esc(new Date(x.created_at).toLocaleDateString('en-IN'))}${isPaid && x.paid_at ? ` · Paid ${esc(new Date(x.paid_at).toLocaleDateString('en-IN'))}` : ''}</div>
+                  </div>
+                  <span class="ad-pill ${isPaid ? 'ok' : 'wait'}">${isPaid ? '✓ PAID' : '⏳ PENDING'}</span>
+                </div>
+                ${isPaid ? '' : `
+                  <div class="ad-actions">
+                    <a class="ad-btn ad-btn--gold" href="${esc(upiLink)}">📲 Open in UPI App</a>
+                    <button type="button" class="ad-btn ad-btn--ok" data-mark-paid="${esc(x.id)}">✓ Mark Paid</button>
+                  </div>
+                `}
+              </div>`;
+          }).join('');
+          box.querySelectorAll('[data-mark-paid]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              if (!confirm('Confirm you already transferred the UPI payout?')) return;
+              btn.disabled = true;
+              try {
+                await api({ action: 'mark_paid', payoutId: btn.dataset.markPaid });
+                toast('✅ Payout marked as PAID.');
+                await refresh();
+              } catch (e) { toast(e.message, true); btn.disabled = false; }
+            });
+          });
+          return;
+        }
+
+        let rows = state.partners;
+        if (state.tab === 'pending') rows = rows.filter((p) => Number(p.active) !== 1);
+        if (state.tab === 'active') rows = rows.filter((p) => Number(p.active) === 1);
+
+        if (!rows.length) {
+          box.innerHTML = `<div class="ad-card" style="color:rgba(255,240,214,0.7)">No ${esc(state.tab)} partners found. Tap <strong>+ Register Shop</strong> to add one on the spot.</div>`;
+          return;
+        }
+
+        box.innerHTML = rows.map((p) => {
+          const active = Number(p.active) === 1;
+          const avail = Math.max(0, (Number(p.total_earned_paise) || 0) - (Number(p.paid_out_paise) || 0));
+          return `
+            <div class="ad-row" data-code="${esc(p.code)}">
+              <div class="ad-row__top">
+                <div>
+                  <h3 class="ad-row__title">${esc(p.name)} <span style="color:#f2c166;font-family:monospace;font-size:0.95rem">(${esc(p.code)})</span></h3>
+                  <div class="ad-row__meta">
+                    ${esc(p.business_type)} · ${esc(p.email || 'No email')} ${p.phone ? `· ${esc(p.phone)}` : ''} ${p.upi_id ? `· UPI: <code>${esc(p.upi_id)}</code>` : ''}<br />
+                    Orders: <strong>${Number(p.total_orders || 0)}</strong> · Earned: <strong>${inr(p.total_earned_paise)}</strong> · Paid: <strong>${inr(p.paid_out_paise)}</strong> · Avail: <strong style="color:#86efac">${inr(avail)}</strong> · Comm: ${Number(p.commission_pct || 20)}%
+                  </div>
+                </div>
+                <span class="ad-pill ${active ? 'ok' : 'wait'}">${active ? '✅ ACTIVE' : '⏳ PENDING'}</span>
+              </div>
+              <div class="ad-actions">
+                ${active
+                  ? `<button type="button" class="ad-btn ad-btn--danger" data-act="deactivate">Pause</button>`
+                  : `<button type="button" class="ad-btn ad-btn--ok" data-act="approve">✓ Approve Now</button>`}
+                <button type="button" class="ad-btn ad-btn--gold" data-act="pdf-gold">📄 Standee PDF (Gold)</button>
+                <button type="button" class="ad-btn" data-act="pdf-white">🖨️ Standee PDF (White)</button>
+                <button type="button" class="ad-btn" data-act="pdf-6up">🗂️ 6-Card Sheet (A4)</button>
+                <button type="button" class="ad-btn" data-act="qr-png">⬇️ QR PNG</button>
+                <button type="button" class="ad-btn" data-act="wa">📲 WhatsApp Kit</button>
+                <button type="button" class="ad-btn" data-act="pin">🔑 Set PIN</button>
+              </div>
+            </div>`;
+        }).join('');
+
+        box.querySelectorAll('.ad-row').forEach((rowEl) => {
+          const code = rowEl.dataset.code;
+          const p = state.partners.find((r) => r.code === code);
+          if (!p) return;
+          const partnerObj = { ...p, referralUrl: refUrl(p.code) };
+
+          rowEl.querySelectorAll('[data-act]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              const act = btn.dataset.act;
+              if (act === 'pdf-gold') {
+                downloadPartnerStandeePdf(partnerObj, { themeId: 'gold-foil', size: 'a5' });
+                toast(`Downloaded Gold A5 Standee PDF for ${p.code}`);
+                return;
+              }
+              if (act === 'pdf-white') {
+                downloadPartnerStandeePdf(partnerObj, { themeId: 'minimal-print', size: 'a5' });
+                toast(`Downloaded White Ink-Saver A5 PDF for ${p.code}`);
+                return;
+              }
+              if (act === 'pdf-6up') {
+                downloadPartnerStickersSheetPdf(partnerObj, { themeId: 'gold-foil' });
+                toast(`Downloaded 6-Card A4 Box Insert PDF for ${p.code}`);
+                return;
+              }
+              if (act === 'qr-png') {
+                downloadStyledQRPng(partnerObj.referralUrl, { themeId: 'gold-foil', filename: `wishsite-partner-${p.code}.png` });
+                toast(`Downloaded QR PNG for ${p.code}`);
+                return;
+              }
+              if (act === 'wa') {
+                const msg = buildWelcomeMessage(p);
+                try { await navigator.clipboard.writeText(msg); } catch (_) {}
+                const digits = String(p.phone || '').replace(/\D/g, '');
+                if (digits.length >= 10) {
+                  const full = digits.length === 10 ? `91${digits}` : digits;
+                  window.open(`https://wa.me/${full}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+                }
+                toast(`Copied welcome message for ${p.code}!`);
+                return;
+              }
+              if (act === 'approve' || act === 'deactivate') {
+                btn.disabled = true;
+                try {
+                  await api({ action: act, code: p.code });
+                  toast(act === 'approve' ? `✅ ${p.code} approved & LIVE (15% buyer discount active)!` : `Paused ${p.code}.`);
+                  await refresh();
+                } catch (e) { toast(e.message, true); btn.disabled = false; }
+                return;
+              }
+              if (act === 'pin') {
+                const nextPin = prompt(`Set new 4–8 char PIN for ${p.code}:`);
+                if (!nextPin) return;
+                try {
+                  await api({ action: 'set_pin', code: p.code, pin: nextPin.trim() });
+                  toast(`🔑 PIN updated for ${p.code} (${nextPin.trim()})`);
+                } catch (e) { toast(e.message, true); }
+              }
+            });
+          });
+        });
+      }
+
+      // Login
+      document.getElementById('ad-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('ad-unlock-btn');
+        const msg = document.getElementById('ad-login-msg');
+        adminKey = document.getElementById('ad-key').value.trim();
+        btn.disabled = true;
+        msg.style.color = '#ffe39f';
+        msg.textContent = 'Checking passkey…';
+        try {
+          await refresh();
+          sessionStorage.setItem(KEY_STORE, adminKey);
+          msg.textContent = '';
+        } catch (err) {
+          adminKey = '';
+          sessionStorage.removeItem(KEY_STORE);
+          msg.style.color = '#fca5a5';
+          msg.textContent = err.message || 'Invalid ADMIN_API_KEY';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('ad-logout').addEventListener('click', () => {
+        sessionStorage.removeItem(KEY_STORE);
+        adminKey = '';
+        document.getElementById('ad-main').hidden = true;
+        document.getElementById('ad-top-actions').hidden = true;
+        document.getElementById('ad-login-card').hidden = false;
+        document.getElementById('ad-key').value = '';
+      });
+
+      document.getElementById('ad-refresh').addEventListener('click', () => refresh().catch((e) => toast(e.message, true)));
+      document.getElementById('ad-toggle-new').addEventListener('click', () => {
+        const card = document.getElementById('ad-new-card');
+        card.hidden = !card.hidden;
+      });
+      document.getElementById('ad-close-new').addEventListener('click', () => {
+        document.getElementById('ad-new-card').hidden = true;
+      });
+
+      // Auto-suggest code from shop name
+      document.getElementById('nc-name').addEventListener('input', (e) => {
+        const codeInp = document.getElementById('nc-code');
+        if (!codeInp.dataset.touched) {
+          codeInp.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 14);
+        }
+      });
+      document.getElementById('nc-code').addEventListener('input', (e) => {
+        e.target.dataset.touched = '1';
+      });
+
+      // Manual Shop Registration
+      document.getElementById('ad-create-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('nc-submit');
+        const msg = document.getElementById('nc-msg');
+        const kit = document.getElementById('ad-created-kit');
+        btn.disabled = true;
+        msg.style.color = '#ffe39f';
+        msg.textContent = 'Registering shop…';
+        try {
+          const data = await api({
+            action: 'create',
+            name: document.getElementById('nc-name').value.trim(),
+            preferredCode: document.getElementById('nc-code').value.trim(),
+            businessType: document.getElementById('nc-type').value,
+            phone: document.getElementById('nc-phone').value.trim(),
+            email: document.getElementById('nc-email').value.trim(),
+            upiId: document.getElementById('nc-upi').value.trim(),
+            pin: document.getElementById('nc-pin').value.trim(),
+            commissionPct: Number(document.getElementById('nc-pct').value) || 20,
+            active: document.getElementById('nc-active').checked,
+          });
+          const p = data.partner;
+          const pin = data.generatedPin;
+          msg.style.color = '#86efac';
+          msg.textContent = `✅ Registered ${p.name} (${p.code})!`;
+          kit.hidden = false;
+          kit.innerHTML = `
+            <div style="font-weight:800;color:#86efac;margin-bottom:6px">🎉 Shop Ready! Save/send this PIN right now:</div>
+            <div style="font-size:0.9rem;line-height:1.8;margin-bottom:12px">
+              Code: <strong>${esc(p.code)}</strong> · Link: <a href="${esc(p.referralUrl)}" target="_blank" rel="noopener" style="color:#ffe39f">${esc(p.referralUrl)}</a><br />
+              Dashboard PIN: <span class="ad-pin-box">${esc(pin)}</span>
+            </div>
+            <div class="ad-actions">
+              <button type="button" class="ad-btn ad-btn--gold" id="kit-pdf-gold">📄 Standee PDF (Gold)</button>
+              <button type="button" class="ad-btn" id="kit-pdf-white">🖨️ Standee PDF (White)</button>
+              <button type="button" class="ad-btn" id="kit-pdf-6up">🗂️ 6-Card Sheet (A4)</button>
+              <button type="button" class="ad-btn ad-btn--ok" id="kit-wa">📲 Send WhatsApp Kit</button>
+              <button type="button" class="ad-btn" id="kit-copy">📋 Copy Message</button>
+            </div>
+          `;
+          document.getElementById('kit-pdf-gold').onclick = () => downloadPartnerStandeePdf(p, { themeId: 'gold-foil', size: 'a5' });
+          document.getElementById('kit-pdf-white').onclick = () => downloadPartnerStandeePdf(p, { themeId: 'minimal-print', size: 'a5' });
+          document.getElementById('kit-pdf-6up').onclick = () => downloadPartnerStickersSheetPdf(p, { themeId: 'gold-foil' });
+          const wMsg = buildWelcomeMessage(p, pin);
+          document.getElementById('kit-copy').onclick = async () => {
+            try { await navigator.clipboard.writeText(wMsg); } catch (_) {}
+            toast('Copied WhatsApp welcome message with PIN!');
+          };
+          document.getElementById('kit-wa').onclick = () => {
+            const digits = String(p.phone || '').replace(/\D/g, '');
+            const target = digits.length >= 10
+              ? `https://wa.me/${digits.length === 10 ? `91${digits}` : digits}?text=${encodeURIComponent(wMsg)}`
+              : `https://wa.me/?text=${encodeURIComponent(wMsg)}`;
+            window.open(target, '_blank', 'noopener');
+          };
+
+          e.target.reset();
+          document.getElementById('nc-code').dataset.touched = '';
+          document.getElementById('nc-pct').value = '20';
+          document.getElementById('nc-active').checked = true;
+          await refresh();
+        } catch (err) {
+          msg.style.color = '#fca5a5';
+          msg.textContent = err.message || 'Could not register shop';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.querySelectorAll('.ad-tab').forEach((t) => {
+        t.addEventListener('click', () => {
+          state.tab = t.dataset.tab;
+          document.querySelectorAll('.ad-tab').forEach((b) => b.classList.toggle('is-active', b === t));
+          renderList();
+        });
+      });
+
+      if (adminKey) {
+        refresh().catch(() => {
+          sessionStorage.removeItem(KEY_STORE);
+          adminKey = '';
+        });
+      }
+    </script>
+  </body>
+</html>

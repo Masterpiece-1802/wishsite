@@ -148,7 +148,14 @@
               <div style="text-align:center;background:#12081f;border-radius:16px;padding:16px">
                 <div id="pd-qr-box" style="display:inline-block"></div>
               </div>
-              <button type="button" class="ws-btn ws-btn--outline ws-btn--full" id="pd-dl-qr" style="margin-top:12px">⬇️ Download Counter QR PNG</button>
+              <div style="display:grid;gap:8px;margin-top:12px">
+                <button type="button" class="ws-btn ws-btn--gold ws-btn--full" id="pd-dl-pdf-gold">📄 Standee PDF (A5 · Gold Foil)</button>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                  <button type="button" class="ws-btn ws-btn--outline" id="pd-dl-pdf-white" style="font-size:0.8rem">🖨️ White Print PDF</button>
+                  <button type="button" class="ws-btn ws-btn--outline" id="pd-dl-pdf-6up" style="font-size:0.8rem">🗂️ 6-Card Sheet PDF</button>
+                </div>
+                <button type="button" class="ws-btn ws-btn--outline ws-btn--full" id="pd-dl-qr">⬇️ Download Counter QR PNG</button>
+              </div>
             </article>
 
             <article class="pd-card">
@@ -194,6 +201,7 @@
     <script type="module" src="/assets/js/core/nav.js?v=18.1"></script>
     <script type="module">
       import { renderDesignerQRSvg, downloadStyledQRPng } from '/assets/js/core/designer-qr.js?v=18.0';
+      import { downloadPartnerStandeePdf, downloadPartnerStickersSheetPdf } from '/assets/js/core/partner-standee-pdf.js?v=19.0';
 
       const inr = (paise) => `₹${(Number(paise || 0) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -370,6 +378,18 @@
         const b = document.getElementById('pd-copy');
         b.textContent = 'Copied ✓';
         setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+      });
+      document.getElementById('pd-dl-pdf-gold').addEventListener('click', () => {
+        if (!currentPartner) return;
+        downloadPartnerStandeePdf(currentPartner, { themeId: 'gold-foil', size: 'a5' });
+      });
+      document.getElementById('pd-dl-pdf-white').addEventListener('click', () => {
+        if (!currentPartner) return;
+        downloadPartnerStandeePdf(currentPartner, { themeId: 'minimal-print', size: 'a5' });
+      });
+      document.getElementById('pd-dl-pdf-6up').addEventListener('click', () => {
+        if (!currentPartner) return;
+        downloadPartnerStickersSheetPdf(currentPartner, { themeId: 'gold-foil' });
       });
       document.getElementById('pd-dl-qr').addEventListener('click', () => {
         if (!currentPartner) return;

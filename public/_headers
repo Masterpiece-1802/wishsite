@@ -22,6 +22,9 @@
 /partner-dashboard
   X-Robots-Tag: noindex, nofollow
 
+/admin
+  X-Robots-Tag: noindex, nofollow
+
 /shells/*
   X-Robots-Tag: noindex, nofollow
 

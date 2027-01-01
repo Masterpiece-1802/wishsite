@@ -6,6 +6,7 @@ Disallow: /manage/
 Disallow: /thanks
 Disallow: /my-wishes
 Disallow: /partner-dashboard
+Disallow: /admin
 Disallow: /shells/
 
 User-agent: Googlebot
