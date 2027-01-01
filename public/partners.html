@@ -72,8 +72,9 @@
           <span class="ws-eyebrow ws-eyebrow--light">Cake Shops · Florists · Hampers · Creators</span>
           <h1>Partner with <em>WishSite</em> &amp; Earn 20%</h1>
           <p>Place a printable WishSite QR card inside every cake box, bouquet, or hamper. Your customers get an exclusive <strong>15% discount</strong> (better than our website’s 10% offers!), and you earn <strong>20% commission</strong> on every order.</p>
-          <div style="margin-top:16px">
-            <a href="/partner-dashboard" class="ws-btn ws-btn--outline ws-btn--sm">📊 Already a Partner? Check Live Balance →</a>
+          <div style="margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+            <a href="#apply" class="ws-btn ws-btn--gold">Apply Free (30 sec) →</a>
+            <a href="/partner-dashboard" class="ws-btn ws-btn--outline">📊 Already a Partner? Check Live Balance →</a>
           </div>
         </div>
 
@@ -135,7 +136,7 @@
               <small style="display:block;margin-top:8px;opacity:0.8">Sample Counter QR Card</small>
             </div>
           </article>
-          <article class="pt-card">
+          <article class="pt-card" id="apply" style="scroll-margin-top:96px">
             <h2>Apply for a Partner Code</h2>
             <form id="pt-form">
               <div class="pt-field"><label for="pt-name">Shop / Creator Name *</label><input id="pt-name" class="pt-inp" required maxlength="80" placeholder="Sweet Crust Bakery" /></div>
@@ -185,6 +186,11 @@
       ordersInp.addEventListener('input', updateCalc);
       avgInp.addEventListener('input', updateCalc);
       updateCalc();
+      if (window.location.hash === '#apply') {
+        setTimeout(() => {
+          document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
       document.getElementById('pt-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const btn = document.getElementById('pt-submit');
