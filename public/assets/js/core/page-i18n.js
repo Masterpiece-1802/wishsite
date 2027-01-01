@@ -67,7 +67,7 @@ function applyRoute(path, hi) {
       <p>WishSite (<strong>wishsite.in</strong>) का निर्माण और संचालन <strong><a href="https://rupraj.co.in" target="_blank" rel="noopener">Rupraj</a></strong> (<a href="https://rupraj.co.in" target="_blank" rel="noopener">rupraj.co.in</a>) द्वारा किया जाता है। हमारा उद्देश्य उपहारों को जादुई, किफ़ायती (सिर्फ़ ₹49 से एक बार) और बिना किसी सब्सक्रिप्शन झंझट के बनाना है।</p>
       <h2 style="font-size:1.25rem;margin-top:8px">लोग WishSite क्यों चुनते हैं</h2>
       <p><strong>पहले मुफ़्त प्रीव्यू:</strong> एक भी रुपया देने से पहले पूरी कहानी देखें।<br /><strong>मोबाइल इंडिया के लिए निर्मित:</strong> WhatsApp, Safari और Chrome में हिंदी व English दोनों में तुरंत खुलता है।<br /><strong>स्थायी व निजी:</strong> लिंक कभी एक्सपायर नहीं होते और सर्च इंजन से छिपे रहते हैं।</p>
-      <div style="margin-top:12px"><a href="/create" class="btn btn-primary">अपना पहला विश बनाएँ →</a></div>
+      <div style="margin-top:12px"><a href="/create/" class="btn btn-primary">अपना पहला विश बनाएँ →</a></div>
     `, hi);
     return;
   }

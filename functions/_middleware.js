@@ -18,7 +18,7 @@ function buildArdManifest(origin) {
     entries: [
       { id: 'llms-txt', name: 'LLMs Summary', type: 'text/markdown', url: `${origin}/llms.txt` },
       { id: 'sitemap', name: 'XML Sitemap', type: 'application/xml', url: `${origin}/sitemap.xml` },
-      { id: 'create', name: 'Create a WishSite (20 Occasions)', type: 'text/html', url: `${origin}/create` },
+      { id: 'create', name: 'Create a WishSite (20 Occasions)', type: 'text/html', url: `${origin}/create/` },
       { id: 'pricing', name: 'One-Time Pricing (₹49–₹199)', type: 'text/html', url: `${origin}/pricing` },
       { id: 'tools', name: 'Free Celebration Tools', type: 'text/html', url: `${origin}/tools` },
       { id: 'guides', name: 'Wishes & Celebration Guides', type: 'text/html', url: `${origin}/guides` },

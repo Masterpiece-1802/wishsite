@@ -5,7 +5,7 @@
  */
 
 import I18n from '/assets/js/core/i18n.js?v=18.0';
-import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=18.0';
+import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=19.3';
 import { initSearchPalette, openSearchPalette } from '/assets/js/core/search-palette.js?v=18.0';
 import { initScrollUtilities } from '/assets/js/core/scroll-rail.js?v=18.0';
 import { recordVisitOncePerSession, trackEvent } from '/assets/js/core/analytics.js?v=18.0';
@@ -16,7 +16,7 @@ let chromeEventsBound = false;
 
 const LINKS = [
   { href: '/', label: { en: 'Home', hi: 'होम' }, exact: true },
-  { href: '/create', label: { en: 'Occasions', hi: 'अवसर' } },
+  { href: '/create/', label: { en: 'Occasions', hi: 'अवसर' } },
   { href: '/tools', label: { en: 'Tools', hi: 'टूल्स' } },
   { href: '/guides', label: { en: 'Guides', hi: 'गाइड' } },
   { href: '/pricing', label: { en: 'Pricing', hi: 'कीमत' } },
@@ -37,8 +37,8 @@ function isActive(href, exact = false) {
   const path = window.location.pathname;
   if (href.startsWith('/#')) return false;
   if (exact) return path === href;
-  if (href === '/create' && path === '/create') return true;
-  if (href !== '/create' && path.startsWith(href)) return true;
+  if ((href === '/create' || href === '/create/') && (path === '/create' || path === '/create/')) return true;
+  if (href !== '/create' && href !== '/create/' && path.startsWith(href)) return true;
   return false;
 }
 
@@ -86,7 +86,7 @@ function renderNav() {
             `).join('')}
           </div>
         </div>
-        <a href="/create" class="ws-btn ws-btn--gold ws-btn--sm ws-nav-cta">${createLabel}</a>
+        <a href="/create/" class="ws-btn ws-btn--gold ws-btn--sm ws-nav-cta">${createLabel}</a>
       </div>
     </div>
     <div class="ws-drawer" id="ws-mobile-drawer" hidden>
@@ -205,8 +205,8 @@ function renderBottomTabBar() {
   bar.setAttribute('aria-label', hi ? 'मोबाइल नेविगेशन' : 'Mobile navigation');
   bar.innerHTML = `
     <a href="/" class="ws-tab${isActive('/', true) ? ' is-active' : ''}"><span class="ico" aria-hidden="true">🏠</span><span>${hi ? 'होम' : 'Home'}</span></a>
-    <a href="/create" class="ws-tab${isActive('/create') ? ' is-active' : ''}"><span class="ico" aria-hidden="true">🎉</span><span>${hi ? 'अवसर' : 'Occasions'}</span></a>
-    <a href="/create" class="ws-tab ws-tab--create"><span class="ico" aria-hidden="true">✨</span><span>${hi ? 'बनाएँ' : 'Create'}</span></a>
+    <a href="/create/" class="ws-tab${isActive('/create') ? ' is-active' : ''}"><span class="ico" aria-hidden="true">🎉</span><span>${hi ? 'अवसर' : 'Occasions'}</span></a>
+    <a href="/create/" class="ws-tab ws-tab--create"><span class="ico" aria-hidden="true">✨</span><span>${hi ? 'बनाएँ' : 'Create'}</span></a>
     <a href="/my-wishes" class="ws-tab${isActive('/my-wishes') ? ' is-active' : ''}"><span class="ico" aria-hidden="true">💌</span><span>${hi ? 'विशेज़' : 'Wishes'}</span>${wishCount ? `<span class="ws-tab-badge">${wishCount > 9 ? '9+' : wishCount}</span>` : ''}</a>
     <button type="button" class="ws-tab" id="ws-tab-more" aria-expanded="false" aria-controls="ws-mobile-drawer"><span class="ico" aria-hidden="true">⋯</span><span>${hi ? 'और' : 'More'}</span></button>
   `;
@@ -254,7 +254,7 @@ function renderFooter() {
   }
 
   footer.className = 'ws-footer';
-  const showCtaBand = window.location.pathname !== '/create' && window.location.pathname !== '/thanks';
+  const showCtaBand = window.location.pathname !== '/create' && window.location.pathname !== '/create/' && window.location.pathname !== '/thanks';
   footer.innerHTML = `
     <div class="ws-container">
       ${showCtaBand ? `
@@ -263,7 +263,7 @@ function renderFooter() {
           <strong>${hi ? 'अगले ख़ास पल के लिए तैयार?' : 'Ready to craft their unforgettable link?'}</strong>
           <span>${hi ? '32 मल्टी-चैप्टर कहानियाँ · मुफ़्त प्रीव्यू · ₹49 से (Keep Forever विकल्प सहित)' : '32 multi-chapter stories · Free preview · From ₹49 (optional Keep Forever add-on)'}</span>
         </div>
-        <a href="/create" class="ws-btn ws-btn--gold ws-btn--sm">${hi ? 'कहानी बनाएँ ✨' : 'Create a WishSite →'}</a>
+        <a href="/create/" class="ws-btn ws-btn--gold ws-btn--sm">${hi ? 'कहानी बनाएँ ✨' : 'Create a WishSite →'}</a>
       </div>` : ''}
       <div class="ws-footer__grid">
         <div class="ws-footer__brand">
@@ -284,7 +284,7 @@ function renderFooter() {
         <div class="ws-footer__col">
           <h2>${hi ? 'एक्सप्लोर करें' : 'Explore'}</h2>
           <ul>
-            <li><a href="/create">${hi ? 'नया विश बनाएँ' : 'Create a wish'}</a></li>
+            <li><a href="/create/">${hi ? 'नया विश बनाएँ' : 'Create a wish'}</a></li>
             <li><a href="/my-wishes">${hi ? '💌 मेरे विशेज़' : '💌 My Wishes'}</a></li>
             <li><a href="/partners">${hi ? '🤝 पार्टनर प्रोग्राम (20%)' : '🤝 Partner Program (20%)'}</a></li>
             <li><a href="/partner-dashboard">${hi ? '📊 पार्टनर बैलेंस लॉगिन' : '📊 Partner Balance Login'}</a></li>

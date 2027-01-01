@@ -6,8 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>What are we celebrating? — WishSite</title>
     <meta name="description" content="Pick from 20 occasions — each unlocks curated 4-to-10-chapter interactive stories with personalized music." />
-    <link rel="canonical" href="https://wishsite.in/create" />
+    <link rel="canonical" href="https://wishsite.in/create/" />
     <meta property="og:title" content="Choose an Occasion — WishSite" />
+    <meta property="og:description" content="Pick from 20 occasions — each unlocks curated 4-to-10-chapter interactive stories with personalized music." />
+    <meta property="og:url" content="https://wishsite.in/create/" />
     <meta property="og:image" content="https://wishsite.in/og-default.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="What are we celebrating? — WishSite" />
@@ -65,6 +67,14 @@
       .occasion-emoji { font-size: 2.6rem; line-height: 1; }
       .occasion-label { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 700; line-height: 1.2; }
       .occasion-meta { font-size: 0.7rem; font-weight: 700; color: #ffe39f; opacity: 0.85; }
+      .cr-demos { margin-top: 52px; padding-top: 32px; border-top: 1px solid rgba(255,224,178,0.14); }
+      .cr-demos h2 { font-family: var(--font-serif); font-size: clamp(1.35rem, 3vw, 1.9rem); text-align: center; margin: 0 0 8px; color: #fff8ee; }
+      .cr-demos p { text-align: center; font-size: 0.88rem; color: rgba(255,240,220,0.72); margin: 0 0 18px; }
+      .cr-demo-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+      .cr-demo-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,224,178,0.16); color: #ffe8bd; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+      .cr-demo-pill:hover { border-color: var(--gold); background: rgba(242,193,102,0.14); color: #fff; }
+      .cr-links-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 18px; margin-top: 18px; font-size: 0.84rem; }
+      .cr-links-row a { color: #ffe39f; }
     </style>
     <!-- Google Tag Manager / Analytics (GTM-N773XVMC) -->
     <script>
@@ -99,7 +109,81 @@
           <input type="search" id="occ-search" class="cr-search" placeholder="Search 20 occasions…" aria-label="Search occasions" />
         </div>
 
-        <section class="cr-grid" id="occasion-grid" aria-label="Occasions"></section>
+        <section class="cr-grid" id="occasion-grid" aria-label="Occasions">
+          <a href="/create/birthday" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">🎂</span><span class="occasion-label">Birthday</span></a>
+          <a href="/create/valentines" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">❤️</span><span class="occasion-label">Valentine's Day</span></a>
+          <a href="/create/anniversary" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">💍</span><span class="occasion-label">Anniversary</span></a>
+          <a href="/create/proposal" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">💘</span><span class="occasion-label">Proposal / Ask</span></a>
+          <a href="/create/festivals" class="occasion-card-create is-ny"><span class="occasion-emoji" aria-hidden="true">🪁</span><span class="occasion-label">Sankranti &amp; Festivals</span></a>
+          <a href="/create/sorry" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">🥺</span><span class="occasion-label">Sorry / Apology</span></a>
+          <a href="/create/friendship" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">🤝</span><span class="occasion-label">Best Friend</span></a>
+          <a href="/create/wedding" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">💒</span><span class="occasion-label">Wedding &amp; Engagement</span></a>
+          <a href="/create/miss-you" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">✈️</span><span class="occasion-label">Long Distance</span></a>
+          <a href="/create/mothers-day" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">🌷</span><span class="occasion-label">Mother's Day</span></a>
+          <a href="/create/fathers-day" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">👔</span><span class="occasion-label">Father's Day</span></a>
+          <a href="/create/siblings" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">🎀</span><span class="occasion-label">Siblings / Rakhi</span></a>
+          <a href="/create/graduation" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">🎓</span><span class="occasion-label">Graduation &amp; Success</span></a>
+          <a href="/create/farewell" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">👋</span><span class="occasion-label">Farewell / Goodbye</span></a>
+          <a href="/create/thank-you" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">🙏</span><span class="occasion-label">Thank You</span></a>
+          <a href="/create/get-well" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">🌻</span><span class="occasion-label">Get Well Soon</span></a>
+          <a href="/create/milestones" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">🧸</span><span class="occasion-label">Baby &amp; Kids</span></a>
+          <a href="/create/teachers-day" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">📚</span><span class="occasion-label">Teacher's Day</span></a>
+          <a href="/create/just-because" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">✨</span><span class="occasion-label">Just Because</span></a>
+          <a href="/create/new-year" class="occasion-card-create"><span class="occasion-emoji" aria-hidden="true">🎆</span><span class="occasion-label">New Year</span></a>
+        </section>
+
+        <section class="cr-demos" aria-label="All 37 Live Interactive Story Demos">
+          <h2>Preview all 37 live interactive chapters</h2>
+          <p>Tap any chapter below to experience the live demo right in your browser — free, zero signup.</p>
+          <div class="cr-demo-pills">
+            <a href="/e/demo-blow-candle" class="cr-demo-pill">🎂 Blow the Candle</a>
+            <a href="/e/demo-runaway-proposal" class="cr-demo-pill">💍 Runaway "No" Button</a>
+            <a href="/e/demo-digital-bouquet" class="cr-demo-pill">💐 Digital Bouquet</a>
+            <a href="/e/demo-reasons-why" class="cr-demo-pill">💝 Reasons Why</a>
+            <a href="/e/demo-pop-balloons" class="cr-demo-pill">🎈 Pop the Balloons</a>
+            <a href="/e/demo-fortune-card" class="cr-demo-pill">🔮 Fortune Card</a>
+            <a href="/e/demo-letter" class="cr-demo-pill">💌 The Wax-Seal Letter</a>
+            <a href="/e/demo-rain-apology" class="cr-demo-pill">🌧️ Wipe the Rain Sorry</a>
+            <a href="/e/demo-photo-jigsaw" class="cr-demo-pill">🖼️ Photo Jigsaw Puzzle</a>
+            <a href="/e/demo-friendship-contract" class="cr-demo-pill">🤝 Signable Contract</a>
+            <a href="/e/demo-roast" class="cr-demo-pill">😅 The Roast Review</a>
+            <a href="/e/demo-memory-lane" class="cr-demo-pill">📸 Memory Lane</a>
+            <a href="/e/demo-jar-of-firsts" class="cr-demo-pill">🧸 Jar of Memories</a>
+            <a href="/e/demo-balloon-release" class="cr-demo-pill">🏮 Sky Lantern Release</a>
+            <a href="/e/demo-loveflix" class="cr-demo-pill">📺 LoveFlix Original</a>
+            <a href="/e/demo-celestial-moon" class="cr-demo-pill">🌙 Celestial Moon &amp; Clock</a>
+            <a href="/e/demo-our-wrapped" class="cr-demo-pill">📊 Our Year Wrapped</a>
+            <a href="/e/demo-neon-arcade" class="cr-demo-pill">🌃 Neon Love Arcade</a>
+            <a href="/e/demo-museum-of-us" class="cr-demo-pill">🏛️ 3D Museum of Us</a>
+            <a href="/e/demo-mystery-box" class="cr-demo-pill">🎁 Gold Scratch Box</a>
+            <a href="/e/demo-cinematic-trailer" class="cr-demo-pill">🎬 Cinematic Trailer</a>
+            <a href="/e/demo-countdown-reveal" class="cr-demo-pill">🎆 Countdown Fireworks</a>
+            <a href="/e/demo-guestbook" class="cr-demo-pill">📖 Live Guestbook Wall</a>
+            <a href="/e/demo-puzzle-path" class="cr-demo-pill">🧩 Secret Puzzle Vault</a>
+            <a href="/e/demo-diwali-diyas" class="cr-demo-pill">🪔 Diwali Diya Courtyard</a>
+            <a href="/e/demo-karwa-chauth-moon" class="cr-demo-pill">🌙 Karwa Chauth Moon &amp; Chalni</a>
+            <a href="/e/demo-rakhi-bond" class="cr-demo-pill">🎀 Rakhi &amp; Shagun Voucher</a>
+            <a href="/e/demo-shaadi-invite" class="cr-demo-pill">💒 Royal Shaadi &amp; Sangeet Invite</a>
+            <a href="/e/demo-holi-splash" class="cr-demo-pill">🎨 Holi Gulal Color Splash</a>
+            <a href="/e/demo-our-edition" class="cr-demo-pill">📰 Our Edition Flipbook Magazine</a>
+            <a href="/e/demo-open-when" class="cr-demo-pill">✉️ Open When… Sealed Envelopes</a>
+            <a href="/e/demo-darkroom-pact" class="cr-demo-pill">🎞️ Darkroom Develop &amp; Signed Pact</a>
+            <a href="/e/demo-coupon-deck" class="cr-demo-pill">🎟️ Redeemable Date &amp; Shagun Coupons</a>
+            <a href="/e/demo-dussehra-victory" class="cr-demo-pill">🏹 Dussehra Victory &amp; Ravan Dahan</a>
+            <a href="/e/demo-makar-sankranti" class="cr-demo-pill">🪁 Makar Sankranti Patang Sky</a>
+            <a href="/e/demo-valentines-week" class="cr-demo-pill">💘 Valentine's Week 7-Day Box</a>
+            <a href="/e/demo-parents-tribune" class="cr-demo-pill">🗞️ The Family Chronicle Newspaper</a>
+          </div>
+          <div class="cr-links-row">
+            <a href="/tools">Free Tools</a>
+            <a href="/guides">Wishes Guides</a>
+            <a href="/partners">Partner Program</a>
+            <a href="/pricing">Pricing (₹49–₹199)</a>
+            <a href="/faq">FAQ</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+          </div>
+        </section>
       </div>
     </main>
 
@@ -110,7 +194,7 @@
       </div>
     </footer>
 
-    <script type="module" src="/assets/js/core/nav.js?v=18.1"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=19.3"></script>
     <script type="module" src="/assets/js/pages/occasion.js?v=18.0"></script>
   </body>
 </html>

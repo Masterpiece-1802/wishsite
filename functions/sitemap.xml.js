@@ -19,7 +19,7 @@ export async function onRequest(context) {
 
   const urls = [
     { loc: `${base}/`, priority: '1.0', changefreq: 'daily' },
-    { loc: `${base}/create`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${base}/create/`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${base}/tools`, priority: '0.85', changefreq: 'weekly' },
     { loc: `${base}/guides`, priority: '0.85', changefreq: 'weekly' },
     { loc: `${base}/partners`, priority: '0.7', changefreq: 'monthly' },

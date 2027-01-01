@@ -82,7 +82,7 @@ export async function onRequest(context) {
       }
       const colors = getThemeColors(tpl.id, 'default');
       const demoFile = tpl.id === 'karwa-chauth-moon' ? 'karwa-chauth' : tpl.id;
-      meta.title = `${tpl.name.en} — Multi-Chapter Story Demo | WishSite`;
+      meta.title = `${tpl.name.en} — Story Demo | WishSite`;
       meta.ogTitle = `${tpl.emoji} ${tpl.name.en} — Interactive Story Demo`;
       meta.description = tpl.description.en;
       meta.image = `${baseUrl}/assets/images/templates/${demoFile}.webp`;

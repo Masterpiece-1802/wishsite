@@ -54,7 +54,7 @@ export async function onRequest(context) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
-        { '@type': 'ListItem', position: 2, name: 'Create', item: `${baseUrl}/create` },
+        { '@type': 'ListItem', position: 2, name: 'Create', item: `${baseUrl}/create/` },
         { '@type': 'ListItem', position: 3, name: occasion.label.en, item: canonical },
       ],
     });
