@@ -613,19 +613,21 @@ function wireControls() {
 }
 
 async function init() {
+  // Paint hero phone & wire live controls immediately without waiting for locales JSON fetch (fast LCP!)
+  wireControls();
+  renderHeroPhone();
   await I18n.init();
   if (new URLSearchParams(window.location.search).get('favs')) {
     activeTier = 'saved';
     document.querySelectorAll('.hv-pill').forEach((b) => b.classList.toggle('is-active', b.dataset.tier === 'saved'));
   }
   applyHomeLang();
+  if (I18n.getLang() !== 'en') renderHeroPhone();
   initStardustCanvas('hero-stardust');
   startSeasonalCountdown();
-  renderHeroPhone();
   renderSeasonalSpotlight();
   renderOccasions();
   renderExperiences();
-  wireControls();
   initSpinWheel();
   initReveals();
   const yr = document.getElementById('year');

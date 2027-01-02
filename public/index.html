@@ -43,8 +43,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=19.2" />
     <link rel="preload" as="font" href="/fonts/plus-jakarta-sans-normal-400-latin.woff2" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="/assets/images/templates/hero-bg.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/images/templates/thumbs/makar-sankranti.webp" fetchpriority="high" />
     <link rel="modulepreload" href="/assets/js/core/nav.js?v=20.7.1" />
-    <link rel="modulepreload" href="/assets/js/pages/home.js?v=20.7.2" />
+    <link rel="modulepreload" href="/assets/js/pages/home.js?v=20.7.3" />
     <link rel="modulepreload" href="/assets/js/core/i18n.js?v=18.0" />
     <link rel="modulepreload" href="/assets/js/lib/registry.js?v=20.0" />
     <link rel="modulepreload" href="/assets/js/lib/experiences.js?v=20.6" />
@@ -214,7 +215,12 @@
               <div class="ws-phone">
                 <div class="ws-phone__notch" aria-hidden="true"></div>
                 <div class="ws-phone__screen">
-                  <div class="hv-screen-inner" id="hero-phone-screen"></div>
+                  <div class="hv-screen-inner" id="hero-phone-screen" style="background-image:url('/assets/images/templates/thumbs/makar-sankranti.webp')">
+                    <span class="hv-mini-eyebrow">🪁 Makar Sankranti · 4 Chapters</span>
+                    <div class="hv-mini-name">Happy Sankranti, Ananya!</div>
+                    <span class="hv-mini-script" style="color:#ffe39f">Patang Sky • Fireworks • Til-Gul</span>
+                    <button type="button" class="hv-mini-btn" id="hp-launch-live">▶ Play Live Inside Phone</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -669,6 +675,6 @@
       </section>
     </noscript>
     <script type="module" src="/assets/js/core/nav.js?v=20.7.1"></script>
-    <script type="module" src="/assets/js/pages/home.js?v=20.7.2"></script>
+    <script type="module" src="/assets/js/pages/home.js?v=20.7.3"></script>
   </body>
 </html>
