@@ -1,7 +1,7 @@
 /**
  * Step 24 — public/assets/js/pages/builder.js
  * WishSite v2 generic Builder SPA: Smart Wish Generator, R2 Voice Note recorder,
- * Color Palettes, Background Music selector, Passcode lock, per-photo captions & all 37 templates.
+ * Color Palettes, Background Music selector, Passcode lock, per-photo captions & all 40 templates.
  */
 
 import I18n from '/assets/js/core/i18n.js?v=18.0';
@@ -401,7 +401,13 @@ async function hydrateInitialDraft() {
   const qs = new URLSearchParams(window.location.search);
   const resumeId = qs.get('draft');
   const preName = qs.get('name');
+  const preRel = qs.get('rel');
   const explicitExp = Boolean(qs.get('exp'));
+  if (!resumeId && preRel && !state.relationship) {
+    state.relationship = preRel.trim().slice(0, 32);
+    const relSel = document.getElementById('input-relationship');
+    if (relSel) relSel.value = state.relationship;
+  }
   if (!resumeId && preName && !state.name) {
     state.name = preName.trim().slice(0, 80);
     document.getElementById('input-name').value = state.name;
@@ -931,6 +937,16 @@ function wireInputs() {
   [relInp, revInp, musicInp].forEach((el) => el.addEventListener('change', sync));
 
   const previewMusicBtn = document.getElementById('btn-music-preview');
+  const progWrap = document.getElementById('music-prog-wrap');
+  const progBar = document.getElementById('music-prog-bar');
+  const progTime = document.getElementById('music-prog-time');
+  let musicProgTimer = 0;
+  const stopMusicProg = () => {
+    clearInterval(musicProgTimer);
+    if (progWrap) progWrap.hidden = true;
+    if (progBar) progBar.style.width = '0%';
+    if (previewMusicBtn) previewMusicBtn.textContent = (I18n.getLang() === 'hi') ? '▶ सुनें' : '▶ Preview';
+  };
   if (previewMusicBtn) {
     previewMusicBtn.addEventListener('click', () => {
       const hi = I18n.getLang() === 'hi';
@@ -938,11 +954,21 @@ function wireInputs() {
       if (m === 'none') { UI.toast(hi ? 'साइलेंट मोड चुना है — सुनने के लिए कोई धुन चुनें!' : 'Silent mode selected — pick a soundtrack to preview!', 'info'); return; }
       if (Ambient.isAmbientPlaying()) {
         Ambient.stopAmbient();
-        previewMusicBtn.textContent = hi ? '▶ सुनें' : '▶ Preview';
+        stopMusicProg();
       } else {
-        Ambient.previewAmbient(m, (state.custom && state.custom.bgMusicUrl) || '', 6000);
-        previewMusicBtn.textContent = hi ? '■ चल रहा है…' : '■ Playing…';
-        setTimeout(() => { previewMusicBtn.textContent = (I18n.getLang() === 'hi') ? '▶ सुनें' : '▶ Preview'; }, 6100);
+        const durMs = 8000;
+        const started = Date.now();
+        Ambient.previewAmbient(m, (state.custom && state.custom.bgMusicUrl) || '', durMs);
+        previewMusicBtn.textContent = hi ? '■ रोकें' : '■ Stop';
+        if (progWrap) progWrap.hidden = false;
+        clearInterval(musicProgTimer);
+        musicProgTimer = setInterval(() => {
+          const el = Math.min(durMs, Date.now() - started);
+          const pct = (el / durMs) * 100;
+          if (progBar) progBar.style.width = `${pct.toFixed(1)}%`;
+          if (progTime) progTime.textContent = `0:0${Math.floor(el / 1000)} / 0:08`;
+          if (el >= durMs) stopMusicProg();
+        }, 120);
       }
     });
   }
@@ -1411,9 +1437,17 @@ function syncPreviewChrome() {
   if (lbl) {
     lbl.textContent = previewViewMode === 'ritual'
       ? (hi ? '💌 ओपनिंग सील' : '💌 Opening Seal')
-      : `${previewChapterIdx + 1}/${chs.length} · ${(tpl && (tpl.name[hi ? 'hi' : 'en'] || tpl.name.en)) || curId}`;
+      : previewViewMode === 'gate'
+        ? (hi ? '⏳ काउंटडाउन लॉक' : '⏳ Countdown Lock')
+        : `${previewChapterIdx + 1}/${chs.length} · ${(tpl && (tpl.name[hi ? 'hi' : 'en'] || tpl.name.en)) || curId}`;
   }
   if (sealBtn) sealBtn.classList.toggle('is-active', previewViewMode === 'ritual');
+  const gateBtn = document.getElementById('bp-gate-btn');
+  if (gateBtn) {
+    const revTs = state.revealDate ? new Date(`${state.revealDate}T00:00:00`).getTime() : 0;
+    gateBtn.hidden = !(revTs && revTs > Date.now());
+    gateBtn.classList.toggle('is-active', previewViewMode === 'gate');
+  }
   if (mobBadge) mobBadge.textContent = `${chs.length} Ch`;
   document.querySelectorAll('#story-list .story-item').forEach((row, idx) => {
     row.classList.toggle('is-previewing', previewViewMode === 'chapter' && idx === previewChapterIdx);
@@ -1488,6 +1522,7 @@ function closeMobilePreviewSheet() {
 
 function wireLivePreviewControls() {
   const sealBtn = document.getElementById('bp-seal-btn');
+  const gateBtn = document.getElementById('bp-gate-btn');
   const prevBtn = document.getElementById('bp-prev-btn');
   const nextBtn = document.getElementById('bp-next-btn');
   const mobOpen = document.getElementById('btn-mob-preview');
@@ -1496,6 +1531,12 @@ function wireLivePreviewControls() {
   if (sealBtn) {
     sealBtn.addEventListener('click', () => {
       previewViewMode = previewViewMode === 'ritual' ? 'chapter' : 'ritual';
+      pushToPreviewIframe(true);
+    });
+  }
+  if (gateBtn) {
+    gateBtn.addEventListener('click', () => {
+      previewViewMode = previewViewMode === 'gate' ? 'chapter' : 'gate';
       pushToPreviewIframe(true);
     });
   }
@@ -1620,6 +1661,9 @@ function wirePhotoFilters() {
     b.textContent = f.label[lang] || f.label.en;
     b.addEventListener('click', () => {
       activePhotoFilter = f.id;
+      document.querySelectorAll('#photo-grid .photo-thumbnail img, #captions-list .caption-row__thumb').forEach((im) => {
+        im.style.filter = f.css || 'none';
+      });
       wirePhotoFilters();
     });
     wrap.appendChild(b);
@@ -1680,8 +1724,11 @@ function updatePhotoUI() {
   state.photos.forEach((p, idx) => {
     const thumb = document.createElement('div');
     thumb.className = 'photo-thumbnail';
+    const activeFlt = PHOTO_FILTERS.find((x) => x.id === activePhotoFilter);
+    const fltCss = (activeFlt && activeFlt.css) || 'none';
     const img = document.createElement('img');
     img.src = p.url; img.alt = p.caption || `Photo ${idx + 1}`;
+    img.style.filter = fltCss;
     const rm = document.createElement('button');
     rm.type = 'button'; rm.className = 'photo-remove'; rm.textContent = '✕';
     rm.addEventListener('click', () => { state.photos = state.photos.filter((x) => x.id !== p.id); saveState(true); updatePhotoUI(); });
@@ -1692,6 +1739,7 @@ function updatePhotoUI() {
     row.className = 'caption-row';
     const mini = document.createElement('img');
     mini.src = p.url; mini.alt = ''; mini.className = 'caption-row__thumb';
+    mini.style.filter = fltCss;
     const fields = document.createElement('div');
     fields.className = 'caption-row__fields';
     if (showYear) {
@@ -1704,18 +1752,42 @@ function updatePhotoUI() {
     cap.type = 'text'; cap.className = 'form-input'; cap.placeholder = `${copy().captionPh} (#${idx + 1})`; cap.value = p.caption || '';
     cap.addEventListener('input', () => { p.caption = cap.value.trim(); saveState(); });
     const acts = document.createElement('div');
-    acts.style.cssText = 'display:flex;align-items:center;gap:6px;margin-bottom:3px';
+    acts.style.cssText = 'display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px';
     const roleTag = document.createElement('small');
-    roleTag.style.cssText = 'font-size:0.68rem;font-weight:700;color:' + (idx === 0 ? '#9f1239' : '#6b5778') + ';flex:1';
+    roleTag.style.cssText = 'font-size:0.68rem;font-weight:700;color:' + (idx === 0 ? '#9f1239' : '#6b5778') + ';flex:1;min-width:110px';
     roleTag.textContent = idx === 0
       ? (hi ? '⭐ कवर और मुख्य गतिविधि फ़ोटो (WhatsApp, पहेली)' : '⭐ Cover & Main Activity Photo (WhatsApp preview, Puzzle)')
       : (hi ? `फ़ोटो #${idx + 1} · गैलरी और कहानी अध्याय` : `Photo #${idx + 1} · Gallery & story chapters`);
     acts.appendChild(roleTag);
     if (idx > 0) {
+      const pUp = document.createElement('button');
+      pUp.type = 'button'; pUp.className = 'btn btn-ghost btn-sm'; pUp.textContent = '↑';
+      pUp.style.cssText = 'padding:2px 7px;min-height:26px;font-size:0.74rem;border:1px solid rgba(27,14,36,0.16)';
+      pUp.setAttribute('aria-label', hi ? 'फ़ोटो ऊपर ले जाएँ' : 'Move photo up');
+      pUp.addEventListener('click', () => {
+        const next = state.photos.slice();
+        [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+        state.photos = next; saveState(true); updatePhotoUI();
+      });
+      acts.appendChild(pUp);
+    }
+    if (idx < state.photos.length - 1) {
+      const pDn = document.createElement('button');
+      pDn.type = 'button'; pDn.className = 'btn btn-ghost btn-sm'; pDn.textContent = '↓';
+      pDn.style.cssText = 'padding:2px 7px;min-height:26px;font-size:0.74rem;border:1px solid rgba(27,14,36,0.16)';
+      pDn.setAttribute('aria-label', hi ? 'फ़ोटो नीचे ले जाएँ' : 'Move photo down');
+      pDn.addEventListener('click', () => {
+        const next = state.photos.slice();
+        [next[idx + 1], next[idx]] = [next[idx], next[idx + 1]];
+        state.photos = next; saveState(true); updatePhotoUI();
+      });
+      acts.appendChild(pDn);
+    }
+    if (idx > 0) {
       const mkCover = document.createElement('button');
       mkCover.type = 'button';
       mkCover.className = 'btn btn-ghost btn-sm';
-      mkCover.style.cssText = 'padding:2px 8px;min-height:24px;font-size:0.68rem;border:1px solid rgba(159,18,57,0.28);color:#9f1239';
+      mkCover.style.cssText = 'padding:2px 8px;min-height:26px;font-size:0.68rem;border:1px solid rgba(159,18,57,0.28);color:#9f1239';
       mkCover.textContent = hi ? '⭐ कवर बनाएँ' : '⭐ Make #1';
       mkCover.addEventListener('click', () => {
         const [moved] = state.photos.splice(idx, 1);

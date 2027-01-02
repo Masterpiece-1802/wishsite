@@ -37,6 +37,20 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 });
 
+let selectedRel = '';
+
+const REL_PRESETS = [
+  { id: 'girlfriend', label: { en: '💕 Girlfriend', hi: '💕 गर्लफ्रेंड' } },
+  { id: 'boyfriend',  label: { en: '💙 Boyfriend',  hi: '💙 बॉयफ्रेंड' } },
+  { id: 'wife',       label: { en: '💐 Wife',       hi: '💐 पत्नी' } },
+  { id: 'husband',    label: { en: '💍 Husband',    hi: '💍 पति' } },
+  { id: 'best-friend',label: { en: '🤝 Best Friend',hi: '🤝 बेस्ट फ्रेंड' } },
+  { id: 'mum',        label: { en: '🌷 Maa',        hi: '🌷 माँ' } },
+  { id: 'dad',        label: { en: '👔 Papa',       hi: '👔 पापा' } },
+  { id: 'sister',     label: { en: '🎀 Sister',     hi: '🎀 बहन' } },
+  { id: 'brother',    label: { en: '👬 Brother',    hi: '👬 भाई' } },
+];
+
 function getOccasionId() {
   const parts = window.location.pathname.split('/').filter(Boolean);
   return parts[0] === 'create' && parts[1] ? decodeURIComponent(parts[1]) : '';
@@ -48,7 +62,11 @@ function experienceCardHtml(exp, occasionId, lang) {
   const bestFor = esc(exp.bestFor[lang] || exp.bestFor.en);
   const price = esc(formatPrice(exp.price, lang));
   const preName = new URLSearchParams(window.location.search).get('name');
-  const buildHref = `/create/${encodeURIComponent(occasionId)}/${encodeURIComponent(exp.primaryTemplate)}?exp=${encodeURIComponent(exp.id)}${preName ? `&name=${encodeURIComponent(preName)}` : ''}`;
+  const qParams = new URLSearchParams();
+  qParams.set('exp', exp.id);
+  if (preName) qParams.set('name', preName);
+  if (selectedRel) qParams.set('rel', selectedRel);
+  const buildHref = `/create/${encodeURIComponent(occasionId)}/${encodeURIComponent(exp.primaryTemplate)}?${qParams.toString()}`;
   const emojis = exp.chapters.slice(0, 6).map((id) => (getTemplateById(id) || {}).emoji || '✨').join(' → ');
   const more = exp.chapters.length > 6 ? ` +${exp.chapters.length - 6}` : '';
 
@@ -159,6 +177,27 @@ function loadAndRender() {
   if (musicBadge && recMusic) {
     musicBadge.textContent = `${lang === 'hi' ? 'अवसर के अनुसार संगीत' : 'Auto-matched soundtrack'}: ${recMusic.label[lang] || recMusic.label.en}`;
     musicBadge.hidden = false;
+  }
+
+  const relBar = document.getElementById('rel-presets');
+  if (relBar) {
+    relBar.innerHTML = '';
+    REL_PRESETS.forEach((rp) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      const active = selectedRel === rp.id;
+      b.className = `ws-btn ws-btn--sm ${active ? 'ws-btn--gold' : 'ws-btn--glass'}`;
+      b.style.minHeight = '36px';
+      b.style.padding = '0 13px';
+      b.style.fontSize = '0.78rem';
+      b.textContent = rp.label[lang] || rp.label.en;
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      b.addEventListener('click', () => {
+        selectedRel = active ? '' : rp.id;
+        loadAndRender();
+      });
+      relBar.appendChild(b);
+    });
   }
 
   const exps = getExperiencesForOccasion(occasionId);

@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
     <link rel="preload" as="font" href="/fonts/plus-jakarta-sans-normal-400-latin.woff2" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/fonts.css?v=18.0" />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=20.4" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=20.5" />
     <link rel="stylesheet" href="/assets/css/base.css?v=18.0" />
     <link rel="stylesheet" href="/assets/css/shared.css?v=18.0" />
     <link rel="stylesheet" href="/assets/css/builder.css?v=18.0" />
@@ -350,6 +350,10 @@
                 <select id="input-music" class="form-select"></select>
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-music-preview">▶ Preview</button>
               </div>
+              <div id="music-prog-wrap" hidden style="margin-top:8px;display:flex;align-items:center;gap:10px">
+                <div style="flex:1;height:6px;border-radius:999px;background:rgba(27,14,36,0.12);overflow:hidden"><div id="music-prog-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#d61663,#f2c166);transition:width 0.15s linear"></div></div>
+                <small id="music-prog-time" style="font-size:0.72rem;font-weight:700;color:#5b4768;min-width:58px;text-align:right">0:00 / 0:08</small>
+              </div>
               <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
                 <label class="btn btn-ghost btn-sm" style="cursor:pointer;border:1px dashed var(--ink-300)">
                   <input type="file" id="input-bg-song" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/ogg,audio/wav,.mp3,.m4a" hidden />
@@ -467,6 +471,7 @@
             </div>
             <div class="bp-controls" role="group" aria-label="Preview chapter controls">
               <button type="button" class="bp-ctrl-btn" id="bp-seal-btn" title="Preview Opening Seal">💌 Seal</button>
+              <button type="button" class="bp-ctrl-btn" id="bp-gate-btn" title="Preview Countdown Lock" hidden>⏳</button>
               <button type="button" class="bp-ctrl-btn" id="bp-prev-btn" aria-label="Previous chapter">‹</button>
               <span class="bp-ctrl-lbl" id="bp-ch-lbl">Ch 1/4</span>
               <button type="button" class="bp-ctrl-btn" id="bp-next-btn" aria-label="Next chapter">›</button>
@@ -492,7 +497,7 @@
 
     <footer class="ws-footer ws-footer--compact"></footer>
 
-    <script type="module" src="/assets/js/core/nav.js?v=20.0"></script>
-    <script type="module" src="/assets/js/pages/builder.js?v=20.4"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=20.5"></script>
+    <script type="module" src="/assets/js/pages/builder.js?v=20.5"></script>
   </body>
 </html>

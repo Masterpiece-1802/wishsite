@@ -9,7 +9,7 @@ function buildArdManifest(origin) {
     specVersion: '1.0',
     name: 'WishSite',
     description:
-      'Interactive multi-chapter celebration website builder (37 live chapters across 32 stories, 20 occasions, 16 original royalty-free tracks, EN + HI + regional languages, Designer QR, 10s Reel video & offline ZIP keepsake) by Rupraj.',
+      'Interactive multi-chapter celebration website builder (40 live chapters across 32 stories, 20 occasions, 16 original royalty-free tracks, EN + HI + regional languages, Designer QR, 10s Reel video & offline ZIP keepsake) by Rupraj.',
     url: origin,
     contact: {
       email: 'ruprajtech@gmail.com',

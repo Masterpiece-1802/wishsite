@@ -90,6 +90,13 @@ export const REGIONAL_COPY = {
     madeIn: 'ભારતમાં પ્રેમથી નિર્મિત 🇮🇳',
   },
   bn: {
+    builderStep1: 'ধাপ ১ · কার জন্য তৈরি?',
+    builderStep2: 'ধাপ ২ · আপনার বার্তা',
+    builderStep3: 'ধাপ ৩ · ছবি ও ফিল্টার',
+    builderStep4: 'ধাপ ৪ · অধ্যায়, সুর ও পান্ডা গাইড',
+    builderPreview: 'ফ্রি প্রিভিউ দেখুন →',
+    builderNext: 'পরবর্তী →',
+    builderBack: '← পিছনে',
     nav: ['হোম', 'অনুষ্ঠান', 'টুলস', 'গাইড', 'মূল্য', 'প্রশ্ন'],
     createBtn: 'তৈরি করুন →',
     eyebrow: '✦ ৪০টি লাইভ অধ্যায় · ৩২টি গল্প • বাংলা সাপোর্ট',
@@ -119,6 +126,13 @@ export const REGIONAL_COPY = {
     madeIn: 'ভারতে ভালোবাসায় তৈরি 🇮🇳',
   },
   pa: {
+    builderStep1: 'ਪੜਾਅ 1 · ਕਿਸ ਲਈ ਹੈ?',
+    builderStep2: 'ਪੜਾਅ 2 · ਤੁਹਾਡਾ ਸੁਨੇਹਾ',
+    builderStep3: 'ਪੜਾਅ 3 · ਫੋਟੋਆਂ ਤੇ ਫਿਲਟਰ',
+    builderStep4: 'ਪੜਾਅ 4 · ਅਧਿਆਏ, ਸੰਗੀਤ ਤੇ ਪਾਂਡਾ ਸਾਥੀ',
+    builderPreview: 'ਮੁਫ਼ਤ ਪ੍ਰੀਵਿਊ ਵੇਖੋ →',
+    builderNext: 'ਅੱਗੇ →',
+    builderBack: '← ਪਿੱਛੇ',
     nav: ['ਹੋਮ', 'ਮੌਕੇ', 'ਟੂਲਸ', 'ਗਾਈਡ', 'ਕੀਮਤ', 'ਸਵਾਲ'],
     createBtn: 'ਬਣਾਓ →',
     eyebrow: '✦ 40 ਲਾਈਵ ਅਧਿਆਏ · 32 ਕਹਾਣੀਆਂ • ਪੰਜਾਬੀ ਸਪੋਰਟ',
@@ -148,6 +162,13 @@ export const REGIONAL_COPY = {
     madeIn: 'ਭਾਰਤ ਵਿੱਚ ਪਿਆਰ ਨਾਲ ਬਣਿਆ 🇮🇳',
   },
   ta: {
+    builderStep1: 'படி 1 · யாருக்காக?',
+    builderStep2: 'படி 2 · உங்கள் செய்தி',
+    builderStep3: 'படி 3 · புகைப்படங்கள்',
+    builderStep4: 'படி 4 · அத்தியாயம், இசை & பாண்டா',
+    builderPreview: 'இலவச முன்னோட்டம் →',
+    builderNext: 'அடுத்து →',
+    builderBack: '← பின்செல்',
     nav: ['முகப்பு', 'நிகழ்வுகள்', 'கருவிகள்', 'வழிகாட்டி', 'விலை', 'கேள்விகள்'],
     createBtn: 'உருவாக்கு →',
     eyebrow: '✦ 40 நேரலை அத்தியாயங்கள் · 32 கதைகள் • தமிழ்',
@@ -177,6 +198,13 @@ export const REGIONAL_COPY = {
     madeIn: 'இந்தியாவில் அன்புடன் உருவாக்கப்பட்டது 🇮🇳',
   },
   ur: {
+    builderStep1: 'مرحلہ ۱ · کس کے لیے ہے؟',
+    builderStep2: 'مرحلہ ۲ · آپ کا پیغام',
+    builderStep3: 'مرحلہ ۳ · تصاویر اور فلٹر',
+    builderStep4: 'مرحلہ ۴ · ابواب، موسیقی اور پانڈا',
+    builderPreview: 'مفت پریویو دیکھیں ←',
+    builderNext: 'آگے ←',
+    builderBack: '→ پیچھے',
     nav: ['ہوم', 'مواقع', 'ٹولز', 'گائیڈز', 'قیمت', 'سوالات'],
     createBtn: 'بنائیں ←',
     eyebrow: '✦ ۴۰ لائیو ابواب · ۳۲ کہانیاں • اردو سپورٹ',
@@ -314,16 +342,16 @@ export function applyRegionalOverlay(code) {
   setHtml('.hv-cta h2', c.ctaH2);
   setText('.hv-cta a', c.ctaBtn);
 
-  // Builder-specific MR / GU translations (no-op outside /create/:occ/:tpl)
+  // Builder-specific 8-language translations (matches actual h1.builder-title + [data-next]/[data-prev])
   if (document.body.classList.contains('builder-body') && c.builderStep1) {
-    const stepHeads = document.querySelectorAll('.builder-step h2');
+    const stepHeads = document.querySelectorAll('.builder-step .builder-title');
     if (stepHeads[0]) { snapHtml(stepHeads[0]); stepHeads[0].textContent = c.builderStep1; }
     if (stepHeads[1]) { snapHtml(stepHeads[1]); stepHeads[1].textContent = c.builderStep2; }
     if (stepHeads[2]) { snapHtml(stepHeads[2]); stepHeads[2].textContent = c.builderStep3; }
     if (stepHeads[3]) { snapHtml(stepHeads[3]); stepHeads[3].textContent = c.builderStep4; }
     setText('#btn-preview', c.builderPreview);
-    document.querySelectorAll('[data-action="next-step"]').forEach((el) => { snapHtml(el); el.textContent = c.builderNext; });
-    document.querySelectorAll('[data-action="prev-step"]').forEach((el) => { snapHtml(el); el.textContent = c.builderBack; });
+    document.querySelectorAll('[data-next]').forEach((el) => { snapHtml(el); el.textContent = c.builderNext; });
+    document.querySelectorAll('[data-prev]').forEach((el) => { snapHtml(el); el.textContent = c.builderBack; });
   }
 
   // Cross-page key heading / CTA overlays for /create/, /pricing, /faq, /thanks, /manage, /contribute

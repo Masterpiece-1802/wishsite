@@ -1,7 +1,7 @@
 /**
  * WishSite v9 — public/assets/js/lib/theme-brand.js
  * Generates bespoke SVG favicons, mobile theme-colors & brand crest metadata dynamically
- * so every live WishSite tab/icon matches ALL 37 templates & color palettes.
+ * so every live WishSite tab/icon matches ALL 40 templates & color palettes.
  */
 
 const PALETTE_SWATCHES = {

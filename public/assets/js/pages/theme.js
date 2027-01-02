@@ -1,6 +1,6 @@
 /**
  * WishSite v14 — public/assets/js/pages/theme.js
- * Multi-Chapter Storyline Engine Shell for all 37 interactive templates.
+ * Multi-Chapter Storyline Engine Shell for all 40 interactive templates.
  * Handles curated story sequences, dynamic theme favicons/logos, Keep Forever add-on,
  * 30-day Partner referral attribution, My Wishes vault saving & expired state handling.
  */
@@ -28,7 +28,7 @@ const SHELL_I18N = {
     next: 'Next photo',
     photos: 'Memories',
     from: 'With love,',
-    madeWith: '✨ Made with WishSite — create your story from ₹49',
+    madeWith: '✨ Made with WishSite — create your story from ₹49 (Code: AGAIN10 for 10% OFF)',
     gateTitle: 'A surprise is waiting for you…',
     gateBody: (name) => `This wish for ${name} unlocks when the countdown reaches zero.`,
     pinTitle: (name) => `Secret wish for ${name}`,
@@ -76,7 +76,7 @@ const SHELL_I18N = {
     next: 'अगली फ़ोटो',
     photos: 'यादें',
     from: 'प्यार के साथ,',
-    madeWith: '✨ WishSite से बनाया — अपनी कहानी ₹49 से बनाएँ',
+    madeWith: '✨ WishSite से बनाया — अपनी कहानी ₹49 से बनाएँ (कोड: AGAIN10 पर 10% छूट)',
     gateTitle: 'आपके लिए एक सरप्राइज़ इंतज़ार कर रहा है…',
     gateBody: (name) => `${name} के लिए यह विश काउंटडाउन पूरा होने पर खुलेगा।`,
     pinTitle: (name) => `${name} के लिए निजी विश`,
@@ -796,6 +796,19 @@ async function mountChapter(site, templateId, isFinale) {
       chapterSite.title = '';
     }
     const mod = await import(`${tpl.module}?v=20.4`);
+    const wrappedFx = {
+      ...FX,
+      burstConfetti: (...args) => {
+        const res = FX.burstConfetti(...args);
+        if (!state.isEmbed) window.WishSiteMascot?.cheer(tpl.id, site);
+        return res;
+      },
+      playChime: (kind, ...rest) => {
+        const res = FX.playChime(kind, ...rest);
+        if (!state.isEmbed && kind === 'fanfare') window.WishSiteMascot?.cheer(tpl.id, site);
+        return res;
+      },
+    };
     const api = {
       lang: state.lang,
       isPreview: state.isPreview,
@@ -810,11 +823,14 @@ async function mountChapter(site, templateId, isFinale) {
       nextChapter: () => {
         if (state.chapterIndex < state.chapters.length - 1) goToChapter(state.chapterIndex + 1);
       },
-      fx: FX,
+      fx: wrappedFx,
       toast: UI.toast,
     };
     const cleanup = await mod.render(els.stage, chapterSite, api);
     if (typeof cleanup === 'function') state.cleanupTemplate = cleanup;
+    if (!state.isEmbed && tpl.id === 'celestial-moon') {
+      setTimeout(() => { if (state.currentChapterId === 'celestial-moon') window.WishSiteMascot?.cheer('celestial-moon', site); }, 1800);
+    }
   } catch (err) {
     console.error('[theme] chapter render error:', err);
     UI.toast('Could not load chapter visuals. Please refresh.', 'error');
@@ -1556,10 +1572,17 @@ function bindEmbedListener() {
       state.chapterIndex = Number.isFinite(reqIdx)
         ? Math.max(0, Math.min(state.chapters.length - 1, reqIdx))
         : Math.max(0, Math.min(state.chapters.length - 1, state.chapterIndex));
-      state.embedView = msg.viewMode === 'ritual' ? 'ritual' : 'chapter';
+      state.embedView = msg.viewMode === 'ritual' ? 'ritual' : (msg.viewMode === 'gate' ? 'gate' : 'chapter');
       applyShellI18n();
 
-      if (state.embedView === 'ritual') {
+      if (state.embedView === 'gate') {
+        clearInterval(state.gateTimerId);
+        const targetMs = parseRevealTarget(norm.revealDate) || (Date.now() + 3 * 86400000 + 5 * 3600000);
+        showRevealGate(norm, targetMs, () => {
+          state.embedView = 'chapter';
+          mountChapter(norm, state.chapters[state.chapterIndex], state.chapterIndex === state.chapters.length - 1);
+        });
+      } else if (state.embedView === 'ritual') {
         showOpeningRitual(norm, () => {
           state.embedView = 'chapter';
           mountChapter(norm, state.chapters[state.chapterIndex], state.chapterIndex === state.chapters.length - 1);

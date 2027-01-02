@@ -12,6 +12,9 @@ function injectMeta(html, meta) {
   const faviconTag = meta.faviconUri
     ? `<link rel="icon" type="image/svg+xml" href="${escapeHtml(meta.faviconUri)}" />\n    <link rel="apple-touch-icon" href="${escapeHtml(meta.faviconUri)}" />`
     : '';
+  const jsonLdTag = meta.jsonLd
+    ? `<script type="application/ld+json">${JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')}</script>`
+    : '';
   const tags = [
     `<title>${escapeHtml(meta.title)}</title>`,
     `<meta name="description" content="${escapeHtml(meta.description)}" />`,
@@ -19,15 +22,19 @@ function injectMeta(html, meta) {
     `<meta name="theme-color" content="${escapeHtml(meta.themeColor || '#160d2b')}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="WishSite" />`,
+    `<meta property="og:locale" content="en_IN" />`,
+    `<meta property="og:locale:alternate" content="hi_IN" />`,
     `<meta property="og:title" content="${escapeHtml(meta.ogTitle || meta.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
     `<meta property="og:url" content="${escapeHtml(meta.url)}" />`,
     `<meta property="og:image" content="${escapeHtml(meta.image)}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(meta.ogTitle || meta.title)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(meta.ogTitle || meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(meta.image)}" />`,
     `<link rel="canonical" href="${escapeHtml(meta.url)}" />`,
+    jsonLdTag,
     faviconTag,
   ].filter(Boolean).join('\n    ');
 
@@ -93,6 +100,28 @@ export async function onRequest(context) {
       meta.image = `${baseUrl}/assets/images/templates/${demoFile}.webp`;
       meta.themeColor = colors.bg;
       meta.faviconUri = buildThemedFaviconDataUri(tpl.emoji, tpl.id, 'default');
+      meta.jsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'CreativeWork',
+            name: `${tpl.name.en} — Interactive Demo`,
+            description: tpl.description.en,
+            url: meta.url,
+            image: meta.image,
+            inLanguage: ['en-IN', 'hi-IN'],
+            provider: { '@type': 'Organization', name: 'WishSite', url: baseUrl },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'Create', item: `${baseUrl}/create/` },
+              { '@type': 'ListItem', position: 3, name: tpl.name.en, item: meta.url },
+            ],
+          },
+        ],
+      };
     } else {
       const site = await env.DB.prepare(
         'SELECT slug, occasion, template, payload FROM sites WHERE slug = ?1'

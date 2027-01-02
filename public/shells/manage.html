@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
     <link rel="preload" as="font" href="/fonts/plus-jakarta-sans-normal-400-latin.woff2" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/fonts.css?v=18.0" />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=20.4" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=20.5" />
     <link rel="stylesheet" href="/assets/css/base.css?v=18.0" />
     <link rel="stylesheet" href="/assets/css/shared.css?v=18.0" />
     <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=20.3" />
@@ -367,6 +367,44 @@
               <div class="mg-photo-list" id="mg-photo-list"></div>
             </div>
 
+            <details class="mb-4" id="mg-adv-details" style="border:1px solid rgba(27,14,36,0.14);border-radius:16px;padding:12px 14px;background:#faf5fb">
+              <summary id="mg-adv-sum" style="font-weight:800;font-size:0.9rem;cursor:pointer;color:#241033">⚙️ Advanced Story &amp; Chapter Settings</summary>
+              <div style="margin-top:12px;display:grid;gap:12px">
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:700;cursor:pointer">
+                  <input type="checkbox" id="mg-mascot-on" checked style="width:16px;height:16px;accent-color:#c8135b" />
+                  <span id="mg-mascot-lbl">🐼 Show animated Mini Panda companion</span>
+                </label>
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:700;cursor:pointer">
+                  <input type="checkbox" id="mg-vw-unlock" style="width:16px;height:16px;accent-color:#c8135b" />
+                  <span>💘 Unlock all 8 Valentine’s Week boxes immediately</span>
+                </label>
+                <div class="form-field">
+                  <label class="form-label" for="mg-shaadi-skin">💒 Shaadi Skin (for Wedding chapters)</label>
+                  <select id="mg-shaadi-skin" class="form-select">
+                    <option value="rajwada">Rajwada</option><option value="phulkari">Phulkari</option><option value="kanjivaram">Kanjivaram</option>
+                    <option value="paithani">Paithani</option><option value="nikah">Nikah</option><option value="alpona">Alpona</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="mg-venue-map">📍 Google Maps Venue URL (optional)</label>
+                  <input type="url" id="mg-venue-map" class="form-input" placeholder="https://maps.google.com/?q=..." />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="mg-show-title">📺 LoveFlix Show Title / Voucher Subtitle</label>
+                  <input type="text" id="mg-show-title" class="form-input" maxlength="100" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="mg-custom-stats">📊 Custom Stats / Lines (one per line · Label | Score)</label>
+                  <textarea id="mg-custom-stats" class="form-textarea" rows="3" placeholder="Shared Laughs | ∞"></textarea>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">📖 Reorder Chapters (paid sequence)</label>
+                  <div id="mg-ch-order" style="display:grid;gap:6px"></div>
+                </div>
+              </div>
+            </details>
+
+            <a href="#" class="btn btn-secondary btn-sm" id="mg-poster-btn" target="_blank" rel="noopener">🖼️ Branded Social Poster (SVG)</a>
             <button type="submit" class="btn btn-primary btn-full" id="mg-save-btn">Save changes</button>
           </form>
         </section>
@@ -391,7 +429,7 @@
     <footer class="ws-footer"></footer>
 
     <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
-    <script type="module" src="/assets/js/core/nav.js?v=20.0"></script>
-    <script type="module" src="/assets/js/pages/manage.js?v=20.1"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=20.5"></script>
+    <script type="module" src="/assets/js/pages/manage.js?v=20.5"></script>
   </body>
 </html>

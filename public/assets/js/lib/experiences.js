@@ -19,7 +19,7 @@ const RAW_EXPERIENCES = [
     palette: 'midnight-gold',
     title: { en: 'New Year 2027: Midnight Grand Edition', hi: 'नया साल 2027: ग्रैंड मिडनाइट जश्न' },
     tagline: {
-      en: 'Countdown fireworks, 2026 Wrapped, sky lanterns, fortune cards, memory lane, guestbook & wax-seal finale.',
+      en: 'Countdown fireworks, Year Wrapped, sky lanterns, fortune cards, memory lane, guestbook & wax-seal finale.',
       hi: 'काउंटडाउन आतिशबाज़ी, 2026 रैप्ड, आकाश लालटेन, भाग्य कार्ड, यादें, गेस्टबुक और शाही खत।',
     },
     bestFor: { en: 'Best for Partner, Family & Best Friends', hi: 'पार्टनर, परिवार और दोस्तों के लिए' },
@@ -34,7 +34,7 @@ const RAW_EXPERIENCES = [
     cover: '/assets/images/templates/our-wrapped.webp',
     musicMood: 'celebratory-pop',
     palette: 'lavender-sky',
-    title: { en: 'Our 2026 Wrapped — Year in Review', hi: 'हमारा 2026 रैप्ड — यादों का सफ़र' },
+    title: { en: 'Our Year Wrapped — Year in Review', hi: 'हमारा 2026 रैप्ड — यादों का सफ़र' },
     tagline: {
       en: 'Turn your year together into a Spotify-style Wrapped deck, midnight fireworks, contract & 2027 wishes.',
       hi: 'अपने पूरे साल को स्पॉटिफ़ाई-स्टाइल रैप्ड, आतिशबाज़ी, वादों और 2027 शुभकामनाओं में बदलें।',

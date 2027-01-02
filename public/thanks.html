@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
     <link rel="preload" as="font" href="/fonts/plus-jakarta-sans-normal-400-latin.woff2" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/fonts.css?v=18.0" />
-    <link rel="stylesheet" href="/assets/css/design-system.css?v=20.4" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=20.5" />
     <link rel="stylesheet" href="/assets/css/base.css?v=18.0" />
     <link rel="stylesheet" href="/assets/css/shared.css?v=18.0" />
     <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=20.3" />
@@ -186,10 +186,19 @@
             <a href="#" class="btn" id="btn-wa" target="_blank" rel="noopener" style="background:#25d366;color:#fff">
               💬 <span data-i18n="thanks.shareWhatsApp">Share on WhatsApp</span>
             </a>
+            <div style="text-align:left;background:#faf5fb;border:1px solid rgba(27,14,36,0.1);border-radius:14px;padding:10px 12px">
+              <small style="display:block;font-weight:800;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:#6b5778;margin-bottom:6px">💬 Copy-ready teaser captions</small>
+              <div style="display:flex;flex-wrap:wrap;gap:6px" id="wa-teasers">
+                <button type="button" class="btn btn-secondary btn-sm" style="font-size:0.72rem;min-height:30px;padding:0 10px" data-teaser="🎧 Put earphones on before opening this surprise:">🎧 Earphones on</button>
+                <button type="button" class="btn btn-secondary btn-sm" style="font-size:0.72rem;min-height:30px;padding:0 10px" data-teaser="👀 Don’t open this in public — made a multi-chapter surprise for you:">👀 Don’t open in public</button>
+                <button type="button" class="btn btn-secondary btn-sm" style="font-size:0.72rem;min-height:30px;padding:0 10px" data-teaser="Ek chhota sa interactive surprise banaya hai sirf tumhare liye ✨">✨ Hinglish teaser</button>
+              </div>
+            </div>
             <div class="thanks-share-grid">
               <button type="button" class="btn btn-secondary btn-sm" id="btn-ig">📸 <span data-i18n="thanks.shareInstagram">Copy for Instagram</span></button>
               <a href="#" class="btn btn-secondary btn-sm" id="btn-fb" target="_blank" rel="noopener">📘 <span data-i18n="thanks.shareFacebook">Facebook</span></a>
             </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-ig-sticker">✨ Download IG Story Sticker PNG (Transparent)</button>
             <a href="#" class="btn btn-primary" id="btn-view" target="_blank" rel="noopener">
               <span id="lbl-view">View your live site →</span>
             </a>
@@ -263,13 +272,19 @@
           </div>
         </section>
 
-        <!-- Hidden Print-Only Folded Gift Card (tent card for cake boxes & bouquets!) -->
+        <!-- Hidden Print-Only 2-Panel A5 Folded Gift Card (front cover + inside QR & message!) -->
         <section id="folded-gift-card" hidden>
-          <div style="border:2px dashed #b45309;border-radius:18px;padding:34px;text-align:center;max-width:460px;margin:24px auto;background:#fffdf7;color:#1b0e24">
+          <div style="border:2px dashed #b45309;border-radius:18px;padding:28px;text-align:center;max-width:520px;margin:16px auto;background:#fffdf7;color:#1b0e24">
+            <div style="padding-bottom:24px;border-bottom:1.5px dashed rgba(180,83,9,0.5);margin-bottom:24px;transform:rotate(180deg)">
+              <p style="font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:#be123c;font-weight:800;margin:0 0 8px">FOLD ALONG DASHED LINE · FRONT COVER</p>
+              <h2 style="font-family:'Fraunces',Georgia,serif;font-size:2.1rem;margin:0 0 8px" id="fold-front-title">A Gift Just For You ✨</h2>
+              <p style="font-size:0.9rem;color:#6b5778;margin:0" id="fold-front-from">Crafted with WishSite</p>
+            </div>
             <p style="font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:#be123c;font-weight:800;margin:0 0 8px">A PRIVATE INTERACTIVE STORY</p>
-            <h2 style="font-family:'Fraunces',Georgia,serif;font-size:2rem;margin:0 0 12px">Scan to Open Your Surprise ✨</h2>
-            <div id="fold-qr-box" style="display:inline-block;padding:12px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;margin:10px 0 14px"></div>
-            <p style="font-family:monospace;font-size:0.86rem;margin:0 0 8px" id="fold-url"></p>
+            <h2 style="font-family:'Fraunces',Georgia,serif;font-size:1.9rem;margin:0 0 10px">Scan to Open Your Surprise ✨</h2>
+            <p style="font-size:0.86rem;color:#4a3555;margin:0 0 10px;white-space:pre-line" id="fold-msg"></p>
+            <div id="fold-qr-box" style="display:inline-block;padding:12px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;margin:10px 0 12px"></div>
+            <p style="font-family:monospace;font-size:0.84rem;margin:0 0 6px" id="fold-url"></p>
             <small style="color:#6b5778">Crafted with WishSite · wishsite.in</small>
           </div>
         </section>
@@ -531,9 +546,51 @@
           }
         });
         const foldBtn = document.getElementById('btn-print-fold');
+        document.querySelectorAll('#wa-teasers button').forEach((tb) => {
+          tb.addEventListener('click', async () => {
+            const msg = `${tb.dataset.teaser} ${liveUrl}`;
+            const ok = await copyText(msg);
+            UI.toast(ok ? 'Teaser + link copied! Paste into WhatsApp 💬' : msg, ok ? 'success' : 'info');
+          });
+        });
+        const stickerBtn = document.getElementById('btn-ig-sticker');
+        if (stickerBtn) {
+          stickerBtn.addEventListener('click', () => {
+            const c = document.createElement('canvas');
+            c.width = 760; c.height = 240;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#1b0e2e';
+            ctx.beginPath(); ctx.roundRect(18, 24, 724, 192, 96); ctx.fill();
+            ctx.strokeStyle = '#f2c166'; ctx.lineWidth = 6; ctx.stroke();
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#ffe39f';
+            ctx.font = '700 28px system-ui, sans-serif';
+            ctx.fillText('TAP LINK TO OPEN SURPRISE', 380, 96);
+            ctx.fillStyle = '#fff8ee';
+            ctx.font = '700 44px Georgia, serif';
+            const rName = (siteMeta && siteMeta.recipientName) ? `For ${siteMeta.recipientName.slice(0, 16)} ✨` : 'A WishSite For You ✨';
+            ctx.fillText(rName, 380, 152);
+            ctx.fillStyle = '#fbcfe8';
+            ctx.font = '600 22px system-ui, sans-serif';
+            ctx.fillText('wishsite.in', 380, 192);
+            c.toBlob((blob) => {
+              if (!blob) return;
+              const u = URL.createObjectURL(blob);
+              const a = document.createElement('a'); a.href = u; a.download = `wishsite-ig-sticker-${slug}.png`;
+              a.click(); setTimeout(() => URL.revokeObjectURL(u), 3000);
+              UI.toast('Transparent Instagram Story Sticker PNG saved! ✨', 'success');
+            }, 'image/png');
+          });
+        }
         if (foldBtn) {
-          document.getElementById('fold-qr-box').innerHTML = renderQRSvg(liveUrl, { size: 180 });
+          document.getElementById('fold-qr-box').innerHTML = renderQRSvg(liveUrl, { size: 170 });
           document.getElementById('fold-url').textContent = liveUrl;
+          const ft = document.getElementById('fold-front-title');
+          if (ft && siteMeta && siteMeta.recipientName) ft.textContent = `For ${siteMeta.recipientName} ✨`;
+          const ff = document.getElementById('fold-front-from');
+          if (ff && siteMeta && siteMeta.senderName) ff.textContent = `With love, from ${siteMeta.senderName} · WishSite`;
+          const fm = document.getElementById('fold-msg');
+          if (fm && siteMeta && siteMeta.message) fm.textContent = siteMeta.message.slice(0, 180) + (siteMeta.message.length > 180 ? '…' : '');
           foldBtn.addEventListener('click', () => {
             const fc = document.getElementById('folded-gift-card');
             document.body.classList.add('print-fold');
@@ -589,6 +646,6 @@
         FX.burstConfetti({ count: 70 });
       });
     </script>
-    <script type="module" src="/assets/js/core/nav.js?v=20.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=20.5"></script>
   </body>
 </html>

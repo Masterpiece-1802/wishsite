@@ -104,6 +104,46 @@ let guestbookEntries = [];
 let repliesList = [];
 let selectedQrTheme = 'gold-foil';
 let clearPinNextSave = false;
+let mgChapters = [];
+
+function renderManageChapterOrder() {
+  const wrap = document.getElementById('mg-ch-order');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  const lang = I18n.getLang();
+  mgChapters.forEach((id, idx) => {
+    const tpl = getTemplateById(id);
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:#fff;border:1px solid rgba(27,14,36,0.12);font-size:0.84rem;font-weight:700';
+    const name = document.createElement('span');
+    name.style.flex = '1';
+    name.textContent = `${idx + 1}. ${tpl ? `${tpl.emoji} ${tpl.name[lang] || tpl.name.en}` : id}`;
+    row.appendChild(name);
+    if (idx > 0) {
+      const up = document.createElement('button');
+      up.type = 'button'; up.textContent = '↑'; up.className = 'btn btn-secondary btn-sm';
+      up.style.cssText = 'min-height:30px;padding:0 9px';
+      up.setAttribute('aria-label', 'Move chapter up');
+      up.addEventListener('click', () => {
+        [mgChapters[idx - 1], mgChapters[idx]] = [mgChapters[idx], mgChapters[idx - 1]];
+        renderManageChapterOrder();
+      });
+      row.appendChild(up);
+    }
+    if (idx < mgChapters.length - 1) {
+      const dn = document.createElement('button');
+      dn.type = 'button'; dn.textContent = '↓'; dn.className = 'btn btn-secondary btn-sm';
+      dn.style.cssText = 'min-height:30px;padding:0 9px';
+      dn.setAttribute('aria-label', 'Move chapter down');
+      dn.addEventListener('click', () => {
+        [mgChapters[idx + 1], mgChapters[idx]] = [mgChapters[idx], mgChapters[idx + 1]];
+        renderManageChapterOrder();
+      });
+      row.appendChild(dn);
+    }
+    wrap.appendChild(row);
+  });
+}
 
 function formatSecs(sec) {
   const s = Math.max(0, Math.round(Number(sec) || 0));
@@ -515,6 +555,8 @@ async function loadData() {
     if (rcLink) {
       rcLink.href = `/thanks?slug=${encodeURIComponent(siteData.slug)}&token=${encodeURIComponent(token)}#receipt-card`;
     }
+    const posterBtn = document.getElementById('mg-poster-btn');
+    if (posterBtn) posterBtn.href = `/api/og/${encodeURIComponent(siteData.slug)}`;
     const contribBtn = document.getElementById('mg-contrib-copy');
     if (contribBtn) {
       const contribUrl = `${window.location.origin}/contribute?slug=${encodeURIComponent(siteData.slug)}`;
@@ -564,6 +606,25 @@ async function loadData() {
         UI.toast('Click Save changes to remove the passcode lock.', 'info');
       };
     }
+    const sc = siteData.custom || {};
+    const mCb = document.getElementById('mg-mascot-on');
+    if (mCb) mCb.checked = sc.mascot !== 'none';
+    const vwCb = document.getElementById('mg-vw-unlock');
+    if (vwCb) vwCb.checked = Boolean(sc.unlockAllDays);
+    const shSel = document.getElementById('mg-shaadi-skin');
+    if (shSel) shSel.value = sc.shaadiSkin || 'rajwada';
+    const vmInp = document.getElementById('mg-venue-map');
+    if (vmInp) vmInp.value = sc.venueMapUrl || '';
+    const stInp = document.getElementById('mg-show-title');
+    if (stInp) stInp.value = sc.showTitle || sc.subtitle || '';
+    const csTa = document.getElementById('mg-custom-stats');
+    if (csTa) {
+      csTa.value = Array.isArray(sc.stats) && sc.stats.length
+        ? sc.stats.map((s) => `${s.label} | ${s.score}`).join('\n')
+        : (Array.isArray(sc.lines) ? sc.lines.join('\n') : '');
+    }
+    mgChapters = resolveActiveStoryline(siteData).slice();
+    renderManageChapterOrder();
 
     renderPhotos();
     renderGuestbook();
@@ -700,8 +761,23 @@ document.addEventListener('DOMContentLoaded', async () => {
           openingRitual: (document.getElementById('mg-ritual') || {}).value || 'wax-seal',
           notifyEmail: ((document.getElementById('mg-notify') || {}).value || '').trim(),
           passcodeHint: ((document.getElementById('mg-pin-hint') || {}).value || '').trim(),
+          mascot: (document.getElementById('mg-mascot-on') && !document.getElementById('mg-mascot-on').checked) ? 'none' : 'panda',
+          unlockAllDays: Boolean((document.getElementById('mg-vw-unlock') || {}).checked),
+          shaadiSkin: (document.getElementById('mg-shaadi-skin') || {}).value || 'rajwada',
+          venueMapUrl: ((document.getElementById('mg-venue-map') || {}).value || '').trim(),
+          showTitle: ((document.getElementById('mg-show-title') || {}).value || '').trim(),
+          subtitle: ((document.getElementById('mg-show-title') || {}).value || '').trim(),
+          storyChapters: mgChapters.length ? mgChapters : undefined,
         },
       };
+      const rawStats = ((document.getElementById('mg-custom-stats') || {}).value || '').split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 12);
+      if (rawStats.length) {
+        patchBody.custom.lines = rawStats;
+        patchBody.custom.stats = rawStats.map((line) => {
+          const pts = line.split(/\s*\|\s*/);
+          return pts.length >= 2 ? { label: pts[0].trim(), score: pts.slice(1).join(' | ').trim() } : { label: 'Highlight', score: line };
+        });
+      }
       const newPin = ((document.getElementById('mg-pin') || {}).value || '').trim();
       if (clearPinNextSave) patchBody.passcode = '__clear__';
       else if (newPin) patchBody.passcode = newPin;

@@ -45,6 +45,16 @@ export async function onRequest(context) {
     { loc: `${base}/wishes/mothers-day-tribute-website`, priority: '0.8', changefreq: 'monthly' },
     { loc: `${base}/wishes/makar-sankranti-2027-wishes`, priority: '0.85', changefreq: 'weekly' },
     { loc: `${base}/wishes/anniversary-website-for-husband`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${base}/wishes/wedding-invite-website-india`, priority: '0.82', changefreq: 'monthly' },
+    { loc: `${base}/wishes/proposal-website-runaway-no`, priority: '0.82', changefreq: 'monthly' },
+    { loc: `${base}/wishes/holi-2027-digital-wish-website`, priority: '0.82', changefreq: 'monthly' },
+    { loc: `${base}/wishes/diwali-interactive-wish-website`, priority: '0.82', changefreq: 'monthly' },
+    { loc: `${base}/wishes/fathers-day-website-india`, priority: '0.82', changefreq: 'monthly' },
+    { loc: `${base}/wishes/farewell-memory-website-for-friend`, priority: '0.82', changefreq: 'monthly' },
+    { loc: `${base}/wishes/sister-birthday-website-india`, priority: '0.82', changefreq: 'monthly' },
+    { loc: `${base}/wishes/brother-birthday-website-india`, priority: '0.82', changefreq: 'monthly' },
+    { loc: `${base}/wishes/hinglish-sorry-website`, priority: '0.82', changefreq: 'monthly' },
+    { loc: `${base}/wishes/anniversary-website-for-wife`, priority: '0.82', changefreq: 'monthly' },
   ];
 
   for (const occ of OCCASIONS) {

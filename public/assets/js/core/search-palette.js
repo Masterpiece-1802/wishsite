@@ -1,6 +1,6 @@
 /**
  * WishSite v13 — public/assets/js/core/search-palette.js
- * Cmd+K / Ctrl+K / "/" instant search palette across all 37 chapters, 32 stories,
+ * Cmd+K / Ctrl+K / "/" instant search palette across all 40 chapters, 32 stories,
  * 20 occasions, free tools, guides & quick actions (EN + HI + Hinglish keywords).
  */
 import { OCCASIONS, TEMPLATES, formatPrice } from '/assets/js/lib/registry.js?v=20.0';

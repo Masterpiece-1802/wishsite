@@ -1,0 +1,33 @@
+name: Live Smoke Check
+
+on:
+  workflow_run:
+    workflows: ['Auto IndexNow Ping']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Verify key live routes & API health
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check critical WishSite endpoints
+        run: |
+          set -e
+          for path in "/" "/create/" "/pricing" "/faq" "/guides" "/tools" "/partners" "/e/embed?embed=1" "/e/demo-blow-candle" "/sitemap.xml" "/robots.txt" "/api/health"; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" "https://wishsite.in${path}")
+            echo "${path} -> HTTP ${code}"
+            test "$code" -eq 200
+          done
+          health=$(curl -sS "https://wishsite.in/api/health")
+          echo "Health JSON: ${health}"
+          echo "$health" | grep -q '"ok":true'
+          echo "$health" | grep -q '"dbOk":true'
+          echo "$health" | grep -q '"r2Ok":true'
+          count=$(curl -sS "https://wishsite.in/sitemap.xml" | grep -c "<loc>")
+          echo "Sitemap URLs: ${count}"
+          test "$count" -ge 80

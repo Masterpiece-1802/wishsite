@@ -532,6 +532,19 @@ ul, ol { list-style: none; }
   background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 193, 102, 0.16), transparent 62%);
 }
 .hv-card:hover::after, .hv-bcard:hover::after, .hv-price-card:hover::after { opacity: 1; }
+
+/* Cohesive Secondary Page Card & Hero Polish (#14) */
+.gd-card, .tl-card, .seo-card, .pd-card {
+  position: relative;
+  border-top: 3px solid #f2c166;
+  box-shadow: 0 14px 36px rgba(27, 14, 36, 0.06);
+  transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.gd-card:hover, .tl-card:hover, .seo-card:hover, .pd-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(27, 14, 36, 0.11);
+  border-color: rgba(214, 22, 99, 0.28);
+}
 .ws-reveal.is-in { opacity: 1; transform: translateY(0); }
 .ws-delay-1 { transition-delay: 80ms; }
 .ws-delay-2 { transition-delay: 160ms; }

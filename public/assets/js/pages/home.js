@@ -13,7 +13,7 @@ import { EXPERIENCES, getSeasonalSpotlightExperiences, getNextSeasonalEvent } fr
 import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=18.0';
 import { getFavorites, isFavorite, toggleFavorite, buildShortlistUrl } from '/assets/js/core/favorites.js?v=18.0';
 import { trackEvent } from '/assets/js/core/analytics.js?v=20.0';
-import { getActiveRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=20.1';
+import { getActiveRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=20.5';
 
 let activeTier = 'all';
 let searchQuery = '';
@@ -52,6 +52,7 @@ function mountHeroLiveEmbed(tplKey) {
   heroEmbedIdx = 0;
   heroEmbedReady = false;
   if (bar) bar.hidden = false;
+  document.querySelector('.hv-phone-wrap')?.classList.add('is-live-embed');
   if (fullLink) fullLink.href = meta.demo;
   if (lbl) lbl.textContent = lang === 'hi' ? `अध्याय 1/${meta.chCount}` : `Ch 1/${meta.chCount}`;
   screen.style.padding = '0';
@@ -65,6 +66,7 @@ function exitHeroLiveEmbed() {
   const bar = document.getElementById('hero-livebar');
   const screen = document.getElementById('hero-phone-screen');
   if (bar) bar.hidden = true;
+  document.querySelector('.hv-phone-wrap')?.classList.remove('is-live-embed');
   if (screen) screen.style.padding = '';
   renderHeroPhone();
 }
@@ -499,7 +501,7 @@ function applyHomeLang() {
     : [
         'Up to 4 interactive chapters', 'Up to 5 HD photos + captions', 'Personalized music & voice note', 'Optional Keep Forever (+₹199)',
         '5–6 sequenced chapters (Proposal, Sorry, Bestie…)', 'Up to 10 HD photos + years', 'Open tracking + replies', 'Optional Keep Forever (+₹199)',
-        '7–8 rich chapters (2026 Wrapped, LoveFlix, Farewell…)', 'Up to 12 HD photos + timeline', 'PIN lock + midnight reveal timer', 'Optional Keep Forever (+₹199)',
+        '7–8 rich chapters (Year Wrapped, LoveFlix, Farewell…)', 'Up to 12 HD photos + timeline', 'PIN lock + midnight reveal timer', 'Optional Keep Forever (+₹199)',
         'Full 9–10 chapter epic (NY 2027 Grand, Museum, Birthday Vault)', 'Up to 12 HD photos + guestbook', '16 studio soundtracks + custom MP3', 'Live 2 years · +₹199 Keep Forever',
       ]);
 

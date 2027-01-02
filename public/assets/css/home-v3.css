@@ -235,6 +235,14 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.hv-tag {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.hv-phone-wrap.is-live-embed .hv-tag {
+  opacity: 0;
+  transform: rotate(7deg) translateY(-10px) scale(0.9);
+  pointer-events: none;
+}
 .hv-tag small {
   display: block;
   font-family: var(--font-sans);

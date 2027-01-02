@@ -307,7 +307,52 @@ export function repositionMascot() {
   if (wrap) positionAboveObstacles(wrap);
 }
 
+const CHAPTER_CHEERS = {
+  'balloon-release':     ['happy', 'Your wish is floating to the stars! 🏮✨', 'आपकी दुआ तारों की ओर उड़ गई! 🏮✨'],
+  'celestial-moon':      ['love',  'That moon was shining just for you! 🌙💖', 'उस रात का चाँद सिर्फ़ तुम्हारे लिए था! 🌙💖'],
+  'cinematic-trailer':   ['happy', 'Absolute blockbuster vibes! 🎬🍿', 'एकदम सुपरहिट फ़िल्मी वाइब्स! 🎬🍿'],
+  'countdown-reveal':    ['happy', '3… 2… 1… Happy celebration! 🎆🎉', '3… 2… 1… जश्न शुरू! 🎆🎉'],
+  'coupon-deck':         ['happy', 'Voucher stamped — no backing out now! 🎟️😄', 'कूपन रिडीम हुआ — अब कोई बहाना नहीं! 🎟️😄'],
+  'darkroom-pact':       ['love',  'Pact sealed forever! 🎞️🤝', 'वादा हमेशा के लिए पक्का! 🎞️🤝'],
+  'digital-bouquet':     ['love',  'Every flower holds a secret smile! 💐💗', 'हर फूल में एक प्यारा सा राज़ है! 💐💗'],
+  'diwali-diyas':        ['happy', 'Shubh Deepavali! So bright! 🪔✨', 'शुभ दीपावली! कितनी प्यारी रोशनी! 🪔✨'],
+  'fortune-card':        ['think', 'Good luck is coming your way! 🔮✨', 'शानदार किस्मत आपका इंतज़ार कर रही है! 🔮✨'],
+  'friendship-contract': ['happy', 'Official bestie contract signed! 🤝🎉', 'पक्की दोस्ती का कॉन्ट्रैक्ट साइन! 🤝🎉'],
+  'guestbook':           ['love',  'So much love on one wall! 📖💖', 'एक ही दीवार पर कितना सारा प्यार! 📖💖'],
+  'holi-splash':         ['happy', 'Bura na mano Holi hai! 🎨🌈', 'बुरा न मानो होली है! 🎨🌈'],
+  'jar-of-firsts':       ['love',  'Sweetest memory pulled! 🧸💛', 'कितनी मीठी याद निकली! 🧸💛'],
+  'karwa-chauth-moon':   ['love',  'Blessings under the golden moon! 🌙✨', 'सुनहरे चाँद के नीचे ढेर सारा प्यार! 🌙✨'],
+  'letter':              ['love',  'Straight from the heart! 💌🥹', 'सीधे दिल से लिखा ख़त! 💌🥹'],
+  'loveflix':            ['happy', 'Best show of the year! 10/10! 📺❤️', 'साल का सबसे बेस्ट शो! 10/10! 📺❤️'],
+  'makar-sankranti':     ['happy', 'Kai Po Che! Fly higher! 🪁🔥', 'काई पो चे! और ऊँचा उड़ाओ! 🪁🔥'],
+  'memory-lane':         ['love',  'Oh I love this memory! 📸✨', 'वाह, यह याद कितनी प्यारी है! 📸✨'],
+  'museum-of-us':        ['think', 'True masterpiece in the gallery! 🏛️🌟', 'गैलरी की सबसे अनमोल तस्वीर! 🏛️🌟'],
+  'mystery-box':         ['happy', 'Surprise unlocked! 🎁🎉', 'सरप्राइज़ खुल गया! 🎁🎉'],
+  'neon-arcade':         ['happy', 'High score! Love meter maxed! 🌃⚡', 'हाई स्कोर! लव मीटर फ़ुल! 🌃⚡'],
+  'open-when':           ['love',  'Keep this note close always! ✉️💗', 'इस संदेश को हमेशा दिल के क़रीब रखना! ✉️💗'],
+  'our-edition':         ['happy', 'Front-page icon energy! 📰✨', 'कवर पेज वाली रॉयल वाइब! 📰✨'],
+  'our-wrapped':         ['happy', 'What a legendary recap! 📊🎉', 'कितनी यादगार कहानी है! 📊🎉'],
+  'parents-tribune':     ['love',  'Lifetime Legend Award unlocked! 🗞️🏆', 'लाइफ़टाइम सम्मान मुबारक! 🗞️🏆'],
+  'photo-jigsaw':        ['happy', 'Puzzle solved — pure genius! 🧩🎉', 'पहेली सुलझ गई — कमाल कर दिया! 🧩🎉'],
+  'puzzle-path':         ['happy', 'Vault cracked open! 🧩🔓', 'सीक्रेट वॉल्ट खुल गया! 🧩🔓'],
+  'rain-apology':        ['love',  'Forgiven? Sending the biggest hug! 🌧️🤗', 'माफ़ किया? सबसे बड़ी झप्पी! 🌧️🤗'],
+  'reasons-why':         ['love',  'Every single reason is so sweet! 💝🥹', 'हर एक वजह कितनी प्यारी है! 💝🥹'],
+  'roast':               ['happy', 'Ooh that burn had sparkles! 😅🔥', 'हाहा, यह रोस्ट तो ज़बरदस्त था! 😅🔥'],
+  'runaway-proposal':    ['love',  'YES!! Cue the confetti! 💍🎉', 'हाँ!! कन्फ़ेटी उड़ाओ! 💍🎉'],
+  'shaadi-invite':       ['happy', 'Shaadi bells ringing! Shubh Vivah! 💒✨', 'शहनाई बज उठी! शुभ विवाह! 💒✨'],
+};
+
+let lastCheerAt = 0;
+export function triggerChapterCheer(chapterId, site) {
+  if (Date.now() - lastCheerAt < 1800) return;
+  const entry = CHAPTER_CHEERS[chapterId];
+  if (!entry) return;
+  lastCheerAt = Date.now();
+  const hi = site && site.language === 'hi';
+  reactMascot(entry[0], hi ? entry[2] : entry[1], 3600);
+}
+
 // Expose globally so any chapter theme can trigger real character reactions cleanly!
 if (typeof window !== 'undefined') {
-  window.WishSiteMascot = { react: reactMascot, reposition: repositionMascot };
+  window.WishSiteMascot = { react: reactMascot, reposition: repositionMascot, cheer: triggerChapterCheer };
 }
