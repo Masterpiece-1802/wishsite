@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/assets/css/base.css?v=18.0" />
     <link rel="stylesheet" href="/assets/css/shared.css?v=18.0" />
     <link rel="stylesheet" href="/assets/css/builder.css?v=18.0" />
-    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=18.0" />
+    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=19.4" />
     <style>
       .ai-composer {
         background: linear-gradient(135deg, #fff5fa, #fff8eb);
@@ -36,9 +36,10 @@
       }
       .ai-composer__title { font-size: 0.85rem; font-weight: 800; color: var(--brand-700); margin: 0 0 8px; }
       .ai-tones { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-      .palette-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      @media (min-width: 520px) { .palette-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
       .palette-chip {
-        display: flex; align-items: center; gap: 7px; padding: 8px 10px;
+        display: flex; align-items: center; gap: 7px; padding: 8px 10px; min-width: 0;
         border-radius: 12px; border: 1.5px solid var(--ink-200); background: #fff;
         font-size: 0.78rem; font-weight: 700; cursor: pointer;
       }
@@ -56,33 +57,44 @@
         background: linear-gradient(135deg, #fff9ee, #fff2f7);
         border: 1.5px solid rgba(200, 19, 91, 0.22);
         border-radius: 16px;
-        padding: 16px;
+        padding: 14px;
         margin-bottom: 18px;
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
       }
       .story-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
       .story-head strong { font-size: 0.94rem; color: var(--brand-700); }
-      .story-list { display: grid; gap: 8px; margin: 10px 0; }
+      .story-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 10px 0; min-width: 0; }
       .story-item {
         display: flex; align-items: center; gap: 8px;
-        padding: 8px 10px; border-radius: 12px;
+        width: 100%; max-width: 100%; min-width: 0; overflow: hidden;
+        padding: 8px 9px; border-radius: 12px;
         background: #fff; border: 1px solid rgba(27, 14, 36, 0.1);
-        font-size: 0.85rem; font-weight: 700;
+        font-size: 0.84rem; font-weight: 700;
+        box-sizing: border-box;
       }
       .story-item__num {
-        width: 24px; height: 24px; border-radius: 50%;
+        min-width: 36px; height: 26px; padding: 0 7px; border-radius: 999px;
         background: linear-gradient(135deg, #c8135b, #f59e0b);
-        color: #fff; font-size: 0.72rem; font-weight: 800;
-        display: grid; place-items: center; flex-shrink: 0;
+        color: #fff; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.01em;
+        display: inline-flex; align-items: center; justify-content: center;
+        white-space: nowrap; flex-shrink: 0;
       }
-      .story-item__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .story-item__acts { display: flex; gap: 4px; }
+      .story-item__name {
+        flex: 1 1 auto; min-width: 0;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        line-height: 1.25;
+      }
+      .story-item__acts { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
       .story-act {
-        width: 28px; height: 28px; border-radius: 8px;
+        width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+        display: inline-flex; align-items: center; justify-content: center;
         border: 1px solid rgba(27, 14, 36, 0.14); background: #faf5fb;
-        font-size: 0.75rem; font-weight: 800; cursor: pointer;
+        font-size: 0.78rem; font-weight: 800; cursor: pointer; padding: 0;
       }
-      .story-add-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-      .story-add-row select { flex: 1; min-width: 170px; min-height: 40px; }
+      .story-add-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; min-width: 0; }
+      .story-add-row select { flex: 1 1 180px; width: 100%; max-width: 100%; min-width: 0; min-height: 40px; }
       .story-toggle { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 700; color: var(--ink-500); margin-top: 10px; cursor: pointer; }
       .price-meter {
         display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 6px;
@@ -95,8 +107,8 @@
         background: linear-gradient(135deg, #1b0e2e, #441046); color: #ffe39f; border-color: #f2c166;
         box-shadow: 0 6px 16px rgba(27, 14, 46, 0.25);
       }
-      .music-row { display: flex; gap: 8px; align-items: center; }
-      .music-row select { flex: 1; }
+      .music-row { display: flex; gap: 8px; align-items: center; min-width: 0; }
+      .music-row select { flex: 1 1 auto; min-width: 0; max-width: 100%; }
       /* Laptop-only Split-Screen Live Preview (strictly hidden on phone/tablet < 1024px!) */
       .builder-layout { display: block; max-width: 1080px; margin: 0 auto; }
       .builder-preview-pane { display: none; }
@@ -129,8 +141,9 @@
       .bp-msg { font-size: 0.82rem; line-height: 1.5; color: rgba(255,244,225,0.92) !important; max-height: 112px; overflow: hidden; }
       .bp-trail { font-size: 0.78rem; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid rgba(242,193,102,0.35); color: #ffe39f; font-weight: 700; }
       .bp-meta { font-size: 0.72rem; color: #6b5778; text-align: center; margin-top: 10px; font-weight: 700; }
-      .vanity-row { display: flex; gap: 6px; align-items: center; }
-      .vanity-row span { font-size: 0.82rem; font-weight: 700; color: var(--ink-500); white-space: nowrap; }
+      .vanity-row { display: flex; gap: 6px; align-items: center; min-width: 0; }
+      .vanity-row span { font-size: 0.82rem; font-weight: 700; color: var(--ink-500); white-space: nowrap; flex-shrink: 0; }
+      .vanity-row input { flex: 1 1 auto; min-width: 0; }
     </style>
       <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Build Your Wish — WishSite" />
