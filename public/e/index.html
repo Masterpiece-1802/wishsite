@@ -31,7 +31,7 @@
     <link rel="preload" as="font" href="/fonts/plus-jakarta-sans-normal-400-latin.woff2" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/fonts.css?v=18.0" />
     <style id="ws-e-critical">body{margin:0;background:#160d2b;color:#fff8ee;font-family:'Plus Jakarta Sans',system-ui,sans-serif}</style>
-    <link rel="stylesheet" href="/assets/css/theme-shell.css?v=18.0" />
+    <link rel="stylesheet" href="/assets/css/theme-shell.css?v=20.3.2" />
     <link rel="stylesheet" href="/assets/themes/blow-candle/theme.css?v=18.0" id="ws-theme-css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -85,7 +85,7 @@
           <h2 class="shell-card__title" id="pin-title">Private Wish</h2>
           <p class="shell-card__body" id="pin-body">Enter the secret passcode to unlock your surprise.</p>
           <form id="pin-form">
-            <input type="password" inputmode="text" id="pin-input" class="pin-input" maxlength="8" placeholder="••••" autocomplete="off" required />
+            <input type="password" inputmode="text" id="pin-input" class="pin-input" maxlength="8" placeholder="••••" aria-label="Enter secret passcode" autocomplete="off" required />
             <div class="shell-actions">
               <button type="submit" class="shell-btn shell-btn--primary" id="pin-submit">Unlock ✨</button>
             </div>
@@ -162,18 +162,18 @@
         <div class="ws-reply-card">
           <h3 id="ws-reply-title">How did this make you feel?</h3>
           <p id="ws-reply-sub">Send a reaction or short reply straight to their Manage dashboard!</p>
-          <div class="ws-reactions" id="ws-reactions">
-            <button type="button" class="ws-rx-btn is-active" data-rx="❤️">❤️</button>
-            <button type="button" class="ws-rx-btn" data-rx="🥹">🥹</button>
-            <button type="button" class="ws-rx-btn" data-rx="😭">😭</button>
-            <button type="button" class="ws-rx-btn" data-rx="🥰">🥰</button>
-            <button type="button" class="ws-rx-btn" data-rx="😂">😂</button>
-            <button type="button" class="ws-rx-btn" data-rx="🎉">🎉</button>
+          <div class="ws-reactions" id="ws-reactions" role="group" aria-label="Choose a reaction">
+            <button type="button" class="ws-rx-btn is-active" data-rx="❤️" aria-label="Love reaction" aria-pressed="true">❤️</button>
+            <button type="button" class="ws-rx-btn" data-rx="🥹" aria-label="Touched reaction" aria-pressed="false">🥹</button>
+            <button type="button" class="ws-rx-btn" data-rx="😭" aria-label="Happy tears reaction" aria-pressed="false">😭</button>
+            <button type="button" class="ws-rx-btn" data-rx="🥰" aria-label="Adoring reaction" aria-pressed="false">🥰</button>
+            <button type="button" class="ws-rx-btn" data-rx="😂" aria-label="Laughing reaction" aria-pressed="false">😂</button>
+            <button type="button" class="ws-rx-btn" data-rx="🎉" aria-label="Celebrating reaction" aria-pressed="false">🎉</button>
           </div>
           <form id="ws-reply-form">
-            <input type="text" id="ws-reply-name" class="ws-reply-input" maxlength="48" placeholder="Your name (optional)" />
-            <textarea id="ws-reply-msg" class="ws-reply-input" rows="2" maxlength="400" placeholder="Write a sweet reply back…"></textarea>
-            <input type="text" id="ws-reply-hp" style="display:none" tabindex="-1" autocomplete="off" />
+            <input type="text" id="ws-reply-name" class="ws-reply-input" maxlength="48" placeholder="Your name (optional)" aria-label="Your name (optional)" />
+            <textarea id="ws-reply-msg" class="ws-reply-input" rows="2" maxlength="400" placeholder="Write a sweet reply back…" aria-label="Write a reply back"></textarea>
+            <input type="text" id="ws-reply-hp" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave blank" />
             <button type="submit" class="shell-btn shell-btn--primary" id="ws-reply-btn" style="width:100%">Send reaction 💝</button>
           </form>
         </div>
@@ -201,6 +201,6 @@
       <p class="lightbox__caption" id="lightbox-caption"></p>
     </div>
 
-    <script type="module" src="/assets/js/pages/theme.js?v=20.3.1"></script>
+    <script type="module" src="/assets/js/pages/theme.js?v=20.3.2"></script>
   </body>
 </html>

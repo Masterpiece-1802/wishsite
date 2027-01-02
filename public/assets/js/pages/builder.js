@@ -898,6 +898,20 @@ function ensureStoryChapters() {
   }
 }
 
+let dragFromIndex = -1;
+
+function moveStoryChapter(fromIdx, toIdx) {
+  ensureStoryChapters();
+  const list = state.custom.storyChapters.slice();
+  if (fromIdx < 0 || toIdx < 0 || fromIdx >= list.length || toIdx >= list.length || fromIdx === toIdx) return;
+  const [moved] = list.splice(fromIdx, 1);
+  list.splice(toIdx, 0, moved);
+  state.custom.storyChapters = list;
+  saveState();
+  renderStorylineComposer();
+  try { navigator.vibrate?.(10); } catch (_) {}
+}
+
 function renderStorylineComposer() {
   const listEl = document.getElementById('story-list');
   const selEl = document.getElementById('story-add-select');
@@ -915,24 +929,33 @@ function renderStorylineComposer() {
   chapters.forEach((id, i) => {
     const tpl = getTemplateById(id);
     if (!tpl) return;
+    const chLabel = tpl.name[lang] || tpl.name.en;
     const row = document.createElement('div');
     row.className = 'story-item';
     row.draggable = !isSingle;
     row.dataset.index = String(i);
     row.innerHTML = `
-      <span class="story-item__num">${isSingle ? (i + 1) : '⋮⋮ ' + (i + 1)}</span>
+      <span class="story-item__num" title="${isSingle ? '' : 'Drag to reorder'}">${isSingle ? (i + 1) : '⋮⋮ ' + (i + 1)}</span>
       <span class="story-item__name" style="display:grid;gap:2px;min-width:0"><strong>${tpl.emoji} </strong><small class="story-role-hint" style="font-size:0.68rem;font-weight:600;color:#7a6088;line-height:1.25"></small></span>
       <span class="story-item__acts"></span>
     `;
-    row.querySelector('.story-item__name strong').appendChild(document.createTextNode(tpl.name[lang] || tpl.name.en));
+    row.querySelector('.story-item__name strong').appendChild(document.createTextNode(chLabel));
     row.querySelector('.story-role-hint').textContent = getChapterRoleHint(tpl, lang === 'hi');
     if (!isSingle) {
       row.addEventListener('dragstart', (e) => {
+        if (e.target && e.target.closest && e.target.closest('.story-act')) {
+          e.preventDefault();
+          return;
+        }
+        dragFromIndex = i;
         row.classList.add('is-dragging');
-        e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/plain', String(i));
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          try { e.dataTransfer.setData('text/plain', String(i)); } catch (_) {}
+        }
       });
       row.addEventListener('dragend', () => {
+        dragFromIndex = -1;
         row.classList.remove('is-dragging');
         listEl.querySelectorAll('.story-item').forEach((r) => r.classList.remove('is-drop-over'));
       });
@@ -941,43 +964,66 @@ function renderStorylineComposer() {
       row.addEventListener('drop', (e) => {
         e.preventDefault();
         row.classList.remove('is-drop-over');
-        const from = Number.parseInt(e.dataTransfer.getData('text/plain'), 10);
+        const raw = e.dataTransfer ? e.dataTransfer.getData('text/plain') : '';
+        const parsed = Number.parseInt(raw, 10);
+        const from = Number.isFinite(parsed) ? parsed : dragFromIndex;
+        dragFromIndex = -1;
         if (!Number.isFinite(from) || from === i) return;
-        const [moved] = chapters.splice(from, 1);
-        chapters.splice(i, 0, moved);
-        saveState();
-        renderStorylineComposer();
+        moveStoryChapter(from, i);
       });
     }
     const acts = row.querySelector('.story-item__acts');
+    const prepActBtn = (btn) => {
+      btn.type = 'button';
+      btn.className = 'story-act';
+      btn.draggable = false;
+      btn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        row.draggable = false;
+      });
+      btn.addEventListener('pointerup', () => { row.draggable = !isSingle; });
+      btn.addEventListener('pointercancel', () => { row.draggable = !isSingle; });
+    };
     if (!isSingle) {
       if (i > 0) {
         const up = document.createElement('button');
-        up.type = 'button'; up.className = 'story-act'; up.textContent = '↑'; up.title = 'Move up';
-        up.addEventListener('click', () => {
-          try { navigator.vibrate?.(10); } catch (_) {}
-          [chapters[i - 1], chapters[i]] = [chapters[i], chapters[i - 1]];
-          saveState(); renderStorylineComposer();
+        prepActBtn(up);
+        up.textContent = '↑';
+        up.title = 'Move up';
+        up.setAttribute('aria-label', lang === 'hi' ? `${chLabel} को ऊपर ले जाएँ` : `Move ${chLabel} up`);
+        up.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          moveStoryChapter(i, i - 1);
         });
         acts.appendChild(up);
       }
       if (i < chapters.length - 1) {
         const dn = document.createElement('button');
-        dn.type = 'button'; dn.className = 'story-act'; dn.textContent = '↓'; dn.title = 'Move down';
-        dn.addEventListener('click', () => {
-          try { navigator.vibrate?.(10); } catch (_) {}
-          [chapters[i + 1], chapters[i]] = [chapters[i], chapters[i + 1]];
-          saveState(); renderStorylineComposer();
+        prepActBtn(dn);
+        dn.textContent = '↓';
+        dn.title = 'Move down';
+        dn.setAttribute('aria-label', lang === 'hi' ? `${chLabel} को नीचे ले जाएँ` : `Move ${chLabel} down`);
+        dn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          moveStoryChapter(i, i + 1);
         });
         acts.appendChild(dn);
       }
       if (chapters.length > 1) {
         const rm = document.createElement('button');
-        rm.type = 'button'; rm.className = 'story-act'; rm.textContent = '✕'; rm.title = 'Remove chapter';
-        rm.addEventListener('click', () => {
+        prepActBtn(rm);
+        rm.textContent = '✕';
+        rm.title = 'Remove chapter';
+        rm.setAttribute('aria-label', lang === 'hi' ? `${chLabel} हटाएँ` : `Remove ${chLabel}`);
+        rm.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          state.custom.storyChapters = state.custom.storyChapters.filter((_, idx) => idx !== i);
+          saveState();
+          renderStorylineComposer();
           try { navigator.vibrate?.(10); } catch (_) {}
-          state.custom.storyChapters = chapters.filter((_, idx) => idx !== i);
-          saveState(); renderStorylineComposer();
         });
         acts.appendChild(rm);
       }
@@ -1235,7 +1281,8 @@ function updateSummary() {
   }
   if (waImg) {
     const firstPhoto = state.photos && state.photos[0] && state.photos[0].url;
-    waImg.src = firstPhoto || `/assets/images/templates/thumbs/${currentTpl.id === 'karwa-chauth-moon' ? 'karwa-chauth' : currentTpl.id}.webp`;
+    const thumbId = currentTpl.id === 'karwa-chauth-moon' ? 'karwa-chauth' : currentTpl.id;
+    waImg.src = firstPhoto || `/assets/images/templates/thumbs/${thumbId}.webp?v=20.2`;
   }
   // Sync Mini Panda toggle (ON by default — sender can uncheck to turn off)
   const pandaCb = document.getElementById('toggle-mascot-panda');

@@ -13,7 +13,7 @@ import { getExperienceById } from '/assets/js/lib/experiences.js?v=18.0';
 import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=20.0';
 import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=18.0';
 import { savePublishedWish } from '/assets/js/core/my-wishes.js?v=18.0';
-import { mountMascot, repositionMascot } from '/assets/js/core/mascot.js?v=20.3';
+import { mountMascot, repositionMascot } from '/assets/js/core/mascot.js?v=20.3.2';
 
 const SHELL_I18N = {
   en: {
@@ -270,7 +270,10 @@ function bindShellUI() {
   document.querySelectorAll('#ws-reactions .ws-rx-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.selectedReaction = btn.dataset.rx || '❤️';
-      document.querySelectorAll('#ws-reactions .ws-rx-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+      document.querySelectorAll('#ws-reactions .ws-rx-btn').forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
     });
   });
 
@@ -598,6 +601,7 @@ function goToChapter(nextIndex) {
   const safe = Math.max(0, Math.min(state.chapters.length - 1, nextIndex));
   if (safe === state.chapterIndex && els.stage.childElementCount > 0) return;
   state.chapterIndex = safe;
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
   mountChapter(state.site, state.chapters[safe], safe === state.chapters.length - 1);
 }
 
@@ -800,6 +804,8 @@ async function mountChapter(site, templateId, isFinale) {
   }
   if (state.isDemo) injectDemoBar(site);
   repositionMascot();
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => window.scrollTo(0, 0));
 }
 
 function getActivePartnerCode() {

@@ -83,15 +83,16 @@
       }
       .story-item__name {
         flex: 1 1 auto; min-width: 0;
-        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        overflow-wrap: anywhere; white-space: normal;
         line-height: 1.25;
       }
       .story-item__acts { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
       .story-act {
-        width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+        width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
         display: inline-flex; align-items: center; justify-content: center;
         border: 1px solid rgba(27, 14, 36, 0.14); background: #faf5fb;
-        font-size: 0.82rem; font-weight: 800; cursor: pointer; padding: 0;
+        font-size: 0.9rem; font-weight: 800; cursor: pointer; padding: 0;
+        touch-action: manipulation;
       }
       .wa-prev-wrap { background: #e7ddd3; border-radius: 16px; padding: 12px; margin: 14px 0; border: 1px solid rgba(27,14,36,0.08); }
       .wa-prev-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #5b4768; margin-bottom: 6px; display: block; }
@@ -102,7 +103,7 @@
       .wa-bubble-card span { display: block; font-size: 0.72rem; color: #54656f; }
       .wa-bubble-url { padding: 6px 10px; font-size: 0.74rem; color: #027eb5; font-weight: 600; }
       .pf-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-      .pf-pill { padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--ink-200); background: #fff; font-size: 0.74rem; font-weight: 700; cursor: pointer; color: #3b2648; }
+      .pf-pill { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--ink-200); background: #fff; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: #3b2648; touch-action: manipulation; }
       .pf-pill.is-active { background: #1b0e24; color: #ffe39f; border-color: #f2c166; }
       .story-add-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; min-width: 0; }
       .story-add-row select { flex: 1 1 180px; width: 100%; max-width: 100%; min-width: 0; min-height: 40px; }
@@ -257,7 +258,7 @@
             </div>
 
             <div class="form-group">
-              <textarea id="input-message" class="form-textarea" rows="7" maxlength="3500" placeholder="Write from the heart..." required></textarea>
+              <textarea id="input-message" class="form-textarea" rows="7" maxlength="3500" placeholder="Write from the heart..." aria-label="Your wish message" required></textarea>
               <p class="form-hint" id="char-count" style="text-align:right">0 / 3500</p>
             </div>
 
@@ -324,7 +325,7 @@
               </div>
               <div class="story-list" id="story-list"></div>
               <div class="story-add-row" id="story-add-row">
-                <select id="story-add-select" class="form-select"></select>
+                <select id="story-add-select" class="form-select" aria-label="Choose a chapter to add to your story"></select>
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-story-add">+ Add Chapter</button>
               </div>
               <p class="form-hint" id="story-map-guide" style="margin:8px 0 0;font-size:0.78rem">💡 Every chapter below shows which photo/text powers it — customize any chapter’s special settings in the cards right underneath!</p>
@@ -410,7 +411,7 @@
                 <button type="button" class="btn btn-ghost btn-sm" id="btn-pin-clear" hidden>Remove lock</button>
               </div>
               <p class="form-hint" id="pin-status" hidden></p>
-              <input type="text" id="input-pin-hint" class="form-input" maxlength="80" placeholder="Optional hint (e.g. Our anniversary date DDMM)" style="margin-top:8px" />
+              <input type="text" id="input-pin-hint" class="form-input" maxlength="80" placeholder="Optional hint (e.g. Our anniversary date DDMM)" aria-label="Optional passcode hint" style="margin-top:8px" />
             </div>
 
             <div class="form-group">
@@ -478,6 +479,6 @@
     <footer class="ws-footer ws-footer--compact"></footer>
 
     <script type="module" src="/assets/js/core/nav.js?v=20.0"></script>
-    <script type="module" src="/assets/js/pages/builder.js?v=20.3.1"></script>
+    <script type="module" src="/assets/js/pages/builder.js?v=20.3.2"></script>
   </body>
 </html>
