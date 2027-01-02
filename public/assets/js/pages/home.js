@@ -6,7 +6,7 @@
  */
 
 import I18n from '/assets/js/core/i18n.js?v=18.0';
-import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=20.7.1';
+import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=20.7.2';
 import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=18.0';
 import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=20.0';
 import { EXPERIENCES, getSeasonalSpotlightExperiences, getNextSeasonalEvent } from '/assets/js/lib/experiences.js?v=20.6';
@@ -346,9 +346,18 @@ function renderExperiences() {
 }
 
 /* ---------- 5b. FULL BILINGUAL STATIC COPY SYNC (Fixes हिं toggle!) ---------- */
-function applyHomeLang() {
+let homeLangApplied = 'en';
+function applyHomeLang(force = false) {
   const hi = I18n.getLang() === 'hi';
-  document.documentElement.lang = hi ? 'hi' : 'en';
+  const cur = hi ? 'hi' : 'en';
+  const reg = getActiveRegionalCode();
+  // HTML ships in English — skip 100+ redundant DOM writes on first default-English paint
+  if (!force && cur === 'en' && homeLangApplied === 'en') {
+    if (reg && reg !== 'en' && reg !== 'hi') applyRegionalOverlay(reg);
+    return;
+  }
+  homeLangApplied = cur;
+  document.documentElement.lang = hi ? 'hi' : 'en-IN';
   const setHtml = (sel, val) => { const el = document.querySelector(sel); if (el) el.innerHTML = val; };
   const setText = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
 
@@ -514,7 +523,6 @@ function applyHomeLang() {
   if (acts[1]) acts[1].textContent = hi ? 'सभी कहानियाँ देखें' : 'Browse Experiences';
   setText('#spin-fab', hi ? '🎁 10% तक छूट' : '🎁 Win up to 10% OFF');
 
-  const reg = getActiveRegionalCode();
   if (reg && reg !== 'en' && reg !== 'hi') {
     applyRegionalOverlay(reg);
   }
@@ -595,7 +603,7 @@ function wireControls() {
     if (nowMob !== lastIsMob) { lastIsMob = nowMob; renderExperiences(); }
   }, { passive: true });
   I18n.onChange(() => {
-    applyHomeLang();
+    applyHomeLang(true);
     startSeasonalCountdown();
     renderHeroPhone();
     renderSeasonalSpotlight();

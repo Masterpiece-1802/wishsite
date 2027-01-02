@@ -102,14 +102,28 @@ export function initStardustCanvas(canvasId) {
     });
     raf = requestAnimationFrame(loop);
   };
-  // Defer initial viewport read/canvas sizing past first paint to eliminate forced reflow
-  if (typeof window.requestIdleCallback === 'function') {
-    idleId = window.requestIdleCallback(start, { timeout: 250 });
-  } else {
-    timerId = window.setTimeout(() => { raf = requestAnimationFrame(start); }, 120);
-  }
+  // Start stardust smoothly after initial paint / interaction so it never blocks TBT on mobile CPUs
+  const onFirstInteract = () => {
+    window.removeEventListener('scroll', onFirstInteract);
+    window.removeEventListener('pointerdown', onFirstInteract);
+    if (timerId) { clearTimeout(timerId); timerId = 0; }
+    if (!raf && !cancelled) raf = requestAnimationFrame(start);
+  };
+  window.addEventListener('scroll', onFirstInteract, { passive: true, once: true });
+  window.addEventListener('pointerdown', onFirstInteract, { passive: true, once: true });
+  timerId = window.setTimeout(() => {
+    window.removeEventListener('scroll', onFirstInteract);
+    window.removeEventListener('pointerdown', onFirstInteract);
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(start, { timeout: 600 });
+    } else {
+      raf = requestAnimationFrame(start);
+    }
+  }, 1200);
   return () => {
     cancelled = true;
+    window.removeEventListener('scroll', onFirstInteract);
+    window.removeEventListener('pointerdown', onFirstInteract);
     cancelAnimationFrame(raf);
     if (idleId && typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idleId);
     if (timerId) clearTimeout(timerId);

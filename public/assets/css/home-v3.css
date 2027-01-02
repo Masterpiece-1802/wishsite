@@ -186,11 +186,11 @@
 
 .hv-phone-glow {
   position: absolute;
-  inset: -14% -20%;
-  background: radial-gradient(circle, rgba(214, 22, 99, 0.42) 0%, rgba(242, 193, 102, 0.26) 40%, transparent 72%);
-  filter: blur(32px);
+  inset: -16% -22%;
+  background: radial-gradient(ellipse 68% 62% at 50% 50%, rgba(214, 22, 99, 0.44) 0%, rgba(242, 193, 102, 0.24) 34%, rgba(214, 22, 99, 0.08) 56%, transparent 76%);
   z-index: 0;
   pointer-events: none;
+  will-change: opacity, transform;
   animation: hv-aura-pulse 6.5s ease-in-out infinite alternate;
 }
 @keyframes hv-aura-pulse {
@@ -1188,4 +1188,10 @@
 .hv-reel-scrim small { font-size: 0.78rem; color: rgba(255,240,220,0.8); }
 @media (prefers-reduced-motion: reduce) {
   .hv-reel-card img { animation: none; }
+}
+
+/* Skip offscreen Style & Layout work on lower sections until scrolled near (zero visual change) */
+#features, #compare, #pricing, #faq, #partner-banner {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 620px;
 }
