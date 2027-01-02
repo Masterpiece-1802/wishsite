@@ -278,6 +278,10 @@
 }
 .bc-replay { margin-top: 1.5rem; }
 
+@media (max-width: 520px) {
+  .bc-screen { padding-bottom: 6.5rem; }
+  .bc-stage { padding: 0.5rem 0 0.9rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   .bc-flame i { animation: none; }
 }

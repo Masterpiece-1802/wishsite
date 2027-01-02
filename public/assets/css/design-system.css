@@ -512,12 +512,26 @@ ul, ol { list-style: none; }
 .ws-nav-cta { display: none; }
 @media (min-width: 520px) { .ws-nav-cta { display: inline-flex; } }
 
-/* Scroll Reveal */
+/* Scroll Reveal + Pointer Spotlight Glow (GPU-only, zero forced reflow) */
 .ws-reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.7s var(--ease-spring), transform 0.7s var(--ease-spring);
 }
+.hv-card, .hv-bcard, .hv-price-card {
+  position: relative;
+  overflow: hidden;
+}
+.hv-card::after, .hv-bcard::after, .hv-price-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 193, 102, 0.16), transparent 62%);
+}
+.hv-card:hover::after, .hv-bcard:hover::after, .hv-price-card:hover::after { opacity: 1; }
 .ws-reveal.is-in { opacity: 1; transform: translateY(0); }
 .ws-delay-1 { transition-delay: 80ms; }
 .ws-delay-2 { transition-delay: 160ms; }
@@ -539,27 +553,48 @@ ul, ol { list-style: none; }
 .ws-marquee__dot { color: var(--gold); font-style: normal; font-size: 0.75rem; opacity: 0.8; }
 @keyframes ws-scroll-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-/* Realistic 3D Phone Frame */
+/* Realistic 3D Flagship Titanium Phone Frame */
 .ws-phone {
   position: relative;
-  width: min(72vw, 248px);
+  width: min(74vw, 258px);
   aspect-ratio: 9 / 17.6;
   padding: 9px;
-  border-radius: 38px;
-  background: linear-gradient(155deg, #3a2e45 0%, #120c1b 45%, #2a1d36 100%);
+  border-radius: 40px;
+  background: linear-gradient(155deg, #4b3d59 0%, #120c1b 44%, #2e203d 100%);
   box-shadow:
-    0 40px 90px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(255, 232, 190, 0.25),
-    inset 0 0 0 2px rgba(0, 0, 0, 0.75);
+    0 42px 96px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(255, 232, 190, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.72);
+}
+.ws-phone::before {
+  content: ''; position: absolute; left: -3px; top: 96px; width: 3px; height: 34px;
+  border-radius: 3px 0 0 3px; background: linear-gradient(180deg,#5a4b6a,#241a30);
+}
+.ws-phone::after {
+  content: ''; position: absolute; right: -3px; top: 112px; width: 3px; height: 48px;
+  border-radius: 0 3px 3px 0; background: linear-gradient(180deg,#5a4b6a,#241a30);
 }
 .ws-phone__notch {
-  position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
-  width: 92px; height: 22px; border-radius: 99px; background: #07050c; z-index: 6;
+  position: absolute; top: 17px; left: 50%; transform: translateX(-50%);
+  width: 84px; height: 20px; border-radius: 99px; background: #06040a; z-index: 6;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
 }
 .ws-phone__screen {
-  position: relative; width: 100%; height: 100%; border-radius: 36px;
+  position: relative; width: 100%; height: 100%; border-radius: 33px;
   overflow: hidden; background: #140b24;
   display: flex; flex-direction: column;
+}
+.ws-phone__screen iframe {
+  width: 100%; height: 100%; border: 0; display: block; background: #120822;
+}
+
+/* Luxury Scrollbars & Balance Typography */
+h1, h2, h3 { text-wrap: balance; }
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-track { background: #120a20; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#f2c166,#a10d49); border-radius: 99px; border: 2px solid #120a20; }
 }
 
 /* Luxury Footer */

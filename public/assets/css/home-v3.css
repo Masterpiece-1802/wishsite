@@ -12,6 +12,8 @@
   align-items: center;
   background-color: var(--obsidian);
   background-image:
+    radial-gradient(ellipse 60% 50% at 78% 36%, rgba(214, 22, 99, 0.28), transparent 62%),
+    radial-gradient(ellipse 55% 42% at 22% 72%, rgba(242, 193, 102, 0.16), transparent 65%),
     linear-gradient(100deg, rgba(10, 6, 18, 0.94) 0%, rgba(16, 8, 28, 0.80) 46%, rgba(16, 8, 28, 0.52) 100%),
     url('/assets/images/templates/hero-bg.webp');
   background-size: cover;
@@ -184,12 +186,33 @@
 
 .hv-phone-glow {
   position: absolute;
-  inset: -12% -16%;
-  background: radial-gradient(circle, rgba(214, 22, 99, 0.36) 0%, rgba(242, 193, 102, 0.22) 40%, transparent 72%);
-  filter: blur(28px);
+  inset: -14% -20%;
+  background: radial-gradient(circle, rgba(214, 22, 99, 0.42) 0%, rgba(242, 193, 102, 0.26) 40%, transparent 72%);
+  filter: blur(32px);
   z-index: 0;
   pointer-events: none;
+  animation: hv-aura-pulse 6.5s ease-in-out infinite alternate;
 }
+@keyframes hv-aura-pulse {
+  from { opacity: 0.72; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) { .hv-phone-glow { animation: none; } }
+
+.hv-phone-livebar {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 5px 10px; border-radius: 999px;
+  background: rgba(16, 9, 28, 0.78);
+  border: 1px solid rgba(242, 193, 102, 0.28);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  font-size: 0.7rem; font-weight: 700; color: #ffe39f;
+}
+.hv-phone-livebar button, .hv-phone-livebar a {
+  padding: 4px 8px; border-radius: 999px; color: #fff8ee;
+  background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.14);
+  font-size: 0.68rem; font-weight: 700; cursor: pointer; text-decoration: none;
+}
+.hv-phone-livebar button:hover, .hv-phone-livebar a:hover { background: rgba(242,193,102,0.22); color: #ffe39f; }
 
 .hv-tag {
   position: absolute;

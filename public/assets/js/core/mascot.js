@@ -243,7 +243,7 @@ export function mountMascot(site, chapterId = '') {
     <div style="position:relative;pointer-events:auto;flex-shrink:0">
       <button type="button" id="ws-panda-hide" aria-label="${hi ? 'पांडा छिपाएँ' : 'Hide panda companion'}" title="${hi ? 'छिपाएँ' : 'Hide'}" style="position:absolute;top:-6px;right:-6px;width:21px;height:21px;border-radius:999px;border:1.5px solid #1b0e24;background:#fff;color:#1b0e24;font-size:11px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;z-index:3;box-shadow:0 2px 6px rgba(0,0,0,0.2)">✕</button>
       <button type="button" id="ws-panda-char" aria-label="${hi ? 'मिनी पांडा से बात करें' : 'Tap Mini Panda for a reaction'}" style="appearance:none;border:0;background:transparent;padding:0;cursor:pointer;display:block;animation:ws-panda-bob 2.6s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,0.32))">
-        <span id="ws-panda-avatar" style="display:block;width:${sz}px;height:${sz}px"></span>
+        <span id="ws-panda-avatar" style="display:block;width:${sz}px;height:${sz}px;pointer-events:none"></span>
       </button>
       <span id="ws-panda-ping" aria-hidden="true" ${compact ? '' : 'hidden'} style="position:absolute;bottom:1px;right:-4px;width:18px;height:18px;border-radius:999px;background:#fffdf8;border:1.5px solid #f2c166;box-shadow:0 2px 6px rgba(0,0,0,0.25);display:grid;place-items:center;font-size:10px;pointer-events:none">💬</span>
     </div>

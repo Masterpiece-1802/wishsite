@@ -6,11 +6,21 @@
 export function render(stage, site, api) {
   const { fx } = api;
   const hi = api.lang === 'hi';
+  const customLines = Array.isArray(site.custom && site.custom.lines)
+    ? site.custom.lines.map((l) => String(l || '').trim()).filter(Boolean)
+    : [];
+  const parsedLineStats = customLines.map((line) => {
+    const parts = line.split(/\s*[|:\-—]\s*/);
+    if (parts.length >= 2) return { label: parts[0].trim(), score: parts.slice(1).join(' ').trim() };
+    return { label: hi ? 'स्कोर' : 'STAT', score: line };
+  });
   const stats = Array.isArray(site.custom && site.custom.stats) && site.custom.stats.length
     ? site.custom.stats
-    : hi
-      ? [{ label: 'प्यार मीटर', score: '999%' }, { label: 'वाइब स्कोर', score: 'S+ TIER' }]
-      : [{ label: 'LOVE METER', score: '999%' }, { label: 'VIBE SCORE', score: 'S+ TIER' }];
+    : parsedLineStats.length
+      ? parsedLineStats
+      : hi
+        ? [{ label: 'प्यार मीटर', score: '999%' }, { label: 'वाइब स्कोर', score: 'S+ TIER' }]
+        : [{ label: 'LOVE METER', score: '999%' }, { label: 'VIBE SCORE', score: 'S+ TIER' }];
 
   const root = document.createElement('div');
   root.className = 'na-root';

@@ -13,7 +13,7 @@ import { getExperienceById } from '/assets/js/lib/experiences.js?v=18.0';
 import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=20.0';
 import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=18.0';
 import { savePublishedWish } from '/assets/js/core/my-wishes.js?v=18.0';
-import { mountMascot, repositionMascot } from '/assets/js/core/mascot.js?v=20.3.2';
+import { mountMascot, repositionMascot } from '/assets/js/core/mascot.js?v=20.4';
 
 const SHELL_I18N = {
   en: {
@@ -117,6 +117,8 @@ const state = {
   draftId: '',
   isPreview: false,
   isDemo: false,
+  isEmbed: false,
+  embedView: 'chapter',
   lang: 'en',
   site: null,
   chapters: [],
@@ -143,16 +145,19 @@ const t = (key, ...args) => {
 
 function getRouteInfo() {
   const parts = window.location.pathname.split('/').filter(Boolean);
+  const qs = new URLSearchParams(window.location.search);
+  if (parts[0] === 'e' && parts[1] === 'embed' || qs.get('embed') === '1') {
+    return { isPreview: false, isDemo: true, isEmbed: true, id: 'embed', demoTemplate: qs.get('tpl') || 'blow-candle' };
+  }
   if (parts[0] === 'preview' && parts[1]) {
-    return { isPreview: true, isDemo: false, id: decodeURIComponent(parts[1]), demoTemplate: '' };
+    return { isPreview: true, isDemo: false, isEmbed: false, id: decodeURIComponent(parts[1]), demoTemplate: '' };
   }
   const slug = decodeURIComponent(parts[parts.length - 1] || '');
-  const qs = new URLSearchParams(window.location.search);
   if (slug === 'demo' || slug.startsWith('demo-') || qs.get('demo') === '1') {
     const demoTpl = slug.startsWith('demo-') ? slug.slice(5) : qs.get('template') || 'blow-candle';
-    return { isPreview: false, isDemo: true, id: slug, demoTemplate: demoTpl };
+    return { isPreview: false, isDemo: true, isEmbed: false, id: slug, demoTemplate: demoTpl };
   }
-  return { isPreview: false, isDemo: false, id: slug, demoTemplate: '' };
+  return { isPreview: false, isDemo: false, isEmbed: false, id: slug, demoTemplate: '' };
 }
 
 function cacheEls() {
@@ -368,7 +373,7 @@ function normalizeSite(raw, fallbackId) {
 
 function loadThemeCss(cssPath) {
   return new Promise((resolve) => {
-    const versioned = `${cssPath}?v=20.3.1`;
+    const versioned = `${cssPath}?v=20.4`;
     const link = document.getElementById('ws-theme-css');
     if (link && link.getAttribute('href') === versioned) return resolve();
     const next = document.createElement('link');
@@ -496,6 +501,12 @@ function showRevealGate(site, targetMs, onUnlock) {
 }
 
 function renderStoryChrome() {
+  if (state.isEmbed) {
+    document.body.classList.remove('has-story');
+    els.storyTop.hidden = true;
+    els.storyNav.hidden = true;
+    return;
+  }
   const total = state.chapters.length;
   const isStory = total > 1;
   document.body.classList.toggle('has-story', isStory);
@@ -603,6 +614,16 @@ function goToChapter(nextIndex) {
   state.chapterIndex = safe;
   try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
   mountChapter(state.site, state.chapters[safe], safe === state.chapters.length - 1);
+  if (state.isEmbed && window.parent && window.parent !== window) {
+    const chTpl = getTemplateById(state.chapters[safe]);
+    window.parent.postMessage({
+      type: 'ws:chapter-changed',
+      index: safe,
+      total: state.chapters.length,
+      chapterId: state.chapters[safe],
+      title: chTpl ? (chTpl.name[state.lang] || chTpl.name.en) : state.chapters[safe],
+    }, window.location.origin);
+  }
 }
 
 function flushChapterDwell(isExit = false) {
@@ -624,7 +645,7 @@ function flushChapterDwell(isExit = false) {
 
 function renderStoryRail() {
   let rail = document.getElementById('ws-story-rail');
-  if (state.chapters.length < 2) {
+  if (state.isEmbed || state.chapters.length < 2) {
     if (rail) rail.remove();
     return;
   }
@@ -649,7 +670,7 @@ function renderStoryRail() {
 }
 
 function injectDemoBar(site) {
-  if (!state.isDemo || document.getElementById('ws-demo-bar')) return;
+  if (!state.isDemo || state.isEmbed || document.getElementById('ws-demo-bar')) return;
   const bar = document.createElement('div');
   bar.id = 'ws-demo-bar';
   bar.className = 'ws-demo-bar';
@@ -732,7 +753,7 @@ async function mountChapter(site, templateId, isFinale) {
     els.voiceWrap.hidden = true;
   }
 
-  els.replyWrap.hidden = state.isPreview || !isFinale;
+  els.replyWrap.hidden = state.isPreview || state.isEmbed || !isFinale;
   const ref = state.slug || site.slug || '';
   els.viralLink.href = ref && !state.isDemo ? `/?ref=${encodeURIComponent(ref)}` : '/create';
   if (els.sendBackLink) {
@@ -743,7 +764,7 @@ async function mountChapter(site, templateId, isFinale) {
   if (els.saveVideoBtn) els.saveVideoBtn.textContent = t('saveVideo');
   const rep = document.getElementById('ws-report-link');
   if (rep) rep.href = `mailto:ruprajtech@gmail.com?subject=${encodeURIComponent(`Report WishSite: ${state.slug || 'demo'}`)}`;
-  els.viralWrap.hidden = state.isPreview || !isFinale;
+  els.viralWrap.hidden = state.isPreview || state.isEmbed || !isFinale;
 
   renderStoryChrome();
   renderStoryRail();
@@ -757,8 +778,9 @@ async function mountChapter(site, templateId, isFinale) {
     }, 600);
   }
 
-  // Optional Mini Panda companion (only rendered when sender enabled it; recipient can dismiss with ×)
-  mountMascot(site, tpl.id);
+  // Optional Mini Panda companion (compact hide in embed frame so phone preview stays spotless)
+  if (!state.isEmbed) mountMascot(site, tpl.id);
+  else document.getElementById('ws-panda-mascot')?.remove();
 
   // Collaborative Group Tribute Notes (loaded lazily on finale of live wishes)
   if (isFinale && !state.isDemo && !state.isPreview && state.slug) {
@@ -773,7 +795,7 @@ async function mountChapter(site, templateId, isFinale) {
     if (state.chapterIndex > 0) {
       chapterSite.title = '';
     }
-    const mod = await import(`${tpl.module}?v=20.3.1`);
+    const mod = await import(`${tpl.module}?v=20.4`);
     const api = {
       lang: state.lang,
       isPreview: state.isPreview,
@@ -1251,7 +1273,7 @@ function showOpeningRitual(site, onOpen) {
   // PRELOAD Chapter 1 CSS + JS immediately while user views the Opening Ritual -> ZERO blank flash!
   if (firstTpl) {
     loadThemeCss(firstTpl.css);
-    import(`${firstTpl.module}?v=20.3.1`).catch(() => {});
+    import(`${firstTpl.module}?v=20.4`).catch(() => {});
   }
 
   let opened = false;
@@ -1390,8 +1412,48 @@ async function load() {
     const route = getRouteInfo();
     state.isPreview = route.isPreview;
     state.isDemo = route.isDemo;
+    state.isEmbed = Boolean(route.isEmbed);
     state.draftId = route.isPreview ? route.id : '';
     state.slug = route.isPreview ? '' : route.id;
+
+    if (state.isEmbed) {
+      document.body.classList.add('is-embed');
+      els.soundBtn.hidden = true;
+      const qs = new URLSearchParams(window.location.search);
+      const qLang = qs.get('lang') === 'hi' ? 'hi' : (localStorage.getItem('wishsite-lang') === 'hi' ? 'hi' : 'en');
+      const qTpl = qs.get('tpl') || 'blow-candle';
+      const qName = (qs.get('name') || '').trim();
+      const qView = qs.get('view') === 'ritual' ? 'ritual' : 'chapter';
+      const mod = await import('/assets/js/pages/demo.js?v=20.2');
+      const rawDemo = mod.getDemoSite(qTpl, qLang);
+      if (qName) {
+        rawDemo.recipientName = qName;
+        rawDemo.title = qLang === 'hi' ? `${qName} के लिए एक ख़ास सरप्राइज़!` : rawDemo.title.replace(/Aarav|आरव/g, qName);
+      }
+      const initialSite = normalizeSite(rawDemo, 'embed');
+      state.site = initialSite;
+      state.photos = initialSite.photos;
+      state.lang = initialSite.language;
+      state.chapters = resolveActiveStoryline(initialSite);
+      state.chapterIndex = 0;
+      state.embedView = qView;
+      applyShellI18n();
+      bindEmbedListener();
+      if (qs.get('wait') === '1') {
+        setShellScreen('loading');
+      } else if (qView === 'ritual') {
+        showOpeningRitual(initialSite, () => {
+          state.embedView = 'chapter';
+          mountChapter(initialSite, state.chapters[0], false);
+        });
+      } else {
+        await mountChapter(initialSite, state.chapters[0], state.chapters.length === 1);
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'ws:embed-ready' }, window.location.origin);
+      }
+      return;
+    }
 
     let site;
     if (route.isDemo) {
@@ -1464,6 +1526,65 @@ async function load() {
     console.warn('[theme] load failed:', err);
     setShellScreen('error');
   }
+}
+
+function bindEmbedListener() {
+  if (window._wsEmbedBound) return;
+  window._wsEmbedBound = true;
+  let embedSeq = 0;
+  window.addEventListener('message', async (e) => {
+    if (e.origin !== window.location.origin) return;
+    const msg = e.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'ws:preview-update' && msg.site) {
+      const seq = ++embedSeq;
+      const incoming = msg.site;
+      const norm = normalizeSite(incoming, 'embed');
+      const fallbackDemo = !norm.message && msg.fillDemoDefaults;
+      if (fallbackDemo) {
+        const mod = await import('/assets/js/pages/demo.js?v=20.2');
+        const d = mod.getDemoSite(norm.template, norm.language);
+        if (!norm.message) norm.message = d.message;
+        if (!norm.photos.length) norm.photos = d.photos;
+      }
+      if (seq !== embedSeq) return;
+      state.site = norm;
+      state.photos = norm.photos;
+      state.lang = norm.language;
+      state.chapters = resolveActiveStoryline(norm);
+      const reqIdx = Number.parseInt(msg.chapterIndex, 10);
+      state.chapterIndex = Number.isFinite(reqIdx)
+        ? Math.max(0, Math.min(state.chapters.length - 1, reqIdx))
+        : Math.max(0, Math.min(state.chapters.length - 1, state.chapterIndex));
+      state.embedView = msg.viewMode === 'ritual' ? 'ritual' : 'chapter';
+      applyShellI18n();
+
+      if (state.embedView === 'ritual') {
+        showOpeningRitual(norm, () => {
+          state.embedView = 'chapter';
+          mountChapter(norm, state.chapters[state.chapterIndex], state.chapterIndex === state.chapters.length - 1);
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'ws:view-changed', viewMode: 'chapter', index: state.chapterIndex }, window.location.origin);
+          }
+        });
+      } else {
+        const chId = state.chapters[state.chapterIndex] || norm.template;
+        await mountChapter(norm, chId, state.chapterIndex === state.chapters.length - 1);
+      }
+      els.soundBtn.hidden = true;
+    } else if (msg.type === 'ws:preview-jump') {
+      if (msg.viewMode === 'ritual' && state.site) {
+        state.embedView = 'ritual';
+        showOpeningRitual(state.site, () => {
+          state.embedView = 'chapter';
+          mountChapter(state.site, state.chapters[state.chapterIndex], state.chapterIndex === state.chapters.length - 1);
+        });
+      } else if (Number.isFinite(Number(msg.index)) && state.site) {
+        state.embedView = 'chapter';
+        goToChapter(Number(msg.index));
+      }
+    }
+  });
 }
 
 function boot() {

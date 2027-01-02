@@ -575,3 +575,18 @@ body[data-shell-theme="light"] .ws-viral-link {
 .ws-rail-dot.is-active { background: #f2c166; transform: scale(1.45); }
 .ws-rail-dot.is-done { background: rgba(242, 193, 102, 0.7); }
 .ws-name-autofit { font-size: clamp(1.45rem, 6vw, 2.85rem); line-height: 1.15; overflow-wrap: anywhere; }
+
+/* Live Embedded Phone Preview Mode (?embed=1 inside Builder & Homepage) */
+body.is-embed { scrollbar-width: thin; scrollbar-color: rgba(242,193,102,0.45) transparent; }
+body.is-embed::-webkit-scrollbar { width: 4px; }
+body.is-embed::-webkit-scrollbar-thumb { background: rgba(242,193,102,0.45); border-radius: 99px; }
+body.is-embed #stage { padding-top: 0 !important; }
+body.is-embed .ws-ritual__card { padding: 1.5rem 1.1rem 1.4rem; border-radius: 22px; }
+body.is-embed .ws-ritual__title { font-size: clamp(1.45rem, 7vw, 2rem); }
+body.is-embed .ws-seal-btn { width: 108px; height: 108px; }
+body.is-embed .ws-seal-core { width: 82px; height: 82px; }
+body.is-embed .ws-seal-mono { font-size: 1.55rem; }
+body.is-embed .ws-sound-btn,
+body.is-embed .ws-demo-bar,
+body.is-embed .ws-preview-banner,
+body.is-embed .ws-story-rail { display: none !important; }

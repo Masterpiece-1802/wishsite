@@ -54,13 +54,16 @@ export async function onRequest(context) {
     const slug = decodeURIComponent(String(params.slug || '')).trim();
     const url = new URL(request.url);
     const baseUrl = getPublicBaseUrl(request, env);
+    const isEmbed = slug === 'embed' || url.searchParams.get('embed') === '1';
     const isDemo =
-      slug === 'demo' ||
-      slug.startsWith('demo-') ||
-      url.searchParams.get('demo') === '1';
+      !isEmbed && (
+        slug === 'demo' ||
+        slug.startsWith('demo-') ||
+        url.searchParams.get('demo') === '1'
+      );
 
     let meta = {
-      title: 'A wish for you ✨ | WishSite',
+      title: isEmbed ? 'WishSite Live Preview' : 'A wish for you ✨ | WishSite',
       ogTitle: 'Someone made you a wish! ✨',
       description: 'Open this interactive celebration site made just for you.',
       url: `${baseUrl}/e/${encodeURIComponent(slug)}`,
@@ -69,7 +72,9 @@ export async function onRequest(context) {
       robots: isDemo ? 'index, follow' : 'noindex, nofollow',
     };
 
-    if (isDemo) {
+    if (isEmbed) {
+      meta.themeColor = '#0a0612';
+    } else if (isDemo) {
       const tplId = slug.startsWith('demo-') ? slug.slice(5) : 'blow-candle';
       const tpl = getTemplateById(tplId);
       if (!tpl) {

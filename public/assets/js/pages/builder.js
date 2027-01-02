@@ -164,6 +164,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   wireInputs();
   wireVoiceRecorder();
   wireV7Controls();
+  wireLivePreviewControls();
   wirePhotos();
   updatePhotoUI();
   updateSummary();
@@ -264,7 +265,7 @@ function renderLabels() {
     });
   }
   const bpMeta = document.getElementById('bp-meta');
-  if (bpMeta) bpMeta.textContent = hi ? 'लैपटॉप लाइव प्रीव्यू · टाइप करते ही बदलता है' : 'Laptop Live Preview · Updates as you type';
+  if (bpMeta) bpMeta.textContent = hi ? 'लाइव इंटरैक्टिव प्रीव्यू · किसी भी अध्याय या 👁 पर टैप करें' : 'Live Interactive Preview · Tap 👁 or any chapter to inspect';
   const pinStatus = document.getElementById('pin-status');
   const pinClear = document.getElementById('btn-pin-clear');
   if (pinStatus && pinClear) {
@@ -276,9 +277,16 @@ function renderLabels() {
   const storyHint = document.getElementById('story-hint');
   if (storyHint) {
     storyHint.innerHTML = hi
-      ? '<strong>4 से 10 इंटरैक्टिव अध्याय</strong> चुनें। ज़्यादा अध्याय = बड़ी कहानी (4 Ch ₹49 · 5–6 Ch ₹99 · 7–8 Ch ₹149 · 9–10 Ch ₹199)।'
-      : 'Sequence <strong>4 to 10 interactive chapters</strong>. More chapters = richer journey &amp; tier (4 Ch ₹49 · 5–6 Ch ₹99 · 7–8 Ch ₹149 · 9–10 Ch ₹199).';
+      ? 'नीचे किसी भी प्लान पर टैप करके तुरंत कहानी बदलें (<strong>4 से 10 इंटरैक्टिव अध्याय</strong>)। बड़े प्लान में ज़्यादा समय तक लाइव होस्टिंग शामिल है!'
+      : 'Tap any plan below to instantly resize your story (<strong>4 to 10 interactive chapters</strong>). Higher tiers also include longer hosting!';
   }
+  const pmSubs = hi
+    ? { mini: '30 दिन', signature: '6 महीने', deluxe: '1 साल', grand: '2 साल' }
+    : { mini: '30 days', signature: '6 months', deluxe: '1 year', grand: '2 years' };
+  document.querySelectorAll('#price-meter .pm-tier small').forEach((sm) => {
+    const key = sm.closest('.pm-tier')?.dataset.pm;
+    if (key && pmSubs[key]) sm.textContent = pmSubs[key];
+  });
   const singleLbl = document.querySelector('.story-toggle span');
   if (singleLbl) singleLbl.textContent = hi ? 'सिर्फ़ सिंगल-पेज मोड (अतिरिक्त अध्याय हटाएँ)' : 'Single-page mode only (skip extra chapters)';
   const checkVanity = document.getElementById('btn-check-vanity');
@@ -483,6 +491,12 @@ function getChapterRoleHint(tpl, hi) {
     'puzzle-path': hi ? 'पहेली सवाल/जवाब + मुख्य संदेश' : 'Uses: Riddle Q&A + Hint + Main message',
     'countdown-reveal': hi ? 'काउंटडाउन नाम + रिवील तारीख़ + संदेश' : 'Uses: Countdown label + Reveal date + Message',
     'shaadi-invite': hi ? 'शादी स्किन + वेन्यू लिंक + फ़ोटो + तारीख़' : 'Uses: Shaadi skin + Maps link + Date + Photos',
+    'our-wrapped': hi ? 'आंकड़े (नाम | स्कोर, 1/लाइन) + फ़ोटो + संदेश' : 'Uses: Custom stats (Label | Score) + Photos + Message',
+    'neon-arcade': hi ? 'आंकड़े (नाम | स्कोर, 1/लाइन) + संदेश + फ़ोटो' : 'Uses: Custom stats (Label | Score) + Message + Photos',
+    'rakhi-bond': hi ? 'शगुन वाउचर टेक्स्ट + संदेश + फ़ोटो' : 'Uses: Shagun voucher promise + Message + Photos',
+    'museum-of-us': hi ? 'गैलरी उपशीर्षक + सभी फ़ोटो + साल/कैप्शन' : 'Uses: Gallery eyebrow + All photos + Years/captions',
+    'shaadi-invite': hi ? 'शादी स्किन + कार्यक्रम सूची + वेन्यू लिंक + तारीख़' : 'Uses: Shaadi skin + Events schedule + Maps + Date',
+    'valentines-week': hi ? '8 दिन के नोट्स + अनलॉक टॉगल + फ़ोटो' : 'Uses: 8 daily notes + Unlock-all toggle + Photos',
   };
   if (map[tpl.id]) return map[tpl.id];
   if (tpl.customMode === 'lines') return hi ? 'कस्टम पंक्तियाँ (1/लाइन) + संदेश + फ़ोटो' : 'Uses: Custom lines (1/line) + Message + Photos';
@@ -497,42 +511,67 @@ function renderCustomFields() {
   ensureStoryChapters();
   const chapters = state.custom.storyChapters || [currentTpl.id];
 
-  // Collect ALL unique customMode groups across every chapter in the storyline (not just Chapter 1!)
-  const modeMeta = {
-    candles:   { title: hi ? '🎂 मोमबत्ती सेटिंग्स (Blow the Candle)' : '🎂 Candle Settings (Blow the Candle)' },
-    proposal:  { title: hi ? '💍 प्रपोज़ल सवाल और बटन (Runaway No)' : '💍 Proposal Question & Buttons (Runaway No)' },
-    date:      { title: hi ? '🌙 ख़ास तारीख़ (चाँद, घड़ी व शादी)' : '🌙 Special Date (Moon Phase, Clock & Shaadi)' },
-    loveflix:  { title: hi ? '📺 लवफ़्लिक्स शो विवरण (LoveFlix)' : '📺 LoveFlix Series Details' },
-    lines:     { title: hi ? '✨ कस्टम पंक्तियाँ (गुब्बारे, कारण, रोज़-डे आदि)' : '✨ Custom Lines (Balloons, Reasons, Bouquets, 8-Day Box)' },
-    puzzle:    { title: hi ? '🧩 सीक्रेट पहेली (Puzzle Vault)' : '🧩 Secret Riddle (Puzzle Vault)' },
-    letter:    { title: hi ? '💌 वैक्स-सील खत सेटिंग्स (Letter)' : '💌 Wax-Seal Letter Settings' },
-    countdown: { title: hi ? '🎆 काउंटडाउन नाम (Fireworks)' : '🎆 Countdown Label (Fireworks)' },
-    shagun:    { title: hi ? '🧧 शगुन ई-लिफ़ाफ़ा (वैकल्पिक UPI)' : '🧧 Shagun E-Lifafa (Optional UPI)' },
+  // Collect ALL unique custom groups across EVERY chapter in the storyline (zero blind spots!)
+  const groupDefs = {
+    candles:  { title: hi ? '🎂 मोमबत्ती सेटिंग्स (Blow the Candle)' : '🎂 Candle Settings (Blow the Candle)', targetTpl: 'blow-candle' },
+    proposal: { title: hi ? '💍 प्रपोज़ल सवाल और बटन (Runaway No)' : '💍 Proposal Question & Buttons (Runaway No)', targetTpl: 'runaway-proposal' },
+    stats:    { title: hi ? '📊 रैप्ड / आर्केड आंकड़े (Label | Score)' : '📊 Wrapped / Arcade Stats (Label | Score)', targetTpl: 'our-wrapped' },
+    rakhi:    { title: hi ? '🎀 राखी शगुन वाउचर (Rakhi Bond)' : '🎀 Rakhi Shagun Voucher Promise', targetTpl: 'rakhi-bond' },
+    museum:   { title: hi ? '🏛️ 3D म्यूज़ियम उपशीर्षक (Museum of Us)' : '🏛️ 3D Museum Gallery Subtitle', targetTpl: 'museum-of-us' },
+    valweek:  { title: hi ? '💘 वैलेंटाइन वीक सेटिंग्स (8-Day Box)' : '💘 Valentine’s Week 8-Day Settings', targetTpl: 'valentines-week' },
+    shaadi:   { title: hi ? '💒 शादी स्किन, कार्यक्रम व मैप (Shaadi Invite)' : '💒 Shaadi Skin, Events Schedule & Venue Map', targetTpl: 'shaadi-invite' },
+    date:     { title: hi ? '🌙 ख़ास तारीख़ (चाँद, घड़ी व शादी)' : '🌙 Special Date (Moon Phase & Live Clock)', targetTpl: 'celestial-moon' },
+    loveflix: { title: hi ? '📺 लवफ़्लिक्स शो व ब्रांचिंग अंत (LoveFlix)' : '📺 LoveFlix Series & Branching Choices', targetTpl: 'loveflix' },
+    lines:    { title: hi ? '✨ कस्टम पंक्तियाँ (गुब्बारे, कारण, गुलदस्ता, कूपन)' : '✨ Custom Lines (Balloons, Reasons, Bouquets, Coupons)', targetTpl: '' },
+    puzzle:   { title: hi ? '🧩 सीक्रेट पहेली (Puzzle Vault)' : '🧩 Secret Riddle (Puzzle Vault)', targetTpl: 'puzzle-path' },
+    letter:   { title: hi ? '💌 वैक्स-सील खत सेटिंग्स (Letter)' : '💌 Wax-Seal Letter Settings', targetTpl: 'letter' },
+    countdown:{ title: hi ? '🎆 काउंटडाउन नाम (Fireworks)' : '🎆 Countdown Label (Fireworks)', targetTpl: 'countdown-reveal' },
+    shagun:   { title: hi ? '🧧 शगुन ई-लिफ़ाफ़ा (वैकल्पिक UPI)' : '🧧 Shagun E-Lifafa (Optional UPI)', targetTpl: 'shagun-lifafa' },
   };
-  const activeModes = [];
+  const activeGroups = [];
   const seen = new Set();
+  const pushGroup = (key, chId) => {
+    if (!groupDefs[key] || seen.has(key)) return;
+    seen.add(key);
+    activeGroups.push({ key, chId });
+  };
   chapters.forEach((cid) => {
+    if (cid === 'our-wrapped' || cid === 'neon-arcade') { pushGroup('stats', cid); return; }
+    if (cid === 'rakhi-bond') { pushGroup('rakhi', cid); return; }
+    if (cid === 'museum-of-us') { pushGroup('museum', cid); return; }
+    if (cid === 'valentines-week') { pushGroup('valweek', cid); return; }
+    if (cid === 'shaadi-invite') { pushGroup('shaadi', cid); return; }
     const tObj = getTemplateById(cid);
     const m = tObj && tObj.customMode;
-    if (m && modeMeta[m] && !seen.has(m)) {
-      seen.add(m);
-      activeModes.push(m);
-    }
+    if (m && groupDefs[m]) pushGroup(m, cid);
   });
-  if (activeModes.length === 0) return;
+  if (activeGroups.length === 0) return;
 
-  activeModes.forEach((mode, idx) => {
+  activeGroups.forEach(({ key: mode, chId }, idx) => {
     const det = document.createElement('details');
-    det.open = idx === 0 || mode === 'shagun' || mode === 'proposal' || mode === 'puzzle';
+    det.open = idx === 0 || mode === 'shagun' || mode === 'proposal' || mode === 'puzzle' || mode === 'stats' || mode === 'shaadi';
     det.style.cssText = 'margin:10px 0;padding:12px 14px;border-radius:16px;background:#fffaf7;border:1px solid rgba(27,14,36,0.12)';
     const sum = document.createElement('summary');
     sum.style.cssText = 'font-weight:800;font-size:0.9rem;color:#241033;cursor:pointer;list-style:none';
-    sum.textContent = modeMeta[mode].title;
+    sum.textContent = groupDefs[mode].title;
+    sum.addEventListener('click', () => {
+      const targetIdx = chapters.indexOf(chId);
+      if (targetIdx >= 0) setPreviewFocus(targetIdx, 'chapter');
+    });
     det.appendChild(sum);
     const body = document.createElement('div');
     body.style.marginTop = '12px';
     det.appendChild(body);
     wrap.appendChild(det);
+
+    const focusThisChapter = () => {
+      const targetIdx = (state.custom.storyChapters || []).indexOf(chId);
+      if (targetIdx >= 0) {
+        previewChapterIdx = targetIdx;
+        previewViewMode = 'chapter';
+      }
+      saveState();
+    };
 
     const addText = (key, label, ph) => {
       const g = document.createElement('div');
@@ -542,7 +581,7 @@ function renderCustomFields() {
       const inp = g.querySelector('input');
       inp.placeholder = ph;
       inp.value = state.custom[key] || '';
-      inp.addEventListener('input', () => { state.custom[key] = inp.value.trim(); saveState(); });
+      inp.addEventListener('input', () => { state.custom[key] = inp.value.trim(); focusThisChapter(); });
       body.appendChild(g);
     };
 
@@ -557,24 +596,114 @@ function renderCustomFields() {
       r.addEventListener('input', () => {
         state.candleCount = Number(r.value) || 5;
         lbl.textContent = hi ? `केक पर मोमबत्तियाँ: ${state.candleCount}` : `Candles on cake: ${state.candleCount}`;
-        saveState();
+        focusThisChapter();
       });
       g.appendChild(lbl); g.appendChild(r); body.appendChild(g);
     } else if (mode === 'proposal') {
       addText('question', hi ? 'प्रपोज़ल सवाल' : 'Proposal / Ask-Out Question', 'e.g. Will you be my Valentine? 💘');
       addText('yesText', hi ? '"हाँ" बटन टेक्स्ट' : '"Yes" Button Label', 'Yes, forever! ❤️');
       addText('noText', hi ? 'भागने वाला "नहीं" बटन' : 'Playful Runaway "No" Label', 'No');
+    } else if (mode === 'stats') {
+      const g = document.createElement('div');
+      g.className = 'form-group';
+      g.innerHTML = `<label class="form-label" for="cf-stats">${hi ? 'आंकड़े — हर लाइन में: नाम | स्कोर' : 'Custom stats — one per line: Label | Score'}</label><textarea id="cf-stats" class="form-textarea" rows="4" placeholder="Days Knowing You | 1,095+\nShared Laughs | ∞\nTop Vibe | 100% Magic ✨"></textarea><p class="form-hint">${hi ? 'उदाहरण: चाय के कप | 420 या खाली छोड़ें तो सुंदर डिफ़ॉल्ट आंकड़े दिखेंगे।' : 'Example: Shared Laughs | ∞ — leave blank for built-in stats.'}</p>`;
+      const ta = g.querySelector('textarea');
+      const existing = Array.isArray(state.custom.stats) && state.custom.stats.length
+        ? state.custom.stats.map((s) => `${s.label} | ${s.score}`).join('\n')
+        : (Array.isArray(state.custom.lines) ? state.custom.lines.join('\n') : '');
+      ta.value = existing;
+      ta.addEventListener('input', () => {
+        const rawLines = ta.value.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 6);
+        state.custom.lines = rawLines;
+        state.custom.stats = rawLines.map((line) => {
+          const parts = line.split(/\s*\|\s*/);
+          return parts.length >= 2
+            ? { label: parts[0].trim(), score: parts.slice(1).join(' | ').trim() }
+            : { label: hi ? 'ख़ास पल' : 'Highlight', score: line };
+        });
+        focusThisChapter();
+      });
+      body.appendChild(g);
+    } else if (mode === 'rakhi') {
+      addText('subtitle', hi ? 'शगुन वाउचर प्रॉमिस' : 'Official Shagun Voucher Promise', 'e.g. ₹501 Shagun + Free Pizza Treat!');
+    } else if (mode === 'museum') {
+      addText('subtitle', hi ? 'गैलरी उपशीर्षक' : 'Dark Museum Eyebrow Subtitle', 'e.g. The Museum of Our Memories');
+    } else if (mode === 'valweek') {
+      const cbWrap = document.createElement('label');
+      cbWrap.className = 'story-toggle';
+      cbWrap.style.margin = '0 0 10px';
+      cbWrap.innerHTML = `<input type="checkbox" id="cf-unlock-all" /><span>${hi ? 'सभी 8 वेलवेट डेज़ अभी से अनलॉक रखें (फ़रवरी 7–14 का इंतज़ार न करें)' : 'Unlock all 8 velvet days immediately (skip Feb 7–14 date lock)'}</span>`;
+      const cb = cbWrap.querySelector('input');
+      cb.checked = Boolean(state.custom.unlockAllDays);
+      cb.addEventListener('change', () => { state.custom.unlockAllDays = cb.checked; focusThisChapter(); });
+      body.appendChild(cbWrap);
+      const g = document.createElement('div');
+      g.className = 'form-group';
+      g.innerHTML = `<label class="form-label" for="cf-vw-lines">${hi ? '8 दिनों के संदेश (हर लाइन में एक: रोज़ से वैलेंटाइन डे तक)' : 'Custom notes for the 8 days (1 per line: Rose → Valentine’s Day)'}</label><textarea id="cf-vw-lines" class="form-textarea" rows="4"></textarea>`;
+      const ta = g.querySelector('textarea');
+      ta.value = Array.isArray(state.custom.lines) ? state.custom.lines.join('\n') : '';
+      ta.addEventListener('input', () => {
+        state.custom.lines = ta.value.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 8);
+        focusThisChapter();
+      });
+      body.appendChild(g);
+    } else if (mode === 'shaadi') {
+      const gSkin = document.createElement('div');
+      gSkin.className = 'form-group';
+      gSkin.innerHTML = `<label class="form-label" for="cf-sh-skin">${hi ? 'क्षेत्रीय शादी स्किन' : 'Regional Shaadi Skin'}</label><select id="cf-sh-skin" class="form-select"><option value="rajwada">Rajwada (Rajasthani Gold &amp; Crimson)</option><option value="phulkari">Phulkari (Punjabi Magenta)</option><option value="kanjivaram">Kanjivaram (South Indian Emerald)</option><option value="paithani">Paithani (Maharashtrian Peacock Teal)</option><option value="nikah">Nikah (Emerald &amp; Ivory Crescent)</option><option value="alpona">Alpona (Bengali Shubho Bibaho)</option></select>`;
+      const sel = gSkin.querySelector('select');
+      sel.value = state.custom.shaadiSkin || 'rajwada';
+      sel.addEventListener('change', () => { state.custom.shaadiSkin = sel.value; focusThisChapter(); });
+      body.appendChild(gSkin);
+      addText('specialDate', hi ? 'शादी की तारीख़ / मुहूर्त' : 'Wedding Date / Muhurtham (YYYY-MM-DD)', 'e.g. 2027-02-14');
+      addText('venueMapUrl', hi ? '📍 Google Maps वेन्यू लिंक (वैकल्पिक)' : '📍 Google Maps Venue Link (optional)', 'https://maps.google.com/?q=...');
+      const gEv = document.createElement('div');
+      gEv.className = 'form-group';
+      gEv.innerHTML = `<label class="form-label" for="cf-sh-events">${hi ? 'कार्यक्रम सूची (हर लाइन में 1 इवेंट)' : 'Events schedule (1 event per line)'}</label><textarea id="cf-sh-events" class="form-textarea" rows="4" placeholder="Haldi Ceremony · 10:30 AM · Sunshine Yellow\nSangeet Night · 7:30 PM · Royal Glam\nWedding Pheras · 12:15 PM · Traditional Attire"></textarea>`;
+      const taEv = gEv.querySelector('textarea');
+      taEv.value = Array.isArray(state.custom.lines) ? state.custom.lines.join('\n') : '';
+      taEv.addEventListener('input', () => {
+        state.custom.lines = taEv.value.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 6);
+        focusThisChapter();
+      });
+      body.appendChild(gEv);
     } else if (mode === 'date') {
       const g = document.createElement('div');
       g.className = 'form-group';
       g.innerHTML = `<label class="form-label" for="cf-sdate">${hi ? '🌙 ख़ास तारीख़ (असली चाँद और घड़ी के लिए)' : '🌙 Special Date (for exact Moon Phase & Live Clock)'}</label><input type="date" id="cf-sdate" class="form-input" />`;
       const inp = g.querySelector('input');
       inp.value = state.custom.specialDate || '';
-      inp.addEventListener('change', () => { state.custom.specialDate = inp.value; saveState(); });
+      inp.addEventListener('change', () => { state.custom.specialDate = inp.value; focusThisChapter(); });
       body.appendChild(g);
     } else if (mode === 'loveflix') {
       addText('showTitle', hi ? 'सीरीज़ / शो का नाम' : 'Series / Show Title', 'e.g. THE PRIYA & AARAV STORY');
       addText('subtitle', hi ? 'टैगलाइन' : 'Tagline / Match Label', '99% Match • Forever • Rom-Com');
+      const bc = Array.isArray(state.custom.branchChoices) ? state.custom.branchChoices : [{ label: '', outcome: '' }, { label: '', outcome: '' }];
+      const ensureBc = () => {
+        if (!Array.isArray(state.custom.branchChoices) || state.custom.branchChoices.length < 2) {
+          state.custom.branchChoices = [
+            { label: bc[0]?.label || '', outcome: bc[0]?.outcome || '' },
+            { label: bc[1]?.label || '', outcome: bc[1]?.outcome || '' },
+          ];
+        }
+      };
+      [0, 1].forEach((n) => {
+        const g = document.createElement('div');
+        g.className = 'form-group';
+        g.innerHTML = `<label class="form-label">${hi ? `अंत विकल्प #${n + 1}` : `Branching Ending Choice #${n + 1} (optional)`}</label><input type="text" class="form-input" style="margin-bottom:6px" placeholder="${n === 0 ? 'e.g. 🌧️ Rainy café & hot coffee' : 'e.g. 🌌 Midnight walk under stars'}" /><input type="text" class="form-input" placeholder="${hi ? 'चुनने पर क्या खुलेगा…' : 'Outcome revealed when tapped…'}" />`;
+        const [lblInp, outInp] = g.querySelectorAll('input');
+        lblInp.value = bc[n]?.label || '';
+        outInp.value = bc[n]?.outcome || '';
+        const syncBc = () => {
+          ensureBc();
+          state.custom.branchChoices[n] = { label: lblInp.value.trim(), outcome: outInp.value.trim() };
+          if (!state.custom.branchChoices[0].label && !state.custom.branchChoices[1].label) delete state.custom.branchChoices;
+          focusThisChapter();
+        };
+        lblInp.addEventListener('input', syncBc);
+        outInp.addEventListener('input', syncBc);
+        body.appendChild(g);
+      });
     } else if (mode === 'lines') {
       const g = document.createElement('div');
       g.className = 'form-group';
@@ -583,7 +712,7 @@ function renderCustomFields() {
       ta.value = Array.isArray(state.custom.lines) ? state.custom.lines.join('\n') : '';
       ta.addEventListener('input', () => {
         state.custom.lines = ta.value.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 12);
-        saveState();
+        focusThisChapter();
       });
       body.appendChild(g);
     } else if (mode === 'puzzle') {
@@ -931,7 +1060,7 @@ function renderStorylineComposer() {
     if (!tpl) return;
     const chLabel = tpl.name[lang] || tpl.name.en;
     const row = document.createElement('div');
-    row.className = 'story-item';
+    row.className = `story-item${previewViewMode === 'chapter' && previewChapterIdx === i ? ' is-previewing' : ''}`;
     row.draggable = !isSingle;
     row.dataset.index = String(i);
     row.innerHTML = `
@@ -985,6 +1114,17 @@ function renderStorylineComposer() {
       btn.addEventListener('pointercancel', () => { row.draggable = !isSingle; });
     };
     if (!isSingle) {
+      const eye = document.createElement('button');
+      prepActBtn(eye);
+      eye.textContent = '👁';
+      eye.title = lang === 'hi' ? 'फ़ोन में देखें' : 'Preview this chapter';
+      eye.setAttribute('aria-label', lang === 'hi' ? `${chLabel} प्रीव्यू करें` : `Preview ${chLabel}`);
+      eye.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setPreviewFocus(i, 'chapter', true);
+      });
+      acts.appendChild(eye);
       if (i > 0) {
         const up = document.createElement('button');
         prepActBtn(up);
@@ -1048,11 +1188,61 @@ function renderStorylineComposer() {
   updateSummary();
 }
 
+function switchToPlan(targetLen) {
+  ensureStoryChapters();
+  const hi = I18n.getLang() === 'hi';
+  delete state.custom.singleMode;
+  const desired = Math.max(4, Math.min(MAX_STORY_CHAPTERS, Number(targetLen) || 4));
+  let list = state.custom.storyChapters.slice();
+
+  if (list.length < desired) {
+    const used = new Set(list);
+    const pool = TEMPLATES
+      .filter((t) => !used.has(t.id))
+      .sort((a, b) => {
+        const am = (a.occasion || []).includes(state.occasion) ? 0 : 1;
+        const bm = (b.occasion || []).includes(state.occasion) ? 0 : 1;
+        return am - bm;
+      });
+    const letterIdx = list.indexOf('letter');
+    const needsAdd = desired - list.length;
+    const additions = pool.slice(0, needsAdd).map((t) => t.id);
+    if (letterIdx >= 0 && letterIdx === list.length - 1) {
+      list.splice(letterIdx, 0, ...additions);
+    } else {
+      list.push(...additions);
+    }
+  } else if (list.length > desired) {
+    const hasLetterLast = list[list.length - 1] === 'letter' && desired >= 2;
+    const kept = hasLetterLast ? list.slice(0, desired - 1).concat(['letter']) : list.slice(0, desired);
+    list = kept;
+  }
+
+  state.custom.storyChapters = sanitizeStoryChapters(list, state.template);
+  if (previewChapterIdx >= state.custom.storyChapters.length) previewChapterIdx = 0;
+  saveState();
+  renderStorylineComposer();
+  const p = getPriceByChapterCount(state.custom.storyChapters.length);
+  UI.toast(
+    hi
+      ? `${p.label} पर स्विच हुआ (${formatPrice(p.amount, 'hi')}) ✨`
+      : `Switched to ${p.label} (${formatPrice(p.amount, 'en')}) ✨`,
+    'success'
+  );
+}
+
 function wireStorylineComposer() {
   const addBtn = document.getElementById('btn-story-add');
   const selEl = document.getElementById('story-add-select');
   const shuffleBtn = document.getElementById('btn-story-shuffle');
   const singleCb = document.getElementById('story-single-toggle');
+
+  document.querySelectorAll('#price-meter .pm-tier').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = Number(btn.dataset.targetLen || 4);
+      switchToPlan(target);
+    });
+  });
 
   if (addBtn && selEl) {
     addBtn.addEventListener('click', () => {
@@ -1190,19 +1380,7 @@ function wireV7Controls() {
   const shaadiSkinSel = document.getElementById('input-shaadi-skin');
   const venueMapInp = document.getElementById('input-venue-map');
   if (shaadiExtras) {
-    shaadiExtras.hidden = state.template !== 'shaadi-invite' && state.occasion !== 'wedding';
-    if (shaadiSkinSel) {
-      shaadiSkinSel.value = state.custom.shaadiSkin || 'rajwada';
-      shaadiSkinSel.addEventListener('change', () => { state.custom.shaadiSkin = shaadiSkinSel.value; saveState(); });
-    }
-    if (venueMapInp) {
-      venueMapInp.value = state.custom.venueMapUrl || '';
-      venueMapInp.addEventListener('input', () => {
-        if (venueMapInp.value.trim()) state.custom.venueMapUrl = venueMapInp.value.trim();
-        else delete state.custom.venueMapUrl;
-        saveState();
-      });
-    }
+    shaadiExtras.hidden = true;
   }
   if (songClear) {
     songClear.addEventListener('click', () => {
@@ -1214,39 +1392,155 @@ function wireV7Controls() {
   }
 }
 
-function updateLivePhonePreview() {
-  const screen = document.getElementById('bp-screen');
-  if (!screen) return;
-  const ritualIcons = { 'wax-seal': '💌', 'ribbon-box': '🎁', 'pull-ribbon': '🎀', 'tear-ticket': '🎟️', 'keypad-lock': '🔐', 'mailbox': '📬', 'knock-door': '🚪', 'cinema-curtain': '🎭' };
-  const rType = (state.custom && state.custom.openingRitual) || 'wax-seal';
-  const rEl = document.getElementById('bp-ritual');
-  if (rEl) rEl.textContent = ritualIcons[rType] || '💌';
+let previewChapterIdx = 0;
+let previewViewMode = 'chapter';
+let embedReady = false;
+let embedPushTimer = 0;
 
-  const nameEl = document.getElementById('bp-name');
-  if (nameEl) nameEl.textContent = state.title || state.name || 'Their Name';
-  const msgEl = document.getElementById('bp-msg');
-  if (msgEl) msgEl.textContent = state.message ? state.message.slice(0, 140) : 'Start typing your message and watch this live phone update instantly…';
-  const fromEl = document.getElementById('bp-from');
-  if (fromEl) fromEl.textContent = state.senderName ? `— ${state.senderName}` : '';
-
-  const chs = (state.custom && Array.isArray(state.custom.storyChapters) && state.custom.storyChapters) || [state.template];
-  const emojis = chs.slice(0, 5).map((id) => (getTemplateById(id) || {}).emoji || '✨').join(' → ');
-  const trailEl = document.getElementById('bp-trail');
-  if (trailEl) trailEl.textContent = `📖 ${chs.length} Ch: ${emojis}`;
-
-  const palBgs = {
-    default: 'linear-gradient(160deg,#1b0e2e,#4c0519)',
-    'royal-rose': 'linear-gradient(160deg,#4c0519,#9f1239)',
-    'midnight-gold': 'linear-gradient(160deg,#09090b,#312e81)',
-    'emerald-dream': 'linear-gradient(160deg,#022c22,#065f46)',
-    'sunset-peach': 'linear-gradient(160deg,#7c2d12,#be123c)',
-    'lavender-sky': 'linear-gradient(160deg,#1e1b4b,#581c87)',
-  };
-  if (state.photos && state.photos[0] && state.photos[0].url) {
-    screen.style.backgroundImage = `url('${state.photos[0].url}')`;
-  } else {
-    screen.style.backgroundImage = palBgs[state.palette] || palBgs.default;
+function syncPreviewChrome() {
+  const chs = (state.custom && Array.isArray(state.custom.storyChapters) && state.custom.storyChapters.length)
+    ? state.custom.storyChapters
+    : [state.template];
+  if (previewChapterIdx >= chs.length) previewChapterIdx = Math.max(0, chs.length - 1);
+  const curId = chs[previewChapterIdx] || state.template;
+  const tpl = getTemplateById(curId);
+  const lbl = document.getElementById('bp-ch-lbl');
+  const sealBtn = document.getElementById('bp-seal-btn');
+  const mobBadge = document.getElementById('mob-preview-badge');
+  const hi = I18n.getLang() === 'hi';
+  if (lbl) {
+    lbl.textContent = previewViewMode === 'ritual'
+      ? (hi ? '💌 ओपनिंग सील' : '💌 Opening Seal')
+      : `${previewChapterIdx + 1}/${chs.length} · ${(tpl && (tpl.name[hi ? 'hi' : 'en'] || tpl.name.en)) || curId}`;
   }
+  if (sealBtn) sealBtn.classList.toggle('is-active', previewViewMode === 'ritual');
+  if (mobBadge) mobBadge.textContent = `${chs.length} Ch`;
+  document.querySelectorAll('#story-list .story-item').forEach((row, idx) => {
+    row.classList.toggle('is-previewing', previewViewMode === 'chapter' && idx === previewChapterIdx);
+  });
+}
+
+function pushToPreviewIframe(immediate = false) {
+  syncPreviewChrome();
+  clearTimeout(embedPushTimer);
+  const send = () => {
+    const iframe = document.getElementById('bp-iframe');
+    if (!iframe || !iframe.contentWindow || !embedReady) return;
+    const chs = (state.custom && Array.isArray(state.custom.storyChapters) && state.custom.storyChapters.length)
+      ? state.custom.storyChapters
+      : [state.template];
+    const safeSite = {
+      occasion: state.occasion,
+      template: chs[previewChapterIdx] || state.template,
+      language: I18n.getLang(),
+      palette: state.palette || 'default',
+      musicMood: state.musicMood || 'auto',
+      recipientName: state.name || (I18n.getLang() === 'hi' ? 'आपका ख़ास' : 'Special Someone'),
+      senderName: state.senderName || '',
+      title: state.title || '',
+      message: state.message || '',
+      revealDate: state.revealDate || '',
+      candleCount: state.candleCount || 5,
+      photos: state.photos.map((p) => ({ url: p.url, caption: p.caption || '', year: p.year || '' })),
+      custom: state.custom || {},
+    };
+    try {
+      iframe.contentWindow.postMessage({
+        type: 'ws:preview-update',
+        site: safeSite,
+        chapterIndex: previewChapterIdx,
+        viewMode: previewViewMode,
+        fillDemoDefaults: true,
+      }, window.location.origin);
+    } catch (_) {}
+  };
+  if (immediate) send();
+  else embedPushTimer = setTimeout(send, 260);
+}
+
+function setPreviewFocus(idx, viewMode = 'chapter', openMobileIfNarrow = false) {
+  previewChapterIdx = Math.max(0, idx);
+  previewViewMode = viewMode;
+  pushToPreviewIframe(true);
+  if (openMobileIfNarrow && window.innerWidth < 1024) {
+    openMobilePreviewSheet();
+  }
+}
+
+function openMobilePreviewSheet() {
+  const pane = document.getElementById('builder-preview-pane');
+  const fab = document.getElementById('btn-mob-preview');
+  if (!pane) return;
+  pane.classList.add('is-mobile-open');
+  if (fab) fab.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+  pushToPreviewIframe(true);
+}
+
+function closeMobilePreviewSheet() {
+  const pane = document.getElementById('builder-preview-pane');
+  const fab = document.getElementById('btn-mob-preview');
+  if (!pane) return;
+  pane.classList.remove('is-mobile-open');
+  if (fab) fab.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+function wireLivePreviewControls() {
+  const sealBtn = document.getElementById('bp-seal-btn');
+  const prevBtn = document.getElementById('bp-prev-btn');
+  const nextBtn = document.getElementById('bp-next-btn');
+  const mobOpen = document.getElementById('btn-mob-preview');
+  const mobClose = document.getElementById('btn-mob-preview-close');
+
+  if (sealBtn) {
+    sealBtn.addEventListener('click', () => {
+      previewViewMode = previewViewMode === 'ritual' ? 'chapter' : 'ritual';
+      pushToPreviewIframe(true);
+    });
+  }
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      const chs = (state.custom && state.custom.storyChapters) || [state.template];
+      previewViewMode = 'chapter';
+      previewChapterIdx = (previewChapterIdx - 1 + chs.length) % chs.length;
+      pushToPreviewIframe(true);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const chs = (state.custom && state.custom.storyChapters) || [state.template];
+      previewViewMode = 'chapter';
+      previewChapterIdx = (previewChapterIdx + 1) % chs.length;
+      pushToPreviewIframe(true);
+    });
+  }
+  if (mobOpen) mobOpen.addEventListener('click', openMobilePreviewSheet);
+  if (mobClose) mobClose.addEventListener('click', closeMobilePreviewSheet);
+
+  window.addEventListener('resize', () => {
+    const pane = document.getElementById('builder-preview-pane');
+    if (window.innerWidth >= 1024 && pane && pane.classList.contains('is-mobile-open')) closeMobilePreviewSheet();
+  }, { passive: true });
+
+  window.addEventListener('message', (e) => {
+    if (e.origin !== window.location.origin || !e.data) return;
+    if (e.data.type === 'ws:embed-ready') {
+      embedReady = true;
+      pushToPreviewIframe(true);
+    } else if (e.data.type === 'ws:view-changed') {
+      previewViewMode = e.data.viewMode || 'chapter';
+      if (Number.isFinite(e.data.index)) previewChapterIdx = e.data.index;
+      syncPreviewChrome();
+    } else if (e.data.type === 'ws:chapter-changed' && Number.isFinite(e.data.index)) {
+      previewChapterIdx = e.data.index;
+      syncPreviewChrome();
+    }
+  });
+}
+
+function updateLivePhonePreview() {
+  pushToPreviewIframe(false);
 }
 
 function updateSummary() {

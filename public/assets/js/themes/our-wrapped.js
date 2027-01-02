@@ -14,11 +14,21 @@ const SLIDE_BG = [
 export function render(stage, site, api) {
   const { fx } = api;
   const hi = api.lang === 'hi';
+  const customLines = Array.isArray(site.custom && site.custom.lines)
+    ? site.custom.lines.map((l) => String(l || '').trim()).filter(Boolean)
+    : [];
+  const parsedLineStats = customLines.map((line) => {
+    const parts = line.split(/\s*[|:\-—]\s*/);
+    if (parts.length >= 2) return { label: parts[0].trim(), score: parts.slice(1).join(' ').trim() };
+    return { label: hi ? 'ख़ास पल' : 'Highlight', score: line };
+  });
   const stats = Array.isArray(site.custom && site.custom.stats) && site.custom.stats.length
     ? site.custom.stats
-    : hi
-      ? [{ label: 'साथ बिताए यादगार पल', score: '1,095+' }, { label: 'हँसी और मस्ती', score: '∞' }, { label: 'टॉप वाइब', score: '100% ख़ास ✨' }]
-      : [{ label: 'Unforgettable Days', score: '1,095+' }, { label: 'Shared Laughs', score: '∞' }, { label: 'Top Vibe', score: '100% Magic ✨' }];
+    : parsedLineStats.length
+      ? parsedLineStats
+      : hi
+        ? [{ label: 'साथ बिताए यादगार पल', score: '1,095+' }, { label: 'हँसी और मस्ती', score: '∞' }, { label: 'टॉप वाइब', score: '100% ख़ास ✨' }]
+        : [{ label: 'Unforgettable Days', score: '1,095+' }, { label: 'Shared Laughs', score: '∞' }, { label: 'Top Vibe', score: '100% Magic ✨' }];
 
   const slides = [
     { kind: 'intro', kicker: hi ? 'पेश है आपका' : 'PRESENTING', big: site.title || (hi ? 'हमारी यादों का रैप्ड' : 'OUR STORY WRAPPED'), sub: `${site.recipientName}` },

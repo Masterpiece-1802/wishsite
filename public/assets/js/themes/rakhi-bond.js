@@ -6,7 +6,8 @@
 export function render(stage, site, api) {
   const { fx } = api;
   const hi = api.lang === 'hi';
-  const coupon = (site.custom && site.custom.subtitle) || (hi ? '₹501 की ट्रीट / एक पिज़्ज़ा मेरी तरफ़ से!' : 'Redeem for 1 Treat / ₹501 Shagun Promise!');
+  const customLine = Array.isArray(site.custom && site.custom.lines) && site.custom.lines[0] ? String(site.custom.lines[0]).trim() : '';
+  const coupon = (site.custom && site.custom.subtitle) || customLine || (hi ? '₹501 की ट्रीट / एक पिज़्ज़ा मेरी तरफ़ से!' : 'Redeem for 1 Treat / ₹501 Shagun Promise!');
 
   const root = document.createElement('div');
   root.className = 'rk-root';

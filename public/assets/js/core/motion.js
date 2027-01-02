@@ -31,13 +31,21 @@ export function initCardTilt(selector = '.ws-tilt') {
   document.querySelectorAll(selector).forEach((card) => {
     if (card.dataset.tiltBound) return;
     card.dataset.tiltBound = '1';
+    let cachedRect = null;
+    card.addEventListener('pointerenter', () => { cachedRect = card.getBoundingClientRect(); }, { passive: true });
     card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(900px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg) translateY(-4px)`;
+      const r = cachedRect || card.getBoundingClientRect();
+      cachedRect = r;
+      const lx = e.clientX - r.left;
+      const ly = e.clientY - r.top;
+      const px = lx / r.width - 0.5;
+      const py = ly / r.height - 0.5;
+      card.style.setProperty('--mx', `${Math.round(lx)}px`);
+      card.style.setProperty('--my', `${Math.round(ly)}px`);
+      card.style.transform = `perspective(900px) rotateY(${(px * 5.5).toFixed(2)}deg) rotateX(${(-py * 5.5).toFixed(2)}deg) translateY(-4px)`;
     });
     card.addEventListener('pointerleave', () => {
+      cachedRect = null;
       card.style.transform = '';
     });
   });

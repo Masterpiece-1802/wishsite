@@ -6,7 +6,7 @@
  */
 
 import I18n from '/assets/js/core/i18n.js?v=18.0';
-import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=18.0';
+import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=20.4';
 import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=18.0';
 import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=20.0';
 import { EXPERIENCES, getSeasonalSpotlightExperiences, getNextSeasonalEvent } from '/assets/js/lib/experiences.js?v=18.0';
@@ -29,6 +29,46 @@ const esc = (v) =>
 const pick = (v) => (!v ? '' : typeof v === 'string' ? v : v[I18n.getLang()] || v.en || '');
 
 /* ---------- 1. LIVE INTERACTIVE HERO iPHONE ---------- */
+const PREVIEW_MAP = {
+  sankranti: { tpl: 'makar-sankranti', chCount: 4, demo: '/e/demo-makar-sankranti' },
+  candle:    { tpl: 'blow-candle',     chCount: 4, demo: '/e/demo-blow-candle' },
+  proposal:  { tpl: 'runaway-proposal',chCount: 4, demo: '/e/demo-runaway-proposal' },
+  loveflix:  { tpl: 'loveflix',        chCount: 4, demo: '/e/demo-loveflix' },
+};
+let heroEmbedActive = false;
+let heroEmbedIdx = 0;
+let heroEmbedReady = false;
+
+function mountHeroLiveEmbed(tplKey) {
+  const screen = document.getElementById('hero-phone-screen');
+  const bar = document.getElementById('hero-livebar');
+  const fullLink = document.getElementById('hlb-full');
+  const lbl = document.getElementById('hlb-lbl');
+  if (!screen) return;
+  const meta = PREVIEW_MAP[tplKey] || PREVIEW_MAP.sankranti;
+  const name = (heroName.trim() || 'Ananya').slice(0, 28);
+  const lang = I18n.getLang();
+  heroEmbedActive = true;
+  heroEmbedIdx = 0;
+  heroEmbedReady = false;
+  if (bar) bar.hidden = false;
+  if (fullLink) fullLink.href = meta.demo;
+  if (lbl) lbl.textContent = lang === 'hi' ? `अध्याय 1/${meta.chCount}` : `Ch 1/${meta.chCount}`;
+  screen.style.padding = '0';
+  screen.style.backgroundImage = 'none';
+  screen.innerHTML = `<iframe id="hero-embed-iframe" title="Live interactive preview" src="/e/embed?embed=1&tpl=${encodeURIComponent(meta.tpl)}&name=${encodeURIComponent(name)}&lang=${encodeURIComponent(lang)}" style="width:100%;height:100%;border:0;display:block;background:#120822"></iframe>`;
+}
+
+function exitHeroLiveEmbed() {
+  heroEmbedActive = false;
+  heroEmbedReady = false;
+  const bar = document.getElementById('hero-livebar');
+  const screen = document.getElementById('hero-phone-screen');
+  if (bar) bar.hidden = true;
+  if (screen) screen.style.padding = '';
+  renderHeroPhone();
+}
+
 function renderHeroPhone() {
   const screen = document.getElementById('hero-phone-screen');
   const tagName = document.getElementById('hero-tag-name');
@@ -47,6 +87,33 @@ function renderHeroPhone() {
       : `Build for ${displayName.slice(0, 12)} →`;
   }
 
+  if (heroEmbedActive) {
+    clearTimeout(window._wsHeroPostTimer);
+    window._wsHeroPostTimer = setTimeout(() => {
+      const iframe = document.getElementById('hero-embed-iframe');
+      if (iframe && iframe.contentWindow && heroEmbedReady) {
+        const meta = PREVIEW_MAP[activePreview] || PREVIEW_MAP.sankranti;
+        iframe.contentWindow.postMessage({
+          type: 'ws:preview-update',
+          chapterIndex: heroEmbedIdx,
+          viewMode: 'chapter',
+          fillDemoDefaults: true,
+          site: {
+            template: meta.tpl,
+            language: hi ? 'hi' : 'en',
+            recipientName: displayName,
+            senderName: hi ? 'प्रिया' : 'Priya',
+            title: '',
+            message: '',
+            photos: [],
+            custom: {},
+          },
+        }, window.location.origin);
+      }
+    }, 280);
+    return;
+  }
+
   const bgMap = {
     sankranti: '/assets/images/templates/thumbs/makar-sankranti.webp',
     candle: '/assets/images/templates/thumbs/blow-candle.webp',
@@ -60,7 +127,7 @@ function renderHeroPhone() {
       <span class="hv-mini-eyebrow">${hi ? '🪁 मकर संक्रांति • 4 अध्याय' : '🪁 Makar Sankranti · 4 Chapters'}</span>
       <div class="hv-mini-name">${hi ? `शुभ संक्रांति, ${esc(displayName)}!` : `Happy Sankranti, ${esc(displayName)}!`}</div>
       <span class="hv-mini-script" style="color:#ffe39f">${hi ? 'पतंग • काई पो चे • तिल-गुड़' : 'Patang Sky • Fireworks • Til-Gul'}</span>
-      <a href="/e/demo-makar-sankranti" class="hv-mini-btn">${hi ? 'पतंग डेमो देखें ↗' : 'Fly Kite Demo ↗'}</a>
+      <button type="button" class="hv-mini-btn" id="hp-launch-live">${hi ? '▶ यहीं लाइव चलाएँ' : '▶ Play Live Inside Phone'}</button>
     `;
   } else if (activePreview === 'candle') {
     screen.innerHTML = `
@@ -72,7 +139,7 @@ function renderHeroPhone() {
         <button type="button" class="hv-mini-candle" aria-label="Candle 3"></button>
       </div>
       <span class="hv-mini-script" id="hp-status">${hi ? 'लौ पर टैप करें!' : 'tap a flame!'}</span>
-      <a href="/e/demo-blow-candle" class="hv-mini-btn">${hi ? 'पूरा डेमो खोलें ↗' : 'Open full demo ↗'}</a>
+      <button type="button" class="hv-mini-btn" id="hp-launch-live">${hi ? '▶ पूरी कहानी चलाएँ' : '▶ Play Full Story Here'}</button>
     `;
     screen.querySelectorAll('.hv-mini-candle').forEach((c) => c.addEventListener('click', () => {
       c.classList.add('is-out');
@@ -85,7 +152,7 @@ function renderHeroPhone() {
       <span class="hv-mini-eyebrow">${hi ? '6-अध्यायों की प्रपोज़ल कहानी' : '6-Chapter Proposal Story'}</span>
       <div class="hv-mini-name" style="font-size:1.4rem">${hi ? 'क्या हमेशा मेरे साथ रहोगी?' : 'Will you be mine forever?'}</div>
       <div style="display:flex;gap:8px;align-items:center;margin:10px 0">
-        <a href="/e/demo-runaway-proposal" class="hv-mini-btn">${hi ? 'हाँ! ❤️' : 'Yes! ❤️'}</a>
+        <button type="button" class="hv-mini-btn" id="hp-launch-live">${hi ? 'हाँ! ❤️' : 'Yes! ❤️'}</button>
         <button type="button" class="hv-mini-no" id="hp-no">${hi ? 'नहीं' : 'No'}</button>
       </div>
       <span class="hv-mini-script" id="hp-no-note">${hi ? '“नहीं” दबाकर देखो 😉' : 'try tapping “No” 😉'}</span>
@@ -105,9 +172,11 @@ function renderHeroPhone() {
       <span style="color:#e50914;font-weight:900;letter-spacing:0.14em;font-size:0.75rem;margin-bottom:4px">${hi ? 'LOVEFLIX • 7 अध्याय' : 'LOVEFLIX • 7 CHAPTERS'}</span>
       <div class="hv-mini-name" style="text-transform:uppercase">${esc(displayName)}: ${hi ? 'हमारी सीरीज़' : 'The Series'}</div>
       <span class="hv-mini-eyebrow" style="color:#4ade80">${hi ? '99% मैच • सीज़न 1' : '99% Match • Season 1'}</span>
-      <a href="/e/demo-loveflix" class="hv-mini-btn" style="margin-top:10px">${hi ? '▶ सीरीज़ चलाएँ' : '▶ Play Premiere'}</a>
+      <button type="button" class="hv-mini-btn" id="hp-launch-live" style="margin-top:10px">${hi ? '▶ यहीं सीरीज़ चलाएँ' : '▶ Play Series Inside Phone'}</button>
     `;
   }
+  const launchBtn = screen.querySelector('#hp-launch-live');
+  if (launchBtn) launchBtn.addEventListener('click', () => mountHeroLiveEmbed(activePreview));
 }
 
 /* ---------- 2. AUTO-ROLLING 2027 SEASONAL COUNTDOWN ---------- */
@@ -457,14 +526,42 @@ function wireControls() {
   }
   document.querySelectorAll('.hv-ptab').forEach((tab) => {
     tab.addEventListener('click', () => {
-      activePreview = tab.dataset.preview || 'ny2027';
+      activePreview = tab.dataset.preview || 'sankranti';
       document.querySelectorAll('.hv-ptab').forEach((t) => {
         const active = t === tab;
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
-      renderHeroPhone();
+      if (heroEmbedActive) mountHeroLiveEmbed(activePreview);
+      else renderHeroPhone();
     });
+  });
+  const hlbPrev = document.getElementById('hlb-prev');
+  const hlbNext = document.getElementById('hlb-next');
+  const hlbExit = document.getElementById('hlb-exit');
+  const hlbLbl = document.getElementById('hlb-lbl');
+  const jumpHeroCh = (delta) => {
+    const meta = PREVIEW_MAP[activePreview] || PREVIEW_MAP.sankranti;
+    heroEmbedIdx = (heroEmbedIdx + delta + meta.chCount) % meta.chCount;
+    if (hlbLbl) hlbLbl.textContent = I18n.getLang() === 'hi' ? `अध्याय ${heroEmbedIdx + 1}/${meta.chCount}` : `Ch ${heroEmbedIdx + 1}/${meta.chCount}`;
+    const iframe = document.getElementById('hero-embed-iframe');
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.postMessage({ type: 'ws:preview-jump', index: heroEmbedIdx }, window.location.origin);
+    }
+  };
+  if (hlbPrev) hlbPrev.addEventListener('click', () => jumpHeroCh(-1));
+  if (hlbNext) hlbNext.addEventListener('click', () => jumpHeroCh(1));
+  if (hlbExit) hlbExit.addEventListener('click', exitHeroLiveEmbed);
+  window.addEventListener('message', (e) => {
+    if (e.origin !== window.location.origin || !e.data) return;
+    if (e.data.type === 'ws:embed-ready') {
+      heroEmbedReady = true;
+    } else if (e.data.type === 'ws:chapter-changed' && hlbLbl && Number.isFinite(e.data.index)) {
+      heroEmbedIdx = e.data.index;
+      hlbLbl.textContent = I18n.getLang() === 'hi'
+        ? `अध्याय ${e.data.index + 1}/${e.data.total || 4}`
+        : `Ch ${e.data.index + 1}/${e.data.total || 4}`;
+    }
   });
   document.querySelectorAll('.hv-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
