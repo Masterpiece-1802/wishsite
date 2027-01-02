@@ -282,6 +282,18 @@ function bindShellUI() {
     });
   });
 
+  let replyTsPromise = null;
+  const ensureReplyTurnstile = () => {
+    if (state.isDemo || state.isPreview) return Promise.resolve(null);
+    if (!replyTsPromise) {
+      replyTsPromise = import('/assets/js/core/turnstile.js?v=20.7')
+        .then((m) => m.mountTurnstile(document.getElementById('ws-reply-turnstile')))
+        .catch(() => null);
+    }
+    return replyTsPromise;
+  };
+  document.getElementById('ws-reply-form').addEventListener('focusin', ensureReplyTurnstile, { once: true });
+  document.getElementById('ws-reply-wrap')?.addEventListener('pointerdown', ensureReplyTurnstile, { once: true });
   document.getElementById('ws-reply-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('ws-reply-btn');
@@ -297,18 +309,24 @@ function bindShellUI() {
     }
 
     btn.disabled = true;
+    const ts = await ensureReplyTurnstile();
     try {
+      const turnstileToken = ts ? await ts.waitForToken() : '';
       const res = await fetch(`/api/site/${encodeURIComponent(state.slug)}/reply`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, message, reaction: state.selectedReaction, website }),
+        body: JSON.stringify({ name, message, reaction: state.selectedReaction, website, turnstileToken }),
       });
-      if (!res.ok) throw new Error('Could not send reply');
+      if (!res.ok) {
+        const errJson = await res.json().catch(() => ({}));
+        throw new Error(errJson.error || 'Could not send reply');
+      }
       UI.toast(t('replySent'), 'success');
       FX.burstConfetti({ count: 40 });
       document.getElementById('ws-reply-form').reset();
       btn.textContent = 'Sent 💖';
     } catch (err) {
+      if (ts && typeof ts.reset === 'function') ts.reset();
       UI.toast(err.message || 'Could not send reply', 'error');
       btn.disabled = false;
     }
@@ -795,7 +813,7 @@ async function mountChapter(site, templateId, isFinale) {
     if (state.chapterIndex > 0) {
       chapterSite.title = '';
     }
-    const mod = await import(`${tpl.module}?v=20.6`);
+    const mod = await import(`${tpl.module}?v=20.7`);
     const wrappedFx = {
       ...FX,
       burstConfetti: (...args) => {
@@ -1289,7 +1307,7 @@ function showOpeningRitual(site, onOpen) {
   // PRELOAD Chapter 1 CSS + JS immediately while user views the Opening Ritual -> ZERO blank flash!
   if (firstTpl) {
     loadThemeCss(firstTpl.css);
-    import(`${firstTpl.module}?v=20.6`).catch(() => {});
+    import(`${firstTpl.module}?v=20.7`).catch(() => {});
   }
 
   let opened = false;

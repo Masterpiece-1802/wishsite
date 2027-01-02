@@ -173,7 +173,7 @@
     <script type="module" src="/assets/js/core/nav.js?v=20.5"></script>
     <script type="module">
       import { renderDesignerQRSvg } from '/assets/js/core/designer-qr.js?v=18.0';
-      import { mountTurnstile } from '/assets/js/core/turnstile.js?v=20.0';
+      import { mountTurnstile } from '/assets/js/core/turnstile.js?v=20.7';
       document.getElementById('pt-qr-box').innerHTML = renderDesignerQRSvg('https://wishsite.in/?ref=PARTNER', 'gold-foil', 150);
       const tsHandle = mountTurnstile(document.getElementById('pt-turnstile'));
 
@@ -221,7 +221,7 @@
               pin: document.getElementById('pt-pin').value.trim(),
               upiId: document.getElementById('pt-upi').value.trim(),
               website: document.getElementById('pt-hp').value,
-              turnstileToken: (await tsHandle).getToken(),
+              turnstileToken: await (await tsHandle).waitForToken(),
             }),
           });
           const data = await res.json();
@@ -233,6 +233,7 @@
           msg.style.color = '#b91c1c';
           msg.textContent = err.message || 'Error submitting application';
         } finally {
+          (await tsHandle).reset();
           btn.disabled = false;
         }
       });

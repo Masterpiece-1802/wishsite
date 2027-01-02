@@ -59,6 +59,7 @@ export async function render(stage, site, api) {
         <textarea id="gb-msg" rows="3" maxlength="320" placeholder="${c.msgPh}" required class="gb-input"></textarea>
         <input type="text" name="website" id="gb-hp" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
         <div class="gb-emojis" id="gb-emojis" role="group" aria-label="Pick reaction emoji"></div>
+        ${canPersist ? '<div id="gb-turnstile" style="margin:4px 0"></div>' : ''}
         <button type="submit" class="gb-btn" id="gb-submit">${c.post}</button>
       </form>
     </section>
@@ -148,6 +149,12 @@ export async function render(stage, site, api) {
   }
   paintWall();
 
+  const tsPromise = canPersist
+    ? import('/assets/js/core/turnstile.js?v=20.7')
+        .then((m) => m.mountTurnstile(root.querySelector('#gb-turnstile')))
+        .catch(() => null)
+    : Promise.resolve(null);
+
   const submitBtn = root.querySelector('#gb-submit');
   root.querySelector('#gb-form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -168,11 +175,13 @@ export async function render(stage, site, api) {
 
     submitBtn.disabled = true;
     submitBtn.textContent = c.posting;
+    const ts = await tsPromise;
     try {
+      const turnstileToken = ts ? await ts.waitForToken() : '';
       const res = await fetch(`/api/guestbook/${encodeURIComponent(api.slug)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, message, emoji: selectedEmoji, website }),
+        body: JSON.stringify({ name, message, emoji: selectedEmoji, website, turnstileToken }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || 'Could not post wish');
@@ -185,6 +194,7 @@ export async function render(stage, site, api) {
     } catch (err) {
       api.toast(err.message || 'Could not post wish', 'error');
     } finally {
+      if (ts && typeof ts.reset === 'function') ts.reset();
       submitBtn.disabled = false;
       submitBtn.textContent = c.post;
     }
