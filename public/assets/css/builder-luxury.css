@@ -153,6 +153,7 @@ body.builder-body, .mg-body, .thanks-body {
 }
 .toast-container, .ws-toast-container { top: 88px !important; }
 .builder-container { min-width: 0; max-width: 100%; }
+body.builder-body .ws-scroll-thumb { display: none !important; }
 .story-item[draggable="true"] { cursor: grab; }
 .story-item.is-dragging { opacity: 0.45; transform: scale(0.98); }
 .story-item.is-drop-over { outline: 2px dashed #d61663; }

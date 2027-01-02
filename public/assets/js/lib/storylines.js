@@ -4,7 +4,7 @@
  * a 4-to-10 chapter experience ("Next →") instead of a single one-off page.
  */
 
-import { TEMPLATES, getTemplateById } from '/assets/js/lib/registry.js?v=18.0';
+import { TEMPLATES, getTemplateById } from '/assets/js/lib/registry.js?v=20.0';
 
 // Best-paced default arcs: Opening Hook → Interactive Moment → Memory/Reveal → Keepsake Finale
 export const OCCASION_ARCS = {
@@ -61,6 +61,9 @@ export const TEMPLATE_ARCS = {
   'makar-sankranti':     ['makar-sankranti', 'balloon-release', 'fortune-card', 'letter'],
   'valentines-week':     ['valentines-week', 'digital-bouquet', 'reasons-why', 'celestial-moon', 'letter'],
   'parents-tribune':     ['parents-tribune', 'memory-lane', 'jar-of-firsts', 'letter'],
+  'shagun-lifafa':       ['shagun-lifafa', 'diwali-diyas', 'memory-lane', 'letter'],
+  'cake-slice':          ['cake-slice', 'blow-candle', 'pop-balloons', 'letter'],
+  'heart-catch':         ['heart-catch', 'reasons-why', 'digital-bouquet', 'letter'],
 };
 
 const VALID_IDS = new Set(TEMPLATES.map((t) => t.id));

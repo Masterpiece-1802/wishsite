@@ -8,12 +8,12 @@
 import I18n from '/assets/js/core/i18n.js?v=18.0';
 import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=18.0';
 import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=18.0';
-import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=18.0';
+import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=20.0';
 import { EXPERIENCES, getSeasonalSpotlightExperiences, getNextSeasonalEvent } from '/assets/js/lib/experiences.js?v=18.0';
 import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=18.0';
 import { getFavorites, isFavorite, toggleFavorite, buildShortlistUrl } from '/assets/js/core/favorites.js?v=18.0';
-import { trackEvent } from '/assets/js/core/analytics.js?v=18.0';
-import { getActiveRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=18.0';
+import { trackEvent } from '/assets/js/core/analytics.js?v=20.0';
+import { getActiveRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=20.0';
 
 let activeTier = 'all';
 let searchQuery = '';
@@ -282,7 +282,7 @@ function applyHomeLang() {
   const setText = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
 
   setText('#live-counter', hi ? 'इस हफ़्ते 1,482 सरप्राइज़ बने' : '1,482 surprises created this week');
-  setText('.hv-badges .ws-eyebrow', hi ? '✦ 37 लाइव अध्याय · 32 कहानियाँ • EN + HI' : '✦ 37 Live Chapters · 32 Stories • EN + HI');
+  setText('.hv-badges .ws-eyebrow', hi ? '✦ 40 लाइव अध्याय · 32 कहानियाँ • EN + HI' : '✦ 40 Live Chapters · 32 Stories • EN + HI');
   setText('.hv-hero-meta .hv-stamp', hi ? '₹49 – ₹199 • एक बार' : '₹49 – ₹199 • ONE-TIME');
   const heroMetaSpans = document.querySelectorAll('.hv-hero-meta > span:not(.hv-stamp)');
   (hi
@@ -331,8 +331,8 @@ function applyHomeLang() {
     ? 'उनका दिल <em>एक पल को थम</em> जाएगा।'
     : 'Make their heart <em>stop scrolling.</em>');
   setText('.hv-cta p', hi
-    ? '32 मल्टी-चैप्टर कहानियाँ (37 लाइव इंटरैक्टिव अध्याय)। 2 मिनट में मुफ़्त प्रीव्यू। एक बार भुगतान ₹49–₹199 — और +₹199 में हमेशा के लिए रखें।'
-    : '32 multi-chapter stories (37 live interactive chapters). Free preview in 2 minutes. One-time ₹49–₹199 — add Keep Forever anytime.');
+    ? '32 मल्टी-चैप्टर कहानियाँ (40 लाइव इंटरैक्टिव अध्याय)। 2 मिनट में मुफ़्त प्रीव्यू। एक बार भुगतान ₹49–₹199 — और +₹199 में हमेशा के लिए रखें।'
+    : '32 multi-chapter stories (40 live interactive chapters). Free preview in 2 minutes. One-time ₹49–₹199 — add Keep Forever anytime.');
   setText('.hv-cta a', hi ? 'अभी WishSite बनाएँ →' : 'Create a WishSite now →');
 
   const setAll = (sel, arr) => {
@@ -383,8 +383,8 @@ function applyHomeLang() {
     ? ['कहानी का अनुभव', 'डायनामिक टैब लोगो व फ़ेविकॉन', 'लाइव इंटरैक्टिव अध्याय', 'लिंक की वैधता', 'शुरुआती कीमत', 'हिंदी + English भाषा', 'वॉइस नोट व संगीत', 'ओपन व ड्वेल-टाइम एनालिटिक्स', 'PIN लॉक + काउंटडाउन + QR']
     : ['Storyline Experience', 'Dynamic Tab Logo & Favicon', 'Live Interactive Chapters', 'Link Lifespan', 'Starting Price', 'Full English + Hindi', 'Voice Note + Built-in Music', 'Open & Dwell-Time Analytics', 'PIN Lock + Countdown + Offline QR']);
   setAll('#compare tbody tr td:nth-child(2)', hi
-    ? ['4–10 अध्यायों का इंटरैक्टिव सफ़र', '✓ हर अध्याय पर बदलता आइकॉन', '37 अध्याय · 32 कहानियाँ', '30 दिन से 2 साल (+₹199 हमेशा)', '₹49 एक बार (+ प्रोमो कोड)', '✓ 8 भारतीय भाषाएँ + RTL', '✓ सभी 37 अध्यायों में मुफ़्त', '✓ मैनेज लिंक में शामिल', '✓ सब मुफ़्त शामिल']
-    : ['4–10 Chapter interactive journey', '✓ Changes per chapter & theme', '37 chapters · 32 stories', '30 Days–2 Yrs (+₹199 Forever)', '₹49 one-time (+ promo codes)', '✓ 8 Languages incl. Urdu RTL', '✓ Free on all 37 chapters', '✓ Built into Manage link', '✓ All included free']);
+    ? ['4–10 अध्यायों का इंटरैक्टिव सफ़र', '✓ हर अध्याय पर बदलता आइकॉन', '40 अध्याय · 32 कहानियाँ', '30 दिन से 2 साल (+₹199 हमेशा)', '₹49 एक बार (+ प्रोमो कोड)', '✓ 8 भारतीय भाषाएँ + RTL', '✓ सभी 40 अध्यायों में मुफ़्त', '✓ मैनेज लिंक में शामिल', '✓ सब मुफ़्त शामिल']
+    : ['4–10 Chapter interactive journey', '✓ Changes per chapter & theme', '40 chapters · 32 stories', '30 Days–2 Yrs (+₹199 Forever)', '₹49 one-time (+ promo codes)', '✓ 8 Languages incl. Urdu RTL', '✓ Free on all 40 chapters', '✓ Built into Manage link', '✓ All included free']);
   setAll('#compare tbody tr td:nth-child(3)', hi
     ? ['सिर्फ़ एक साधारण पेज', 'स्थिर पुराना आइकॉन', '1 से 10 टेम्पलेट', '24 घंटे – 30 दिन', '₹149 – ₹499 / $4.99–$7.99', 'सिर्फ़ English', 'बहुत कम या एक्स्ट्रा चार्ज', 'शायद ही उपलब्ध', 'सीमित / बाहरी टूल']
     : ['Single one-off page', 'Generic static icon', '1 to 10 templates', '24 hrs – 30 days', '₹149 – ₹499 / $4.99–$7.99', 'Mostly English only', 'Rare or extra add-on', 'Rarely included', 'Limited / external tools']);

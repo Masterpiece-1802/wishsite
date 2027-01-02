@@ -3,8 +3,8 @@
  * Bilingual offline demo datasets for ALL 37 WishSite interactive templates.
  */
 
-import { getTemplateById } from '/assets/js/lib/registry.js?v=18.0';
-import { getTrackForTemplate } from '/assets/js/core/ambient.js?v=18.0';
+import { getTemplateById } from '/assets/js/lib/registry.js?v=20.0';
+import { getTrackForTemplate } from '/assets/js/core/ambient.js?v=20.0';
 
 export function svgPhoto({ emoji, from, to, label, year = '' }) {
   const safeLabel = String(label || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -350,6 +350,33 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
     base.photos = [
       { url: '/assets/images/templates/parents-tribune.webp', caption: hi ? 'घर की नींव और सबसे बड़ी ताक़त' : 'The pillar & warmth of our home', year: '2027' },
       { url: '/assets/images/templates/memory-lane.webp', caption: hi ? 'अनमोल पारिवारिक यादें' : 'Golden family keepsakes', year: '2026' },
+    ];
+  } else if (tpl.id === 'shagun-lifafa') {
+    base.occasion = 'festivals';
+    base.musicMood = 'temple-bells';
+    base.title = hi ? 'आरव के लिए शुभ शगुन' : 'A Shagun Lifafa for Aarav';
+    base.message = hi
+      ? 'शुभ अवसर पर ढेर सारा प्यार, सुख-समृद्धि और सफलता का आशीर्वाद! हमेशा खुश रहो और तरक्की करते रहो। 🧧✨'
+      : 'May this auspicious envelope bring endless warmth, good fortune, laughter, and success in every new chapter ahead. With all our blessings! 🧧✨';
+    base.custom = { subtitle: hi ? '₹501 शगुन वाउचर (वैकल्पिक UPI)' : '₹501 Shagun Promise (Optional UPI)', upiAmount: '501' };
+    base.photos = [
+      { url: '/assets/images/templates/shagun-lifafa.webp', caption: hi ? 'शुभ शगुन लिफ़ाफ़ा' : 'Auspicious Royal Lifafa', year: '2027' },
+    ];
+  } else if (tpl.id === 'cake-slice') {
+    base.occasion = 'birthday';
+    base.musicMood = 'birthday-sparkle';
+    base.title = hi ? 'केक काटो, आरव!' : 'Cut Your Cake, Aarav!';
+    base.photos = [
+      { url: '/assets/images/templates/cake-slice.webp', caption: hi ? 'पहला स्लाइस तुम्हारा!' : 'First Slice Is Yours!', year: '2027' },
+      { url: '/assets/images/templates/blow-candle.webp', caption: hi ? 'दुआ माँगो' : 'Make a Wish', year: '2027' },
+    ];
+  } else if (tpl.id === 'heart-catch') {
+    base.occasion = 'valentines';
+    base.musicMood = 'romantic-piano';
+    base.title = hi ? 'आरव के लिए 8 दिल' : 'Catch 8 Hearts, Aarav!';
+    base.photos = [
+      { url: '/assets/images/templates/heart-catch.webp', caption: hi ? 'सच्चा प्यार अनलॉक' : 'Hearts Unlocked', year: '2027' },
+      { url: '/assets/images/templates/valentines-week.webp', caption: hi ? 'ख़ास यादें' : 'Our Special Week', year: '2027' },
     ];
   }
 

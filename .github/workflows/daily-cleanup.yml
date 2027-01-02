@@ -30,3 +30,7 @@ jobs:
           BODY=$(echo "$RESP" | sed '$d')
           echo "HTTP ${CODE}: ${BODY}"
           test "$CODE" -eq 200
+          HEALTH=$(curl -sS -w "\n%{http_code}" "https://wishsite.in/api/health")
+          HCODE=$(echo "$HEALTH" | tail -n1)
+          echo "Health HTTP ${HCODE}: $(echo "$HEALTH" | sed '$d')"
+          test "$HCODE" -eq 200

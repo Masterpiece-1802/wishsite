@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="/assets/css/design-system.css?v=18.1" />
     <link rel="stylesheet" href="/assets/css/base.css?v=18.0" />
     <link rel="stylesheet" href="/assets/css/shared.css?v=18.0" />
-    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=19.4" />
+    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=20.0" />
     <style>
       .rc-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px dashed rgba(27,14,36,0.16); padding-bottom:12px; margin-bottom:12px; }
       .rc-brand { display:flex; align-items:center; gap:10px; }
@@ -281,6 +281,14 @@
         <p style="text-align:center;margin-top:16px;font-size:0.8rem;color:var(--ink-500)">
           Own a bakery, florist or page? <a href="/partners" style="color:#9f1239;font-weight:700">Earn 20% with our Partner Program →</a>
         </p>
+
+        <!-- Post-Payment Repeat-Buyer Upsell (#28) -->
+        <section class="thanks-card" style="text-align:center;background:linear-gradient(135deg,#1d0d34,#4e1238);color:#fff8ee;border:1px solid rgba(242,193,102,0.38);margin-top:16px">
+          <p class="thanks-label" style="color:#ffe39f">Thank-You Gift for Next Time</p>
+          <strong style="display:block;font-family:'Fraunces',Georgia,serif;font-size:1.25rem;margin-bottom:6px">Making another wish soon?</strong>
+          <p style="font-size:0.86rem;color:rgba(255,244,224,0.82);margin:0 0 12px">Use code <code style="background:rgba(255,255,255,0.12);padding:2px 8px;border-radius:6px;color:#ffe39f;font-weight:800">AGAIN10</code> at checkout for <strong>10% OFF</strong> your next story!</p>
+          <a href="/create/" class="ws-btn ws-btn--gold ws-btn--sm">Build Another Wish →</a>
+        </section>
       </div>
 
       <div id="thanks-error" style="text-align:center;padding:calc(env(safe-area-inset-top, 0px) + 132px) 20px 84px;max-width:540px;margin:0 auto" hidden>
@@ -299,8 +307,8 @@
       import { renderQRSvg } from '/assets/js/core/qr.js?v=18.0';
       import { QR_THEMES, renderDesignerQRSvg, downloadStyledQRPng, downloadA5GiftCardPng } from '/assets/js/core/designer-qr.js?v=18.0';
       import { downloadStoryReelVideo } from '/assets/js/core/story-video.js?v=18.0';
-      import { getTemplateById } from '/assets/js/lib/registry.js?v=18.0';
-      import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=18.0';
+      import { getTemplateById } from '/assets/js/lib/registry.js?v=20.0';
+      import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=20.0';
       import { savePublishedWish } from '/assets/js/core/my-wishes.js?v=18.0';
 
       async function copyText(text) {
@@ -527,6 +535,23 @@
               document.getElementById('rc-note').textContent = rc.note;
               document.getElementById('receipt-card').hidden = false;
               document.getElementById('btn-print-receipt').addEventListener('click', () => window.print());
+              // Push GA4 purchase conversion event once per order
+              try {
+                const evKey = `ws_dl_purchase_${rc.orderId}`;
+                if (rc.orderId && !sessionStorage.getItem(evKey)) {
+                  window.dataLayer = window.dataLayer || [];
+                  window.dataLayer.push({
+                    event: 'purchase',
+                    ecommerce: {
+                      transaction_id: rc.orderId,
+                      currency: 'INR',
+                      value: Number((rc.amountPaise || 0) / 100),
+                      items: [{ item_id: rc.siteSlug, item_name: rc.itemName, price: Number((rc.amountPaise || 0) / 100), quantity: 1 }],
+                    },
+                  });
+                  sessionStorage.setItem(evKey, '1');
+                }
+              } catch (_) {}
             }
           }
         } catch (_) {}
@@ -535,6 +560,6 @@
         FX.burstConfetti({ count: 70 });
       });
     </script>
-    <script type="module" src="/assets/js/core/nav.js?v=19.3"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=20.0"></script>
   </body>
 </html>

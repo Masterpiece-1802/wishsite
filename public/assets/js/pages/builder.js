@@ -8,9 +8,11 @@ import I18n from '/assets/js/core/i18n.js?v=18.0';
 import * as UI from '/assets/js/core/ui.js?v=18.0';
 import * as Storage from '/assets/js/core/storage.js?v=18.0';
 import { generateWish } from '/assets/js/core/wish-ai.js?v=18.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=18.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=20.0';
 import { compressImage, validateFile } from '/assets/js/photo/compress.js?v=18.0';
 import { cropImage } from '/assets/js/photo/crop.js?v=18.0';
+import { PHOTO_FILTERS, applyPhotoFilterToBlob } from '/assets/js/photo/filters.js?v=20.0';
+import { trackEvent } from '/assets/js/core/analytics.js?v=20.0';
 import {
   TEMPLATES,
   RELATIONSHIPS,
@@ -22,14 +24,14 @@ import {
   getPriceByChapterCount,
   getRecommendedMusicForOccasion,
   formatPrice,
-} from '/assets/js/lib/registry.js?v=18.0';
+} from '/assets/js/lib/registry.js?v=20.0';
 import { getExperienceById } from '/assets/js/lib/experiences.js?v=18.0';
 import {
   MAX_STORY_CHAPTERS,
   getDefaultStoryline,
   getRandomCuratedStory,
   sanitizeStoryChapters,
-} from '/assets/js/lib/storylines.js?v=18.0';
+} from '/assets/js/lib/storylines.js?v=20.0';
 import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=18.0';
 
 const LOCAL_KEY_PREFIX = 'builder:v2:';
@@ -519,6 +521,10 @@ function renderCustomFields() {
     addText('closingLine', 'Closing signature', 'Always yours,');
   } else if (mode === 'countdown') {
     addText('eventLabel', 'Countdown label', 'e.g. HAPPY NEW YEAR 2027');
+  } else if (mode === 'shagun') {
+    addText('subtitle', 'Blessing / Gift voucher headline (optional)', 'e.g. Love, Luck & ₹501 Shagun');
+    addText('upiAmount', 'Shagun Amount in ₹ (optional)', 'e.g. 501');
+    addText('upiId', 'Optional UPI ID for 1-tap gift link (leave blank for blessing only)', 'e.g. name@okaxis');
   }
 }
 
@@ -794,6 +800,7 @@ function wireInputs() {
         btn.disabled = false;
         return;
       }
+      trackEvent('preview_open', state.occasion, { template: state.template, chapters: (state.custom.storyChapters || []).length || 4 });
       window.location.href = `/preview/${encodeURIComponent(state.draftId)}`;
     } catch (_) {
       UI.loading(false);
@@ -871,6 +878,7 @@ function renderStorylineComposer() {
         const up = document.createElement('button');
         up.type = 'button'; up.className = 'story-act'; up.textContent = '↑'; up.title = 'Move up';
         up.addEventListener('click', () => {
+          try { navigator.vibrate?.(10); } catch (_) {}
           [chapters[i - 1], chapters[i]] = [chapters[i], chapters[i - 1]];
           saveState(); renderStorylineComposer();
         });
@@ -880,6 +888,7 @@ function renderStorylineComposer() {
         const dn = document.createElement('button');
         dn.type = 'button'; dn.className = 'story-act'; dn.textContent = '↓'; dn.title = 'Move down';
         dn.addEventListener('click', () => {
+          try { navigator.vibrate?.(10); } catch (_) {}
           [chapters[i + 1], chapters[i]] = [chapters[i], chapters[i + 1]];
           saveState(); renderStorylineComposer();
         });
@@ -889,6 +898,7 @@ function renderStorylineComposer() {
         const rm = document.createElement('button');
         rm.type = 'button'; rm.className = 'story-act'; rm.textContent = '✕'; rm.title = 'Remove chapter';
         rm.addEventListener('click', () => {
+          try { navigator.vibrate?.(10); } catch (_) {}
           state.custom.storyChapters = chapters.filter((_, idx) => idx !== i);
           saveState(); renderStorylineComposer();
         });
@@ -1129,6 +1139,37 @@ function updateSummary() {
   const p = document.createElement('p');
   p.textContent = `${c.summaryFree} • ${state.photos.length}/${maxPhotos} photos`;
   box.appendChild(st); box.appendChild(p);
+  // Live WhatsApp link preview bubble (#14)
+  const waImg = document.getElementById('wa-prev-img');
+  const waTitle = document.getElementById('wa-prev-title');
+  const waSub = document.getElementById('wa-prev-sub');
+  const waUrl = document.getElementById('wa-prev-url');
+  if (waTitle) {
+    const rec = state.name ? state.name.trim() : (lang === 'hi' ? 'आप' : 'You');
+    waTitle.textContent = state.title ? state.title.trim() : (lang === 'hi' ? `${rec} के लिए एक ख़ास सरप्राइज़ ✨` : `A special surprise for ${rec} ✨`);
+  }
+  if (waSub) {
+    waSub.textContent = lang === 'hi' ? `${chCount} अध्यायों की इंटरैक्टिव कहानी · खोलने के लिए टैप करें` : `${chCount}-chapter interactive story · Tap to open`;
+  }
+  if (waUrl) {
+    const customSlug = (state.custom && state.custom.customSlug) || '';
+    waUrl.textContent = `wishsite.in/e/${customSlug || 'your-link'}`;
+  }
+  if (waImg) {
+    const firstPhoto = state.photos && state.photos[0] && state.photos[0].url;
+    waImg.src = firstPhoto || `/assets/images/templates/thumbs/${currentTpl.id === 'karwa-chauth-moon' ? 'karwa-chauth' : currentTpl.id}.webp`;
+  }
+  // Sync Mini Panda toggle
+  const pandaCb = document.getElementById('toggle-mascot-panda');
+  if (pandaCb && !pandaCb.dataset.wired) {
+    pandaCb.dataset.wired = '1';
+    pandaCb.checked = state.custom && state.custom.mascot === 'panda';
+    pandaCb.addEventListener('change', () => {
+      if (!state.custom) state.custom = {};
+      state.custom.mascot = pandaCb.checked ? 'panda' : 'none';
+      saveState();
+    });
+  }
   updateLivePhonePreview();
 }
 
@@ -1142,7 +1183,28 @@ async function uploadPhotoToR2(blob) {
   return (await res.json()).url;
 }
 
+let activePhotoFilter = 'original';
+
+function wirePhotoFilters() {
+  const wrap = document.getElementById('photo-filter-pills');
+  if (!wrap) return;
+  const lang = I18n.getLang();
+  wrap.innerHTML = '';
+  PHOTO_FILTERS.forEach((f) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `pf-pill${f.id === activePhotoFilter ? ' is-active' : ''}`;
+    b.textContent = f.label[lang] || f.label.en;
+    b.addEventListener('click', () => {
+      activePhotoFilter = f.id;
+      wirePhotoFilters();
+    });
+    wrap.appendChild(b);
+  });
+}
+
 function wirePhotos() {
+  wirePhotoFilters();
   const inp = document.getElementById('photo-input');
   inp.addEventListener('change', async (e) => {
     const files = Array.from(e.target.files || []);
@@ -1161,8 +1223,10 @@ function wirePhotos() {
         const cropped = await cropImage(comp.blob, { aspectRatio: 4 / 5 });
         if (!cropped.cancelled && cropped.blob) {
           UI.loading(true, copy().uploading);
-          const url = await uploadPhotoToR2(cropped.blob);
+          const filtered = await applyPhotoFilterToBlob(cropped.blob, activePhotoFilter);
+          const url = await uploadPhotoToR2(filtered);
           state.photos.push({ id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, url, caption: '', year: '' });
+          trackEvent('photo_upload', state.occasion, { filter: activePhotoFilter });
           UI.loading(false);
           saveState(true);
           updatePhotoUI();

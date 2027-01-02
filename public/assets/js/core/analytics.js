@@ -4,8 +4,12 @@
  * Only marks session as counted after a confirmed write (avoids lost counts during cold starts/migrations).
  */
 
-export function trackEvent(event, label = 'default') {
+export function trackEvent(event, label = 'default', extra = {}) {
   try {
+    // Push clean GA4 / GTM dataLayer event (public pages & funnel)
+    if (typeof window !== 'undefined' && Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({ event, event_label: label, ...extra });
+    }
     const payload = JSON.stringify({ event, label });
     if (navigator.sendBeacon) {
       navigator.sendBeacon('/api/analytics/event', new Blob([payload], { type: 'application/json' }));

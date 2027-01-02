@@ -466,3 +466,120 @@ export function downloadPartnerStickersSheetPdf(partner, { themeId = 'gold-foil'
   const suffix = themeId === 'minimal-print' ? '-white' : '-gold';
   downloadBlob(pdfBytes, 'application/pdf', `wishsite-box-cards-${code}${suffix}-6up-a4.pdf`);
 }
+
+/**
+ * Generates a foldable A4 Table Tent-Card PDF (fold in half horizontally — double-sided counter standee,
+ * zero acrylic holder required!).
+ */
+export function downloadPartnerTentCardPdf(partner, { themeId = 'gold-foil' } = {}) {
+  const w = 1800;
+  const h = 2546;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, h);
+
+  // Top panel (rotated 180 deg so both faces sit upright once folded!)
+  ctx.save();
+  ctx.translate(w, h / 2);
+  ctx.rotate(Math.PI);
+  drawInsertCard(ctx, 40, 40, w - 80, h / 2 - 80, partner, themeId);
+  ctx.restore();
+
+  // Bottom panel (upright)
+  drawInsertCard(ctx, 40, h / 2 + 40, w - 80, h / 2 - 80, partner, themeId);
+
+  // Center fold line
+  ctx.save();
+  ctx.strokeStyle = '#6b7280';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([18, 12]);
+  ctx.beginPath();
+  ctx.moveTo(0, h / 2);
+  ctx.lineTo(w, h / 2);
+  ctx.stroke();
+  ctx.restore();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#6b7280';
+  ctx.font = '700 22px system-ui, sans-serif';
+  ctx.fillText('✂ FOLD IN HALF HERE — DOUBLE-SIDED COUNTER TENT ✂', w / 2, h / 2 - 12);
+
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+  const jpegBytes = base64ToBytes(dataUrl.split(',')[1]);
+  const pdfBytes = buildPdfFromJpeg(jpegBytes, w, h, 595, 842);
+  const code = String(partner.code || 'PARTNER').toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+  downloadBlob(pdfBytes, 'application/pdf', `wishsite-tent-standee-${code}.pdf`);
+}
+
+/**
+ * Generates a 1080×1920 9:16 Instagram Story / WhatsApp Status promo PNG for partners.
+ */
+export function downloadPartnerStoryPng(partner, { themeId = 'gold-foil' } = {}) {
+  const w = 1080;
+  const h = 1920;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  const th = getTheme(themeId);
+  const code = String(partner.code || 'PARTNER').toUpperCase();
+  const url = partner.referralUrl || `https://wishsite.in/?ref=${encodeURIComponent(code)}`;
+
+  const grad = ctx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, th.bg1);
+  grad.addColorStop(1, th.bg2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  drawRoundedRect(ctx, 48, 48, w - 96, h - 96, 56);
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = th.border;
+  ctx.stroke();
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = th.accent;
+  ctx.font = '800 32px system-ui, sans-serif';
+  ctx.fillText('✦ EXCLUSIVE GIFT PERK ✦', w / 2, 220);
+
+  ctx.fillStyle = th.text;
+  ctx.font = '700 72px Georgia, serif';
+  ctx.fillText('15% OFF', w / 2, 340);
+  ctx.font = 'italic 44px Georgia, serif';
+  ctx.fillText('Interactive Wish Websites', w / 2, 412);
+  ctx.fillStyle = th.sub;
+  ctx.font = '600 30px system-ui, sans-serif';
+  ctx.fillText(`Courtesy of ${partner.name || code}`, w / 2, 476);
+
+  drawQrMatrix(ctx, url, w / 2 - 280, 560, 560, th.qrFg, th.qrBg);
+
+  drawRoundedRect(ctx, 180, 1210, w - 360, 120, 60);
+  ctx.fillStyle = th.accent;
+  ctx.fill();
+  ctx.fillStyle = themeId === 'minimal-print' ? '#fff' : '#1b0e24';
+  ctx.font = '800 44px system-ui, sans-serif';
+  ctx.fillText(`CODE: ${code}`, w / 2, 1286);
+
+  ctx.fillStyle = th.text;
+  ctx.font = '600 34px system-ui, sans-serif';
+  ctx.fillText('Photos · Music · Voice Note · Candles', w / 2, 1440);
+  ctx.fillStyle = th.accentSoft;
+  ctx.font = '700 30px monospace';
+  ctx.fillText(`wishsite.in/?ref=${code}`.slice(0, 34), w / 2, 1540);
+  ctx.fillStyle = th.sub;
+  ctx.font = '600 28px system-ui, sans-serif';
+  ctx.fillText('Add to your next cake, bouquet or gift ✨', w / 2, 1660);
+
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const u = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = u;
+    a.download = `wishsite-ig-story-${code}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 4000);
+  }, 'image/png');
+}

@@ -11,7 +11,7 @@
 - ARD Manifest: [/.well-known/ard.json](https://wishsite.in/.well-known/ard.json)
 
 ## Core Features (v13)
-- 37 live interactive chapter templates across 32 curated multi-chapter stories and 20 occasions
+- 40 live interactive chapter templates across 32 curated multi-chapter stories and 20 occasions
 - Signature experiences: Makar Sankranti Patang Sky, Valentine's Week 7-Day Box, The Family Chronicle Newspaper, Blow-the-Candle (mic detection), LoveFlix Original, 3D Museum After Dark, Darkroom Develop & Signed Pact, Coupon Deck, Runaway "No" Proposal, Wipe the Rain Sorry, Royal Shaadi (6 regional skins), Diwali Courtyard, Karwa Chauth Moon & Chalni, Dussehra Victory, Holi Gulal Splash, Rakhi & Shagun, Our Edition Magazine, Open When Letters, Live Guestbook Wall, Secret Puzzle Vault, and more
 - 8 tactile opening rituals (Monogram Wax Seal, Ribbon Gift Box, Silk Ribbon Pull, Tear-Strip Ticket, Secret Keypad Lock, Mailbox Envelope, Knock-3-Times Door, Cinema Curtain Rise)
 - 16 original, non-copyrighted, royalty-free stereo AAC soundtracks with per-chapter auto-matching crossfade + custom MP3/M4A upload + 30s voice notes

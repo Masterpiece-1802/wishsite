@@ -4,7 +4,7 @@
  * Replaces raw single-template names with emotionally packaged journeys!
  */
 
-import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=18.0';
+import { getPriceByChapterCount } from '/assets/js/lib/registry.js?v=20.0';
 
 const RAW_EXPERIENCES = [
   // === 🎆 FEATURED: NEW YEAR 2027 ===

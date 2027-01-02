@@ -9,8 +9,8 @@ import * as UI from '/assets/js/core/ui.js?v=18.0';
 import { QR_THEMES, renderDesignerQRSvg, downloadStyledQRPng, downloadA5GiftCardPng } from '/assets/js/core/designer-qr.js?v=18.0';
 import { downloadStoryReelVideo } from '/assets/js/core/story-video.js?v=18.0';
 import { downloadKeepsakeBackup } from '/assets/js/core/keepsake-zip.js?v=18.0';
-import { getTemplateById, PALETTES, MUSIC_MOODS } from '/assets/js/lib/registry.js?v=18.0';
-import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=18.0';
+import { getTemplateById, PALETTES, MUSIC_MOODS } from '/assets/js/lib/registry.js?v=20.0';
+import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=20.0';
 
 const COPY = {
   en: {
@@ -503,6 +503,24 @@ async function loadData() {
     document.getElementById('mg-open').href = liveUrl;
     document.getElementById('mg-wa').href =
       'https://wa.me/?text=' + encodeURIComponent(`I made something special for you 💝 ${liveUrl}`);
+    const rcLink = document.getElementById('mg-receipt');
+    if (rcLink) {
+      rcLink.href = `/thanks?slug=${encodeURIComponent(siteData.slug)}&token=${encodeURIComponent(token)}#receipt-card`;
+    }
+    const contribBtn = document.getElementById('mg-contrib-copy');
+    if (contribBtn) {
+      const contribUrl = `${window.location.origin}/contribute?slug=${encodeURIComponent(siteData.slug)}`;
+      contribBtn.textContent = I18n.getLang() === 'hi' ? '🤝 दोस्तों के संदेश जुटाएँ' : "🤝 Collect Friends' Wishes";
+      contribBtn.onclick = async () => {
+        const ok = await copyLink(contribUrl);
+        UI.toast(
+          ok
+            ? (I18n.getLang() === 'hi' ? 'ग्रुप विश लिंक कॉपी हुआ! दोस्तों को भेजें।' : 'Group wishes link copied! Share with friends & family.')
+            : contribUrl,
+          ok ? 'success' : 'warning'
+        );
+      };
+    }
     renderQrPills();
     renderHostingCard();
 

@@ -5,7 +5,7 @@
 
 import I18n from '/assets/js/core/i18n.js?v=18.0';
 import * as UI from '/assets/js/core/ui.js?v=18.0';
-import { OCCASIONS } from '/assets/js/lib/registry.js?v=18.0';
+import { OCCASIONS } from '/assets/js/lib/registry.js?v=20.0';
 import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=18.0';
 
 let searchTerm = '';

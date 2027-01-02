@@ -1,0 +1,16 @@
+.sl-root { min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 3.2rem) 1rem 4rem; text-align: center; background: radial-gradient(circle at 50% 15%, #991b1b, #450a0a 65%, #1c0505); color: #fff8e7; }
+.sl-eyebrow { margin: 0 0 0.4rem; font-size: 0.74rem; letter-spacing: 0.2em; color: #fde68a; font-weight: 800; }
+.sl-title { margin: 0 0 0.6rem; font-size: clamp(1.9rem, 7.5vw, 2.9rem); font-family: Georgia, serif; }
+.sl-sub { margin: 0 0 1.8rem; color: rgba(255, 244, 214, 0.85); font-size: 0.95rem; }
+.sl-env { position: relative; width: min(86vw, 320px); height: 200px; margin: 0 auto 2rem; border-radius: 18px; border: 2px solid #f2c166; background: linear-gradient(145deg, #b91c1c, #7f1d1d); color: #ffe8a8; box-shadow: 0 26px 56px rgba(0,0,0,0.45); cursor: pointer; display: grid; place-items: center; overflow: hidden; transition: transform 0.3s ease; }
+.sl-env:hover { transform: translateY(-4px) scale(1.02); }
+.sl-flap { position: absolute; top: 0; left: 0; right: 0; height: 96px; background: linear-gradient(180deg, #dc2626, #991b1b); clip-path: polygon(0 0, 100% 0, 50% 100%); border-bottom: 1px solid #f2c166; transition: transform 0.55s ease; transform-origin: top center; }
+.sl-env.is-open .sl-flap { transform: rotateX(180deg); opacity: 0.35; }
+.sl-seal { position: relative; z-index: 2; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle, #fef08a, #d97706); color: #450a0a; font-size: 1.9rem; font-weight: 900; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.35); border: 2px solid #fff8dc; }
+.sl-label { position: absolute; bottom: 18px; left: 0; right: 0; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #fde68a; }
+.sl-card { max-width: 30rem; margin: 0 auto 1.6rem; padding: 1.8rem 1.4rem; border-radius: 24px; background: #fffbf0; color: #3b0d14; border: 2px solid #f2c166; box-shadow: 0 24px 60px rgba(0,0,0,0.42); }
+.sl-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; }
+.sl-amt { display: block; font-family: Georgia, serif; font-size: clamp(2rem, 9vw, 3rem); color: #991b1b; margin: 0.6rem 0; }
+.sl-msg { margin: 0.6rem 0 1.1rem; line-height: 1.7; white-space: pre-line; font-size: 1rem; }
+.sl-upi-btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 999px; background: #166534; color: #fff; font-weight: 800; font-size: 0.88rem; text-decoration: none; margin-bottom: 12px; }
+.sl-from { margin: 0.5rem 0 0; font-weight: 700; color: #7f1d1d; }

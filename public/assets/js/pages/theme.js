@@ -7,12 +7,13 @@
 
 import * as UI from '/assets/js/core/ui.js?v=18.0';
 import * as FX from '/assets/js/core/fx.js?v=18.0';
-import * as Ambient from '/assets/js/core/ambient.js?v=18.0';
-import { TEMPLATES, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=18.0';
+import * as Ambient from '/assets/js/core/ambient.js?v=20.0';
+import { TEMPLATES, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=20.0';
 import { getExperienceById } from '/assets/js/lib/experiences.js?v=18.0';
-import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=18.0';
+import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=20.0';
 import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=18.0';
 import { savePublishedWish } from '/assets/js/core/my-wishes.js?v=18.0';
+import { mountMascot } from '/assets/js/core/mascot.js?v=20.0';
 
 const SHELL_I18N = {
   en: {
@@ -364,7 +365,7 @@ function normalizeSite(raw, fallbackId) {
 
 function loadThemeCss(cssPath) {
   return new Promise((resolve) => {
-    const versioned = `${cssPath}?v=18.0`;
+    const versioned = `${cssPath}?v=20.0`;
     const link = document.getElementById('ws-theme-css');
     if (link && link.getAttribute('href') === versioned) return resolve();
     const next = document.createElement('link');
@@ -546,6 +547,53 @@ function renderStoryChrome() {
   });
 }
 
+async function renderLiveTributes(slug, lang) {
+  try {
+    const res = await fetch(`/api/tribute/${encodeURIComponent(slug)}`);
+    if (!res.ok) return;
+    const json = await res.json();
+    const items = Array.isArray(json.items) ? json.items : [];
+    document.getElementById('ws-tribute-section')?.remove();
+    if (items.length === 0) return;
+
+    const hi = lang === 'hi';
+    const sec = document.createElement('section');
+    sec.id = 'ws-tribute-section';
+    sec.style.cssText = 'max-width:640px;margin:28px auto 12px;padding:18px;border-radius:20px;background:rgba(255,255,255,0.08);border:1px solid rgba(242,193,102,0.28);backdrop-filter:blur(10px)';
+    const h = document.createElement('h2');
+    h.style.cssText = 'font-family:Georgia,serif;font-size:1.25rem;margin:0 0 12px;text-align:center';
+    h.textContent = hi ? `💐 दोस्तों और परिवार के संदेश (${items.length})` : `💐 Notes from Friends & Family (${items.length})`;
+    sec.appendChild(h);
+
+    const grid = document.createElement('div');
+    grid.style.cssText = 'display:grid;gap:10px';
+    items.slice(0, 30).forEach((it) => {
+      const card = document.createElement('div');
+      card.style.cssText = 'padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.92);color:#1b0e24;text-align:left';
+      const top = document.createElement('strong');
+      top.style.cssText = 'display:block;font-size:0.88rem;color:#9f1239;margin-bottom:4px';
+      top.textContent = `${it.emoji || '💖'} ${it.name || 'Friend'}`;
+      const p = document.createElement('p');
+      p.style.cssText = 'margin:0;font-size:0.9rem;line-height:1.5;white-space:pre-line';
+      p.textContent = it.message || '';
+      card.appendChild(top);
+      card.appendChild(p);
+      if (it.photo_url) {
+        const img = document.createElement('img');
+        img.src = it.photo_url;
+        img.alt = it.name || 'Tribute photo';
+        img.loading = 'lazy';
+        img.style.cssText = 'margin-top:8px;width:100%;max-height:220px;object-fit:cover;border-radius:10px';
+        card.appendChild(img);
+      }
+      grid.appendChild(card);
+    });
+    sec.appendChild(grid);
+    const anchor = els.replyWrap && els.replyWrap.parentNode ? els.replyWrap : els.stage;
+    anchor.parentNode.insertBefore(sec, anchor);
+  } catch (_) {}
+}
+
 function goToChapter(nextIndex) {
   const safe = Math.max(0, Math.min(state.chapters.length - 1, nextIndex));
   if (safe === state.chapterIndex && els.stage.childElementCount > 0) return;
@@ -705,13 +753,23 @@ async function mountChapter(site, templateId, isFinale) {
     }, 600);
   }
 
+  // Optional Mini Panda companion (only rendered when sender enabled it; recipient can dismiss with ×)
+  mountMascot(site, tpl.id);
+
+  // Collaborative Group Tribute Notes (loaded lazily on finale of live wishes)
+  if (isFinale && !state.isDemo && !state.isPreview && state.slug) {
+    renderLiveTributes(state.slug, state.lang);
+  } else {
+    document.getElementById('ws-tribute-section')?.remove();
+  }
+
   try {
     const chapterSite = { ...site, template: tpl.id };
     // Avoid injecting chapter headlines or generic titles into secondary chapters' "for <Name>" slots
     if (state.chapterIndex > 0) {
       chapterSite.title = '';
     }
-    const mod = await import(`${tpl.module}?v=18.0`);
+    const mod = await import(`${tpl.module}?v=20.0`);
     const api = {
       lang: state.lang,
       isPreview: state.isPreview,
@@ -819,6 +877,10 @@ function injectPreviewBanner(site, tpl) {
       <a class="ws-preview-banner__edit" href="/create/${encodeURIComponent(site.occasion)}/${encodeURIComponent(site.template)}?draft=${encodeURIComponent(state.draftId)}">← ${t('editBtn')}</a>
       <button type="button" class="ws-preview-banner__pay" id="ws-pay-btn">${t('payBtn', priceLabel)}</button>
     </div>
+    <div style="display:flex;gap:6px;margin-top:6px;align-items:center;justify-content:center">
+      <input type="text" id="ws-credit-inp" placeholder="${hi ? 'क्रेडिट पैक कोड? (जैसे PACK10)' : 'Credit pack code? (e.g. PACK10)'}" maxlength="24" style="flex:1;max-width:190px;padding:6px 10px;border-radius:10px;border:1px solid rgba(242,193,102,0.45);background:rgba(255,255,255,0.08);color:#fff;font-size:0.74rem;text-transform:uppercase" />
+      <button type="button" id="ws-credit-btn" style="padding:6px 12px;border-radius:10px;border:1px solid rgba(242,193,102,0.6);background:rgba(242,193,102,0.18);color:#ffe39f;font-size:0.74rem;font-weight:800;cursor:pointer">${hi ? 'रिडीम' : 'Redeem'}</button>
+    </div>
   `;
 
   if (payCfg.devBypassEnabled) {
@@ -848,8 +910,34 @@ function injectPreviewBanner(site, tpl) {
     banner.appendChild(mockBtn);
   }
 
+  const creditBtn = banner.querySelector('#ws-credit-btn');
+  const creditInp = banner.querySelector('#ws-credit-inp');
+  if (creditBtn && creditInp) {
+    creditBtn.addEventListener('click', async () => {
+      const code = creditInp.value.trim().toUpperCase();
+      if (!code) { UI.toast(hi ? 'क्रेडिट कोड लिखें' : 'Enter a credit pack code', 'warning'); return; }
+      creditBtn.disabled = true;
+      creditBtn.textContent = '…';
+      try {
+        const res = await fetch('/api/credits/redeem', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ draftId: state.draftId, creditCode: code }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) throw new Error(data.error || 'Could not redeem code');
+        UI.toast(hi ? '🎉 क्रेडिट लागू! आपका विश लाइव हो रहा है…' : `🎉 Credit applied! (${data.remainingCredits} left)`, 'success');
+        redirectAfterPublish(data);
+      } catch (err) {
+        UI.toast(err.message || 'Invalid credit code', 'error');
+        creditBtn.disabled = false;
+        creditBtn.textContent = hi ? 'रिडीम' : 'Redeem';
+      }
+    });
+  }
+
   document.body.appendChild(banner);
-  els.app.style.paddingBottom = payCfg.devBypassEnabled ? '245px' : '200px';
+  els.app.style.paddingBottom = payCfg.devBypassEnabled ? '280px' : '235px';
 
   // Auto-fill promo code won on the Spin & Win wheel!
   try {
@@ -1147,7 +1235,7 @@ function showOpeningRitual(site, onOpen) {
   // PRELOAD Chapter 1 CSS + JS immediately while user views the Opening Ritual -> ZERO blank flash!
   if (firstTpl) {
     loadThemeCss(firstTpl.css);
-    import(`${firstTpl.module}?v=18.0`).catch(() => {});
+    import(`${firstTpl.module}?v=20.0`).catch(() => {});
   }
 
   let opened = false;
@@ -1291,7 +1379,7 @@ async function load() {
 
     let site;
     if (route.isDemo) {
-      const mod = await import('/assets/js/pages/demo.js?v=18.0');
+      const mod = await import('/assets/js/pages/demo.js?v=20.0');
       const savedLang = localStorage.getItem('wishsite-lang') === 'hi' ? 'hi' : 'en';
       const expId = new URLSearchParams(window.location.search).get('exp');
       const exp = expId ? getExperienceById(expId) : null;

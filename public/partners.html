@@ -12,11 +12,11 @@
     <meta property="og:title" content="Partner & Affiliate Program — WishSite" />
     <meta property="og:description" content="Earn 20% commission by offering interactive WishSite QR cards alongside cakes, flowers & gifts." />
     <meta property="og:url" content="https://wishsite.in/partners" />
-    <meta property="og:image" content="https://wishsite.in/og-default.jpg" />
+    <meta property="og:image" content="https://wishsite.in/assets/images/og/partners.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Partner Program — WishSite" />
     <meta name="twitter:description" content="Earn 20% commission for cake shops, florists & creators." />
-    <meta name="twitter:image" content="https://wishsite.in/og-default.jpg" />
+    <meta name="twitter:image" content="https://wishsite.in/assets/images/og/partners.jpg" />
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"WebPage","name":"Partner & Affiliate Program — WishSite","url":"https://wishsite.in/partners","description":"Partner with WishSite! Cake shops, florists, gift hampers, event planners & creators earn 20% commission and give buyers 15% OFF.","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wishsite.in/"},{"@type":"ListItem","position":2,"name":"Partner Program","item":"https://wishsite.in/partners"}]}}
     </script>
@@ -30,7 +30,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=19.2" />
     <link rel="stylesheet" href="/assets/css/fonts.css?v=18.0" />
     <link rel="stylesheet" href="/assets/css/design-system.css?v=18.1" />
-    <link rel="stylesheet" href="/assets/css/home-v3.css?v=18.0" />
+    <link rel="stylesheet" href="/assets/css/home-v3.css?v=20.0" />
     <style>
       .pt-wrap { padding: 112px 0 88px; }
       .pt-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 28px 0 24px; }
@@ -155,6 +155,7 @@
               <div class="pt-field"><label for="pt-pin">Dashboard PIN (4–8 digits/letters) *</label><input id="pt-pin" type="password" class="pt-inp" required minlength="4" maxlength="8" placeholder="Create a PIN to track live earnings" autocomplete="new-password" /></div>
               <div class="pt-field"><label for="pt-upi">UPI ID for Payouts (optional)</label><input id="pt-upi" class="pt-inp" maxlength="80" placeholder="yourshop@okaxis" /></div>
               <input id="pt-hp" type="text" style="display:none" tabindex="-1" autocomplete="off" />
+              <div id="pt-turnstile" style="margin-bottom:10px"></div>
               <button type="submit" class="ws-btn ws-btn--gold ws-btn--full" id="pt-submit">Submit Application →</button>
               <p class="pt-msg" id="pt-msg" aria-live="polite"></p>
             </form>
@@ -163,10 +164,12 @@
       </div>
     </main>
     <footer class="ws-footer"></footer>
-    <script type="module" src="/assets/js/core/nav.js?v=19.3"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=20.0"></script>
     <script type="module">
       import { renderDesignerQRSvg } from '/assets/js/core/designer-qr.js?v=18.0';
+      import { mountTurnstile } from '/assets/js/core/turnstile.js?v=20.0';
       document.getElementById('pt-qr-box').innerHTML = renderDesignerQRSvg('https://wishsite.in/?ref=PARTNER', 'gold-foil', 150);
+      const tsHandle = mountTurnstile(document.getElementById('pt-turnstile'));
 
       // Jump cleanly to the application form on /partners#apply
       if (window.location.hash === '#apply') {
@@ -212,6 +215,7 @@
               pin: document.getElementById('pt-pin').value.trim(),
               upiId: document.getElementById('pt-upi').value.trim(),
               website: document.getElementById('pt-hp').value,
+              turnstileToken: (await tsHandle).getToken(),
             }),
           });
           const data = await res.json();

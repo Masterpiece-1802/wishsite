@@ -84,7 +84,10 @@
       <!-- Authenticated Console -->
       <section id="ad-main" hidden>
         <div class="ad-stats">
-          <div class="ad-stat"><small>Pending Approvals</small><strong id="st-pending">0</strong></div>
+          <div class="ad-stat"><small>Visitors</small><strong id="st-visitors">0</strong></div>
+          <div class="ad-stat"><small>Revenue (30d)</small><strong id="st-rev30">₹0</strong></div>
+          <div class="ad-stat"><small>Live Wishes</small><strong id="st-sites">0</strong></div>
+          <div class="ad-stat"><small>Pending Partners</small><strong id="st-pending">0</strong></div>
           <div class="ad-stat"><small>Active Partners</small><strong id="st-active">0</strong></div>
           <div class="ad-stat"><small>Pending Payouts</small><strong id="st-payouts">₹0</strong></div>
           <div class="ad-stat"><small>Total Commission</small><strong id="st-earned">₹0</strong></div>
@@ -129,10 +132,13 @@
 
         <!-- Filter Tabs -->
         <div class="ad-tabs" role="tablist" aria-label="Filter view">
-          <button type="button" class="ad-tab is-active" data-tab="all">All Partners</button>
+          <button type="button" class="ad-tab is-active" data-tab="overview">📊 Overview</button>
+          <button type="button" class="ad-tab" data-tab="all">Partners</button>
           <button type="button" class="ad-tab" data-tab="pending">⏳ Pending</button>
-          <button type="button" class="ad-tab" data-tab="active">✅ Active</button>
-          <button type="button" class="ad-tab" data-tab="payouts">💸 Payout Requests</button>
+          <button type="button" class="ad-tab" data-tab="payouts">💸 Payouts</button>
+          <button type="button" class="ad-tab" data-tab="sites">💌 Wishes</button>
+          <button type="button" class="ad-tab" data-tab="payments">💳 Orders</button>
+          <button type="button" class="ad-tab" data-tab="credits">🎟️ Credit Packs</button>
         </div>
 
         <p class="ad-msg" id="ad-toast" aria-live="polite"></p>
@@ -142,14 +148,14 @@
 
     <script type="module">
       import { downloadStyledQRPng } from '/assets/js/core/designer-qr.js?v=18.0';
-      import { downloadPartnerStandeePdf, downloadPartnerStickersSheetPdf } from '/assets/js/core/partner-standee-pdf.js?v=19.0';
+      import { downloadPartnerStandeePdf, downloadPartnerStickersSheetPdf, downloadPartnerTentCardPdf, downloadPartnerStoryPng } from '/assets/js/core/partner-standee-pdf.js?v=20.0';
 
       const KEY_STORE = 'ws_admin_key_session';
       const inr = (p) => `₹${(Number(p || 0) / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
       const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
       let adminKey = sessionStorage.getItem(KEY_STORE) || '';
-      let state = { partners: [], payouts: [], tab: 'all' };
+      let state = { partners: [], payouts: [], overview: null, tab: 'overview' };
 
       function refUrl(code) {
         return `https://wishsite.in/?ref=${encodeURIComponent(code)}`;
@@ -196,9 +202,13 @@
       }
 
       async function refresh() {
-        const data = await api({ action: 'list' });
+        const [data, ov] = await Promise.all([
+          api({ action: 'list' }),
+          api({ action: 'overview' }).catch(() => null),
+        ]);
         state.partners = data.partners || [];
         state.payouts = data.payouts || [];
+        state.overview = ov;
 
         const pendingPartners = state.partners.filter((p) => Number(p.active) !== 1).length;
         const activePartners = state.partners.filter((p) => Number(p.active) === 1).length;
@@ -207,6 +217,9 @@
           .reduce((a, b) => a + (Number(b.amount_paise) || 0), 0);
         const totalEarnedPaise = state.partners.reduce((a, b) => a + (Number(b.total_earned_paise) || 0), 0);
 
+        document.getElementById('st-visitors').textContent = String((ov && ov.summary && ov.summary.visitors_total) || 0);
+        document.getElementById('st-rev30').textContent = inr((ov && ov.payStats && ov.payStats.paise_30d) || 0);
+        document.getElementById('st-sites').textContent = String((ov && ov.summary && ov.summary.sites_count) || 0);
         document.getElementById('st-pending').textContent = String(pendingPartners);
         document.getElementById('st-active').textContent = String(activePartners);
         document.getElementById('st-payouts').textContent = inr(pendingPayoutPaise);
@@ -220,6 +233,132 @@
 
       function renderList() {
         const box = document.getElementById('ad-list');
+        const ov = state.overview || {};
+
+        if (state.tab === 'overview') {
+          const sum = ov.summary || {};
+          const ps = ov.payStats || {};
+          const topOcc = (ov.topOccasions || []).map((o) => `<span class="ad-pill ok">${esc(o.occasion)}: ${Number(o.cnt)}</span>`).join(' ') || 'No published wishes yet.';
+          box.innerHTML = `
+            <div class="ad-card">
+              <h2 style="font-family:var(--font-serif);margin:0 0 10px;color:#ffe39f">Revenue &amp; Funnel Summary</h2>
+              <div class="ad-grid-2">
+                <div class="ad-stat"><small>Total Revenue (All Time)</small><strong>${inr(ps.total_paise || 0)}</strong></div>
+                <div class="ad-stat"><small>Revenue (Last 7 Days)</small><strong>${inr(ps.paise_7d || 0)}</strong></div>
+                <div class="ad-stat"><small>Paid Orders</small><strong>${Number(ps.paid_count || 0)}</strong></div>
+                <div class="ad-stat"><small>Saved Unpaid Drafts</small><strong>${Number(sum.drafts_count || 0)}</strong></div>
+              </div>
+              <h3 style="font-size:0.86rem;text-transform:uppercase;letter-spacing:0.08em;color:#ffe39f;margin:18px 0 8px">Top Occasions</h3>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">${topOcc}</div>
+            </div>`;
+          return;
+        }
+
+        if (state.tab === 'sites') {
+          const sites = ov.recentSites || [];
+          if (!sites.length) {
+            box.innerHTML = '<div class="ad-card" style="color:rgba(255,240,214,0.7)">No live wishes found.</div>';
+            return;
+          }
+          box.innerHTML = sites.map((s) => `
+            <div class="ad-row">
+              <div class="ad-row__top">
+                <div>
+                  <h3 class="ad-row__title">${esc(s.recipientName || s.slug)} <span style="color:#f2c166;font-family:monospace;font-size:0.9rem">/e/${esc(s.slug)}</span></h3>
+                  <div class="ad-row__meta">${esc(s.occasion)} · ${esc(s.template)} · ${Number(s.views)} views · ${s.isForever ? '♾️ Forever' : `Expires ${esc(s.expiresAt.slice(0, 10))}`} · ${esc(s.created_at.slice(0, 10))}</div>
+                </div>
+                <span class="ad-pill ${s.isForever ? 'ok' : 'wait'}">${s.isForever ? 'FOREVER' : 'LIMITED'}</span>
+              </div>
+              <div class="ad-actions">
+                <a class="ad-btn ad-btn--gold" href="/e/${encodeURIComponent(s.slug)}" target="_blank" rel="noopener">Open ↗</a>
+                <button type="button" class="ad-btn ad-btn--danger" data-del-site="${esc(s.id)}">Delete Wish &amp; Media</button>
+              </div>
+            </div>`).join('');
+          box.querySelectorAll('[data-del-site]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              if (!confirm('Permanently delete this wish AND its R2 media?')) return;
+              btn.disabled = true;
+              try {
+                await api({ action: 'delete_site', siteId: btn.dataset.delSite });
+                toast('Deleted wish & media.');
+                await refresh();
+              } catch (e) { toast(e.message, true); btn.disabled = false; }
+            });
+          });
+          return;
+        }
+
+        if (state.tab === 'payments') {
+          const pays = ov.recentPayments || [];
+          if (!pays.length) {
+            box.innerHTML = '<div class="ad-card" style="color:rgba(255,240,214,0.7)">No orders recorded yet.</div>';
+            return;
+          }
+          box.innerHTML = pays.map((p) => `
+            <div class="ad-row">
+              <div class="ad-row__top">
+                <div>
+                  <h3 class="ad-row__title">${esc(p.order_id)} — ${inr(p.amount)}</h3>
+                  <div class="ad-row__meta">${esc(p.payment_id || '—')} · Slug: ${p.site_slug ? `<a href="/e/${encodeURIComponent(p.site_slug)}" target="_blank" rel="noopener" style="color:#ffe39f">/e/${esc(p.site_slug)}</a>` : 'Unpublished'} · ${esc((p.updated_at || p.created_at || '').slice(0, 16).replace('T', ' '))}</div>
+                </div>
+                <span class="ad-pill ${p.status === 'paid' ? 'ok' : 'wait'}">${esc(String(p.status || '').toUpperCase())}</span>
+              </div>
+            </div>`).join('');
+          return;
+        }
+
+        if (state.tab === 'credits') {
+          const packs = ov.creditPacks || [];
+          box.innerHTML = `
+            <div class="ad-card">
+              <h2 style="font-family:var(--font-serif);margin:0 0 8px;color:#ffe39f">Create Prepaid Credit Pack (Shops / HR / Planners)</h2>
+              <form id="cp-form" class="ad-grid-2">
+                <input id="cp-owner" class="ad-inp" required placeholder="Client / Shop Name *" maxlength="80" />
+                <input id="cp-code" class="ad-inp" placeholder="Code (blank = auto)" maxlength="20" style="text-transform:uppercase" />
+                <input id="cp-count" type="number" class="ad-inp" min="1" max="500" value="5" placeholder="Credits" />
+                <select id="cp-tier" class="ad-inp"><option value="grand">Up to Grand (₹199)</option><option value="deluxe">Up to Deluxe (₹149)</option><option value="signature">Up to Signature (₹99)</option><option value="mini">Up to Mini (₹49)</option></select>
+                <input id="cp-email" class="ad-inp" type="email" placeholder="Owner Email (optional)" maxlength="120" />
+                <button type="submit" class="ad-btn ad-btn--gold" style="justify-content:center">Create Pack →</button>
+              </form>
+            </div>
+            ${packs.length ? packs.map((pk) => `
+              <div class="ad-row">
+                <div class="ad-row__top">
+                  <div>
+                    <h3 class="ad-row__title">${esc(pk.owner_name)} <span style="color:#f2c166;font-family:monospace">(${esc(pk.code)})</span></h3>
+                    <div class="ad-row__meta">Remaining: <strong>${Number(pk.remaining_credits)} / ${Number(pk.total_credits)}</strong> · Max tier: ${esc(pk.max_tier.toUpperCase())} ${pk.owner_email ? `· ${esc(pk.owner_email)}` : ''}</div>
+                  </div>
+                  <span class="ad-pill ${Number(pk.active) === 1 ? 'ok' : 'wait'}">${Number(pk.active) === 1 ? 'ACTIVE' : 'PAUSED'}</span>
+                </div>
+                <div class="ad-actions">
+                  <button type="button" class="ad-btn" data-toggle-cp="${esc(pk.code)}" data-next="${Number(pk.active) === 1 ? '0' : '1'}">${Number(pk.active) === 1 ? 'Pause' : 'Resume'}</button>
+                </div>
+              </div>`).join('') : '<div class="ad-card" style="color:rgba(255,240,214,0.7)">No credit packs created yet.</div>'}`;
+          document.getElementById('cp-form').addEventListener('submit', async (ev) => {
+            ev.preventDefault();
+            try {
+              const res = await api({
+                action: 'create_credit_pack',
+                ownerName: document.getElementById('cp-owner').value.trim(),
+                code: document.getElementById('cp-code').value.trim(),
+                totalCredits: Number(document.getElementById('cp-count').value) || 5,
+                maxTier: document.getElementById('cp-tier').value,
+                ownerEmail: document.getElementById('cp-email').value.trim(),
+              });
+              toast(`🎟️ Created pack ${res.code} (${res.totalCredits} credits)!`);
+              await refresh();
+            } catch (err) { toast(err.message, true); }
+          });
+          box.querySelectorAll('[data-toggle-cp]').forEach((b) => {
+            b.addEventListener('click', async () => {
+              try {
+                await api({ action: 'toggle_credit_pack', code: b.dataset.toggleCp, active: b.dataset.next === '1' });
+                await refresh();
+              } catch (err) { toast(err.message, true); }
+            });
+          });
+          return;
+        }
         if (state.tab === 'payouts') {
           if (!state.payouts.length) {
             box.innerHTML = '<div class="ad-card" style="color:rgba(255,240,214,0.7)">No payout requests yet.</div>';
@@ -292,6 +431,8 @@
                 <button type="button" class="ad-btn ad-btn--gold" data-act="pdf-gold">📄 Standee PDF (Gold)</button>
                 <button type="button" class="ad-btn" data-act="pdf-white">🖨️ Standee PDF (White)</button>
                 <button type="button" class="ad-btn" data-act="pdf-6up">🗂️ 6-Card Sheet (A4)</button>
+                <button type="button" class="ad-btn" data-act="pdf-tent">⛺ Tent-Card PDF</button>
+                <button type="button" class="ad-btn" data-act="ig-story">📸 IG Story PNG</button>
                 <button type="button" class="ad-btn" data-act="qr-png">⬇️ QR PNG</button>
                 <button type="button" class="ad-btn" data-act="wa">📲 WhatsApp Kit</button>
                 <button type="button" class="ad-btn" data-act="pin">🔑 Set PIN</button>
@@ -321,6 +462,16 @@
               if (act === 'pdf-6up') {
                 downloadPartnerStickersSheetPdf(partnerObj, { themeId: 'gold-foil' });
                 toast(`Downloaded 6-Card A4 Box Insert PDF for ${p.code}`);
+                return;
+              }
+              if (act === 'pdf-tent') {
+                downloadPartnerTentCardPdf(partnerObj, { themeId: 'gold-foil' });
+                toast(`Downloaded Foldable Table Tent-Card PDF for ${p.code}`);
+                return;
+              }
+              if (act === 'ig-story') {
+                downloadPartnerStoryPng(partnerObj, { themeId: 'gold-foil' });
+                toast(`Downloaded 9:16 Instagram Story PNG for ${p.code}`);
                 return;
               }
               if (act === 'qr-png') {

@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/assets/css/base.css?v=18.0" />
     <link rel="stylesheet" href="/assets/css/shared.css?v=18.0" />
     <link rel="stylesheet" href="/assets/css/builder.css?v=18.0" />
-    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=19.4" />
+    <link rel="stylesheet" href="/assets/css/builder-luxury.css?v=20.0" />
     <style>
       .ai-composer {
         background: linear-gradient(135deg, #fff5fa, #fff8eb);
@@ -88,11 +88,22 @@
       }
       .story-item__acts { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
       .story-act {
-        width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+        width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
         display: inline-flex; align-items: center; justify-content: center;
         border: 1px solid rgba(27, 14, 36, 0.14); background: #faf5fb;
-        font-size: 0.78rem; font-weight: 800; cursor: pointer; padding: 0;
+        font-size: 0.82rem; font-weight: 800; cursor: pointer; padding: 0;
       }
+      .wa-prev-wrap { background: #e7ddd3; border-radius: 16px; padding: 12px; margin: 14px 0; border: 1px solid rgba(27,14,36,0.08); }
+      .wa-prev-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #5b4768; margin-bottom: 6px; display: block; }
+      .wa-bubble { background: #dcf8c6; border-radius: 12px; overflow: hidden; max-width: 320px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+      .wa-bubble-card { display: flex; gap: 10px; align-items: center; background: rgba(0,0,0,0.05); padding: 8px; }
+      .wa-bubble-card img { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+      .wa-bubble-card strong { display: block; font-size: 0.82rem; color: #111b21; line-height: 1.25; }
+      .wa-bubble-card span { display: block; font-size: 0.72rem; color: #54656f; }
+      .wa-bubble-url { padding: 6px 10px; font-size: 0.74rem; color: #027eb5; font-weight: 600; }
+      .pf-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+      .pf-pill { padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--ink-200); background: #fff; font-size: 0.74rem; font-weight: 700; cursor: pointer; color: #3b2648; }
+      .pf-pill.is-active { background: #1b0e24; color: #ffe39f; border-color: #f2c166; }
       .story-add-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; min-width: 0; }
       .story-add-row select { flex: 1 1 180px; width: 100%; max-width: 100%; min-width: 0; min-height: 40px; }
       .story-toggle { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 700; color: var(--ink-500); margin-top: 10px; cursor: pointer; }
@@ -270,9 +281,10 @@
           <!-- STEP 3: Photos & Captions -->
           <section class="builder-step" id="step-3">
             <h1 class="builder-title" data-i18n="create.builder.photosLabel">Add photos</h1>
-            <p class="form-hint" id="photos-hint" style="margin-bottom:var(--sp-4)">
-              Automatically compressed & croppable. Add captions below!
+            <p class="form-hint" id="photos-hint" style="margin-bottom:var(--sp-3)">
+              Automatically compressed & croppable. Pick a film filter below before adding photos!
             </p>
+            <div class="pf-pills" id="photo-filter-pills" role="group" aria-label="Photo film filter"></div>
 
             <div class="photo-grid" id="photo-grid">
               <label class="photo-upload-btn" id="photo-upload-label" tabindex="0">
@@ -404,6 +416,28 @@
               <p class="form-hint" data-i18n="create.builder.revealDateHint">Hide the wish behind a countdown until a special moment.</p>
             </div>
 
+            <div class="form-group">
+              <label class="form-label" id="mascot-lbl">🐼 Cute Companion Guide (Optional)</label>
+              <label class="story-toggle" style="margin-top:0">
+                <input type="checkbox" id="toggle-mascot-panda" />
+                <span id="mascot-txt">Show animated Mini Panda companion reacting beside each chapter (recipient can also hide it anytime)</span>
+              </label>
+            </div>
+
+            <div class="wa-prev-wrap" id="wa-preview-box" aria-label="WhatsApp link preview">
+              <span class="wa-prev-label" id="wa-prev-lbl">💬 Live WhatsApp Link Preview</span>
+              <div class="wa-bubble">
+                <div class="wa-bubble-card">
+                  <img id="wa-prev-img" src="/assets/images/templates/thumbs/blow-candle.webp" alt="Preview thumbnail" width="52" height="52" />
+                  <div style="min-width:0">
+                    <strong id="wa-prev-title">A Wish for You ✨</strong>
+                    <span id="wa-prev-sub">Tap to open your interactive celebration website</span>
+                  </div>
+                </div>
+                <div class="wa-bubble-url" id="wa-prev-url">wishsite.in/e/your-link</div>
+              </div>
+            </div>
+
             <div class="builder-summary" id="builder-summary"></div>
 
             <div class="builder-nav-buttons">
@@ -440,7 +474,7 @@
 
     <footer class="ws-footer ws-footer--compact"></footer>
 
-    <script type="module" src="/assets/js/core/nav.js?v=19.3"></script>
-    <script type="module" src="/assets/js/pages/builder.js?v=18.0"></script>
+    <script type="module" src="/assets/js/core/nav.js?v=20.0"></script>
+    <script type="module" src="/assets/js/pages/builder.js?v=20.0"></script>
   </body>
 </html>

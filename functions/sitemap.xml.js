@@ -31,6 +31,20 @@ export async function onRequest(context) {
     { loc: `${base}/terms`, priority: '0.4', changefreq: 'yearly' },
     { loc: `${base}/refund`, priority: '0.4', changefreq: 'yearly' },
     { loc: `${base}/shipping`, priority: '0.4', changefreq: 'yearly' },
+    { loc: `${base}/whats-new`, priority: '0.65', changefreq: 'weekly' },
+    { loc: `${base}/compare/wishsite-vs-paper-cards`, priority: '0.7', changefreq: 'monthly' },
+    { loc: `${base}/compare/wishsite-vs-video-greetings`, priority: '0.7', changefreq: 'monthly' },
+    { loc: `${base}/compare/multi-chapter-vs-single-page-gifts`, priority: '0.7', changefreq: 'monthly' },
+    { loc: `${base}/wishes/birthday-website-for-best-friend`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${base}/wishes/birthday-website-for-boyfriend`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${base}/wishes/birthday-website-for-girlfriend`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${base}/wishes/valentines-week-2027-surprise-website`, priority: '0.85', changefreq: 'weekly' },
+    { loc: `${base}/wishes/sorry-website-for-girlfriend`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${base}/wishes/long-distance-anniversary-website`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${base}/wishes/rakhi-surprise-website-for-brother`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${base}/wishes/mothers-day-tribute-website`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${base}/wishes/makar-sankranti-2027-wishes`, priority: '0.85', changefreq: 'weekly' },
+    { loc: `${base}/wishes/anniversary-website-for-husband`, priority: '0.8', changefreq: 'monthly' },
   ];
 
   for (const occ of OCCASIONS) {

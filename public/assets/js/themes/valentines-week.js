@@ -71,17 +71,34 @@ export function render(stage, site, api) {
   const sub = root.querySelector('#vw-sub');
   const openedSet = new Set();
 
+  const isLiveLocked = !api.isPreview && !api.isDemo && !(site.custom && site.custom.unlockAllDays === true);
+  const nowMs = Date.now();
+  const febYear = 2027;
   items.forEach((it, idx) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'vw-box';
-    b.setAttribute('aria-label', `${it.day} — ${it.title}`);
-    const ico = document.createElement('span'); ico.className = 'vw-ico'; ico.textContent = it.icon;
+    // True day-by-day auto-unlock during Valentine's Week (Feb 7..Feb 14 IST midnight)
+    const unlockAtMs = Date.UTC(febYear, 1, 6 + idx, 18, 30, 0); // 00:00 IST of Feb (7+idx)
+    const locked = isLiveLocked && nowMs < unlockAtMs && nowMs >= Date.UTC(2027, 0, 15, 0, 0, 0);
+    b.setAttribute('aria-label', `${it.day} — ${it.title}${locked ? ' (Locked)' : ''}`);
+    const ico = document.createElement('span'); ico.className = 'vw-ico'; ico.textContent = locked ? '🔒' : it.icon;
     const dy = document.createElement('small'); dy.textContent = it.day;
-    const tt = document.createElement('strong'); tt.textContent = it.title;
+    const tt = document.createElement('strong'); tt.textContent = locked ? (hi ? `${it.day} को खुलेगा` : `Opens ${it.day}`) : it.title;
     b.appendChild(ico); b.appendChild(dy); b.appendChild(tt);
+    if (locked) b.style.opacity = '0.7';
 
     b.addEventListener('click', () => {
+      if (locked) {
+        const hrsLeft = Math.max(1, Math.ceil((unlockAtMs - Date.now()) / 3600000));
+        const dLeft = Math.floor(hrsLeft / 24);
+        const hRem = hrsLeft % 24;
+        sub.textContent = hi
+          ? `🔒 यह लिफ़ाफ़ा ${it.day} को खुलेगा (${dLeft} दि ${hRem} घं बाकी)`
+          : `🔒 Unlocks ${it.day} midnight (${dLeft}d ${hRem}h left)! Come back daily 💘`;
+        fx.playChime('tap');
+        return;
+      }
       b.classList.add('is-open');
       openedSet.add(idx);
       sub.textContent = hi

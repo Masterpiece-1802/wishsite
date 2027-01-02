@@ -14,9 +14,9 @@ import {
   getTemplateById,
   getRecommendedMusicForOccasion,
   formatPrice,
-} from '/assets/js/lib/registry.js?v=18.0';
+} from '/assets/js/lib/registry.js?v=20.0';
 import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=18.0';
-import { renderCardMedia } from '/assets/js/lib/card-previews.js?v=18.0';
+import { renderCardMedia } from '/assets/js/lib/card-previews.js?v=20.0';
 import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=18.0';
 
 const esc = (v) =>
@@ -163,6 +163,21 @@ function loadAndRender() {
 
   const exps = getExperiencesForOccasion(occasionId);
   liveGrid.innerHTML = exps.map((exp) => experienceCardHtml(exp, occasionId, lang)).join('');
+  // Subtle WishSite <-> RoyalInvite cross-promo on Wedding occasion (#30)
+  document.getElementById('ws-royalinvite-promo')?.remove();
+  if (occasionId === 'wedding') {
+    const banner = document.createElement('div');
+    banner.id = 'ws-royalinvite-promo';
+    banner.style.cssText = 'margin:24px auto 8px;padding:18px 22px;border-radius:20px;background:linear-gradient(135deg,#2a0b1d,#5f1526);border:1px solid rgba(242,193,102,0.45);color:#fff8ee;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px';
+    banner.innerHTML = `
+      <div>
+        <strong style="display:block;font-family:var(--font-serif);font-size:1.15rem;color:#ffe39f">${lang === 'hi' ? '💍 पूरी शादी की वेबसाइट (22 भाषाएँ + Guest RSVP) चाहिए?' : '💍 Planning a full wedding with Guest RSVP & 22 Indian languages?'}</strong>
+        <span style="font-size:0.86rem;color:rgba(255,244,224,0.8)">${lang === 'hi' ? 'हमारे दूसरे प्लेटफ़ॉर्म RoyalInvite पर शाही वेडिंग वेबसाइट बनाएँ — फ़्री प्रीव्यू!' : 'Try our sister platform RoyalInvite (by Rupraj) for full wedding websites, RSVP tracking & printable cards.'}</span>
+      </div>
+      <a href="https://royalinvite.in/?utm_source=wishsite&utm_medium=wedding_chooser" target="_blank" rel="noopener" class="ws-btn ws-btn--gold ws-btn--sm">${lang === 'hi' ? 'RoyalInvite देखें →' : 'Explore RoyalInvite →'}</a>
+    `;
+    liveGrid.after(banner);
+  }
   otherGrid.innerHTML = TEMPLATES.map((tpl) => sceneCardHtml(tpl, occasionId, lang)).join('');
   otherSection.hidden = false;
 

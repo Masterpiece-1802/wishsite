@@ -1,0 +1,12 @@
+.hc-root { min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 3rem) 1rem 4rem; text-align: center; background: radial-gradient(circle at 50% 0%, #4c0519, #1b0a26 70%, #090414); color: #fff5f7; }
+.hc-eyebrow { margin: 0 0 0.4rem; font-size: 0.74rem; letter-spacing: 0.18em; color: #fda4af; font-weight: 800; }
+.hc-title { margin: 0 0 0.4rem; font-size: clamp(1.85rem, 7vw, 2.7rem); font-family: Georgia, serif; }
+.hc-score { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 800; color: #fde68a; }
+.hc-arena { position: relative; width: min(94vw, 360px); height: 320px; margin: 0 auto 1rem; border-radius: 24px; background: rgba(255,255,255,0.06); border: 1.5px solid rgba(253,164,175,0.34); overflow: hidden; display: grid; place-items: center; }
+.hc-heart { position: absolute; top: -48px; border: 0; background: transparent; font-size: 2.3rem; cursor: pointer; padding: 6px; animation: hc-fall 3.3s linear forwards; touch-action: manipulation; }
+@keyframes hc-fall { from { transform: translateY(0) scale(1); } to { transform: translateY(390px) scale(0.95); } }
+.hc-won { font-size: 3.4rem; }
+.hc-skip { border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.08); color: #ffe4e6; border-radius: 999px; padding: 8px 16px; font-size: 0.8rem; font-weight: 700; cursor: pointer; margin-bottom: 1.4rem; }
+.hc-card { max-width: 32rem; margin: 0 auto; padding: 1.6rem; border-radius: 24px; background: rgba(255,255,255,0.08); border: 1px solid rgba(253,164,175,0.32); text-align: left; }
+.hc-msg { margin: 0; white-space: pre-line; line-height: 1.72; font-size: 1.02rem; }
+.hc-from { margin: 1rem 0 0; text-align: right; color: #fde68a; font-weight: 800; }

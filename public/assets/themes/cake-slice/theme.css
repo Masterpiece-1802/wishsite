@@ -1,0 +1,17 @@
+.cs-root { min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 3.2rem) 1rem 4rem; text-align: center; background: linear-gradient(160deg, #fff1f5, #fef3c7 60%, #fde68a); color: #3b0d26; }
+.cs-eyebrow { margin: 0 0 0.4rem; font-size: 0.74rem; letter-spacing: 0.18em; color: #be123c; font-weight: 800; }
+.cs-title { margin: 0 0 0.5rem; font-size: clamp(1.9rem, 7.5vw, 2.8rem); font-family: Georgia, serif; }
+.cs-sub { margin: 0 0 1.4rem; color: #6b213f; font-weight: 600; }
+.cs-stage { position: relative; width: min(88vw, 310px); height: 220px; margin: 0 auto 2rem; border-radius: 26px; background: rgba(255,255,255,0.75); border: 2px dashed rgba(190,18,60,0.35); display: grid; place-items: center; overflow: hidden; cursor: crosshair; touch-action: pan-y; user-select: none; box-shadow: 0 20px 44px rgba(190,18,60,0.14); }
+.cs-half { position: absolute; font-size: 6.4rem; line-height: 1; transition: transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+.cs-left { clip-path: inset(0 50% 0 0); }
+.cs-right { clip-path: inset(0 0 0 50%); }
+.cs-stage.is-sliced .cs-left { transform: translate(-34px, -10px) rotate(-14deg); }
+.cs-stage.is-sliced .cs-right { transform: translate(34px, 8px) rotate(14deg); }
+.cs-blade { position: absolute; font-size: 2.6rem; top: 18px; left: 50%; transform: translateX(-50%) rotate(-32deg); transition: transform 0.5s ease, opacity 0.4s ease; }
+.cs-stage.is-sliced .cs-blade { transform: translate(-50%, 150px) rotate(-32deg); opacity: 0; }
+.cs-line { position: absolute; width: 3px; height: 0; background: #fff; box-shadow: 0 0 14px #ff4b8b; transition: height 0.3s ease; }
+.cs-stage.is-sliced .cs-line { height: 100%; opacity: 0.4; }
+.cs-card { max-width: 32rem; margin: 0 auto; padding: 1.6rem; border-radius: 24px; background: #fff; border: 1.5px solid rgba(190,18,60,0.2); box-shadow: 0 20px 46px rgba(59,13,38,0.1); text-align: left; }
+.cs-msg { margin: 0; white-space: pre-line; line-height: 1.7; font-size: 1.02rem; }
+.cs-from { margin: 1rem 0 0; text-align: right; color: #be123c; font-weight: 800; }

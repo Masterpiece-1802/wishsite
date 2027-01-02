@@ -1,21 +1,28 @@
 /**
- * WishSite v19.5 — functions/api/cleanup.js
- * POST /api/cleanup — Admin-key guarded daily maintenance endpoint (triggered by GitHub Actions cron):
- * 1) Prunes abandoned unpaid drafts (>30 days) & expired rate_limits rows.
- * 2) Sends once-only 7-day expiry reminder emails (RoyalInvite pattern, deduped via site_counters).
+ * WishSite v20 — functions/api/cleanup.js
+ * POST /api/cleanup — Admin-key guarded daily maintenance endpoint (rate-limited):
+ * 1) Prunes abandoned unpaid drafts (>30d) AND deletes their orphan R2 photos/audio.
+ * 2) Prunes expired rate_limits rows.
+ * 3) Sends once-only 24h opt-in abandoned-draft recovery emails (deduped via site_counters).
+ * 4) Sends once-only 7-day expiry reminder emails for non-forever paid sites (RoyalInvite pattern).
  * NEVER deletes or modifies paid live sites.
  */
 import {
   jsonResponse,
   getPublicBaseUrl,
   parseSitePayload,
+  extractMediaKeys,
   sendResendAlert,
   escapeHtml,
   timingSafeEqualHex,
+  checkRateLimit,
 } from '../../lib/server.js';
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  if (!(await checkRateLimit(request, 'cleanup_api', 12, 300, env))) {
+    return jsonResponse({ error: 'Too many cleanup attempts.' }, 429);
+  }
   const key = env && env.ADMIN_API_KEY ? String(env.ADMIN_API_KEY).trim() : '';
   if (!key) return jsonResponse({ error: 'ADMIN_API_KEY not configured' }, 503);
 
@@ -26,17 +33,42 @@ export async function onRequestPost(context) {
     const nowMs = Date.now();
     const nowSec = Math.floor(nowMs / 1000);
     const cutoffIso = new Date(nowMs - 30 * 86400000).toISOString();
+    const draftMinIso = new Date(nowMs - 14 * 86400000).toISOString();
+    const draftMaxIso = new Date(nowMs - 24 * 3600000).toISOString();
     const weekAheadMs = nowMs + 7 * 86400000;
     const baseUrl = getPublicBaseUrl(request, env);
 
-    // 1. Prune abandoned unpaid drafts (>30 days)
-    const draftDel = await env.DB.prepare(
-      `DELETE FROM drafts
+    // 1. Collect orphan R2 media keys from expired unpaid drafts (>30 days) BEFORE deleting rows
+    let r2OrphansDeleted = 0;
+    let draftsPruned = 0;
+    const staleRows = await env.DB.prepare(
+      `SELECT id, payload FROM drafts
        WHERE updated_at < ?1
-         AND id NOT IN (SELECT draft_id FROM payments WHERE status = 'paid')`
+         AND id NOT IN (SELECT draft_id FROM payments WHERE status = 'paid')
+       LIMIT 100`
     )
       .bind(cutoffIso)
-      .run();
+      .all();
+    const staleList = staleRows && Array.isArray(staleRows.results) ? staleRows.results : [];
+
+    // Protect any media key still referenced by a published site
+    const liveMedia = new Set();
+    if (staleList.length > 0 && env.wishsite_photos) {
+      const sitesRes = await env.DB.prepare('SELECT payload FROM sites LIMIT 500').all();
+      for (const s of (sitesRes && sitesRes.results) || []) {
+        for (const k of extractMediaKeys(parseSitePayload(s.payload))) liveMedia.add(k);
+      }
+    }
+
+    for (const d of staleList) {
+      const keys = extractMediaKeys(parseSitePayload(d.payload)).filter((k) => !liveMedia.has(k));
+      if (env.wishsite_photos && keys.length) {
+        const res = await Promise.allSettled(keys.map((k) => env.wishsite_photos.delete(k)));
+        r2OrphansDeleted += res.filter((x) => x.status === 'fulfilled').length;
+      }
+      await env.DB.prepare('DELETE FROM drafts WHERE id = ?1').bind(d.id).run();
+      draftsPruned += 1;
+    }
 
     // 2. Prune expired rate_limits buckets
     let rlDeleted = 0;
@@ -47,7 +79,49 @@ export async function onRequestPost(context) {
       rlDeleted = Number((rlDel && rlDel.meta && rlDel.meta.changes) || 0);
     } catch (_) {}
 
-    // 3. Send once-only 7-day expiry reminder emails for non-forever paid sites (RoyalInvite pattern)
+    // 3. Opt-in 24h abandoned-draft recovery email (once per draft, requires notifyEmail)
+    let draftRemindersSent = 0;
+    if (env && env.RESEND_API_KEY) {
+      try {
+        const recRows = await env.DB.prepare(
+          `SELECT id, occasion, payload, updated_at FROM drafts
+           WHERE updated_at <= ?1 AND updated_at >= ?2
+             AND id NOT IN (SELECT draft_id FROM payments WHERE status = 'paid')
+           ORDER BY updated_at DESC LIMIT 60`
+        )
+          .bind(draftMaxIso, draftMinIso)
+          .all();
+        for (const d of (recRows && recRows.results) || []) {
+          const payload = parseSitePayload(d.payload);
+          const notifyEmail = payload.custom && payload.custom.notifyEmail;
+          if (!notifyEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(notifyEmail)) continue;
+
+          const dedupeKey = `draft_reminded:${d.id}`;
+          const seen = await env.DB.prepare('SELECT key FROM site_counters WHERE key = ?1').bind(dedupeKey).first();
+          if (seen) continue;
+
+          const recipient = payload.recipientName || 'your loved one';
+          const previewUrl = `${baseUrl}/preview/${encodeURIComponent(d.id)}`;
+          const sent = await sendResendAlert(
+            env,
+            notifyEmail,
+            `Your WishSite surprise for ${recipient} is waiting ✨`,
+            `<p>Namaste,</p><p>You started crafting an interactive WishSite for <strong>${escapeHtml(recipient)}</strong> — your preview is still saved and ready whenever you want to publish it:</p><p><a href="${escapeHtml(previewUrl)}">${escapeHtml(previewUrl)}</a></p><p>Tip: use code <strong>LOVE27</strong> at checkout for <strong>10% OFF</strong> your story!</p><p style="color:#666;font-size:13px">— WishSite by Rupraj (ruprajtech@gmail.com)</p>`
+          );
+          if (sent) {
+            await env.DB.prepare('INSERT OR IGNORE INTO site_counters (key, value, updated_at) VALUES (?1, 1, ?2)')
+              .bind(dedupeKey, nowSec)
+              .run();
+            draftRemindersSent += 1;
+          }
+          if (draftRemindersSent >= 15) break;
+        }
+      } catch (drErr) {
+        console.warn('Draft reminder scan warning:', drErr);
+      }
+    }
+
+    // 4. Once-only 7-day expiry reminder emails for non-forever paid sites (RoyalInvite pattern)
     let expiryRemindersSent = 0;
     if (env && env.RESEND_API_KEY) {
       try {
@@ -112,10 +186,12 @@ export async function onRequestPost(context) {
 
     return jsonResponse({
       ok: true,
-      draftsPruned: Number((draftDel && draftDel.meta && draftDel.meta.changes) || 0),
+      draftsPruned,
+      r2OrphansDeleted,
       rateLimitsPruned: rlDeleted,
+      draftRemindersSent,
       expiryRemindersSent,
-      note: 'Paid live sites are never deleted. Once-only 7-day expiry reminders sent for non-forever wishes with notifyEmail.',
+      note: 'Paid live sites are never deleted. Unpaid drafts >30d & their orphan R2 media are pruned; opt-in 24h draft & 7d expiry reminders sent once.',
     });
   } catch (err) {
     console.error('Cleanup error:', err);

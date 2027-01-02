@@ -61,6 +61,9 @@ export const TEMPLATE_MUSIC_MAP = {
   'makar-sankranti':     'festive-dhol',
   'valentines-week':     'violin-serenade',
   'parents-tribune':     'bansuri-flute',
+  'shagun-lifafa':       'temple-bells',
+  'cake-slice':          'birthday-sparkle',
+  'heart-catch':         'romantic-piano',
 };
 
 export const TRACK_LABELS = {
@@ -125,7 +128,7 @@ export function startAmbient(mood = 'romantic-piano', customUrl = '', templateId
     return;
   }
 
-  const src = isCustom ? customUrl.trim() : `/assets/audio/${key}.m4a?v=18.0`;
+  const src = isCustom ? customUrl.trim() : `/assets/audio/${key}.m4a?v=20.0`;
   // Avoid restarting the same track abruptly when changing chapters with matching music
   if (playing && audioEl && currentSrc === src && !audioEl.paused) {
     currentMood = key;

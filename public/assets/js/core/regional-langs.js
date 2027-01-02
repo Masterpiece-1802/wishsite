@@ -18,9 +18,16 @@ export const REGIONAL_LANGS = [
 
 export const REGIONAL_COPY = {
   mr: {
+    builderStep1: 'टप्पा १ · कोणासाठी आहे?',
+    builderStep2: 'टप्पा २ · तुमचा संदेश',
+    builderStep3: 'टप्पा ३ · फोटो आणि फिल्टर',
+    builderStep4: 'टप्पा ४ · अध्याय, संगीत आणि पांडा मार्गदर्शक',
+    builderPreview: 'मोफत प्रीव्ह्यू पहा →',
+    builderNext: 'पुढे जा →',
+    builderBack: '← मागे',
     nav: ['होम', 'प्रसंग', 'टूल्स', 'गाइड', 'किंमत', 'प्रश्न'],
     createBtn: 'तयार करा →',
-    eyebrow: '✦ ३७ लाइव्ह अध्याय · ३२ कथा • मराठी व अधिक भाषा',
+    eyebrow: '✦ ४० लाइव्ह अध्याय · ३२ कथा • मराठी व अधिक भाषा',
     counter: 'या आठवड्यात १,४८२ सरप्राईज तयार झाले',
     h1: 'फक्त मेसेज नाही.<br />एक <em>अविस्मरणीय क्षण</em> पाठवा.',
     sub: '<strong>प्रसंग आणि नात्यानुसार</strong> ४ ते १० संवादात्मक अध्यायांची खास वेब-कथा — संगीत, व्हॉइस नोट आणि मोम-मुद्रा उघडण्यासह. मोफत प्रीव्ह्यू. ₹४९ पासून सुरुवात.',
@@ -47,9 +54,16 @@ export const REGIONAL_COPY = {
     madeIn: 'भारतात प्रेमाने बनवले 🇮🇳',
   },
   gu: {
+    builderStep1: 'પગલું ૧ · કોના માટે છે?',
+    builderStep2: 'પગલું ૨ · તમારો સંદેશ',
+    builderStep3: 'પગલું ૩ · ફોટા અને ફિલ્ટર',
+    builderStep4: 'પગલું ૪ · અધ્યાયો, સંગીત અને પાંડા મિત્ર',
+    builderPreview: 'મફત પ્રિવ્યૂ જુઓ →',
+    builderNext: 'આગળ વધો →',
+    builderBack: '← પાછળ',
     nav: ['હોમ', 'પ્રસંગો', 'ટૂલ્સ', 'ગાઈડ', 'કિંમત', 'પ્રશ્નો'],
     createBtn: 'બનાવો →',
-    eyebrow: '✦ ૩૭ લાઈવ અધ્યાય · ૩૨ વાર્તાઓ • ગુજરાતી સપોર્ટ',
+    eyebrow: '✦ ૪૦ લાઈવ અધ્યાય · ૩૨ વાર્તાઓ • ગુજરાતી સપોર્ટ',
     counter: 'આ અઠવાડિયે ૧,૪૮૨ સરપ્રાઈઝ બન્યા',
     h1: 'ફક્ત મેસેજ નહીં.<br />એક <em>યાદગાર પળ</em> મોકલો.',
     sub: '<strong>પ્રસંગ અને સંબંધ</strong> પ્રમાણે ૪ થી ૧૦ ઇન્ટરેક્ટિવ અધ્યાયોની ખાસ વેબ-વાર્તા — સંગીત, વોઈસ નોટ અને વેક્સ-સીલ ઓપનિંગ સાથે. મફત પ્રિવ્યૂ. ₹૪૯ થી શરૂ.',
@@ -78,7 +92,7 @@ export const REGIONAL_COPY = {
   bn: {
     nav: ['হোম', 'অনুষ্ঠান', 'টুলস', 'গাইড', 'মূল্য', 'প্রশ্ন'],
     createBtn: 'তৈরি করুন →',
-    eyebrow: '✦ ৩৭টি লাইভ অধ্যায় · ৩২টি গল্প • বাংলা সাপোর্ট',
+    eyebrow: '✦ ৪০টি লাইভ অধ্যায় · ৩২টি গল্প • বাংলা সাপোর্ট',
     counter: 'এই সপ্তাহে ১,৪৮২টি সারপ্রাইজ তৈরি হয়েছে',
     h1: 'শুধু মেসেজ নয়।<br />একটি <em>স্মরণীয় মুহূর্ত</em> পাঠান।',
     sub: '<strong>অনুষ্ঠান ও সম্পর্ক</strong> অনুযায়ী ৪ থেকে ১০টি ইন্টারঅ্যাক্টিভ অধ্যায়ের ওয়েব-গল্প — মিউজিক, ভয়েস নোট ও ওয়াক্স-সিল ওপেনিং সহ। ফ্রি প্রিভিউ। ₹৪৯ থেকে শুরু।',
@@ -107,7 +121,7 @@ export const REGIONAL_COPY = {
   pa: {
     nav: ['ਹੋਮ', 'ਮੌਕੇ', 'ਟੂਲਸ', 'ਗਾਈਡ', 'ਕੀਮਤ', 'ਸਵਾਲ'],
     createBtn: 'ਬਣਾਓ →',
-    eyebrow: '✦ 37 ਲਾਈਵ ਅਧਿਆਏ · 32 ਕਹਾਣੀਆਂ • ਪੰਜਾਬੀ ਸਪੋਰਟ',
+    eyebrow: '✦ 40 ਲਾਈਵ ਅਧਿਆਏ · 32 ਕਹਾਣੀਆਂ • ਪੰਜਾਬੀ ਸਪੋਰਟ',
     counter: 'ਇਸ ਹਫ਼ਤੇ 1,482 ਸਰਪ੍ਰਾਈਜ਼ ਬਣੇ',
     h1: 'ਸਿਰਫ਼ ਮੈਸੇਜ ਨਹੀਂ।<br />ਇੱਕ <em>ਯਾਦਗਾਰ ਪਲ</em> ਭੇਜੋ।',
     sub: '<strong>ਮੌਕੇ ਅਤੇ ਰਿਸ਼ਤੇ</strong> ਮੁਤਾਬਕ 4 ਤੋਂ 10 ਇੰਟਰਐਕਟਿਵ ਅਧਿਆਵਾਂ ਦੀ ਖਾਸ ਵੈੱਬ-ਕਹਾਣੀ — ਸੰਗੀਤ, ਵਾਇਸ ਨੋਟ ਅਤੇ ਵੈਕਸ-ਸੀਲ ਓਪਨਿੰਗ ਨਾਲ। ਮੁਫ਼ਤ ਪ੍ਰੀਵਿਊ। ₹49 ਤੋਂ ਸ਼ੁਰੂ।',
@@ -136,7 +150,7 @@ export const REGIONAL_COPY = {
   ta: {
     nav: ['முகப்பு', 'நிகழ்வுகள்', 'கருவிகள்', 'வழிகாட்டி', 'விலை', 'கேள்விகள்'],
     createBtn: 'உருவாக்கு →',
-    eyebrow: '✦ 37 நேரலை அத்தியாயங்கள் · 32 கதைகள் • தமிழ்',
+    eyebrow: '✦ 40 நேரலை அத்தியாயங்கள் · 32 கதைகள் • தமிழ்',
     counter: 'இந்த வாரம் 1,482 சர்ப்ரைஸ்கள் உருவானது',
     h1: 'வெறும் செய்தி அல்ல.<br /><em>நினைவில் நிற்கும் தருணம்</em> அனுப்புங்கள்.',
     sub: '<strong>நிகழ்வு மற்றும் உறவுக்கேற்ப</strong> 4 முதல் 10 ஊடாடும் அத்தியாயங்களைக் கொண்ட இணையக் கதை — இசை, குரல் பதிவு மற்றும் முத்திரைத் திறப்புடன். இலவச முன்னோட்டம். ₹49 முதல்.',
@@ -165,7 +179,7 @@ export const REGIONAL_COPY = {
   ur: {
     nav: ['ہوم', 'مواقع', 'ٹولز', 'گائیڈز', 'قیمت', 'سوالات'],
     createBtn: 'بنائیں ←',
-    eyebrow: '✦ ۳۷ لائیو ابواب · ۳۲ کہانیاں • اردو سپورٹ',
+    eyebrow: '✦ ۴۰ لائیو ابواب · ۳۲ کہانیاں • اردو سپورٹ',
     counter: 'اس ہفتے ۱,۴۸۲ سرپرائزز بنائے گئے',
     h1: 'صرف پیغام نہیں۔<br />ایک <em>یادگار لمحہ</em> بھیجیں۔',
     sub: '<strong>موقع اور رشتے</strong> کے مطابق ۴ سے ۱۰ انٹرایکٹو ابواب پر مشتمل ویب کہانی — موسیقی، وائس نوٹ اور مہر بند افتتاح کے ساتھ۔ مفت پریویو۔ ₹۴۹ سے آغاز۔',
@@ -303,6 +317,18 @@ export function applyRegionalOverlay(code) {
   setHtml('#faq .hv-head h2', c.faqH2);
   setHtml('.hv-cta h2', c.ctaH2);
   setText('.hv-cta a', c.ctaBtn);
+
+  // Builder-specific MR / GU translations (no-op outside /create/:occ/:tpl)
+  if (document.body.classList.contains('builder-body') && c.builderStep1) {
+    const stepHeads = document.querySelectorAll('.builder-step h2');
+    if (stepHeads[0]) { snapHtml(stepHeads[0]); stepHeads[0].textContent = c.builderStep1; }
+    if (stepHeads[1]) { snapHtml(stepHeads[1]); stepHeads[1].textContent = c.builderStep2; }
+    if (stepHeads[2]) { snapHtml(stepHeads[2]); stepHeads[2].textContent = c.builderStep3; }
+    if (stepHeads[3]) { snapHtml(stepHeads[3]); stepHeads[3].textContent = c.builderStep4; }
+    setText('#btn-preview', c.builderPreview);
+    document.querySelectorAll('[data-action="next-step"]').forEach((el) => { snapHtml(el); el.textContent = c.builderNext; });
+    document.querySelectorAll('[data-action="prev-step"]').forEach((el) => { snapHtml(el); el.textContent = c.builderBack; });
+  }
 
   // Sync active pill highlight
   document.querySelectorAll('[data-reg]').forEach((b) => {

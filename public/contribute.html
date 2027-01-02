@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- WishSite v20 — public/contribute.html — Collaborative Group Tribute Contributor Page -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Add Your Wish to the Group Tribute — WishSite</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0a0612" />
+    <link rel="icon" href="/favicon.ico?v=19.2" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=19.2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=19.2" />
+    <link rel="stylesheet" href="/assets/css/fonts.css?v=18.0" />
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=18.1" />
+    <style>
+      body { background: #140a23; color: #fff8ee; font-family: var(--font-sans); min-height: 100vh; }
+      .ct-wrap { max-width: 560px; margin: 0 auto; padding: 36px 16px 80px; }
+      .ct-card { background: #fffdf9; color: #1b0e24; border-radius: 24px; padding: 24px; border: 1.5px solid #f2c166; margin-bottom: 18px; }
+      .ct-card h1 { font-family: var(--font-serif); margin: 0 0 6px; font-size: 1.65rem; }
+      .ct-field { display: grid; gap: 5px; margin-bottom: 12px; }
+      .ct-field label { font-size: 0.8rem; font-weight: 700; color: #4c3658; }
+      .ct-inp { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid rgba(27,14,36,0.2); font: inherit; color: #1b0e24; }
+      .ct-list { display: grid; gap: 10px; }
+      .ct-item { background: rgba(255,255,255,0.08); border: 1px solid rgba(242,193,102,0.28); border-radius: 16px; padding: 14px; }
+      .ct-item img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <main class="ct-wrap">
+      <div class="ct-card">
+        <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.14em;color:#9f1239;text-transform:uppercase">✦ Group Tribute Board</span>
+        <h1 id="ct-title">Add your wish ✨</h1>
+        <p style="font-size:0.88rem;color:#5b4768;margin:0 0 16px">Leave a short note (and optional selfie!) for the surprise website — free, takes 20 seconds.</p>
+        <form id="ct-form">
+          <div class="ct-field"><label for="ct-name">Your Name *</label><input id="ct-name" class="ct-inp" required maxlength="60" placeholder="Riya Sharma" /></div>
+          <div class="ct-field"><label for="ct-emoji">Reaction Emoji</label>
+            <select id="ct-emoji" class="ct-inp"><option value="💖">💖 Love</option><option value="🎂">🎂 Celebration</option><option value="🥂">🥂 Cheers</option><option value="🌟">🌟 Proud</option><option value="😂">😂 Funny</option><option value="🙏">🙏 Blessings</option></select>
+          </div>
+          <div class="ct-field"><label for="ct-msg">Your Message *</label><textarea id="ct-msg" class="ct-inp" rows="4" required maxlength="400" placeholder="Happy Birthday! Wishing you the happiest year ahead…"></textarea></div>
+          <div class="ct-field"><label for="ct-photo">Optional Selfie / Photo</label><input id="ct-photo" type="file" accept="image/*" class="ct-inp" /></div>
+          <input id="ct-hp" type="text" style="display:none" tabindex="-1" autocomplete="off" />
+          <button type="submit" id="ct-btn" class="ws-btn ws-btn--gold ws-btn--full">Post My Wish ✨</button>
+          <p id="ct-status" style="margin:10px 0 0;font-weight:700;font-size:0.88rem;min-height:1.2em"></p>
+        </form>
+      </div>
+      <div class="ct-list" id="ct-list"></div>
+      <p style="text-align:center;margin-top:20px;font-size:0.84rem"><a id="ct-live" href="/" style="color:#ffe39f">← View WishSite</a></p>
+    </main>
+    <script type="module">
+      import { compressImage, validateFile } from '/assets/js/photo/compress.js?v=18.0';
+      const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const slug = (new URLSearchParams(window.location.search).get('slug') || '').trim();
+      const status = document.getElementById('ct-status');
+      const list = document.getElementById('ct-list');
+      if (!slug) { document.getElementById('ct-title').textContent = 'Missing tribute link'; }
+      else { document.getElementById('ct-live').href = `/e/${encodeURIComponent(slug)}`; }
+
+      async function load() {
+        if (!slug) return;
+        const r = await fetch(`/api/tribute/${encodeURIComponent(slug)}`);
+        if (!r.ok) { status.textContent = 'Tribute board not found.'; return; }
+        const j = await r.json();
+        if (j.recipientName) document.getElementById('ct-title').textContent = `Add a wish for ${j.recipientName} ✨`;
+        list.innerHTML = (j.items || []).map((it) => `
+          <div class="ct-item">
+            <strong>${esc(it.emoji)} ${esc(it.name)}</strong>
+            <p style="margin:6px 0 0;line-height:1.5;color:rgba(255,248,238,0.88)">${esc(it.message)}</p>
+            ${it.photo_url ? `<img src="${esc(it.photo_url)}" alt="${esc(it.name)}" loading="lazy" />` : ''}
+          </div>
+        `).join('');
+      }
+      load();
+
+      document.getElementById('ct-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!slug) return;
+        const btn = document.getElementById('ct-btn');
+        btn.disabled = true;
+        status.style.color = '#4c3658';
+        status.textContent = 'Posting your wish…';
+        try {
+          let photoUrl = '';
+          const file = document.getElementById('ct-photo').files[0];
+          if (file) {
+            validateFile(file);
+            const comp = await compressImage(file);
+            const fd = new FormData();
+            fd.append('file', comp.blob, 'tribute.jpg');
+            const up = await fetch('/api/photos', { method: 'POST', body: fd });
+            if (up.ok) photoUrl = (await up.json()).url || '';
+          }
+          const res = await fetch(`/api/tribute/${encodeURIComponent(slug)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: document.getElementById('ct-name').value.trim(),
+              emoji: document.getElementById('ct-emoji').value,
+              message: document.getElementById('ct-msg').value.trim(),
+              photoUrl,
+              website: document.getElementById('ct-hp').value,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) throw new Error(data.error || 'Could not post wish.');
+          status.style.color = '#166534';
+          status.textContent = '🎉 Added! Thank you for joining the surprise.';
+          e.target.reset();
+          await load();
+        } catch (err) {
+          status.style.color = '#b91c1c';
+          status.textContent = err.message || 'Error posting wish.';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

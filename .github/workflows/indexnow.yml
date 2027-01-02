@@ -1,0 +1,38 @@
+name: Auto IndexNow Ping
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'functions/sitemap.xml.js'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    name: Submit sitemap URLs to IndexNow after deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Wait for Cloudflare Pages deploy
+        run: sleep 45
+
+      - name: Submit live sitemap URLs to IndexNow
+        run: |
+          node --input-type=module -e '
+          const key = "9a4f7c2e1b8d4053a6e2c9f1d0b74832";
+          const base = "https://wishsite.in";
+          const xml = await (await fetch(`${base}/sitemap.xml`)).text();
+          const urlList = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+          if (!urlList.length) { console.log("No URLs in sitemap"); process.exit(0); }
+          const res = await fetch("https://api.indexnow.org/indexnow", {
+            method: "POST",
+            headers: { "Content-Type": "application/json; charset=utf-8" },
+            body: JSON.stringify({ host: "wishsite.in", key, keyLocation: `${base}/${key}.txt`, urlList }),
+          });
+          console.log(`IndexNow submitted ${urlList.length} URLs -> HTTP ${res.status}`);
+          if (res.status >= 400) process.exit(1);
+          '

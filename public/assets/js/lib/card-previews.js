@@ -50,6 +50,9 @@ export const COVER_IMAGES = {
   'makar-sankranti':     '/assets/images/templates/makar-sankranti.webp',
   'valentines-week':     '/assets/images/templates/valentines-week.webp',
   'parents-tribune':     '/assets/images/templates/parents-tribune.webp',
+  'shagun-lifafa':       '/assets/images/templates/shagun-lifafa.webp',
+  'cake-slice':          '/assets/images/templates/cake-slice.webp',
+  'heart-catch':         '/assets/images/templates/heart-catch.webp',
 };
 
 export function buildMiniScene(tpl, escapedName) {
