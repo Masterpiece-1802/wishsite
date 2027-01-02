@@ -215,24 +215,24 @@
             <div class="rc-brand">
               <img src="/assets/images/wishsite-mark.svg?v=18.0" alt="WishSite" width="36" height="36" />
               <div>
-                <strong style="font-family:'Fraunces',Georgia,serif;font-size:1.1rem;display:block">WishSite · Payment Receipt</strong>
-                <small style="color:#6b5778">Operated by Rupraj (rupraj.co.in)</small>
+                <strong id="rc-title" style="font-family:'Fraunces',Georgia,serif;font-size:1.1rem;display:block">WishSite · Payment Receipt</strong>
+                <small id="rc-sub" style="color:#6b5778">Operated by Rupraj (rupraj.co.in)</small>
               </div>
             </div>
             <span class="rc-badge" id="rc-status">PAID</span>
           </div>
           <dl class="rc-grid">
-            <div><dt>Receipt No.</dt><dd id="rc-no">—</dd></div>
-            <div><dt>Date</dt><dd id="rc-date">—</dd></div>
-            <div><dt>Razorpay Order ID</dt><dd id="rc-order">—</dd></div>
-            <div><dt>Payment ID</dt><dd id="rc-pay">—</dd></div>
-            <div><dt>Story Purchased</dt><dd id="rc-item">—</dd></div>
-            <div><dt>Recipient</dt><dd id="rc-recipient">—</dd></div>
-            <div><dt>Delivery</dt><dd>Instant Digital (₹0 Shipping)</dd></div>
-            <div><dt>Merchant Email</dt><dd>ruprajtech@gmail.com</dd></div>
+            <div><dt id="rc-dt-no">Receipt No.</dt><dd id="rc-no">—</dd></div>
+            <div><dt id="rc-dt-date">Date</dt><dd id="rc-date">—</dd></div>
+            <div><dt id="rc-dt-order">Razorpay Order ID</dt><dd id="rc-order">—</dd></div>
+            <div><dt id="rc-dt-pay">Payment ID</dt><dd id="rc-pay">—</dd></div>
+            <div><dt id="rc-dt-item">Story Purchased</dt><dd id="rc-item">—</dd></div>
+            <div><dt id="rc-dt-rec">Recipient</dt><dd id="rc-recipient">—</dd></div>
+            <div><dt id="rc-dt-del">Delivery</dt><dd id="rc-del-val">Instant Digital (₹0 Shipping)</dd></div>
+            <div><dt id="rc-dt-em">Merchant Email</dt><dd>ruprajtech@gmail.com</dd></div>
           </dl>
           <div class="rc-total">
-            <span>Total Paid (INR)</span>
+            <span id="rc-total-lbl">Total Paid (INR)</span>
             <span id="rc-amount">₹49.00</span>
           </div>
           <p class="rc-note" id="rc-note">Computer-generated digital receipt for WishSite services by Rupraj. Questions? Email ruprajtech@gmail.com.</p>
@@ -275,19 +275,19 @@
         </section>
 
         <div style="text-align:center;margin-top:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
-          <a href="/my-wishes" class="btn btn-secondary btn-sm">💌 My Published Wishes</a>
+          <a href="/my-wishes" id="btn-my-wishes" class="btn btn-secondary btn-sm">💌 My Published Wishes</a>
           <a href="/" class="btn btn-ghost" data-i18n="thanks.backHome">Back to home</a>
         </div>
-        <p style="text-align:center;margin-top:16px;font-size:0.8rem;color:var(--ink-500)">
+        <p id="thanks-pt-line" style="text-align:center;margin-top:16px;font-size:0.8rem;color:var(--ink-500)">
           Own a bakery, florist or page? <a href="/partners" style="color:#9f1239;font-weight:700">Earn 20% with our Partner Program →</a>
         </p>
 
         <!-- Post-Payment Repeat-Buyer Upsell (#28) -->
         <section class="thanks-card" style="text-align:center;background:linear-gradient(135deg,#1d0d34,#4e1238);color:#fff8ee;border:1px solid rgba(242,193,102,0.38);margin-top:16px">
-          <p class="thanks-label" style="color:#ffe39f">Thank-You Gift for Next Time</p>
-          <strong style="display:block;font-family:'Fraunces',Georgia,serif;font-size:1.25rem;margin-bottom:6px">Making another wish soon?</strong>
-          <p style="font-size:0.86rem;color:rgba(255,244,224,0.82);margin:0 0 12px">Use code <code style="background:rgba(255,255,255,0.12);padding:2px 8px;border-radius:6px;color:#ffe39f;font-weight:800">AGAIN10</code> at checkout for <strong>10% OFF</strong> your next story!</p>
-          <a href="/create/" class="ws-btn ws-btn--gold ws-btn--sm">Build Another Wish →</a>
+          <p class="thanks-label" id="lbl-again-eyebrow" style="color:#ffe39f">Thank-You Gift for Next Time</p>
+          <strong id="lbl-again-title" style="display:block;font-family:'Fraunces',Georgia,serif;font-size:1.25rem;margin-bottom:6px">Making another wish soon?</strong>
+          <p id="lbl-again-body" style="font-size:0.86rem;color:rgba(255,244,224,0.82);margin:0 0 12px">Use code <code style="background:rgba(255,255,255,0.12);padding:2px 8px;border-radius:6px;color:#ffe39f;font-weight:800">AGAIN10</code> at checkout for <strong>10% OFF</strong> your next story!</p>
+          <a href="/create/" id="lbl-again-cta" class="ws-btn ws-btn--gold ws-btn--sm">Build Another Wish →</a>
         </section>
       </div>
 
@@ -355,6 +355,35 @@
           setT('lbl-reel-btn', hi ? '10s शेयर वीडियो (9:16 रील)' : 'Download 10s Share Video (9:16 Reel)');
           setT('reel-note', hi ? 'मुफ़्त 9:16 वीडियो — सीधे Instagram Reels और WhatsApp Status के लिए।' : 'Free 9:16 vertical video ready for Instagram Reels & WhatsApp Status.');
           setT('btn-print-fold', hi ? '🎁 QR के साथ फ़ोल्डेड गिफ़्ट कार्ड प्रिंट करें' : '🎁 Print Folded Gift Card with QR');
+          setT('rc-title', hi ? 'WishSite · भुगतान रसीद' : 'WishSite · Payment Receipt');
+          setT('rc-sub', hi ? 'संचालक: Rupraj (rupraj.co.in)' : 'Operated by Rupraj (rupraj.co.in)');
+          setT('rc-dt-no', hi ? 'रसीद क्र.' : 'Receipt No.');
+          setT('rc-dt-date', hi ? 'तारीख' : 'Date');
+          setT('rc-dt-order', hi ? 'Razorpay ऑर्डर ID' : 'Razorpay Order ID');
+          setT('rc-dt-pay', hi ? 'पेमेंट ID' : 'Payment ID');
+          setT('rc-dt-item', hi ? 'ख़रीदी गई स्टोरी' : 'Story Purchased');
+          setT('rc-dt-rec', hi ? 'प्राप्तकर्ता' : 'Recipient');
+          setT('rc-dt-del', hi ? 'डिलीवरी' : 'Delivery');
+          setT('rc-del-val', hi ? 'तुरंत डिजिटल (₹0 शिपिंग)' : 'Instant Digital (₹0 Shipping)');
+          setT('rc-dt-em', hi ? 'सहायता ईमेल' : 'Merchant Email');
+          setT('rc-total-lbl', hi ? 'कुल भुगतान (INR)' : 'Total Paid (INR)');
+          setT('btn-print-receipt', hi ? '🖨️ रसीद प्रिंट / PDF सेव करें' : '🖨️ Print / Save Receipt PDF');
+          setT('btn-my-wishes', hi ? '💌 मेरे पब्लिश विशेज़' : '💌 My Published Wishes');
+          setT('lbl-again-eyebrow', hi ? 'अगली बार के लिए धन्यवाद तोहफ़ा' : 'Thank-You Gift for Next Time');
+          setT('lbl-again-title', hi ? 'जल्द ही एक और विश बनानी है?' : 'Making another wish soon?');
+          const againBody = document.getElementById('lbl-again-body');
+          if (againBody) {
+            againBody.innerHTML = hi
+              ? 'चेकआउट पर कोड <code style="background:rgba(255,255,255,0.12);padding:2px 8px;border-radius:6px;color:#ffe39f;font-weight:800">AGAIN10</code> लगाएँ और अपनी अगली स्टोरी पर <strong>10% छूट</strong> पाएँ!'
+              : 'Use code <code style="background:rgba(255,255,255,0.12);padding:2px 8px;border-radius:6px;color:#ffe39f;font-weight:800">AGAIN10</code> at checkout for <strong>10% OFF</strong> your next story!';
+          }
+          setT('lbl-again-cta', hi ? 'दूसरी विश बनाएँ →' : 'Build Another Wish →');
+          const ptLine = document.getElementById('thanks-pt-line');
+          if (ptLine) {
+            ptLine.innerHTML = hi
+              ? 'बेकरी, फ्लोरिस्ट या इंस्टाग्राम पेज चलाते हैं? <a href="/partners" style="color:#9f1239;font-weight:700">पार्टनर प्रोग्राम से 20% कमाएँ →</a>'
+              : 'Own a bakery, florist or page? <a href="/partners" style="color:#9f1239;font-weight:700">Earn 20% with our Partner Program →</a>';
+          }
 
           const pillWrap = document.getElementById('qr-theme-pills');
           if (pillWrap && liveUrl) {

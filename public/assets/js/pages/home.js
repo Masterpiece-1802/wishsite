@@ -13,7 +13,7 @@ import { EXPERIENCES, getSeasonalSpotlightExperiences, getNextSeasonalEvent } fr
 import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=18.0';
 import { getFavorites, isFavorite, toggleFavorite, buildShortlistUrl } from '/assets/js/core/favorites.js?v=18.0';
 import { trackEvent } from '/assets/js/core/analytics.js?v=20.0';
-import { getActiveRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=20.0';
+import { getActiveRegionalCode, applyRegionalOverlay } from '/assets/js/core/regional-langs.js?v=20.1';
 
 let activeTier = 'all';
 let searchQuery = '';

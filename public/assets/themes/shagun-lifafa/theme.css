@@ -1,4 +1,4 @@
-.sl-root { min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 3.2rem) 1rem 4rem; text-align: center; background: radial-gradient(circle at 50% 15%, #991b1b, #450a0a 65%, #1c0505); color: #fff8e7; }
+.sl-root { min-height: 100dvh; padding: calc(env(safe-area-inset-top, 0px) + 3.2rem) 1rem 4rem; text-align: center; background: linear-gradient(180deg, rgba(40,6,12,0.82), rgba(28,5,5,0.92)), url('/assets/images/templates/shagun-lifafa.webp') center/cover no-repeat; color: #fff8e7; }
 .sl-eyebrow { margin: 0 0 0.4rem; font-size: 0.74rem; letter-spacing: 0.2em; color: #fde68a; font-weight: 800; }
 .sl-title { margin: 0 0 0.6rem; font-size: clamp(1.9rem, 7.5vw, 2.9rem); font-family: Georgia, serif; }
 .sl-sub { margin: 0 0 1.8rem; color: rgba(255, 244, 214, 0.85); font-size: 0.95rem; }

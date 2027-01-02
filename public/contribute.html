@@ -26,18 +26,19 @@
     </style>
   </head>
   <body>
-    <main class="ct-wrap">
+    <header class="ws-nav" role="banner"></header>
+    <main class="ct-wrap" style="padding-top:98px">
       <div class="ct-card">
-        <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.14em;color:#9f1239;text-transform:uppercase">✦ Group Tribute Board</span>
+        <span id="ct-eyebrow" style="font-size:0.72rem;font-weight:800;letter-spacing:0.14em;color:#9f1239;text-transform:uppercase">✦ Group Tribute Board</span>
         <h1 id="ct-title">Add your wish ✨</h1>
-        <p style="font-size:0.88rem;color:#5b4768;margin:0 0 16px">Leave a short note (and optional selfie!) for the surprise website — free, takes 20 seconds.</p>
+        <p id="ct-desc" style="font-size:0.88rem;color:#5b4768;margin:0 0 16px">Leave a short note (and optional selfie!) for the surprise website — free, takes 20 seconds.</p>
         <form id="ct-form">
-          <div class="ct-field"><label for="ct-name">Your Name *</label><input id="ct-name" class="ct-inp" required maxlength="60" placeholder="Riya Sharma" /></div>
-          <div class="ct-field"><label for="ct-emoji">Reaction Emoji</label>
+          <div class="ct-field"><label id="ct-lbl-name" for="ct-name">Your Name *</label><input id="ct-name" class="ct-inp" required maxlength="60" placeholder="Riya Sharma" /></div>
+          <div class="ct-field"><label id="ct-lbl-emoji" for="ct-emoji">Reaction Emoji</label>
             <select id="ct-emoji" class="ct-inp"><option value="💖">💖 Love</option><option value="🎂">🎂 Celebration</option><option value="🥂">🥂 Cheers</option><option value="🌟">🌟 Proud</option><option value="😂">😂 Funny</option><option value="🙏">🙏 Blessings</option></select>
           </div>
-          <div class="ct-field"><label for="ct-msg">Your Message *</label><textarea id="ct-msg" class="ct-inp" rows="4" required maxlength="400" placeholder="Happy Birthday! Wishing you the happiest year ahead…"></textarea></div>
-          <div class="ct-field"><label for="ct-photo">Optional Selfie / Photo</label><input id="ct-photo" type="file" accept="image/*" class="ct-inp" /></div>
+          <div class="ct-field"><label id="ct-lbl-msg" for="ct-msg">Your Message *</label><textarea id="ct-msg" class="ct-inp" rows="4" required maxlength="400" placeholder="Happy Birthday! Wishing you the happiest year ahead…"></textarea></div>
+          <div class="ct-field"><label id="ct-lbl-photo" for="ct-photo">Optional Selfie / Photo</label><input id="ct-photo" type="file" accept="image/*" class="ct-inp" /></div>
           <input id="ct-hp" type="text" style="display:none" tabindex="-1" autocomplete="off" />
           <button type="submit" id="ct-btn" class="ws-btn ws-btn--gold ws-btn--full">Post My Wish ✨</button>
           <p id="ct-status" style="margin:10px 0 0;font-weight:700;font-size:0.88rem;min-height:1.2em"></p>
@@ -46,21 +47,40 @@
       <div class="ct-list" id="ct-list"></div>
       <p style="text-align:center;margin-top:20px;font-size:0.84rem"><a id="ct-live" href="/" style="color:#ffe39f">← View WishSite</a></p>
     </main>
+    <script type="module" src="/assets/js/core/nav.js?v=20.0"></script>
     <script type="module">
+      import I18n from '/assets/js/core/i18n.js?v=18.0';
       import { compressImage, validateFile } from '/assets/js/photo/compress.js?v=18.0';
       const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const slug = (new URLSearchParams(window.location.search).get('slug') || '').trim();
       const status = document.getElementById('ct-status');
       const list = document.getElementById('ct-list');
-      if (!slug) { document.getElementById('ct-title').textContent = 'Missing tribute link'; }
-      else { document.getElementById('ct-live').href = `/e/${encodeURIComponent(slug)}`; }
+      let recipientName = '';
+      const applyCtLang = () => {
+        const hi = I18n.getLang() === 'hi';
+        document.getElementById('ct-eyebrow').textContent = hi ? '✦ ग्रुप शुभकामना बोर्ड' : '✦ Group Tribute Board';
+        document.getElementById('ct-desc').textContent = hi ? 'इस सरप्राइज़ वेबसाइट में अपना प्यारा संदेश (और वैकल्पिक फ़ोटो) जोड़ें — मुफ़्त, सिर्फ़ 20 सेकंड।' : 'Leave a short note (and optional selfie!) for the surprise website — free, takes 20 seconds.';
+        document.getElementById('ct-lbl-name').textContent = hi ? 'आपका नाम *' : 'Your Name *';
+        document.getElementById('ct-lbl-emoji').textContent = hi ? 'रिएक्शन इमोजी' : 'Reaction Emoji';
+        document.getElementById('ct-lbl-msg').textContent = hi ? 'आपका संदेश *' : 'Your Message *';
+        document.getElementById('ct-lbl-photo').textContent = hi ? 'वैकल्पिक सेल्फ़ी / फ़ोटो' : 'Optional Selfie / Photo';
+        document.getElementById('ct-btn').textContent = hi ? 'मेरी विश जोड़ें ✨' : 'Post My Wish ✨';
+        document.getElementById('ct-live').textContent = hi ? '← WishSite देखें' : '← View WishSite';
+        if (!slug) document.getElementById('ct-title').textContent = hi ? 'लिंक अधूरा है' : 'Missing tribute link';
+        else if (recipientName) document.getElementById('ct-title').textContent = hi ? `${recipientName} के लिए अपना संदेश जोड़ें ✨` : `Add a wish for ${recipientName} ✨`;
+        else document.getElementById('ct-title').textContent = hi ? 'अपनी विश जोड़ें ✨' : 'Add your wish ✨';
+      };
+      I18n.init().then(applyCtLang);
+      I18n.onChange(applyCtLang);
+      if (slug) { document.getElementById('ct-live').href = `/e/${encodeURIComponent(slug)}`; }
 
       async function load() {
         if (!slug) return;
         const r = await fetch(`/api/tribute/${encodeURIComponent(slug)}`);
-        if (!r.ok) { status.textContent = 'Tribute board not found.'; return; }
+        if (!r.ok) { status.textContent = I18n.getLang() === 'hi' ? 'ग्रुप बोर्ड नहीं मिला।' : 'Tribute board not found.'; return; }
         const j = await r.json();
-        if (j.recipientName) document.getElementById('ct-title').textContent = `Add a wish for ${j.recipientName} ✨`;
+        recipientName = j.recipientName || '';
+        applyCtLang();
         list.innerHTML = (j.items || []).map((it) => `
           <div class="ct-item">
             <strong>${esc(it.emoji)} ${esc(it.name)}</strong>

@@ -306,6 +306,13 @@ function renderLabels() {
   if (voiceStatus && /Tap record|रिकॉर्ड दबाएँ/.test(voiceStatus.textContent)) {
     voiceStatus.textContent = hi ? 'फ़ोन या लैपटॉप माइक से सीधे बोलने के लिए रिकॉर्ड दबाएँ।' : 'Tap record to speak directly from your phone or laptop mic.';
   }
+  setTxt('mascot-lbl', '🐼 Cute Companion Guide', '🐼 प्यारा मिनी पांडा साथी');
+  setTxt(
+    'mascot-txt',
+    'Show animated Mini Panda companion beside each chapter (ON by default — uncheck to turn off; recipient can also hide anytime)',
+    'हर अध्याय के साथ प्यारा मिनी पांडा दिखाएँ (डिफ़ॉल्ट रूप से चालू — बंद करने के लिए अनचेक करें; प्राप्तकर्ता भी इसे कभी भी छिपा सकते हैं)'
+  );
+  setTxt('wa-prev-lbl', '💬 Live WhatsApp Link Preview', '💬 लाइव WhatsApp लिंक प्रीव्यू');
 }
 
 function populateRelationships(preserve = false) {
@@ -1159,11 +1166,15 @@ function updateSummary() {
     const firstPhoto = state.photos && state.photos[0] && state.photos[0].url;
     waImg.src = firstPhoto || `/assets/images/templates/thumbs/${currentTpl.id === 'karwa-chauth-moon' ? 'karwa-chauth' : currentTpl.id}.webp`;
   }
-  // Sync Mini Panda toggle
+  // Sync Mini Panda toggle (ON by default — sender can uncheck to turn off)
   const pandaCb = document.getElementById('toggle-mascot-panda');
   if (pandaCb && !pandaCb.dataset.wired) {
     pandaCb.dataset.wired = '1';
-    pandaCb.checked = state.custom && state.custom.mascot === 'panda';
+    if (!state.custom) state.custom = {};
+    if (state.custom.mascot !== 'none' && state.custom.mascot !== 'panda') {
+      state.custom.mascot = 'panda';
+    }
+    pandaCb.checked = state.custom.mascot !== 'none';
     pandaCb.addEventListener('change', () => {
       if (!state.custom) state.custom = {};
       state.custom.mascot = pandaCb.checked ? 'panda' : 'none';

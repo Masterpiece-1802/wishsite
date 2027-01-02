@@ -12,10 +12,10 @@ export function render(stage, site, api) {
     <h1 class="cs-title"></h1>
     <p class="cs-sub" id="cs-sub">${hi ? 'चाकू को केक पर स्वाइप करें या टैप करें 🔪' : 'Swipe or tap across the cake to cut the first slice 🔪'}</p>
     <div class="cs-stage" id="cs-stage" role="button" tabindex="0" aria-label="Swipe or tap to slice cake">
-      <div class="cs-half cs-left">🎂</div>
-      <div class="cs-half cs-right">🎂</div>
-      <div class="cs-blade" id="cs-blade">🔪</div>
-      <div class="cs-line"></div>
+      <div class="cs-half cs-left"><img src="/assets/images/demo/cake-stage.webp" alt="" width="240" height="240" draggable="false" /></div>
+      <div class="cs-half cs-right"><img src="/assets/images/demo/cake-stage.webp" alt="" width="240" height="240" draggable="false" /></div>
+      <div class="cs-blade" id="cs-blade" aria-hidden="true">🔪</div>
+      <div class="cs-line" aria-hidden="true"></div>
     </div>
     <section class="cs-card" id="cs-card" hidden>
       <p class="cs-msg" id="cs-msg"></p>

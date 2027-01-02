@@ -210,33 +210,29 @@ export const REGIONAL_COPY = {
 const KEY = 'wishsite-regional-lang';
 const htmlSnap = new WeakMap();
 const phSnap = new WeakMap();
+const touchedHtmlEls = new Set();
+const touchedPhEls = new Set();
 
 function snapHtml(el) {
-  if (el && !htmlSnap.has(el)) htmlSnap.set(el, el.innerHTML);
+  if (!el) return;
+  if (!htmlSnap.has(el)) htmlSnap.set(el, el.innerHTML);
+  touchedHtmlEls.add(el);
 }
 function snapPh(el) {
-  if (el && !phSnap.has(el)) phSnap.set(el, el.placeholder || '');
+  if (!el) return;
+  if (!phSnap.has(el)) phSnap.set(el, el.placeholder || '');
+  touchedPhEls.add(el);
 }
 
-const TOUCHED_SELECTORS = [
-  '.ws-nav__links a', '.ws-nav-cta', '.ws-footer__cta strong', '.ws-footer__cta a.ws-btn',
-  '.ws-footer__lang-lbl', '.ws-footer__brand p', '.hv-badges .ws-eyebrow', '#live-counter',
-  '.hv-hero h1', '.hv-hero__sub', '#hero-start-btn', '.hv-actions a',
-  '#occasions .ws-eyebrow', '#occasions .hv-head h2', '#experiences .ws-eyebrow',
-  '#experiences .hv-head h2', '.hv-pill', '#features .hv-head h2', '#compare .hv-head h2',
-  '#pricing .hv-head h2', '#faq .hv-head h2', '.hv-cta h2', '.hv-cta a',
-];
-
 export function restoreRegionalOverlay() {
-  for (const sel of TOUCHED_SELECTORS) {
-    document.querySelectorAll(sel).forEach((el) => {
-      if (htmlSnap.has(el)) el.innerHTML = htmlSnap.get(el);
-    });
-  }
-  ['hero-name-inp', 'tplSearch'].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el && phSnap.has(el)) el.placeholder = phSnap.get(el);
+  touchedHtmlEls.forEach((el) => {
+    if (el && el.isConnected && htmlSnap.has(el)) el.innerHTML = htmlSnap.get(el);
   });
+  touchedPhEls.forEach((el) => {
+    if (el && el.isConnected && phSnap.has(el)) el.placeholder = phSnap.get(el);
+  });
+  touchedHtmlEls.clear();
+  touchedPhEls.clear();
   document.documentElement.dir = 'ltr';
 }
 
@@ -328,6 +324,34 @@ export function applyRegionalOverlay(code) {
     setText('#btn-preview', c.builderPreview);
     document.querySelectorAll('[data-action="next-step"]').forEach((el) => { snapHtml(el); el.textContent = c.builderNext; });
     document.querySelectorAll('[data-action="prev-step"]').forEach((el) => { snapHtml(el); el.textContent = c.builderBack; });
+  }
+
+  // Cross-page key heading / CTA overlays for /create/, /pricing, /faq, /thanks, /manage, /contribute
+  const ROUTE_LABELS = {
+    mr: { thanksH1: 'तुमची विश साइट लाइव झाली! 🎉', thanksSub: 'ज्यांच्यासाठी बनवली आहे त्यांना आता शेअर करा.', manageH1: 'तुमची विश साइट व्यवस्थापित करा', contribBtn: 'माझी शुभेच्छा जोडा ✨', createH1: 'आपण काय <em>साजरे करत आहोत?</em>' },
+    gu: { thanksH1: 'તમારી વિશ સાઇટ લાઇવ થઈ ગઈ! 🎉', thanksSub: 'જેમના માટે બનાવી છે તેમને તરત શેર કરો.', manageH1: 'તમારી વિશ સાઇટ મેનેજ કરો', contribBtn: 'મારી શુભેચ્છા ઉમેરો ✨', createH1: 'આપણે શું <em>ઉજવી રહ્યા છીએ?</em>' },
+    bn: { thanksH1: 'আপনার উইশ সাইট লাইভ! 🎉', thanksSub: 'যাঁর জন্য তৈরি করেছেন, তাঁকে এখনই শেয়ার করুন।', manageH1: 'আপনার উইশ সাইট পরিচালনা করুন', contribBtn: 'আমার শুভেচ্ছা যোগ করুন ✨', createH1: 'আমরা কী <em>উদযাপন করছি?</em>' },
+    pa: { thanksH1: 'ਤੁਹਾਡੀ ਵਿਸ਼ ਸਾਈਟ ਲਾਈਵ ਹੈ! 🎉', thanksSub: 'ਜਿਨ੍ਹਾਂ ਲਈ ਬਣਾਈ ਹੈ, ਉਨ੍ਹਾਂ ਨਾਲ ਸਾਂਝੀ ਕਰੋ।', manageH1: 'ਆਪਣੀ ਵਿਸ਼ ਸਾਈਟ ਮੈਨੇਜ ਕਰੋ', contribBtn: 'ਮੇਰੀ ਵਧਾਈ ਜੋੜੋ ✨', createH1: 'ਅਸੀਂ ਕੀ <em>ਮਨਾ ਰਹੇ ਹਾਂ?</em>' },
+    ta: { thanksH1: 'உங்கள் விஷ் தளம் நேரலை! 🎉', thanksSub: 'உங்கள் அன்பானவருடன் இப்போது பகிரவும்.', manageH1: 'உங்கள் விஷ் தளத்தை நிர்வகிக்கவும்', contribBtn: 'என் வாழ்த்தைச் சேர் ✨', createH1: 'எதை <em>கொண்டாடுகிறோம்?</em>' },
+    ur: { thanksH1: 'آپ کی وش سائٹ لائیو ہے! 🎉', thanksSub: 'جن کے لیے بنائی ہے، انہیں ابھی شیئر کریں۔', manageH1: 'اپنی وش سائٹ منظم کریں', contribBtn: 'میری دعا شامل کریں ✨', createH1: 'ہم کیا <em>منا رہے ہیں؟</em>' },
+  };
+  const rLbl = ROUTE_LABELS[code];
+  const p = window.location.pathname;
+  if (rLbl) {
+    if (p.startsWith('/thanks')) {
+      setText('.thanks-hero h1', rLbl.thanksH1);
+      setText('.thanks-hero p', rLbl.thanksSub);
+    } else if (p.startsWith('/manage')) {
+      setText('#mg-heading', rLbl.manageH1);
+    } else if (p.startsWith('/contribute')) {
+      setText('#ct-btn', rLbl.contribBtn);
+    } else if (p === '/create' || p === '/create/') {
+      setHtml('.cr-head h1', rLbl.createH1);
+    } else if (p.startsWith('/pricing')) {
+      setHtml('.hv-head h1', c.priceH2);
+    } else if (p.startsWith('/faq')) {
+      setHtml('.hv-head h1', c.faqH2);
+    }
   }
 
   // Sync active pill highlight

@@ -13,7 +13,7 @@ import { getExperienceById } from '/assets/js/lib/experiences.js?v=18.0';
 import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=20.0';
 import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=18.0';
 import { savePublishedWish } from '/assets/js/core/my-wishes.js?v=18.0';
-import { mountMascot } from '/assets/js/core/mascot.js?v=20.0';
+import { mountMascot, repositionMascot } from '/assets/js/core/mascot.js?v=20.1';
 
 const SHELL_I18N = {
   en: {
@@ -365,7 +365,7 @@ function normalizeSite(raw, fallbackId) {
 
 function loadThemeCss(cssPath) {
   return new Promise((resolve) => {
-    const versioned = `${cssPath}?v=20.0`;
+    const versioned = `${cssPath}?v=20.1`;
     const link = document.getElementById('ws-theme-css');
     if (link && link.getAttribute('href') === versioned) return resolve();
     const next = document.createElement('link');
@@ -769,7 +769,7 @@ async function mountChapter(site, templateId, isFinale) {
     if (state.chapterIndex > 0) {
       chapterSite.title = '';
     }
-    const mod = await import(`${tpl.module}?v=20.0`);
+    const mod = await import(`${tpl.module}?v=20.1`);
     const api = {
       lang: state.lang,
       isPreview: state.isPreview,
@@ -799,6 +799,7 @@ async function mountChapter(site, templateId, isFinale) {
     injectPreviewBanner(site, getTemplateById(site.template) || tpl);
   }
   if (state.isDemo) injectDemoBar(site);
+  repositionMascot();
 }
 
 function getActivePartnerCode() {
@@ -1235,7 +1236,7 @@ function showOpeningRitual(site, onOpen) {
   // PRELOAD Chapter 1 CSS + JS immediately while user views the Opening Ritual -> ZERO blank flash!
   if (firstTpl) {
     loadThemeCss(firstTpl.css);
-    import(`${firstTpl.module}?v=20.0`).catch(() => {});
+    import(`${firstTpl.module}?v=20.1`).catch(() => {});
   }
 
   let opened = false;
@@ -1379,7 +1380,7 @@ async function load() {
 
     let site;
     if (route.isDemo) {
-      const mod = await import('/assets/js/pages/demo.js?v=20.0');
+      const mod = await import('/assets/js/pages/demo.js?v=20.1');
       const savedLang = localStorage.getItem('wishsite-lang') === 'hi' ? 'hi' : 'en';
       const expId = new URLSearchParams(window.location.search).get('exp');
       const exp = expId ? getExperienceById(expId) : null;

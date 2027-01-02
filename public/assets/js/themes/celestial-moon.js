@@ -31,11 +31,21 @@ function moonSvg(phase) {
   const sweep2 = (isWaxing ? k > 0 : k < 0) ? 0 : 1;
   const path = `M 90 14 A 76 76 0 0 ${sweep1} 90 166 A ${rx.toFixed(1)} 76 0 0 ${sweep2} 90 14 Z`;
   return `
-    <svg viewBox="0 0 180 180" width="168" height="168" role="img" aria-label="Moon phase">
-      <defs><radialGradient id="mglow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff8d6"/><stop offset="100%" stop-color="#d4af37" stop-opacity="0"/></radialGradient></defs>
-      <circle cx="90" cy="90" r="88" fill="url(#mglow)" opacity="0.28"/>
-      <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="rgba(255,248,214,0.22)" stroke-width="1.5"/>
-      <path d="${path}" fill="#fef3c7"/>
+    <svg viewBox="0 0 180 180" width="176" height="176" role="img" aria-label="Astronomical moon phase">
+      <defs>
+        <radialGradient id="mglow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff8d6"/>
+          <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="mphase"><path d="${path}"/></clipPath>
+        <clipPath id="mdisc"><circle cx="90" cy="90" r="76"/></clipPath>
+      </defs>
+      <circle cx="90" cy="90" r="89" fill="url(#mglow)" opacity="0.34"/>
+      <circle cx="90" cy="90" r="76" fill="#090d1f" stroke="rgba(255,248,214,0.22)" stroke-width="1.5"/>
+      <g clip-path="url(#mphase)">
+        <image href="/assets/images/demo/moon-texture.webp" x="1" y="1" width="178" height="178" preserveAspectRatio="xMidYMid slice" clip-path="url(#mdisc)"/>
+        <circle cx="90" cy="90" r="76" fill="#fef3c7" opacity="0.14"/>
+      </g>
     </svg>
   `;
 }

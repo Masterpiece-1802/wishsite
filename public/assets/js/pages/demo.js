@@ -30,18 +30,18 @@ export function svgPhoto({ emoji, from, to, label, year = '' }) {
 
 const DEMO_PHOTOS = {
   en: [
-    { url: svgPhoto({ emoji: '🎂', from: '#ff7eb3', to: '#9b1c5a', label: 'The cake', year: '2025' }), caption: 'Before we devoured the cake', year: '2025' },
-    { url: svgPhoto({ emoji: '🌊', from: '#38bdf8', to: '#1e3a8a', label: 'Goa sunset', year: '2024' }), caption: 'Chasing sunsets by the beach', year: '2024' },
-    { url: svgPhoto({ emoji: '☕', from: '#f59e0b', to: '#92400e', label: 'Late chai', year: '2023' }), caption: 'Our 2 AM chai confessions', year: '2023' },
-    { url: svgPhoto({ emoji: '🎈', from: '#a855f7', to: '#4c1d95', label: 'First trip', year: '2022' }), caption: 'That chaotic weekend trip', year: '2022' },
-    { url: svgPhoto({ emoji: '✨', from: '#fb7185', to: '#5b1163', label: 'Always us', year: '2026' }), caption: 'To a hundred more memories', year: '2026' },
+    { url: '/assets/images/demo/cake.webp', caption: 'Before we devoured the cake', year: '2025' },
+    { url: '/assets/images/demo/goa-sunset.webp', caption: 'Chasing sunsets by the beach', year: '2024' },
+    { url: '/assets/images/demo/late-chai.webp', caption: 'Our 2 AM chai confessions', year: '2023' },
+    { url: '/assets/images/demo/first-trip.webp', caption: 'That chaotic weekend trip', year: '2022' },
+    { url: '/assets/images/demo/always-us.webp', caption: 'To a hundred more memories', year: '2026' },
   ],
   hi: [
-    { url: svgPhoto({ emoji: '🎂', from: '#ff7eb3', to: '#9b1c5a', label: 'केक वाला दिन', year: '2025' }), caption: 'केक काटने से पहले की हँसी', year: '2025' },
-    { url: svgPhoto({ emoji: '🌊', from: '#38bdf8', to: '#1e3a8a', label: 'गोवा ट्रिप', year: '2024' }), caption: 'समुद्र किनारे वह शाम', year: '2024' },
-    { url: svgPhoto({ emoji: '☕', from: '#f59e0b', to: '#92400e', label: 'रात की चाय', year: '2023' }), caption: 'हमारी देर रात वाली गपशप', year: '2023' },
-    { url: svgPhoto({ emoji: '🎈', from: '#a855f7', to: '#4c1d95', label: 'पहला सफ़र', year: '2022' }), caption: 'मस्ती भरा वीकेंड', year: '2022' },
-    { url: svgPhoto({ emoji: '✨', from: '#fb7185', to: '#5b1163', label: 'हमेशा साथ', year: '2026' }), caption: 'सौ और यादों के नाम', year: '2026' },
+    { url: '/assets/images/demo/cake.webp', caption: 'केक काटने से पहले की हँसी', year: '2025' },
+    { url: '/assets/images/demo/goa-sunset.webp', caption: 'समुद्र किनारे वह शाम', year: '2024' },
+    { url: '/assets/images/demo/late-chai.webp', caption: 'हमारी देर रात वाली गपशप', year: '2023' },
+    { url: '/assets/images/demo/first-trip.webp', caption: 'मस्ती भरा वीकेंड', year: '2022' },
+    { url: '/assets/images/demo/always-us.webp', caption: 'सौ और यादों के नाम', year: '2026' },
   ],
 };
 
@@ -98,18 +98,18 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
     base.title = hi ? 'हम दोनों: द सीरीज़' : 'THE TWO OF US';
     base.photos = hi
       ? [
-          { url: svgPhoto({ emoji: '🌙', from: '#991b1b', to: '#09090b', label: 'पहली मुलाकात', year: '2022' }), caption: 'पहली मुलाकात — पायलट एपिसोड', year: '2022' },
-          { url: svgPhoto({ emoji: '🌊', from: '#38bdf8', to: '#1e3a8a', label: 'गोवा शाम', year: '2023' }), caption: 'समुद्र किनारे वह शाम', year: '2023' },
-          { url: svgPhoto({ emoji: '☕', from: '#f59e0b', to: '#78350f', label: 'रात की चाय', year: '2024' }), caption: 'हमारी देर रात वाली गपशप', year: '2024' },
-          { url: svgPhoto({ emoji: '🎬', from: '#be123c', to: '#18181b', label: 'सबसे प्यारा अध्याय', year: '2025' }), caption: 'जब हर सीन ख़ास बन गया', year: '2025' },
-          { url: svgPhoto({ emoji: '✨', from: '#fb7185', to: '#4c0519', label: 'हमेशा साथ', year: '2026' }), caption: 'सीज़न फ़िनाले: हमेशा हम', year: '2026' },
+          { url: '/assets/images/demo/pilot-night.webp', caption: 'पहली मुलाकात — पायलट एपिसोड', year: '2022' },
+          { url: '/assets/images/demo/goa-sunset.webp', caption: 'समुद्र किनारे वह शाम', year: '2023' },
+          { url: '/assets/images/demo/late-chai.webp', caption: 'हमारी देर रात वाली गपशप', year: '2024' },
+          { url: '/assets/images/demo/first-trip.webp', caption: 'जब हर सीन ख़ास बन गया', year: '2025' },
+          { url: '/assets/images/demo/always-us.webp', caption: 'सीज़न फ़िनाले: हमेशा हम', year: '2026' },
         ]
       : [
-          { url: svgPhoto({ emoji: '🌙', from: '#991b1b', to: '#09090b', label: 'Pilot Night', year: '2022' }), caption: 'Pilot: The night we met', year: '2022' },
-          { url: svgPhoto({ emoji: '🌊', from: '#38bdf8', to: '#1e3a8a', label: 'Goa Sunset', year: '2023' }), caption: 'Chasing sunsets by the beach', year: '2023' },
-          { url: svgPhoto({ emoji: '☕', from: '#f59e0b', to: '#78350f', label: '2 AM Chai', year: '2024' }), caption: 'Our midnight chai confessions', year: '2024' },
-          { url: svgPhoto({ emoji: '🎬', from: '#be123c', to: '#18181b', label: 'Plot Twist', year: '2025' }), caption: 'When every scene turned golden', year: '2025' },
-          { url: svgPhoto({ emoji: '✨', from: '#fb7185', to: '#4c0519', label: 'Always Us', year: '2026' }), caption: 'Season Finale: Always us', year: '2026' },
+          { url: '/assets/images/demo/pilot-night.webp', caption: 'Pilot: The night we met', year: '2022' },
+          { url: '/assets/images/demo/goa-sunset.webp', caption: 'Chasing sunsets by the beach', year: '2023' },
+          { url: '/assets/images/demo/late-chai.webp', caption: 'Our midnight chai confessions', year: '2024' },
+          { url: '/assets/images/demo/first-trip.webp', caption: 'When every scene turned golden', year: '2025' },
+          { url: '/assets/images/demo/always-us.webp', caption: 'Season Finale: Always us', year: '2026' },
         ];
     base.custom = {
       showTitle: hi ? 'हम दोनों: सीज़न 1' : 'OUR STORY • SEASON 1',

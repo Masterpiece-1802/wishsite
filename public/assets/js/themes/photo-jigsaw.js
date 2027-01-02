@@ -6,9 +6,7 @@
 export function render(stage, site, api) {
   const { fx } = api;
   const hi = api.lang === 'hi';
-  const fallbackImg = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8135b"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect width="600" height="600" fill="url(#g)"/><text x="300" y="310" font-size="220" text-anchor="middle" dominant-baseline="middle">💝</text></svg>'
-  );
+  const fallbackImg = '/assets/images/demo/jigsaw-fallback.webp';
   const imgUrl = (site.photos[0] && site.photos[0].url) || fallbackImg;
 
   const root = document.createElement('div');
