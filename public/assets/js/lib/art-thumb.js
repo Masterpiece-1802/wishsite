@@ -6,12 +6,16 @@
 const PREFIX = '/assets/images/templates/';
 
 export function getThumbUrl(fullUrl) {
-  if (typeof fullUrl !== 'string' || !fullUrl.startsWith(PREFIX) || !fullUrl.endsWith('.webp')) {
+  if (typeof fullUrl !== 'string' || !fullUrl.startsWith(PREFIX)) {
     return fullUrl;
   }
-  const file = fullUrl.slice(PREFIX.length);
+  const qIdx = fullUrl.indexOf('?');
+  const base = qIdx >= 0 ? fullUrl.slice(0, qIdx) : fullUrl;
+  const qs = qIdx >= 0 ? fullUrl.slice(qIdx) : '';
+  if (!base.endsWith('.webp')) return fullUrl;
+  const file = base.slice(PREFIX.length);
   if (file.includes('/')) return fullUrl;
-  return `${PREFIX}thumbs/${file}`;
+  return `${PREFIX}thumbs/${file}${qs}`;
 }
 
 export function getCoverSrcSet(fullUrl) {

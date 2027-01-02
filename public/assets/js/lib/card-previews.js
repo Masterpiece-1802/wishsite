@@ -2,7 +2,7 @@
  * WishSite v13 — public/assets/js/lib/card-previews.js
  * Shared cover photography map (480w responsive thumbs + 800w originals) for all 37 templates.
  */
-import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=18.0';
+import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=20.2';
 
 const esc = (v) =>
   String(v == null ? '' : v)
@@ -50,9 +50,9 @@ export const COVER_IMAGES = {
   'makar-sankranti':     '/assets/images/templates/makar-sankranti.webp',
   'valentines-week':     '/assets/images/templates/valentines-week.webp',
   'parents-tribune':     '/assets/images/templates/parents-tribune.webp',
-  'shagun-lifafa':       '/assets/images/templates/shagun-lifafa.webp',
-  'cake-slice':          '/assets/images/templates/cake-slice.webp',
-  'heart-catch':         '/assets/images/templates/heart-catch.webp',
+  'shagun-lifafa':       '/assets/images/templates/shagun-lifafa.webp?v=20.2',
+  'cake-slice':          '/assets/images/templates/cake-slice.webp?v=20.2',
+  'heart-catch':         '/assets/images/templates/heart-catch.webp?v=20.2',
 };
 
 export function buildMiniScene(tpl, escapedName) {
