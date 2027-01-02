@@ -10,6 +10,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {
   getTemplatePricing,
+  computePartnerCommissionBasePaise,
   hmacSha256Hex,
   timingSafeEqualHex,
   isSafePhotoUrl,
@@ -60,6 +61,10 @@ test('Chapter-based pricing & promo codes enforce INR tiers and ₹19 floor', ()
   const foreverPartner = getTemplatePricing('blow-candle', '', 4, { keepForever: true, partnerVerified: true });
   assert.equal(foreverPartner.keepForeverPaise, 19900);
   assert.equal(foreverPartner.amount, 4165 + 19900);
+  // Partner 20% commission applies ONLY to story tier (excludes fixed ₹199 Keep Forever add-on)
+  assert.equal(computePartnerCommissionBasePaise(4165, false), 4165);
+  assert.equal(computePartnerCommissionBasePaise(4165 + 19900, true), 4165);
+  assert.equal(computePartnerCommissionBasePaise(19900, true), 0);
 
   // Hosting duration tiers
   assert.equal(getTemplatePricing('blow-candle', '', 4).hostingLabel, '30 days');
@@ -165,4 +170,8 @@ test('EN/HI locale parity, zero Product schema warnings, and 480w thumbnails exi
   assert.equal(fs.existsSync(path.join(PUB, 'llms.txt')), true);
   assert.equal(fs.existsSync(path.join(PUB, 'sw.js')), true);
   assert.equal(fs.existsSync(path.join(PUB, 'og-default.jpg')), true);
+  // Guides page pre-renders all 12 static cards with crawlable /create/ links
+  const guidesHtml = fs.readFileSync(path.join(PUB, 'guides.html'), 'utf8');
+  assert.equal((guidesHtml.match(/class="gd-card"/g) || []).length, 12);
+  assert.ok((guidesHtml.match(/href="\/create\/[a-z-]+"/g) || []).length >= 12);
 });

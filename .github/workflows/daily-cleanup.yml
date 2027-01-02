@@ -1,0 +1,32 @@
+name: Daily Cleanup & Expiry Reminders
+
+on:
+  schedule:
+    # 03:30 UTC = 09:00 AM IST daily
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    name: Run /api/cleanup (drafts, rate limits & 7-day expiry emails)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger WishSite cleanup endpoint
+        env:
+          ADMIN_API_KEY: ${{ secrets.ADMIN_API_KEY }}
+        run: |
+          if [ -z "$ADMIN_API_KEY" ]; then
+            echo "::error::ADMIN_API_KEY repository secret is missing."
+            exit 1
+          fi
+          RESP=$(curl -sS -w "\n%{http_code}" -X POST "https://wishsite.in/api/cleanup" \
+            -H "Authorization: Bearer ${ADMIN_API_KEY}" \
+            -H "Content-Type: application/json")
+          CODE=$(echo "$RESP" | tail -n1)
+          BODY=$(echo "$RESP" | sed '$d')
+          echo "HTTP ${CODE}: ${BODY}"
+          test "$CODE" -eq 200

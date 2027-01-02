@@ -128,6 +128,7 @@ export async function onRequestPost(context) {
         siteSlug: result.slug,
         amountPaise: recordedAmount || 0,
         partnerCode: authoritativePartner,
+        keepForever,
       });
     }
 
