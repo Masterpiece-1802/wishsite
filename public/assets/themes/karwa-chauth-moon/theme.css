@@ -4,31 +4,31 @@
 }
 .kc-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #fcd34d; font-weight: 800; margin: 0 0 0.4rem; }
 .kc-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.9rem, 7.2vw, 2.8rem); margin: 0 0 0.4rem; color: #fef3c7; }
-.kc-sub { margin: 0 auto 1.15rem; opacity: 0.88; max-width: 24rem; line-height: 1.55; padding: 0 0.5rem; }
+.kc-sub { margin: 0 auto 1.15rem; opacity: 0.88; max-width: 32rem; line-height: 1.55; padding: 0 0.5rem; }
 .kc-sky {
   position: relative; width: 248px; height: 248px; margin: 0 auto 1.35rem; display: grid; place-items: center;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(13, 10, 31, 0.05) 38%, rgba(13, 10, 31, 0.72) 100%),
-    url('/assets/images/demo/karwa-chalni.webp?v=20.6') center/cover no-repeat;
+  background: radial-gradient(circle at 50% 50%, rgba(253, 230, 138, 0.14) 0%, rgba(13, 10, 31, 0.72) 72%, rgba(4, 4, 14, 0.92) 100%);
   box-shadow: 0 0 58px rgba(253, 230, 138, 0.25);
   overflow: hidden;
 }
 .kc-moon {
-  width: 132px; height: 132px; border-radius: 50%; opacity: 0.36;
-  background: radial-gradient(circle at 38% 36%, #fffdf0 0%, #fde68a 58%, #d97706 100%);
+  width: 146px; height: 146px; border-radius: 50%; opacity: 0.92;
+  background:
+    radial-gradient(circle at 38% 36%, rgba(255, 253, 240, 0.32) 0%, rgba(253, 230, 138, 0.12) 60%, rgba(217, 119, 6, 0.45) 100%),
+    url('/assets/images/demo/moon-texture.webp') center/cover no-repeat;
   box-shadow: 0 0 65px rgba(253, 230, 138, 0.72), 0 0 120px rgba(251, 191, 36, 0.3);
 }
 .kc-chalni {
-  position: absolute; width: 158px; height: 158px; border-radius: 50%; cursor: pointer;
-  border: 6px solid rgba(212, 163, 79, 0.92);
+  position: absolute; width: 176px; height: 176px; border-radius: 50%; cursor: pointer;
+  border: 6px solid rgba(212, 163, 79, 0.94);
   background:
-    radial-gradient(circle, rgba(255, 246, 220, 0.08), rgba(15, 10, 26, 0.45)),
+    radial-gradient(circle, rgba(255, 246, 220, 0.04), rgba(15, 10, 26, 0.35)),
     url('/assets/images/demo/karwa-chalni.webp?v=20.6') center/cover no-repeat;
-  transform: translate(34px, 34px); transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), background 0.6s, opacity 0.6s;
+  transform: translate(34px, 34px); transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s, box-shadow 0.6s;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65); overflow: hidden;
 }
-.kc-chalni.is-lifted { transform: translate(0, 0) scale(1.12); box-shadow: 0 0 42px rgba(253, 230, 138, 0.55); }
+.kc-chalni.is-lifted { transform: translate(0, 0) scale(1.06); box-shadow: 0 0 46px rgba(253, 230, 138, 0.6); }
 .kc-mesh {
   position: absolute; inset: 0; opacity: 0; pointer-events: none;
 }
