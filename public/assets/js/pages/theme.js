@@ -46,7 +46,7 @@ const SHELL_I18N = {
     payBtn: (price) => `Publish Story for ${price}`,
     paying: 'Opening checkout…',
     verifying: 'Confirming & publishing…',
-    editBtn: 'Edit',
+    editBtn: 'Edit Story',
     mockPay: '⚡ Local Dev Bypass (skip Razorpay)',
     chLabel: (i, total, name) => `Ch ${i}/${total} · ${name}`,
     chPrev: '← Prev',
@@ -94,7 +94,7 @@ const SHELL_I18N = {
     payBtn: (price) => `${price} में स्टोरी पब्लिश करें`,
     paying: 'पेमेंट खुल रहा है…',
     verifying: 'पब्लिश हो रहा है…',
-    editBtn: 'बदलें',
+    editBtn: 'स्टोरी बदलें',
     mockPay: '⚡ लोकल डेव बायपास',
     chLabel: (i, total, name) => `अध्याय ${i}/${total} · ${name}`,
     chPrev: '← पिछला',
@@ -365,7 +365,7 @@ function normalizeSite(raw, fallbackId) {
 
 function loadThemeCss(cssPath) {
   return new Promise((resolve) => {
-    const versioned = `${cssPath}?v=20.3`;
+    const versioned = `${cssPath}?v=20.3.1`;
     const link = document.getElementById('ws-theme-css');
     if (link && link.getAttribute('href') === versioned) return resolve();
     const next = document.createElement('link');
@@ -769,7 +769,7 @@ async function mountChapter(site, templateId, isFinale) {
     if (state.chapterIndex > 0) {
       chapterSite.title = '';
     }
-    const mod = await import(`${tpl.module}?v=20.3`);
+    const mod = await import(`${tpl.module}?v=20.3.1`);
     const api = {
       lang: state.lang,
       isPreview: state.isPreview,
@@ -1245,7 +1245,7 @@ function showOpeningRitual(site, onOpen) {
   // PRELOAD Chapter 1 CSS + JS immediately while user views the Opening Ritual -> ZERO blank flash!
   if (firstTpl) {
     loadThemeCss(firstTpl.css);
-    import(`${firstTpl.module}?v=20.3`).catch(() => {});
+    import(`${firstTpl.module}?v=20.3.1`).catch(() => {});
   }
 
   let opened = false;

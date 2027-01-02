@@ -61,7 +61,7 @@ export function render(stage, site, api) {
       fx.playChime('fanfare');
       fx.launchFireworks(5);
       fx.burstConfetti({ count: 95, colors: ['#fde047', '#fb923c', '#f59e0b', '#dc2626'] });
-      window.WishSiteMascot?.react('happy', 'Shubh Dussehra! Victory! 🏹🎉', 4200);
+      window.WishSiteMascot?.react('happy', hi ? 'शुभ दशहरा! बुराई पर विजय! 🏹🎉' : 'Shubh Dussehra! Victory! 🏹🎉', 4200);
       sub.textContent = hi ? 'जय श्री राम! अच्छाई की विजय हुई ✨' : 'Victory of light! Wishing you a radiant year ahead ✨';
       root.querySelector('#dv-marigold-wrap').hidden = false;
       reveal.hidden = false;

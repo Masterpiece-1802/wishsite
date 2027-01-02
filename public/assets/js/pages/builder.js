@@ -804,15 +804,16 @@ function wireInputs() {
   const previewMusicBtn = document.getElementById('btn-music-preview');
   if (previewMusicBtn) {
     previewMusicBtn.addEventListener('click', () => {
+      const hi = I18n.getLang() === 'hi';
       const m = musicInp.value || state.musicMood;
-      if (m === 'none') { UI.toast('Silent mode selected — pick a soundtrack to preview!', 'info'); return; }
+      if (m === 'none') { UI.toast(hi ? 'साइलेंट मोड चुना है — सुनने के लिए कोई धुन चुनें!' : 'Silent mode selected — pick a soundtrack to preview!', 'info'); return; }
       if (Ambient.isAmbientPlaying()) {
         Ambient.stopAmbient();
-        previewMusicBtn.textContent = '▶ Preview';
+        previewMusicBtn.textContent = hi ? '▶ सुनें' : '▶ Preview';
       } else {
         Ambient.previewAmbient(m, (state.custom && state.custom.bgMusicUrl) || '', 6000);
-        previewMusicBtn.textContent = '■ Playing…';
-        setTimeout(() => { previewMusicBtn.textContent = '▶ Preview'; }, 6100);
+        previewMusicBtn.textContent = hi ? '■ चल रहा है…' : '■ Playing…';
+        setTimeout(() => { previewMusicBtn.textContent = (I18n.getLang() === 'hi') ? '▶ सुनें' : '▶ Preview'; }, 6100);
       }
     });
   }
@@ -1361,12 +1362,30 @@ function updatePhotoUI() {
     const cap = document.createElement('input');
     cap.type = 'text'; cap.className = 'form-input'; cap.placeholder = `${copy().captionPh} (#${idx + 1})`; cap.value = p.caption || '';
     cap.addEventListener('input', () => { p.caption = cap.value.trim(); saveState(); });
+    const acts = document.createElement('div');
+    acts.style.cssText = 'display:flex;align-items:center;gap:6px;margin-bottom:3px';
     const roleTag = document.createElement('small');
-    roleTag.style.cssText = 'display:block;font-size:0.68rem;font-weight:700;color:' + (idx === 0 ? '#9f1239' : '#6b5778') + ';margin-bottom:3px';
+    roleTag.style.cssText = 'font-size:0.68rem;font-weight:700;color:' + (idx === 0 ? '#9f1239' : '#6b5778') + ';flex:1';
     roleTag.textContent = idx === 0
       ? (hi ? '⭐ कवर और मुख्य गतिविधि फ़ोटो (WhatsApp, पहेली)' : '⭐ Cover & Main Activity Photo (WhatsApp preview, Puzzle)')
       : (hi ? `फ़ोटो #${idx + 1} · गैलरी और कहानी अध्याय` : `Photo #${idx + 1} · Gallery & story chapters`);
-    fields.appendChild(roleTag);
+    acts.appendChild(roleTag);
+    if (idx > 0) {
+      const mkCover = document.createElement('button');
+      mkCover.type = 'button';
+      mkCover.className = 'btn btn-ghost btn-sm';
+      mkCover.style.cssText = 'padding:2px 8px;min-height:24px;font-size:0.68rem;border:1px solid rgba(159,18,57,0.28);color:#9f1239';
+      mkCover.textContent = hi ? '⭐ कवर बनाएँ' : '⭐ Make #1';
+      mkCover.addEventListener('click', () => {
+        const [moved] = state.photos.splice(idx, 1);
+        state.photos.unshift(moved);
+        try { navigator.vibrate?.(10); } catch (_) {}
+        saveState(true);
+        updatePhotoUI();
+      });
+      acts.appendChild(mkCover);
+    }
+    fields.appendChild(acts);
     fields.appendChild(cap);
     row.appendChild(mini); row.appendChild(fields);
     captionsList.appendChild(row);
