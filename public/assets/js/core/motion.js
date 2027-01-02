@@ -66,8 +66,12 @@ export function initStardustCanvas(canvasId) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   let raf = 0;
+  let idleId = 0;
+  let timerId = 0;
+  let cancelled = false;
   let dots = [];
   const start = () => {
+    if (cancelled) return;
     resize();
     dots = Array.from({ length: 42 }, () => ({
       x: Math.random() * w,
@@ -78,11 +82,12 @@ export function initStardustCanvas(canvasId) {
       a: 0.25 + Math.random() * 0.55,
       hue: Math.random() < 0.7 ? '255, 224, 150' : '255, 160, 200',
     }));
+    window.addEventListener('resize', resize, { passive: true });
     loop();
   };
-  window.addEventListener('resize', resize, { passive: true });
 
   const loop = () => {
+    if (cancelled) return;
     ctx.clearRect(0, 0, w, h);
     dots.forEach((d) => {
       d.x += d.vx;
@@ -97,9 +102,17 @@ export function initStardustCanvas(canvasId) {
     });
     raf = requestAnimationFrame(loop);
   };
-  raf = requestAnimationFrame(start);
+  // Defer initial viewport read/canvas sizing past first paint to eliminate forced reflow
+  if (typeof window.requestIdleCallback === 'function') {
+    idleId = window.requestIdleCallback(start, { timeout: 250 });
+  } else {
+    timerId = window.setTimeout(() => { raf = requestAnimationFrame(start); }, 120);
+  }
   return () => {
+    cancelled = true;
     cancelAnimationFrame(raf);
+    if (idleId && typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idleId);
+    if (timerId) clearTimeout(timerId);
     window.removeEventListener('resize', resize);
   };
 }

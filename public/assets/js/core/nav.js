@@ -6,7 +6,7 @@
 
 import I18n from '/assets/js/core/i18n.js?v=18.0';
 import { applySecondaryPageLang } from '/assets/js/core/page-i18n.js?v=19.3';
-import { initSearchPalette, openSearchPalette } from '/assets/js/core/search-palette.js?v=18.0';
+import { initSearchPalette, openSearchPalette } from '/assets/js/core/search-palette.js?v=20.7.1';
 import { initScrollUtilities } from '/assets/js/core/scroll-rail.js?v=18.0';
 import { recordVisitOncePerSession, trackEvent } from '/assets/js/core/analytics.js?v=20.0';
 import { REGIONAL_LANGS, getActiveRegionalCode, setRegionalCode, applyRegionalOverlay, restoreRegionalOverlay } from '/assets/js/core/regional-langs.js?v=20.5';

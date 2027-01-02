@@ -4,7 +4,7 @@
  * 20 occasions, free tools, guides & quick actions (EN + HI + Hinglish keywords).
  */
 import { OCCASIONS, TEMPLATES, formatPrice } from '/assets/js/lib/registry.js?v=20.0';
-import { EXPERIENCES } from '/assets/js/lib/experiences.js?v=18.0';
+import { EXPERIENCES } from '/assets/js/lib/experiences.js?v=20.6';
 import { trackEvent } from '/assets/js/core/analytics.js?v=20.0';
 
 const HINGLISH_SYNONYMS = {

@@ -6,7 +6,7 @@
  */
 
 import I18n from '/assets/js/core/i18n.js?v=18.0';
-import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=20.4';
+import { initReveals, initCardTilt, initStardustCanvas } from '/assets/js/core/motion.js?v=20.7.1';
 import { initSpinWheel } from '/assets/js/core/spin-wheel.js?v=18.0';
 import { OCCASIONS, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=20.0';
 import { EXPERIENCES, getSeasonalSpotlightExperiences, getNextSeasonalEvent } from '/assets/js/lib/experiences.js?v=20.6';
@@ -586,7 +586,7 @@ function wireControls() {
         spinWrap.classList.toggle('is-scroll-ready', window.scrollY > 140);
       });
     };
-    syncFab();
+    requestAnimationFrame(syncFab);
     window.addEventListener('scroll', syncFab, { passive: true });
   }
   let lastIsMob = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
