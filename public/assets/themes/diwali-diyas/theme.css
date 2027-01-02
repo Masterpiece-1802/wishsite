@@ -9,11 +9,13 @@
 .dd-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.9rem, 7.5vw, 2.9rem); margin: 0 0 0.45rem; color: #fef3c7; }
 .dd-sub { margin: 0 auto 1rem; opacity: 0.88; font-weight: 600; max-width: 26rem; }
 .dd-rangoli {
-  width: 170px; height: 170px; margin: 0 auto -115px; border-radius: 50%; opacity: 0.16; pointer-events: none;
-  background: repeating-conic-gradient(#f59e0b 0deg 18deg, #be123c 18deg 36deg, #fde68a 36deg 54deg);
-  mask-image: radial-gradient(circle, transparent 14%, #000 18% 58%, transparent 66%);
-  -webkit-mask-image: radial-gradient(circle, transparent 14%, #000 18% 58%, transparent 66%);
-  transition: opacity 0.6s ease;
+  width: 210px; height: 210px; margin: 0 auto -130px; border-radius: 50%; opacity: 0.28; pointer-events: none;
+  background: url('/assets/images/demo/diwali-rangoli.webp?v=20.6') center/cover no-repeat;
+  box-shadow: 0 0 42px rgba(251, 191, 36, calc(0.18 + var(--dd-glow) * 0.5));
+  mask-image: radial-gradient(circle, #000 46%, rgba(0,0,0,0.65) 62%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, #000 46%, rgba(0,0,0,0.65) 62%, transparent 72%);
+  transition: opacity 0.6s ease, transform 0.8s ease;
+  transform: scale(calc(0.94 + var(--dd-glow) * 0.08));
 }
 .dd-courtyard {
   position: relative; z-index: 2; max-width: 26rem; margin: 0 auto 1.2rem;

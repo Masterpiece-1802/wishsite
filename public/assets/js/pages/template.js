@@ -15,8 +15,8 @@ import {
   getRecommendedMusicForOccasion,
   formatPrice,
 } from '/assets/js/lib/registry.js?v=20.0';
-import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=18.0';
-import { renderCardMedia } from '/assets/js/lib/card-previews.js?v=20.2';
+import { getExperiencesForOccasion } from '/assets/js/lib/experiences.js?v=20.6';
+import { renderCardMedia } from '/assets/js/lib/card-previews.js?v=20.6';
 import { getThumbUrl, getCoverSrcSet } from '/assets/js/lib/art-thumb.js?v=20.2';
 
 const esc = (v) =>

@@ -97,7 +97,7 @@ export async function onRequest(context) {
       meta.title = `${tpl.name.en} — Story Demo | WishSite`;
       meta.ogTitle = `${tpl.emoji} ${tpl.name.en} — Interactive Story Demo`;
       meta.description = tpl.description.en;
-      meta.image = `${baseUrl}/assets/images/templates/${demoFile}.webp`;
+      meta.image = `${baseUrl}/assets/images/templates/${demoFile}.webp?v=20.6`;
       meta.themeColor = colors.bg;
       meta.faviconUri = buildThemedFaviconDataUri(tpl.emoji, tpl.id, 'default');
       meta.jsonLd = {

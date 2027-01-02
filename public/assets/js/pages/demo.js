@@ -222,7 +222,7 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
       ? 'दीयों की रौशनी, रंगोली के रंग और अपनों का प्यार — यह दीपावली आपके घर ख़ुशियाँ, सेहत और समृद्धि लेकर आए। शुभ दीपावली! 🪔'
       : 'May every diya glow brighter than yesterday, filling your home with warmth, peace, prosperity, and endless laughter. Happy Diwali to you and your loved ones! 🪔✨';
     base.photos = [
-      { url: '/assets/images/templates/diwali-diyas.webp', caption: hi ? 'रोशन आँगन' : 'The Courtyard of Lights', year: '2026' },
+      { url: '/assets/images/templates/diwali-diyas.webp?v=20.6', caption: hi ? 'रोशन आँगन' : 'The Courtyard of Lights', year: '2026' },
       { url: '/assets/images/templates/balloon-release.webp', caption: hi ? 'आकाश लालटेन' : 'Sky Lantern Wishes', year: '2026' },
       { url: '/assets/images/templates/countdown-reveal.webp', caption: hi ? 'जश्न की रात' : 'Festive Fireworks', year: '2026' },
     ];
@@ -231,7 +231,7 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
     base.musicMood = 'sitar-ambient';
     base.title = hi ? 'चाँद की रोशनी में, आरव' : 'Under the Moon, Aarav';
     base.photos = [
-      { url: '/assets/images/templates/karwa-chauth.webp', caption: hi ? 'चाँद और छलनी' : 'Sighting the Moon Together', year: '2026' },
+      { url: '/assets/images/templates/karwa-chauth.webp?v=20.6', caption: hi ? 'चाँद और छलनी' : 'Sighting the Moon Together', year: '2026' },
       { url: '/assets/images/templates/digital-bouquet.webp', caption: hi ? 'प्यार के फूल' : 'Blooms & Sacred Vows', year: '2026' },
       { url: '/assets/images/templates/celestial-moon.webp', caption: hi ? 'हमारा चाँद' : 'Always Under One Sky', year: '2026' },
     ];
@@ -241,7 +241,7 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
     base.title = hi ? 'हैप्पी राखी, आरव!' : 'Happy Rakhi, Aarav!';
     base.custom = { subtitle: hi ? '₹501 शगुन + एक डिनर ट्रीट!' : 'Redeem for ₹501 Shagun + Dinner Treat!' };
     base.photos = [
-      { url: '/assets/images/templates/rakhi-bond.webp', caption: hi ? 'पवित्र बंधन' : 'Forever Partners in Crime', year: '2026' },
+      { url: '/assets/images/templates/rakhi-bond.webp?v=20.6', caption: hi ? 'पवित्र बंधन' : 'Forever Partners in Crime', year: '2026' },
       { url: '/assets/images/templates/memory-lane.webp', caption: hi ? 'बचपन की यादें' : 'Childhood Memories', year: '2025' },
     ];
   } else if (tpl.id === 'shaadi-invite') {
@@ -250,7 +250,7 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
     base.title = hi ? 'आरव और प्रिया का शुभ विवाह' : 'Celebrating Aarav & Priya';
     base.custom = { specialDate: 'February 14, 2027 · Udaipur', venueMapUrl: 'https://maps.google.com/?q=Udaipur+Rajasthan' };
     base.photos = [
-      { url: '/assets/images/templates/shaadi-invite.webp', caption: hi ? 'शुभ आमंत्रण' : 'The Royal Celebration', year: '2027' },
+      { url: '/assets/images/templates/shaadi-invite.webp?v=20.6', caption: hi ? 'शुभ आमंत्रण' : 'The Royal Celebration', year: '2027' },
       { url: '/assets/images/templates/digital-bouquet.webp', caption: hi ? 'वरमाला' : 'Floral Blessings', year: '2027' },
       { url: '/assets/images/templates/letter.webp', caption: hi ? 'स्नेह निमंत्रण' : 'With Family Blessings', year: '2027' },
     ];
@@ -259,7 +259,7 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
     base.musicMood = 'festive-dhol';
     base.title = hi ? 'होली है! मुबारक आरव' : 'Happy Holi, Aarav!';
     base.photos = [
-      { url: '/assets/images/templates/holi-splash.webp', caption: hi ? 'रंगों की बौछार' : 'Splash of Joy', year: '2026' },
+      { url: '/assets/images/templates/holi-splash.webp?v=20.6', caption: hi ? 'रंगों की बौछार' : 'Splash of Joy', year: '2026' },
     ];
   } else if (tpl.id === 'our-edition') {
     base.occasion = 'anniversary';
@@ -277,7 +277,7 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
     base.musicMood = 'bansuri-flute';
     base.title = hi ? 'जब भी याद आए, खोलना' : 'Open When… For Aarav';
     base.photos = [
-      { url: '/assets/images/templates/open-when.webp', caption: hi ? 'सीलबंद लिफ़ाफ़े' : 'Sealed With Love', year: '2026' },
+      { url: '/assets/images/templates/open-when.webp?v=20.6', caption: hi ? 'सीलबंद लिफ़ाफ़े' : 'Sealed With Love', year: '2026' },
       { url: '/assets/images/templates/digital-bouquet.webp', caption: hi ? 'जब याद आए' : 'When You Miss Me', year: '2026' },
       { url: '/assets/images/templates/rain-apology.webp', caption: hi ? 'जब दिन कठिन हो' : 'After a Hard Day', year: '2026' },
       { url: '/assets/images/templates/celestial-moon.webp', caption: hi ? 'जब हौसला चाहिए' : 'When You Need Belief', year: '2026' },
@@ -295,7 +295,7 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
     base.musicMood = 'candlelight-guitar';
     base.title = hi ? 'डार्करूम यादें और वादा' : 'Darkroom & Promise Pact';
     base.photos = [
-      { url: '/assets/images/templates/darkroom-pact.webp', caption: hi ? 'अँधेरे कमरे से उभरी याद' : 'Safelight Memory #1', year: '2024' },
+      { url: '/assets/images/templates/darkroom-pact.webp?v=20.6', caption: hi ? 'अँधेरे कमरे से उभरी याद' : 'Safelight Memory #1', year: '2024' },
       { url: '/assets/images/templates/memory-lane.webp', caption: hi ? 'सुनहरी शाम' : 'Golden Hour Print', year: '2025' },
       { url: '/assets/images/templates/digital-bouquet.webp', caption: hi ? 'हमेशा का साथ' : 'Pressed Forever', year: '2026' },
       { url: '/assets/images/templates/celestial-moon.webp', caption: hi ? 'एक ही आसमान' : 'Under the Same Sky', year: '2026' },
@@ -305,15 +305,15 @@ export function getDemoSite(templateId = 'blow-candle', lang = 'en') {
     base.musicMood = 'celebratory-pop';
     base.title = hi ? 'आरव के लिए VIP कूपन' : 'VIP Voucher Pack for Aarav';
     base.photos = [
-      { url: '/assets/images/templates/coupon-deck.webp', caption: hi ? 'गोल्डन वाउचर' : 'Valid Forever', year: '2026' },
+      { url: '/assets/images/templates/coupon-deck.webp?v=20.6', caption: hi ? 'गोल्डन वाउचर' : 'Valid Forever', year: '2026' },
     ];
   } else if (tpl.id === 'dussehra-victory') {
     base.occasion = 'festivals';
     base.musicMood = 'temple-bells';
     base.title = hi ? 'शुभ दशहरा, आरव!' : 'Happy Dussehra, Aarav!';
     base.photos = [
-      { url: '/assets/images/templates/dussehra-victory.webp', caption: hi ? 'विजय का प्रकाश' : 'Triumph of Light', year: '2026' },
-      { url: '/assets/images/templates/diwali-diyas.webp', caption: hi ? 'शुभ दीये' : 'Festive Glow', year: '2026' },
+      { url: '/assets/images/templates/dussehra-victory.webp?v=20.6', caption: hi ? 'विजय का प्रकाश' : 'Triumph of Light', year: '2026' },
+      { url: '/assets/images/templates/diwali-diyas.webp?v=20.6', caption: hi ? 'शुभ दीये' : 'Festive Glow', year: '2026' },
     ];
   } else if (tpl.id === 'makar-sankranti') {
     base.occasion = 'festivals';

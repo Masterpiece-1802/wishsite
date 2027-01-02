@@ -25,7 +25,7 @@ import {
   getRecommendedMusicForOccasion,
   formatPrice,
 } from '/assets/js/lib/registry.js?v=20.0';
-import { getExperienceById } from '/assets/js/lib/experiences.js?v=18.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=20.6';
 import {
   MAX_STORY_CHAPTERS,
   getDefaultStoryline,
@@ -1617,7 +1617,7 @@ function updateSummary() {
   if (waImg) {
     const firstPhoto = state.photos && state.photos[0] && state.photos[0].url;
     const thumbId = currentTpl.id === 'karwa-chauth-moon' ? 'karwa-chauth' : currentTpl.id;
-    waImg.src = firstPhoto || `/assets/images/templates/thumbs/${thumbId}.webp?v=20.2`;
+    waImg.src = firstPhoto || `/assets/images/templates/thumbs/${thumbId}.webp?v=20.6`;
   }
   // Sync Mini Panda toggle (ON by default — sender can uncheck to turn off)
   const pandaCb = document.getElementById('toggle-mascot-panda');

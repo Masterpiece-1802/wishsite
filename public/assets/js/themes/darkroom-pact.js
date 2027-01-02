@@ -9,7 +9,7 @@ export function render(stage, site, api) {
   const hi = api.lang === 'hi';
   const photos = site.photos.length
     ? site.photos.slice(0, 4)
-    : [{ url: '/assets/images/templates/darkroom-pact.webp', caption: hi ? 'अँधेरे कमरे से उभरी एक याद' : 'A memory worth developing slowly' }];
+    : [{ url: '/assets/images/templates/darkroom-pact.webp?v=20.6', caption: hi ? 'अँधेरे कमरे से उभरी एक याद' : 'A memory worth developing slowly' }];
 
   const root = document.createElement('div');
   root.className = 'dp-root';

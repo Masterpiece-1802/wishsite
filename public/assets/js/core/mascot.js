@@ -1,5 +1,5 @@
 /**
- * WishSite v20.3 — public/assets/js/core/mascot.js
+ * WishSite v20.6 — public/assets/js/core/mascot.js
  * Interactive Reactive Mini Panda Character Companion for wish recipients & previews.
  * Features 4 expressive poses (wave, love, happy, think), blinking eyes, waving paw,
  * sparkle/heart reaction bursts, tap-to-cheer + helpful contextual chapter guidance,
@@ -14,13 +14,13 @@ let currentChapter = '';
 let currentMood = 'wave';
 let moodTimer = 0;
 
-// Flip to true & supply /assets/images/mascot/panda-*.webp once AI sprites are generated!
-const USE_WEBP_SPRITES = false;
+// Photoreal 3D chibi Mini Panda sprites (happy/think alias wave/love until dedicated renders arrive)
+const USE_WEBP_SPRITES = true;
 const SPRITE_URLS = {
-  wave: '/assets/images/mascot/panda-wave.webp',
-  love: '/assets/images/mascot/panda-love.webp',
-  happy: '/assets/images/mascot/panda-happy.webp',
-  think: '/assets/images/mascot/panda-think.webp',
+  wave: '/assets/images/mascot/panda-wave.webp?v=20.6',
+  love: '/assets/images/mascot/panda-love.webp?v=20.6',
+  happy: '/assets/images/mascot/panda-love.webp?v=20.6',
+  think: '/assets/images/mascot/panda-wave.webp?v=20.6',
 };
 
 const MOOD_BY_CHAPTER = {
@@ -145,7 +145,7 @@ function positionAboveObstacles(wrap) {
 function paintAvatar(avatarEl, mood) {
   if (!avatarEl) return;
   if (USE_WEBP_SPRITES && SPRITE_URLS[mood]) {
-    avatarEl.innerHTML = `<img src="${SPRITE_URLS[mood]}" alt="Mini Panda ${mood}" width="60" height="60" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #f2c166;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.28)" />`;
+    avatarEl.innerHTML = `<img src="${SPRITE_URLS[mood]}" alt="Mini Panda ${mood}" draggable="false" decoding="async" style="width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 28%;border:2px solid #f2c166;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.32);pointer-events:none" />`;
   } else {
     avatarEl.innerHTML = getPoseSvg(mood);
   }

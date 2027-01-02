@@ -17,7 +17,7 @@ export function render(stage, site, api) {
     <p class="rk-sub" id="rk-sub">${hi ? 'सुनहरी राखी बाँधने के लिए टैप करें 🎀' : 'Tap the sacred Rakhi to tie the knot 🎀'}</p>
     <button type="button" class="rk-stage" id="rk-tie" aria-label="Tie golden Rakhi">
       <span class="rk-thread"></span>
-      <span class="rk-medallion">🌼</span>
+      <span class="rk-medallion"><img class="rk-medallion-img" src="/assets/images/demo/rakhi-interior.webp?v=20.6" alt="" width="110" height="110" decoding="async" draggable="false" /></span>
     </button>
     <section class="rk-reveal" id="rk-reveal" hidden>
       <div class="rk-voucher">

@@ -9,11 +9,11 @@ import * as UI from '/assets/js/core/ui.js?v=18.0';
 import * as FX from '/assets/js/core/fx.js?v=18.0';
 import * as Ambient from '/assets/js/core/ambient.js?v=20.0';
 import { TEMPLATES, getTemplateById, formatPrice } from '/assets/js/lib/registry.js?v=20.0';
-import { getExperienceById } from '/assets/js/lib/experiences.js?v=18.0';
+import { getExperienceById } from '/assets/js/lib/experiences.js?v=20.6';
 import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=20.0';
 import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=18.0';
 import { savePublishedWish } from '/assets/js/core/my-wishes.js?v=18.0';
-import { mountMascot, repositionMascot } from '/assets/js/core/mascot.js?v=20.4';
+import { mountMascot, repositionMascot } from '/assets/js/core/mascot.js?v=20.6';
 
 const SHELL_I18N = {
   en: {
@@ -373,7 +373,7 @@ function normalizeSite(raw, fallbackId) {
 
 function loadThemeCss(cssPath) {
   return new Promise((resolve) => {
-    const versioned = `${cssPath}?v=20.4`;
+    const versioned = `${cssPath}?v=20.6`;
     const link = document.getElementById('ws-theme-css');
     if (link && link.getAttribute('href') === versioned) return resolve();
     const next = document.createElement('link');
@@ -795,7 +795,7 @@ async function mountChapter(site, templateId, isFinale) {
     if (state.chapterIndex > 0) {
       chapterSite.title = '';
     }
-    const mod = await import(`${tpl.module}?v=20.4`);
+    const mod = await import(`${tpl.module}?v=20.6`);
     const wrappedFx = {
       ...FX,
       burstConfetti: (...args) => {
@@ -1289,7 +1289,7 @@ function showOpeningRitual(site, onOpen) {
   // PRELOAD Chapter 1 CSS + JS immediately while user views the Opening Ritual -> ZERO blank flash!
   if (firstTpl) {
     loadThemeCss(firstTpl.css);
-    import(`${firstTpl.module}?v=20.4`).catch(() => {});
+    import(`${firstTpl.module}?v=20.6`).catch(() => {});
   }
 
   let opened = false;
@@ -1440,7 +1440,7 @@ async function load() {
       const qTpl = qs.get('tpl') || 'blow-candle';
       const qName = (qs.get('name') || '').trim();
       const qView = qs.get('view') === 'ritual' ? 'ritual' : 'chapter';
-      const mod = await import('/assets/js/pages/demo.js?v=20.2');
+      const mod = await import('/assets/js/pages/demo.js?v=20.6');
       const rawDemo = mod.getDemoSite(qTpl, qLang);
       if (qName) {
         rawDemo.recipientName = qName;
@@ -1473,7 +1473,7 @@ async function load() {
 
     let site;
     if (route.isDemo) {
-      const mod = await import('/assets/js/pages/demo.js?v=20.2');
+      const mod = await import('/assets/js/pages/demo.js?v=20.6');
       const savedLang = localStorage.getItem('wishsite-lang') === 'hi' ? 'hi' : 'en';
       const expId = new URLSearchParams(window.location.search).get('exp');
       const exp = expId ? getExperienceById(expId) : null;
@@ -1558,7 +1558,7 @@ function bindEmbedListener() {
       const norm = normalizeSite(incoming, 'embed');
       const fallbackDemo = !norm.message && msg.fillDemoDefaults;
       if (fallbackDemo) {
-        const mod = await import('/assets/js/pages/demo.js?v=20.2');
+        const mod = await import('/assets/js/pages/demo.js?v=20.6');
         const d = mod.getDemoSite(norm.template, norm.language);
         if (!norm.message) norm.message = d.message;
         if (!norm.photos.length) norm.photos = d.photos;

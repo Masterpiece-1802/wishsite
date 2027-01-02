@@ -6,20 +6,29 @@
 .kc-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.9rem, 7.2vw, 2.8rem); margin: 0 0 0.4rem; color: #fef3c7; }
 .kc-sub { margin: 0 auto 1rem; opacity: 0.86; }
 .kc-sky {
-  position: relative; width: 210px; height: 210px; margin: 0 auto 1.25rem; display: grid; place-items: center;
+  position: relative; width: 248px; height: 248px; margin: 0 auto 1.35rem; display: grid; place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(13, 10, 31, 0.05) 38%, rgba(13, 10, 31, 0.72) 100%),
+    url('/assets/images/demo/karwa-chalni.webp?v=20.6') center/cover no-repeat;
+  box-shadow: 0 0 58px rgba(253, 230, 138, 0.25);
+  overflow: hidden;
 }
 .kc-moon {
-  width: 132px; height: 132px; border-radius: 50%;
+  width: 132px; height: 132px; border-radius: 50%; opacity: 0.36;
   background: radial-gradient(circle at 38% 36%, #fffdf0 0%, #fde68a 58%, #d97706 100%);
   box-shadow: 0 0 65px rgba(253, 230, 138, 0.72), 0 0 120px rgba(251, 191, 36, 0.3);
 }
 .kc-chalni {
   position: absolute; width: 158px; height: 158px; border-radius: 50%; cursor: pointer;
-  border: 9px solid #d4a34f; background: rgba(15, 10, 26, 0.62);
-  transform: translate(34px, 34px); transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), background 0.6s;
+  border: 6px solid rgba(212, 163, 79, 0.92);
+  background:
+    radial-gradient(circle, rgba(255, 246, 220, 0.08), rgba(15, 10, 26, 0.45)),
+    url('/assets/images/demo/karwa-chalni.webp?v=20.6') center/cover no-repeat;
+  transform: translate(34px, 34px); transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), background 0.6s, opacity 0.6s;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65); overflow: hidden;
 }
-.kc-chalni.is-lifted { transform: translate(0, 0) scale(1.06); background: rgba(15, 10, 26, 0.14); }
+.kc-chalni.is-lifted { transform: translate(0, 0) scale(1.12); box-shadow: 0 0 42px rgba(253, 230, 138, 0.55); }
 .kc-mesh {
   position: absolute; inset: 0;
   background-image: linear-gradient(rgba(253,230,138,0.28) 1px, transparent 1px), linear-gradient(90deg, rgba(253,230,138,0.28) 1px, transparent 1px);
