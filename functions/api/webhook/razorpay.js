@@ -14,6 +14,8 @@ import {
   getHostingMeta,
   isPaymentAmountSufficient,
   publishDraft,
+  applyKeepForeverUpgrade,
+  KEEP_FOREVER_PAISE,
   sendResendAlert,
   recordPartnerReferral,
   escapeHtml,
@@ -110,6 +112,35 @@ export async function onRequestPost(context) {
       false;
 
     if (!orderId) return jsonResponse({ received: true, ignored: true });
+
+    // Handle post-purchase Keep Forever (+₹199) upgrades initiated from /manage/:token
+    const orderKind =
+      (paymentEntity && paymentEntity.notes && paymentEntity.notes.kind) ||
+      (orderEntity && orderEntity.notes && orderEntity.notes.kind) ||
+      '';
+    const upgradeSiteId =
+      (paymentEntity && paymentEntity.notes && paymentEntity.notes.siteId) ||
+      (orderEntity && orderEntity.notes && orderEntity.notes.siteId) ||
+      '';
+    if (orderKind === 'keep_forever_upgrade' && upgradeSiteId) {
+      const paidAmt = Number((paymentEntity && paymentEntity.amount) || (orderEntity && orderEntity.amount) || 0);
+      if (paidAmt < KEEP_FOREVER_PAISE) {
+        return jsonResponse({ received: true, skipped: 'upgrade_amount_low' }, 200);
+      }
+      const site = await env.DB.prepare('SELECT id, slug, payload FROM sites WHERE id = ?1')
+        .bind(String(upgradeSiteId))
+        .first();
+      if (!site) return jsonResponse({ received: true, siteNotFound: true });
+      await applyKeepForeverUpgrade(env, site, { orderId, paymentId });
+      const alertTask = sendResendAlert(
+        env,
+        'ruprajtech@gmail.com',
+        `[WishSite] Keep Forever Upgrade Captured (${site.slug})`,
+        `<p>Order <code>${escapeHtml(orderId)}</code> upgraded <a href="${escapeHtml(getPublicBaseUrl(request, env))}/e/${escapeHtml(site.slug)}">${escapeHtml(site.slug)}</a> to Keep Forever (₹199).</p>`
+      );
+      if (typeof context.waitUntil === 'function') context.waitUntil(alertTask);
+      return jsonResponse({ received: true, upgraded: true, slug: site.slug });
+    }
 
     let draftId = draftIdFromNotes;
     let recordedAmount = paymentEntity && paymentEntity.amount ? Number(paymentEntity.amount) : null;

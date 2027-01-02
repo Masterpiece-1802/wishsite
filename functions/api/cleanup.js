@@ -84,7 +84,7 @@ export async function onRequestPost(context) {
           const html = `
             <p>Namaste,</p>
             <p>Your WishSite for <strong>${escapeHtml(recipient)}</strong> (<a href="${escapeHtml(liveUrl)}">${escapeHtml(liveUrl)}</a>) is scheduled to expire on <strong>${escapeHtml(expDate)}</strong>.</p>
-            <p>Want to save your photos, messages, or keep the link live permanently? Open your Manage page to download your offline keepsake ZIP or upgrade to <strong>Keep Forever (+₹199 one-time)</strong>:</p>
+            <p>Want to save your photos, messages, or keep the link live permanently? Open your Manage page to download your offline keepsake ZIP or tap <strong>Keep Forever — ₹199</strong> (one-time upgrade):</p>
             <p><a href="${escapeHtml(manageUrl)}">${escapeHtml(manageUrl)}</a></p>
             <p style="color:#666;font-size:13px">Questions? Reply anytime to <a href="mailto:ruprajtech@gmail.com">ruprajtech@gmail.com</a>.<br/>— WishSite by Rupraj (rupraj.co.in)</p>
           `;

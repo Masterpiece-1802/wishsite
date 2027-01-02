@@ -180,6 +180,119 @@ function renderQrPills() {
   box.innerHTML = renderDesignerQRSvg(liveUrl, selectedQrTheme, 174);
 }
 
+function renderHostingCard() {
+  const card = document.getElementById('mg-hosting-card');
+  const titleEl = document.getElementById('mg-hosting-title');
+  const descEl = document.getElementById('mg-hosting-desc');
+  const btn = document.getElementById('mg-upgrade-btn');
+  const msg = document.getElementById('mg-upgrade-msg');
+  if (!card || !siteData) return;
+
+  const hi = I18n.getLang() === 'hi';
+  card.hidden = false;
+  const isForever = Boolean(siteData.isForever || !siteData.expiresAt);
+  if (isForever) {
+    card.style.background = '#f0fdf4';
+    card.style.borderColor = '#86efac';
+    titleEl.textContent = hi ? '♾️ हमेशा के लिए सुरक्षित (Keep Forever)' : '♾️ Kept Forever';
+    descEl.textContent = hi
+      ? 'यह विश लिंक कभी एक्सपायर नहीं होगा — फ़ोटो, गाने और यादें हमेशा ऑनलाइन रहेंगी।'
+      : 'This wish link is archived permanently and will never expire.';
+    btn.hidden = true;
+    msg.textContent = '';
+    return;
+  }
+
+  const expMs = Date.parse(siteData.expiresAt);
+  const daysLeft = Number.isFinite(expMs) ? Math.max(0, Math.ceil((expMs - Date.now()) / 86400000)) : 0;
+  const expStr = Number.isFinite(expMs)
+    ? new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(expMs))
+    : '';
+
+  card.style.background = daysLeft <= 7 ? '#fffbeb' : '#fff';
+  card.style.borderColor = daysLeft <= 7 ? '#f59e0b' : 'var(--border)';
+  titleEl.textContent = hi
+    ? `⏳ लाइव वैधता: ${daysLeft} दिन बाकी`
+    : `⏳ Hosting Active · ${daysLeft} day${daysLeft === 1 ? '' : 's'} left`;
+  descEl.textContent = hi
+    ? `${expStr} तक ऑनलाइन। इसे हमेशा के लिए सुरक्षित रखें (+₹199 एक बार, कोई कूपन लागू नहीं)।`
+    : `Online until ${expStr}. Preserve photos, songs & link permanently (+₹199 one-time fixed).`;
+  btn.textContent = hi ? '♾️ हमेशा के लिए रखें — ₹199' : '♾️ Keep Forever — ₹199';
+  btn.hidden = false;
+  btn.disabled = false;
+  btn.onclick = startKeepForeverUpgrade;
+}
+
+async function startKeepForeverUpgrade() {
+  const btn = document.getElementById('mg-upgrade-btn');
+  const msg = document.getElementById('mg-upgrade-msg');
+  const hi = I18n.getLang() === 'hi';
+  btn.disabled = true;
+  msg.style.color = '#5b4768';
+  msg.textContent = hi ? 'पेमेंट शुरू हो रहा है…' : 'Starting secure Razorpay checkout…';
+
+  try {
+    const res = await fetch(`/api/manage/${encodeURIComponent(token)}/upgrade-order`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    const order = await res.json().catch(() => ({}));
+    if (!res.ok || !order.orderId) throw new Error(order.error || 'Could not start payment.');
+
+    if (typeof window.Razorpay !== 'function') {
+      throw new Error('Checkout script is still loading. Please tap again in 2 seconds.');
+    }
+
+    const rzp = new window.Razorpay({
+      key: order.keyId,
+      amount: order.amount,
+      currency: order.currency || 'INR',
+      name: 'WishSite',
+      description: `Keep Forever Archive (${order.slug})`,
+      order_id: order.orderId,
+      theme: { color: '#8a0c58' },
+      handler: async (response) => {
+        msg.style.color = '#5b4768';
+        msg.textContent = hi ? 'पेमेंट सत्यापित हो रहा है…' : 'Verifying payment & activating Keep Forever…';
+        try {
+          const vRes = await fetch(`/api/manage/${encodeURIComponent(token)}/upgrade-verify`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(response),
+          });
+          const vData = await vRes.json().catch(() => ({}));
+          if (!vRes.ok || !vData.success) throw new Error(vData.error || 'Verification failed.');
+          siteData.isForever = true;
+          siteData.hostingLabel = 'Forever';
+          siteData.expiresAt = '';
+          renderHostingCard();
+          UI.toast(hi ? '♾️ बधाई! आपका विश लिंक अब हमेशा के लिए सुरक्षित है।' : '♾️ Upgraded! Your wish link is now Kept Forever.', 'success');
+        } catch (vErr) {
+          msg.style.color = '#b91c1c';
+          msg.textContent = vErr.message || 'Verification failed. Contact ruprajtech@gmail.com with Payment ID.';
+          btn.disabled = false;
+        }
+      },
+      modal: {
+        ondismiss: () => {
+          msg.textContent = hi ? 'पेमेंट रद्द किया गया।' : 'Payment cancelled.';
+          btn.disabled = false;
+        },
+      },
+    });
+    rzp.on('payment.failed', (resp) => {
+      msg.style.color = '#b91c1c';
+      msg.textContent = (resp && resp.error && resp.error.description) || 'Payment failed. Please retry.';
+      btn.disabled = false;
+    });
+    rzp.open();
+  } catch (err) {
+    msg.style.color = '#b91c1c';
+    msg.textContent = err.message || 'Could not start upgrade payment.';
+    btn.disabled = false;
+  }
+}
+
 function renderPhotos() {
   const wrap = document.getElementById('mg-photos-wrap');
   const list = document.getElementById('mg-photo-list');
@@ -391,6 +504,7 @@ async function loadData() {
     document.getElementById('mg-wa').href =
       'https://wa.me/?text=' + encodeURIComponent(`I made something special for you 💝 ${liveUrl}`);
     renderQrPills();
+    renderHostingCard();
 
     document.getElementById('mg-name').value = siteData.recipientName || '';
     document.getElementById('mg-sender').value = siteData.senderName || '';
@@ -534,6 +648,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   I18n.onChange(() => {
     syncBtns();
     applyCopy();
+    renderHostingCard();
     renderPhotos();
     renderGuestbook();
   });
