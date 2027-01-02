@@ -13,7 +13,7 @@ import { getExperienceById } from '/assets/js/lib/experiences.js?v=18.0';
 import { resolveActiveStoryline } from '/assets/js/lib/storylines.js?v=20.0';
 import { applyDynamicBrand } from '/assets/js/lib/theme-brand.js?v=18.0';
 import { savePublishedWish } from '/assets/js/core/my-wishes.js?v=18.0';
-import { mountMascot, repositionMascot } from '/assets/js/core/mascot.js?v=20.1';
+import { mountMascot, repositionMascot, triggerMascotReaction } from '/assets/js/core/mascot.js?v=20.3';
 
 const SHELL_I18N = {
   en: {
@@ -599,6 +599,7 @@ function goToChapter(nextIndex) {
   if (safe === state.chapterIndex && els.stage.childElementCount > 0) return;
   state.chapterIndex = safe;
   mountChapter(state.site, state.chapters[safe], safe === state.chapters.length - 1);
+  triggerMascotReaction('cheer', '', ['✨', '🎉', '💖']);
 }
 
 function flushChapterDwell(isExit = false) {
@@ -878,10 +879,20 @@ function injectPreviewBanner(site, tpl) {
       <a class="ws-preview-banner__edit" href="/create/${encodeURIComponent(site.occasion)}/${encodeURIComponent(site.template)}?draft=${encodeURIComponent(state.draftId)}">← ${t('editBtn')}</a>
       <button type="button" class="ws-preview-banner__pay" id="ws-pay-btn">${t('payBtn', priceLabel)}</button>
     </div>
-    <div style="display:flex;gap:6px;margin-top:6px;align-items:center;justify-content:center">
-      <input type="text" id="ws-credit-inp" placeholder="${hi ? 'क्रेडिट पैक कोड? (जैसे PACK10)' : 'Credit pack code? (e.g. PACK10)'}" maxlength="24" style="flex:1;max-width:190px;padding:6px 10px;border-radius:10px;border:1px solid rgba(242,193,102,0.45);background:rgba(255,255,255,0.08);color:#fff;font-size:0.74rem;text-transform:uppercase" />
-      <button type="button" id="ws-credit-btn" style="padding:6px 12px;border-radius:10px;border:1px solid rgba(242,193,102,0.6);background:rgba(242,193,102,0.18);color:#ffe39f;font-size:0.74rem;font-weight:800;cursor:pointer">${hi ? 'रिडीम' : 'Redeem'}</button>
-    </div>
+    <details id="ws-credit-details" style="width:100%;max-width:440px;margin-top:4px;text-align:center">
+      <summary style="list-style:none;cursor:pointer;font-size:0.72rem;color:rgba(255,232,186,0.88);font-weight:700;text-decoration:underline;text-underline-offset:3px">
+        ${hi ? 'प्रीपेड गिफ़्ट / बल्क क्रेडिट कोड है?' : 'Have a prepaid gift / bulk credit code?'}
+      </summary>
+      <p style="margin:6px 0 6px;font-size:0.69rem;line-height:1.4;color:rgba(255,244,224,0.78)">
+        ${hi
+          ? 'यह केवल बेकरी, इवेंट प्लानर्स व टीमों को जारी प्रीपेड पैक कोड के लिए है — आम खरीदार सीधे ऊपर से पेमेंट करें। <a href="/partners" style="color:#ffe39f">जानकारी →</a>'
+          : 'For prepaid bundle codes issued to bakeries, planners & teams — regular buyers can skip this and pay directly above. <a href="/partners" style="color:#ffe39f">Learn more →</a>'}
+      </p>
+      <div style="display:flex;gap:6px;align-items:center;justify-content:center">
+        <input type="text" id="ws-credit-inp" placeholder="${hi ? 'क्रेडिट कोड (जैसे PACK10)' : 'Credit code (e.g. PACK10)'}" maxlength="24" style="flex:1;max-width:200px;padding:6px 10px;border-radius:10px;border:1px solid rgba(242,193,102,0.45);background:rgba(255,255,255,0.08);color:#fff;font-size:0.74rem;text-transform:uppercase" />
+        <button type="button" id="ws-credit-btn" style="padding:6px 12px;border-radius:10px;border:1px solid rgba(242,193,102,0.6);background:rgba(242,193,102,0.2);color:#ffe39f;font-size:0.74rem;font-weight:800;cursor:pointer">${hi ? 'लागू करें' : 'Redeem'}</button>
+      </div>
+    </details>
   `;
 
   if (payCfg.devBypassEnabled) {
@@ -937,8 +948,14 @@ function injectPreviewBanner(site, tpl) {
     });
   }
 
+  const creditDetails = banner.querySelector('#ws-credit-details');
+  if (creditDetails) {
+    creditDetails.addEventListener('toggle', () => {
+      repositionMascot();
+    });
+  }
   document.body.appendChild(banner);
-  els.app.style.paddingBottom = payCfg.devBypassEnabled ? '280px' : '235px';
+  els.app.style.paddingBottom = payCfg.devBypassEnabled ? '250px' : '215px';
 
   // Auto-fill promo code won on the Spin & Win wheel!
   try {

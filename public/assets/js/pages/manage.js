@@ -162,6 +162,12 @@ function applyCopy() {
     const el = document.getElementById(id);
     if (el) el.textContent = txt;
   });
+  const scope = document.getElementById('mg-edit-scope');
+  if (scope) {
+    scope.innerHTML = I18n.getLang() === 'hi'
+      ? 'ये बदलाव तुरंत आपकी लाइव कहानी के हर अध्याय पर लागू होते हैं। पब्लिश के बाद अध्याय बदलने हों तो ईमेल करें: <a href="mailto:ruprajtech@gmail.com">ruprajtech@gmail.com</a>।'
+      : 'Updates apply across every chapter in your live story instantly. Need to swap or reorder chapters after publishing? Email <a href="mailto:ruprajtech@gmail.com">ruprajtech@gmail.com</a>.';
+  }
   renderQrPills();
 }
 
