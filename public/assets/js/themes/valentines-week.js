@@ -113,7 +113,12 @@ export function render(stage, site, api) {
       else { pImg.hidden = true; }
       modal.hidden = false;
       fx.playChime(openedSet.size === 8 ? 'fanfare' : 'sparkle');
-      if (openedSet.size === 8) fx.burstConfetti({ count: 95, colors: ['#fb7185', '#fde68a', '#be123c', '#ffffff'] });
+      if (openedSet.size === 8) {
+        fx.burstConfetti({ count: 95, colors: ['#fb7185', '#fde68a', '#be123c', '#ffffff'] });
+        window.WishSiteMascot?.react('love', hi ? 'सभी 8 दिन खुल गए! ढेर सारा प्यार 💘' : 'All 8 days unlocked! So romantic 💘', 4500);
+      } else {
+        window.WishSiteMascot?.react('love', hi ? `${it.title} खुल गया! 💖` : `${it.title} unwrapped! 💖`, 2400);
+      }
     });
     grid.appendChild(b);
   });

@@ -42,6 +42,7 @@ export function render(stage, site, api) {
     root.querySelector('#cs-sub').textContent = hi ? 'केक कट गया! दुआ माँगो 🎉' : 'Perfect slice! Make a wish 🎉';
     fx.playChime('fanfare');
     fx.burstConfetti({ count: 95, colors: ['#ff4b8b', '#fde047', '#ffffff', '#f472b6'] });
+    window.WishSiteMascot?.react('happy', hi ? 'वाह! परफेक्ट स्लाइस! दुआ माँगो 🎉' : 'Yay! Perfect slice! Make a wish 🎉', 4000);
     card.hidden = false;
     setTimeout(() => card.scrollIntoView({ behavior: fx.prefersReduced() ? 'auto' : 'smooth' }), 300);
   };

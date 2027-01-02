@@ -49,6 +49,7 @@ export function render(stage, site, api) {
     root.querySelector('#rk-sub').textContent = hi ? 'बंधन पक्का! आपका शगुन कूपन खुल गया 🎉' : 'Tied forever! Your Shagun voucher is unlocked 🎉';
     fx.playChime('fanfare');
     fx.burstConfetti({ count: 80, colors: ['#f59e0b', '#e11d48', '#fef08a'] });
+    window.WishSiteMascot?.react('happy', 'Happy Rakhi! Shagun time! 🎀✨', 4200);
     reveal.hidden = false;
     setTimeout(() => reveal.scrollIntoView({ behavior: fx.prefersReduced() ? 'auto' : 'smooth' }), 300);
   };

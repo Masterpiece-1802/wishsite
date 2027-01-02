@@ -149,6 +149,7 @@ export function render(stage, site, api) {
       finale.hidden = false;
       fx.playChime('fanfare');
       fx.burstConfetti({ count: 90 });
+      window.WishSiteMascot?.react('happy', 'All popped! So fun! 🎈✨', 4200);
       setTimeout(() => finale.scrollIntoView({ behavior: fx.prefersReduced() ? 'auto' : 'smooth', block: 'start' }), 260);
     }
   }

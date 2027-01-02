@@ -154,6 +154,7 @@ export function render(stage, site, api) {
       stopMic();
       fx.playChime('fanfare');
       fx.burstConfetti({ count: 95 });
+      window.WishSiteMascot?.react('happy', 'Woohoo! Make a wish! 🎂🎉', 4200);
       setTimeout(() => {
         cakeScreen.hidden = true;
         revealScreen.hidden = false;

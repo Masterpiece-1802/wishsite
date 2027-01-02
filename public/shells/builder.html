@@ -201,6 +201,7 @@
           <!-- STEP 1: Details -->
           <section class="builder-step is-active" id="step-1">
             <h1 class="builder-title" data-i18n="create.builder.title">Fill in your details</h1>
+            <p class="form-hint" id="step1-guide" style="margin:-6px 0 14px">💡 Start simple — this name &amp; headline greet them on the opening seal and live wish link.</p>
 
             <div class="form-group">
               <label class="form-label" for="input-name" data-i18n="create.builder.nameLabel">Their name *</label>
@@ -234,6 +235,7 @@
           <!-- STEP 2: Smart Wish Message + Voice Note -->
           <section class="builder-step" id="step-2">
             <h1 class="builder-title" data-i18n="create.builder.messageLabel">Your message</h1>
+            <p class="form-hint" id="step2-guide" style="margin:-6px 0 14px">💡 Your main message appears in the letter, reveal cards &amp; finale chapter of your story.</p>
 
             <div class="ai-composer">
               <p class="ai-composer__title" id="ai-title">✨ Smart Wish Generator (Free)</p>
@@ -284,9 +286,6 @@
             <p class="form-hint" id="photos-hint" style="margin-bottom:var(--sp-3)">
               Automatically compressed & croppable. Pick a film filter below before adding photos!
             </p>
-            <p class="form-hint" id="photos-mapping-tip" style="margin:0 0 12px;padding:8px 12px;border-radius:12px;background:rgba(242,193,102,0.14);border:1px solid rgba(242,193,102,0.38);color:#4b263c">
-              💡 <strong>How photos are used:</strong> Photo #1 is the hero &amp; jigsaw puzzle image. All photos automatically fill galleries, timelines, LoveFlix &amp; magazine chapters.
-            </p>
             <div class="pf-pills" id="photo-filter-pills" role="group" aria-label="Photo film filter"></div>
 
             <div class="photo-grid" id="photo-grid">
@@ -328,6 +327,7 @@
                 <select id="story-add-select" class="form-select"></select>
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-story-add">+ Add Chapter</button>
               </div>
+              <p class="form-hint" id="story-map-guide" style="margin:8px 0 0;font-size:0.78rem">💡 Every chapter below shows which photo/text powers it — customize any chapter’s special settings in the cards right underneath!</p>
               <label class="story-toggle">
                 <input type="checkbox" id="story-single-toggle" />
                 <span>Single-page mode only (skip extra chapters)</span>

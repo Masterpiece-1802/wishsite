@@ -46,6 +46,7 @@ export function render(stage, site, api) {
     arena.innerHTML = `<div class="hc-won">💖✨</div>`;
     fx.playChime('fanfare');
     fx.burstConfetti({ count: 95, colors: ['#fb7185', '#fde047', '#ffffff', '#e11d48'] });
+    window.WishSiteMascot?.react('love', hi ? 'सभी दिल पकड़ लिए! प्यारा संदेश अनलॉक 💖' : 'You caught them all! Message unlocked 💖', 4000);
     card.hidden = false;
     setTimeout(() => card.scrollIntoView({ behavior: fx.prefersReduced() ? 'auto' : 'smooth' }), 250);
   };

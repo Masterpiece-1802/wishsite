@@ -60,6 +60,7 @@ export function render(stage, site, api) {
     root.querySelector('#sl-sub').textContent = hi ? 'आपका शुभ लिफ़ाफ़ा खुल गया! 🎉' : 'Opened with love & good fortune! 🎉';
     fx.playChime('fanfare');
     fx.burstConfetti({ count: 90, colors: ['#f59e0b', '#dc2626', '#fef08a', '#ffffff'] });
+    window.WishSiteMascot?.react('happy', hi ? 'शुभ शगुन खुल गया! ढेर सारा प्यार 🧧' : 'Your Shagun Lifafa is open! So lucky 🧧', 4000);
     rev.hidden = false;
     setTimeout(() => rev.scrollIntoView({ behavior: fx.prefersReduced() ? 'auto' : 'smooth' }), 260);
   });
