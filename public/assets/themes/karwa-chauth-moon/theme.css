@@ -4,7 +4,7 @@
 }
 .kc-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #fcd34d; font-weight: 800; margin: 0 0 0.4rem; }
 .kc-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.9rem, 7.2vw, 2.8rem); margin: 0 0 0.4rem; color: #fef3c7; }
-.kc-sub { margin: 0 auto 1rem; opacity: 0.86; }
+.kc-sub { margin: 0 auto 1.15rem; opacity: 0.88; max-width: 24rem; line-height: 1.55; padding: 0 0.5rem; }
 .kc-sky {
   position: relative; width: 248px; height: 248px; margin: 0 auto 1.35rem; display: grid; place-items: center;
   border-radius: 50%;
@@ -30,9 +30,7 @@
 }
 .kc-chalni.is-lifted { transform: translate(0, 0) scale(1.12); box-shadow: 0 0 42px rgba(253, 230, 138, 0.55); }
 .kc-mesh {
-  position: absolute; inset: 0;
-  background-image: linear-gradient(rgba(253,230,138,0.28) 1px, transparent 1px), linear-gradient(90deg, rgba(253,230,138,0.28) 1px, transparent 1px);
-  background-size: 9px 9px;
+  position: absolute; inset: 0; opacity: 0; pointer-events: none;
 }
 .kc-promises { max-width: 30rem; margin: 0 auto 2rem; }
 .kc-promises h2 { font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; color: #fde68a; margin: 0 0 1rem; }
